@@ -29,7 +29,7 @@ from typing import Any
 
 from .lp_scipy import SciPyLPBackend
 from .optional_deps import require_module
-from ..base.exceptions import InvalidParameterError, NotSupportedError
+from ..base.exceptions import InvalidParameterError, MissingOptionalDependencyError, NotSupportedError
 
 @dataclass(frozen=True)
 class LinprogFailure(RuntimeError):
@@ -93,6 +93,13 @@ class _VectorLike:
         return self.values[idx]
 
 @dataclass
+class _ConstraintInfo:
+    """Residuals and dual values, mirroring the attributes of SciPy's `OptimizeResult`."""
+    residual: _VectorLike
+    marginals: _VectorLike
+
+
+@dataclass
 class LinprogResult:
     """
     Result of a linear programming call.
@@ -109,23 +116,34 @@ class LinprogResult:
         Solution variable vector.
     fun : float, optional
         Objective function value.
+    ineqlin, eqlin : _ConstraintInfo, optional
+        Residuals and dual values (same sign convention as SciPy) for the
+        inequality and equality constraints, when the solver provides them.
 
     Examples
     --------
     >>> LinprogResult(True, 0, "Optimal", _VectorLike([1.0, 2.0]), fun=3.0)
-    LinprogResult(success=True, status=0, message='Optimal', x=_VectorLike(values=[1.0, 2.0]), fun=3.0)
+    LinprogResult(success=True, status=0, message='Optimal', x=_VectorLike(values=[1.0, 2.0]), fun=3.0, ineqlin=None, eqlin=None)
     """
     success: bool
     status: int
     message: str
     x: _VectorLike
     fun: float | None = None
+    ineqlin: _ConstraintInfo | None = None
+    eqlin: _ConstraintInfo | None = None
 
 def _get_scipy_solver():
     """
     Return the solver function from the SciPy backend.
     """
     return SciPyLPBackend().solve
+
+def _get_scipy_solver_module() -> Any:
+    """
+    Import SciPy's optimizer, raising MissingOptionalDependencyError if absent.
+    """
+    return require_module("scipy.optimize", extra="lp", context="LP routines")
 
 def _get_pulp():
     """
@@ -172,6 +190,36 @@ def _normalize_bounds(bounds: Any, n: int) -> list[tuple[float | None, float | N
         lb, ub = bounds[0], bounds[1]
         return [(lb, ub) for _ in range(n)]
     raise InvalidParameterError("bounds must be None, a (lb, ub) pair, or a list of (lb, ub) pairs")
+
+# Status codes are stable across PuLP versions (the lookup table is not exported by PuLP >= 4).
+_PULP_STATUS = {
+    1: "Optimal",
+    0: "Not Solved",
+    -1: "Infeasible",
+    -2: "Unbounded",
+    -3: "Undefined",
+}
+
+
+def _get_pulp_solver(pulp: Any) -> Any:
+    """
+    Pick an installed LP solver that PuLP can drive and that reports duals.
+
+    PuLP < 4 bundles CBC (``PULP_CBC_CMD``). From PuLP 4 on, solvers are separate
+    installs (e.g. ``pip install "pulp[cbc]"``).
+    """
+    for name in ("PULP_CBC_CMD", "COIN_CMD", "HiGHS"):
+        factory = getattr(pulp, name, None)
+        if factory is None:
+            continue
+        solver = factory(msg=False)
+        if solver.available():
+            return solver
+    raise MissingOptionalDependencyError(
+        "PuLP is installed but no LP solver was found. "
+        "Install one with: pip install \"pulp[cbc]\""
+    )
+
 
 def _linprog_solve_pulp(
     c: Any,
@@ -226,25 +274,54 @@ def _linprog_solve_pulp(
     prob = pulp.LpProblem("linprog", pulp.LpMinimize)
     xs = []
     for i, (lb, ub) in enumerate(norm_bounds):
-        xs.append(pulp.LpVariable(f"x{i}", lowBound=lb, upBound=ub))
+        # PuLP >= 4 creates variables through the problem itself.
+        make = getattr(prob, "add_variable", None) or pulp.LpVariable
+        xs.append(make(f"x{i}", lowBound=lb, upBound=ub))
     prob += pulp.lpSum(c_list[i] * xs[i] for i in range(n))
+    ub_constraints: list[Any] = []
     if A_ub is not None:
-        m = len(A_ub)
-        for r in range(m):
-            rhs = float(b_ub[r])
-            prob += pulp.lpSum(float(A_ub[r][j]) * xs[j] for j in range(n)) <= rhs
+        for r in range(len(A_ub)):
+            ub_constraints.append(
+                pulp.lpSum(float(A_ub[r][j]) * xs[j] for j in range(n)) <= float(b_ub[r])
+            )
+    eq_constraints: list[Any] = []
     if A_eq is not None:
-        m = len(A_eq)
-        for r in range(m):
-            rhs = float(b_eq[r])
-            prob += pulp.lpSum(float(A_eq[r][j]) * xs[j] for j in range(n)) == rhs
-    solver = pulp.PULP_CBC_CMD(msg=False)
-    status_code = prob.solve(solver)
-    status_str = pulp.LpStatus.get(status_code, str(status_code))
+        for r in range(len(A_eq)):
+            eq_constraints.append(
+                pulp.lpSum(float(A_eq[r][j]) * xs[j] for j in range(n)) == float(b_eq[r])
+            )
+    # PuLP >= 4 returns the stored constraint (which carries the dual values);
+    # older versions store and return nothing, keeping our object live.
+    ub_constraints = [prob.addConstraint(con) or con for con in ub_constraints]
+    eq_constraints = [prob.addConstraint(con) or con for con in eq_constraints]
+
+    solver = _get_pulp_solver(pulp)
+    outcome = prob.solve(solver)
+    # PuLP >= 4 returns a stats object; older versions return the status code.
+    status_code = int(getattr(outcome, "status", outcome))
+    status_str = _PULP_STATUS.get(status_code, str(status_code))
     success = status_str == "Optimal"
-    x_vals = [float(pulp.value(v)) for v in xs]
-    fun = float(pulp.value(prob.objective))
-    res = LinprogResult(success=success, status=int(status_code), message=str(status_str), x=_VectorLike(x_vals), fun=fun)
+    # Without an optimum the solver may leave variables unset (None).
+    x_vals = [float(v.varValue) if v.varValue is not None else float("nan") for v in xs]
+    objective = pulp.value(prob.objective) if success else None
+
+    def info(constraints: list[Any]) -> _ConstraintInfo | None:
+        if not success or any(con.pi is None for con in constraints):
+            return None
+        return _ConstraintInfo(
+            residual=_VectorLike([-float(con.value()) for con in constraints]),
+            marginals=_VectorLike([float(con.pi) for con in constraints]),
+        )
+
+    res = LinprogResult(
+        success=success,
+        status=int(status_code),
+        message=str(status_str),
+        x=_VectorLike(x_vals),
+        fun=float(objective) if objective is not None else None,
+        ineqlin=info(ub_constraints),
+        eqlin=info(eq_constraints),
+    )
     if require_success and not success:
         prefix = f"{context}: " if context else ""
         raise LinprogFailure(prefix + res.message, status=res.status)
@@ -258,7 +335,7 @@ def linprog_solve(
     A_eq: Any = None,
     b_eq: Any = None,
     bounds: Any = None,
-    backend: str = "scipy",
+    backend: str = "auto",
     method: str = "highs",
     options: dict[str, Any] | None = None,
     require_success: bool = True,
@@ -277,8 +354,9 @@ def linprog_solve(
         Equality constraint matrix and vector.
     bounds : Any, optional
         Variable bounds.
-    backend : str, default='scipy'
-        Backend to use ('scipy' or 'pulp').
+    backend : str, default='auto'
+        Backend to use ('auto', 'scipy' or 'pulp'). 'auto' uses SciPy when it is
+        installed and falls back to PuLP otherwise.
     method : str, default='highs'
         Solver method (SciPy only).
     options : dict, optional
@@ -313,6 +391,16 @@ def linprog_solve(
     LinprogResult(...)
     """
     backend = str(backend).strip().lower()
+    if backend == "auto":
+        backend = "scipy"
+        try:
+            _get_scipy_solver_module()
+        except MissingOptionalDependencyError:
+            try:
+                _get_pulp()
+                backend = "pulp"
+            except MissingOptionalDependencyError:
+                pass  # report the recommended backend (SciPy) as missing
     if backend == "pulp":
         return _linprog_solve_pulp(
             c,

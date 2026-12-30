@@ -1,5 +1,5 @@
 ﻿"""
-# Aumannâ€“Maschler bargaining set (small-$n$ helpers).
+# Aumann–Maschler bargaining set (small-$n$ helpers).
 
 This module implements a pragmatic, *small-$n$* oriented toolkit around the
 **bargaining set** for transferable-utility (TU) cooperative games.
@@ -55,7 +55,7 @@ class Objection:
 
     Background
     ----------
-    In the Aumannâ€“Maschler bargaining set, an **objection** is a pair $(S, y)$ where:
+    In the Aumann–Maschler bargaining set, an **objection** is a pair $(S, y)$ where:
 
     - $S$ is a coalition such that $i \\in S$ and $j \\notin S$
     - $y$ is an allocation for coalition $S$ (extended to $N$ by leaving non-members as $0$),
@@ -124,10 +124,10 @@ class BargainingCheckResult:
     Attributes
     ----------
     in_set
-        True iff the allocation passed the (heuristic) bargaining-set test.
+        True iff the allocation passed the bargaining-set test.
     witness
         If `in_set` is False, an objection (S, y) that has **no counterobjection**
-        under the heuristic search strategy. If `in_set` is True, this is None.
+        by the exact covering test. If `in_set` is True, this is None.
 
     Notes
     -----
@@ -149,7 +149,7 @@ class BargainingCheckResult:
 @dataclass(frozen=True)
 class BargainingSet:
     """
-    Aumannâ€“Maschler bargaining set (small-$n$ heuristic membership test).
+    Aumann–Maschler bargaining set (small-$n$ membership test).
 
     Definition (informal)
     ---------------------
@@ -160,7 +160,7 @@ class BargainingSet:
 
     This object provides:
 
-    - `contains(x)` / `check(x)` as a **heuristic** membership test ($x$ must be an imputation)
+    - `contains(x)` / `check(x)` as a membership test ($x$ must be an imputation)
     - `sample_points(...)` rejection sampling for visualization
 
     Implementation scope
@@ -321,6 +321,59 @@ class BargainingSet:
         z_full[int(maximize_player)] = float(lower_bounds[int(maximize_player)]) + float(slack)
         return z_full, float(z_full[int(maximize_player)])
 
+    def _strongest_objection(self, *, i: int, j: int, S: int, x: list[float]) -> list[float] | None:
+        """
+        Return an objection of $i$ against $j$ through $S$ that has no counterobjection.
+
+        Write $y_k = x_k + d_k$ with $d_k > 0$ on $S$ and $\\sum_S d_k = e(S, x)$. A
+        coalition $T \\ni j$, $T \\not\\ni i$, can counter iff
+        $e(T, x) \\ge \\sum_{k \\in S \\cap T} d_k$. So an unanswerable objection exists iff
+        $e(T,x) < 0$ whenever $S \\cap T = \\varnothing$ and the cheapest $d \\ge 0$ on
+        $S \\setminus \\{i\\}$ covering every other $e(T, x)$ costs less than $e(S, x)$.
+        """
+        n = self.game.n_players
+        tol = float(self.tol)
+        budget = float(self.game.value(S)) - coalition_sum(S, x, n_players=n)
+
+        # need[R]: total the members of R = S & T must gain so that no such T can counter.
+        need: dict[int, float] = {}
+        for T in all_coalitions(n):
+            if not (T & (1 << j)) or (T & (1 << i)):
+                continue
+            e_T = float(self.game.value(T)) - coalition_sum(T, x, n_players=n)
+            R = int(S & T)
+            if R == 0:
+                if e_T >= -tol:
+                    return None
+            else:
+                need[R] = max(need.get(R, 0.0), e_T + tol)
+
+        d = [0.0] * n
+        others = [k for k in players(S, n_players=n) if k != i]
+        for k in others:
+            d[k] = max(0.0, need.get(1 << k, 0.0))
+        if len(others) == 2:
+            pair = need.get((1 << others[0]) | (1 << others[1]), 0.0)
+            d[others[0]] += max(0.0, pair - d[others[0]] - d[others[1]])
+        elif len(others) > 2:
+            from ..backends.lp import linprog_solve
+
+            res = linprog_solve(
+                [1.0] * len(others),
+                A_ub=[[-1.0 if R & (1 << k) else 0.0 for k in others] for R in need],
+                b_ub=[-v for v in need.values()],
+                bounds=[(0.0, None)] * len(others),
+                context="bargaining_set",
+            )
+            for k, dk in zip(others, res.x.tolist()):
+                d[k] = float(dk)
+
+        spare = budget - sum(d)
+        if spare <= tol:
+            return None
+        share = spare / float(len(others) + 1)
+        return [float(x[k]) + d[k] + share if S & (1 << k) else 0.0 for k in range(n)]
+
     def _counterobjection_exists(
         self,
         *,
@@ -337,7 +390,7 @@ class BargainingSet:
         """
         Check whether $j$ has a counterobjection against $i$ to an objection $(S, y)$.
 
-        Counterobjection search (heuristic)
+        Counterobjection check (exact)
         -----------------------------------
         We brute-force coalitions $T$ such that:
         
@@ -422,7 +475,8 @@ class BargainingSet:
 
         attempts: list[CounterobjectionAttempt] = []
         limit = len(candidates_T) if max_coalitions is None else min(len(candidates_T), int(max_coalitions))
-        required = float(y[j]) + float(self.tol)
+        # j is outside S, so a counterobjection only has to preserve j's current payoff.
+        required = float(x[j])
 
         for T in candidates_T[:limit]:
             lower: dict[int, float] = {}
@@ -456,7 +510,7 @@ class BargainingSet:
                         required_value=required,
                     )
                 )
-            if float(zj) > required:
+            if float(zj) >= required - float(self.tol):
                 if record_attempts:
                     object.__setattr__(self, "_last_counter_attempts", attempts)
                 return True
@@ -476,21 +530,16 @@ class BargainingSet:
         record_counter_attempts: bool = False,
     ) -> BargainingCheckResult:
         """
-        Heuristic bargaining-set membership test (small $n$).
+        Bargaining-set membership test (small $n$).
 
         Overview
         --------
         1. Verify that $x$ is an imputation.
         2. For each ordered pair $(i, j)$, enumerate candidate coalitions $S$ with:
            $i \\in S$, $j \\notin S$, and positive excess $e(S,x) > \\text{tol}$.
-        3. For each candidate $S$ (up to max_objections_per_pair):
-
-            - construct an objection $(S, y)$ by maximizing $y_i$ subject to
-             $y_k \\geq x_k$ for $k \\in S$ and $\\sum_{k \\in S} y_k = v(S)$.
-            - if $y_i > x_i + \\text{tol}$, this is a genuine objection candidate.
-            - if no counterobjection exists for it, return a witness.
-        
-        4. If every considered objection is countered, return `in_set=True`.
+        3. For each candidate $S$ (up to max_objections_per_pair), decide exactly whether
+           some objection $(S, y)$ has no counterobjection.
+        4. If every considered objection can be countered, return `in_set=True`.
 
         Parameters
         ----------
@@ -504,7 +553,8 @@ class BargainingSet:
         max_objections_per_pair
             Optional override for the per-pair limit on objection coalitions S.
         max_counterobjections_per_pair
-            Optional limit for counterobjection coalitions T tested per objection.
+            Optional limit for the counterobjection attempts recorded in the witness
+            (it does not affect the decision).
         record_counter_attempts
             If True and the check fails, include attempted counterobjections in the witness.
 
@@ -517,8 +567,9 @@ class BargainingSet:
         -----
         - Candidate coalitions S are sorted by descending excess to find strong
           objections first.
-        - The search is truncated; passing this test does not formally prove
-          bargaining-set membership for arbitrary games.
+        - The test is exact as long as `max_objections_per_pair` does not truncate the
+          enumeration; the default (8) covers all coalitions for $n \\leq 5$.
+        - For $n \\geq 5$ it may need an LP backend (`pip install "tucoopy[lp]"`).
         """
         n = self.game.n_players
         if n > int(self.n_max):
@@ -568,40 +619,34 @@ class BargainingSet:
                         break
                     tried += 1
 
-                    lower: dict[int, float] = {k: float(x[k]) for k in range(n) if S & (1 << k)}
-                    y, yi = self._lp_maximize_component(
-                        coalition=S,
-                        lower_bounds=lower,
-                        maximize_player=i,
-                    )
-                    if y is None or yi is None:
-                        continue
-                    if yi <= float(x[i]) + float(self.tol):
+                    y = self._strongest_objection(i=i, j=j, S=S, x=x)
+                    if y is None:
                         continue
 
-                    found = self._counterobjection_exists(
-                        i=i,
-                        j=j,
-                        S=S,
-                        x=x,
-                        y=y,
-                        search=policy,
-                        rng=rng,
-                        max_coalitions=max_counterobjections_per_pair,
-                        record_attempts=record_counter_attempts,
-                    )
-                    if not found:
-                        attempts = getattr(self, "_last_counter_attempts", None) if record_counter_attempts else None
-                        return BargainingCheckResult(
-                            in_set=False,
-                            witness=Objection(i=i, j=j, coalition=S, y=y, counter_search_attempts=attempts),
+                    attempts = None
+                    if record_counter_attempts:
+                        self._counterobjection_exists(
+                            i=i,
+                            j=j,
+                            S=S,
+                            x=x,
+                            y=y,
+                            search=policy,
+                            rng=rng,
+                            max_coalitions=max_counterobjections_per_pair,
+                            record_attempts=True,
                         )
+                        attempts = self._last_counter_attempts
+                    return BargainingCheckResult(
+                        in_set=False,
+                        witness=Objection(i=i, j=j, coalition=S, y=y, counter_search_attempts=attempts),
+                    )
 
         return BargainingCheckResult(in_set=True, witness=None)
 
     def contains(self, x: list[float]) -> bool:
         """
-        Return True iff $x$ passes the bargaining-set heuristic check.
+        Return True iff $x$ passes the bargaining-set check.
         """
         return self.check(x).in_set
 
@@ -631,13 +676,13 @@ class BargainingSet:
             record_counter_attempts=record_counter_attempts,
         )
         if d.in_set:
-            return ["In the bargaining set (heuristic check passed)."]
+            return ["In the bargaining set."]
         if d.witness is None:
-            return ["Not in the bargaining set (heuristic check failed)."]
+            return ["Not in the bargaining set (x is not an imputation)."]
 
         w = d.witness
         lines = [
-            "Not in the bargaining set (found an objection without counterobjection under the current search policy).",
+            "Not in the bargaining set (found an objection without counterobjection).",
             f"Witness objection: i={w.i} against j={w.j} on coalition S={int(w.coalition)}.",
         ]
         if record_counter_attempts and w.counter_search_attempts:

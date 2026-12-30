@@ -73,8 +73,26 @@ class AnimationSpec:
     visualization_hints: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        # asdict() is enough here; keep schema simple and explicit.
-        return asdict(self)
+        """
+        Plain-dict form that follows the JSON schema.
+
+        Optional fields that are unset are omitted: the schema (and the JS
+        parser) accept an absent field, not an explicit `null`.
+        """
+
+        def drop_unset(obj: dict[str, Any], *keys: str) -> dict[str, Any]:
+            return {k: v for k, v in obj.items() if k not in keys or v is not None}
+
+        out = drop_unset(asdict(self), "analysis", "meta", "visualization_hints")
+        out["game"] = drop_unset(out["game"], "player_labels")
+        out["series"] = [
+            {
+                **drop_unset(s, "description"),
+                "frames": [drop_unset(f, "highlights") for f in s["frames"]],
+            }
+            for s in out["series"]
+        ]
+        return out
 
     def to_json(self, *, indent: int = 2) -> str:
         return json.dumps(self.to_dict(), indent=indent, ensure_ascii=True)

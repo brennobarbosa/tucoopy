@@ -131,7 +131,9 @@ def solve(game: GameProtocol, *, method: Method = "shapley", **kwargs: Any) -> S
     if m == "shapley_sample":
         from .shapley import shapley_value_sample
 
-        x, stderr = shapley_value_sample(game, n_samples=100)
+        x, stderr = shapley_value_sample(
+            game, n_samples=int(kwargs.get("n_samples", 100)), seed=kwargs.get("seed")
+        )
         return SolveResult(method=m, x=[float(v) for v in x], meta={"standard_error": stderr})
 
     if m == "banzhaf":
@@ -149,13 +151,13 @@ def solve(game: GameProtocol, *, method: Method = "shapley", **kwargs: Any) -> S
     if m == "nucleolus":
         from .nucleolus import nucleolus
 
-        nu_res = nucleolus(game)
+        nu_res = nucleolus(game, tol=float(kwargs.get("tol", 1e-9)))
         return SolveResult(method=m, x=[float(v) for v in nu_res.x], meta={"lp_rounds": len(nu_res.lp_rounds or [])})
 
     if m == "prenucleolus":
         from .nucleolus import prenucleolus
 
-        pr_res = prenucleolus(game)
+        pr_res = prenucleolus(game, tol=float(kwargs.get("tol", 1e-9)))
         return SolveResult(method=m, x=[float(v) for v in pr_res.x], meta={"lp_rounds": len(pr_res.lp_rounds or [])})
 
     if m == "modiclus":
@@ -168,7 +170,7 @@ def solve(game: GameProtocol, *, method: Method = "shapley", **kwargs: Any) -> S
     if m == "tau":
         from .tau import tau_value
 
-        x = tau_value(game)
+        x = tau_value(game, tol=float(kwargs.get("tol", 1e-9)))
         return SolveResult(method=m, x=[float(v) for v in x])
 
     if m == "gately":

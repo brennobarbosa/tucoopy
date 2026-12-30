@@ -467,7 +467,7 @@ def _poly_from_hull_2d_in_sum_plane(
         A_eq2 = A_eq + [[-dy, dx, 0.0]]
         b_eq2 = b_eq + [(-dy) * float(x0a) + dx * float(x1a)]
 
-        # Directional bounds along u = (dx, dy): uÂ·p in [min, max]
+        # Directional bounds along u = (dx, dy): u·p in [min, max]
         u0, u1 = dx, dy
         t0 = u0 * float(x0a) + u1 * float(x1a)
         t1 = u0 * float(x0b) + u1 * float(x1b)

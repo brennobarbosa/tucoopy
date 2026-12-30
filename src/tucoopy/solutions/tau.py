@@ -152,12 +152,12 @@ def tau_value(game: GameProtocol, *, tol: float = 1e-9) -> list[float]:
     Raises
     ------
     InvalidGameError
-        If the interpolation between $m$ and $M$ is ill-defined
-        (degenerate case where the line cannot intersect the imputation plane).
+        If the game is not quasi-balanced, i.e. unless $m \\le M$ and
+        $\\sum_i m_i \\le v(N) \\le \\sum_i M_i$.
 
     Notes
     -----
-    - The tau value is particularly well-behaved for **quasi-balanced games**.
+    - The tau value is defined only for **quasi-balanced games**.
     - It lies on the line segment between minimal rights and utopia payoff,
       balancing lower and upper bounds on player claims.
     - If $\\sum M_i = \\sum m_i = v(N)$, the tau value coincides with $m$.
@@ -175,6 +175,10 @@ def tau_value(game: GameProtocol, *, tol: float = 1e-9) -> list[float]:
 
     sum_m = sum(m)
     sum_M = sum(M)
+    if any(m[i] > M[i] + tol for i in range(n)) or not (sum_m - tol <= vN <= sum_M + tol):
+        raise InvalidGameError(
+            "tau_value undefined: game is not quasi-balanced (need m <= M and sum(m) <= v(N) <= sum(M))"
+        )
     denom = sum_M - sum_m
     if abs(denom) <= tol:
         # Line is degenerate: m and M have same sum.

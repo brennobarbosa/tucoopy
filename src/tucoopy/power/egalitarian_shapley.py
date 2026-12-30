@@ -1,54 +1,45 @@
 """
 # Egalitarian Shapley value.
 
-This value modifies the Shapley allocation by down-weighting each Harsanyi
-dividend by the square of the coalition size.
+Convex combination of the Shapley value and the equal division of $v(N)$.
 """
 
 from __future__ import annotations
 
+from ..base.exceptions import InvalidParameterError
 from ..base.types import GameProtocol
-from ..transforms.harsanyi import harsanyi_dividends
+from ..solutions.egalitarian import egalitarian_value
+from ..solutions.shapley import shapley_value
 
 
-def egalitarian_shapley_value(game: GameProtocol) -> list[float]:
+def egalitarian_shapley_value(game: GameProtocol, *, alpha: float = 0.5) -> list[float]:
     """
     Egalitarian Shapley value.
 
-    This value modifies the Shapley allocation by dividing each Harsanyi
-    dividend by the square of the coalition size:
-
-    $$\\phi_i = \\sum_{S \\ni i} \\frac{d(S)}{|S|^2}.$$
+    $$\\phi^{\\alpha}_i = \\alpha \\, Sh_i + (1 - \\alpha) \\frac{v(N)}{n}.$$
 
     Parameters
     ----------
     game : GameProtocol
         TU game.
+    alpha : float, default=0.5
+        Weight of the Shapley value, in [0, 1]. `alpha=1` is the Shapley value
+        and `alpha=0` the equal division.
 
     Returns
     -------
     list[float]
-        Egalitarian Shapley allocation.
+        Egalitarian Shapley allocation (efficient: it sums to $v(N)$).
 
-    Notes
-    -----
-    - Derived from the Shapley value but emphasizes equality inside coalitions.
-    - Implemented directly from Harsanyi dividends.
+    References
+    ----------
+    Joosten, R. (1996). Dynamics, equilibria and values. PhD thesis,
+    Maastricht University.
     """
-    n = game.n_players
-    d = harsanyi_dividends(game)
-    out = [0.0] * n
-
-    for S, div in d.items():
-        if S == 0:
-            continue
-        k = int(S).bit_count()
-        share = float(div) / float(k * k)
-        for i in range(n):
-            if S & (1 << i):
-                out[i] += share
-
-    return [float(v) for v in out]
+    a = float(alpha)
+    if not 0.0 <= a <= 1.0:
+        raise InvalidParameterError("alpha must be in [0,1]")
+    return [a * s + (1.0 - a) * e for s, e in zip(shapley_value(game), egalitarian_value(game))]
 
 
 __all__ = ["egalitarian_shapley_value"]

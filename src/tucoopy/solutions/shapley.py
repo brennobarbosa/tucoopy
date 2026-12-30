@@ -382,9 +382,9 @@ def shapley_value_sample_stratified(
 
     $$\\Delta_i(S) = v(S \\cup \\{i\\}) - v(S)$$
 
-    weighted by the Shapley coefficient:
+    within each stratum. Every size $k$ has probability $1/n$ in the Shapley value, so
 
-    $$w_k = \\frac{k!(n-k-1)!}{n!}.$$
+    $$\\hat\\phi_i = \\frac{1}{n} \\sum_{k=0}^{n-1} \\overline{\\Delta}_{i,k}.$$
 
     Compared to permutation sampling, this can reduce variance in games where
     marginal contributions depend strongly on coalition size.
@@ -403,7 +403,7 @@ def shapley_value_sample_stratified(
     -------
     (phi_hat, stderr)
         `phi_hat` is the estimated Shapley value and `stderr` is an estimated
-        per-player standard error (based on sample variance across draws).
+        per-player standard error (from the within-stratum variances).
 
     Notes
     -----
@@ -423,58 +423,31 @@ def shapley_value_sample_stratified(
         raise InvalidParameterError("samples_per_k must be >= 1")
 
     rng = Random(seed)
-    n_fact = factorial(n)
-    fact = [factorial(k) for k in range(n + 1)]
-    w_by_k = [(fact[k] * fact[n - k - 1]) / n_fact for k in range(n)]
-
-    mean = [0.0] * n
-    m2 = [0.0] * n
-    draws = [0] * n  # same for all, but keep per player for clarity
-
-    # Pre-build list of players for sampling
-    all_players = list(range(n))
+    m = int(samples_per_k)
+    phi = [0.0] * n
+    stderr = [0.0] * n
 
     for i in range(n):
-        others = [p for p in all_players if p != i]
+        others = [p for p in range(n) if p != i]
         bit_i = 1 << i
-
-        # For each size k, sample subsets uniformly among those of size k
-        for k in range(0, n):
-            if k > len(others):
-                continue
-            wk = float(w_by_k[k])
-
-            # Sample `samples_per_k` subsets of size k
-            for _ in range(int(samples_per_k)):
-                # random subset of size k from others
-                rng.shuffle(others)
-                chosen = others[:k]
+        variance = 0.0
+        for k in range(n):
+            mean = 0.0
+            m2 = 0.0
+            for t in range(1, m + 1):
                 S = 0
-                for p in chosen:
+                for p in rng.sample(others, k):
                     S |= 1 << p
+                x = float(game.value(S | bit_i) - game.value(S))
+                d = x - mean
+                mean += d / float(t)
+                m2 += d * (x - mean)
+            phi[i] += mean / float(n)
+            if m > 1:
+                variance += m2 / float(m - 1) / float(m)
+        stderr[i] = variance ** 0.5 / float(n)
 
-                delta = float(game.value(S | bit_i) - game.value(S))
-                x = wk * delta
-
-                draws[i] += 1
-                t = float(draws[i])
-
-                # Welford update
-                d = x - mean[i]
-                mean[i] += d / t
-                d2 = x - mean[i]
-                m2[i] += d * d2
-
-    # stderr per player
-    stderr = []
-    for i in range(n):
-        if draws[i] <= 1:
-            stderr.append(0.0)
-            continue
-        var = m2[i] / float(draws[i] - 1)
-        stderr.append((var / float(draws[i])) ** 0.5)
-
-    return [float(v) for v in mean], [float(v) for v in stderr]
+    return phi, stderr
 
 
 __all__ = [

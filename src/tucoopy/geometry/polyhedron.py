@@ -953,7 +953,8 @@ class PolyhedralSet:
 
         Notes
         -----
-        - If there are **no inequalities** (only equalities/bounds), a meaningful
+        - Variable bounds count as inequalities.
+        - If there are **no inequalities at all** (only equalities), a meaningful
           inscribed-ball radius is not defined in the same way. In that case we
           return any feasible point and $r = +\\infty$ as a sentinel.
 
@@ -965,7 +966,8 @@ class PolyhedralSet:
         True
         """
         # If there are no halfspaces, "radius" is not meaningful. Return any feasible point with r=inf-ish.
-        if not self.A_ub:
+        A_ub_all, b_ub_all = self._hrep_with_bounds_as_ub()
+        if not A_ub_all:
             x = self.sample_point()
             if x is None:
                 return None
@@ -977,7 +979,7 @@ class PolyhedralSet:
 
         A_ub2: list[list[float]] = []
         b_ub2: list[float] = []
-        for row, rhs in zip(self.A_ub, self.b_ub):
+        for row, rhs in zip(A_ub_all, b_ub_all):
             A_ub2.append([float(v) for v in row] + [_row_norm(row)])
             b_ub2.append(float(rhs))
 
@@ -1025,7 +1027,8 @@ class PolyhedralSet:
         True
         """
         # Keep behavior consistent with chebyshev_center.
-        if not self.A_ub:
+        A_ub_all, b_ub_all = self._hrep_with_bounds_as_ub()
+        if not A_ub_all:
             x, res = self.sample_point_with_diag()
             if x is None:
                 return None, res
@@ -1036,7 +1039,7 @@ class PolyhedralSet:
 
         A_ub2: list[list[float]] = []
         b_ub2: list[float] = []
-        for row, rhs in zip(self.A_ub, self.b_ub):
+        for row, rhs in zip(A_ub_all, b_ub_all):
             A_ub2.append([float(v) for v in row] + [_row_norm(row)])
             b_ub2.append(float(rhs))
 

@@ -35,7 +35,7 @@ Issues = "https://github.com/brennobarbosa/tucoopy/issues"
 
 [project.optional-dependencies]
 lp = ["scipy>=1.10"]
-lp_alt = ["pulp>=2.8"]
+lp_alt = ["pulp[cbc]>=2.8", "numpy>=1.26"]
 fast = ["numpy>=1.26"]
 viz = ["matplotlib>=3.8"]
 dev = ["pytest>=8.0", "ruff>=0.6", "mypy>=1.8"]

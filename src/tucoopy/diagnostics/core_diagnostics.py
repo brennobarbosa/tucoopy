@@ -298,7 +298,10 @@ def explain_core_membership(
         if d.blocking_coalitions:
             lines.append(f"Max-excess coalition(s) (mask): {d.blocking_coalitions}.")
         return lines
-    lines.append(f"Not in the core (max excess={d.max_excess:.6g} > tol={tol:.6g}).")
+    if d.max_excess > tol:
+        lines.append(f"Not in the core (max excess={d.max_excess:.6g} > tol={tol:.6g}).")
+    else:
+        lines.append(f"Not in the core: no coalition blocks (max excess={d.max_excess:.6g}), but x is not efficient.")
     if d.violations:
         v0 = d.violations[0]
         lines.append(

@@ -70,6 +70,8 @@ def normalize(weights: list[float]) -> list[float]:
 
 
 def validate_int_weights(weights: Sequence[int], quota: int) -> tuple[list[int], int]:
+    if any(int(x) != x for x in weights) or int(quota) != quota:
+        raise InvalidParameterError("weights and quota must be integers")
     w = [int(x) for x in weights]
     if any(x < 0 for x in w):
         raise InvalidParameterError("weights must be non-negative integers")
