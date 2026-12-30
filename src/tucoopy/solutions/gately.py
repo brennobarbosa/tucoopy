@@ -11,6 +11,7 @@ from dataclasses import dataclass
 
 from ..base.types import GameProtocol
 from ..base.exceptions import InvalidGameError, InvalidParameterError
+from .tau import utopia_payoff
 
 
 @dataclass(frozen=True)
@@ -40,8 +41,10 @@ def gately_point(game: GameProtocol, *, tol: float = 1e-12) -> GatelyResult:
 
     $$
     d_i(x) =
-    \\frac{v(N) - x_i}{x_i - v(\\{i\\})}.
+    \\frac{x(N \\setminus i) - v(N \\setminus i)}{x_i - v(\\{i\\})},
     $$
+
+    i.e. what the others lose if $i$ leaves, relative to what $i$ loses.
 
     The Gately point is the imputation $x$ for which all players have the
     same propensity:
@@ -73,15 +76,17 @@ def gately_point(game: GameProtocol, *, tol: float = 1e-12) -> GatelyResult:
     InvalidGameError
         If:
         - the game is non-essential, i.e.
-          $v(N) \\le \\sum_i v(\\{i\\})$.
+          $v(N) \\le \\sum_i v(\\{i\\})$, or
+        - $\\sum_i M_i \\le \\sum_i v(\\{i\\})$, where
+          $M_i = v(N) - v(N \\setminus i)$, so no common propensity exists.
 
     Notes
     -----
-    - The Gately point lies in the imputation set.
+    - Closed form: $x_i = v(i) + \\alpha (M_i - v(i))$ with
+      $\\alpha = (v(N) - \\sum_j v(j)) / (\\sum_j M_j - \\sum_j v(j))$.
+    - It lies in the imputation set whenever $M_i \\ge v(\\{i\\})$ for every player
+      (e.g. in superadditive games).
     - It balances the incentives of players to leave the grand coalition.
-    - The formula used here is valid precisely when the game is essential.
-    - The result is numerically adjusted to ensure efficiency
-      (sum of allocations equals $v(N)$).
 
     Examples
     --------
@@ -95,22 +100,19 @@ def gately_point(game: GameProtocol, *, tol: float = 1e-12) -> GatelyResult:
 
     vN = float(game.value(game.grand_coalition))
     v1 = [float(game.value(1 << i)) for i in range(n)]
-    sum_v1 = float(sum(v1))
+    M = utopia_payoff(game)
 
-    denom = vN - sum_v1
-    if denom <= tol:
+    surplus = vN - float(sum(v1))
+    if surplus <= tol:
         raise InvalidGameError("gately_point undefined for non-essential games (need v(N) > sum v({i}))")
+    spread = float(sum(M)) - float(sum(v1))
+    if spread <= tol:
+        raise InvalidGameError("gately_point undefined: need sum_i (v(N) - v(N minus i)) > sum_i v({i})")
 
-    # Common propensity d.
-    d = float((n - 1) * vN / denom)
-    x = [float((vN + d * v1[i]) / (1.0 + d)) for i in range(n)]
-
-    # Snap efficiency (numerical).
-    err = sum(x) - vN
-    if abs(err) > 1e-9:
-        x[0] -= err
-
-    return GatelyResult(x=[float(v) for v in x], d=float(d))
+    # Equal propensities d mean x_i - v(i) = (M_i - v(i)) / (1 + d); efficiency fixes the factor.
+    alpha = surplus / spread
+    x = [v1[i] + alpha * (M[i] - v1[i]) for i in range(n)]
+    return GatelyResult(x=x, d=float(1.0 / alpha - 1.0))
 
 
 __all__ = ["GatelyResult", "gately_point"]

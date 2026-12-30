@@ -60,7 +60,9 @@ class OwnedEdge:
     owner: int
 
 
-def _max_flow_edmonds_karp(n_nodes: int, edges: Iterable[tuple[int, int, float]]) -> float:
+def _max_flow_edmonds_karp(
+    n_nodes: int, edges: Iterable[tuple[int, int, float]], *, source: int, sink: int
+) -> float:
     # Build residual network.
     n = int(n_nodes)
     cap = [[0.0] * n for _ in range(n)]
@@ -75,8 +77,6 @@ def _max_flow_edmonds_karp(n_nodes: int, edges: Iterable[tuple[int, int, float]]
             adj[vv].append(uu)
         cap[uu][vv] += cc
 
-    source = 0
-    sink = n - 1
     flow = 0.0
 
     while True:
@@ -186,18 +186,6 @@ def flow_game(
         if e.u < 0 or e.u >= nn or e.v < 0 or e.v >= nn:
             raise InvalidParameterError("edge endpoints out of range")
 
-    # We'll remap source->0 and sink->nn-1 for the solver by relabeling nodes.
-    def relabel(node: int) -> int:
-        if node == s:
-            return 0
-        if node == t:
-            return nn - 1
-        if node == 0:
-            return s
-        if node == nn - 1:
-            return t
-        return node
-
     v: dict[int, float] = {0: 0.0}
     for S in all_coalitions(n):
         if S == 0:
@@ -205,7 +193,7 @@ def flow_game(
         induced = []
         for e in edges:
             if S & (1 << e.owner):
-                induced.append((relabel(e.u), relabel(e.v), e.capacity))
-        v[S] = _max_flow_edmonds_karp(nn, induced)
+                induced.append((e.u, e.v, e.capacity))
+        v[S] = _max_flow_edmonds_karp(nn, induced, source=s, sink=t)
 
     return Game(n_players=n, v=v, player_labels=player_labels)

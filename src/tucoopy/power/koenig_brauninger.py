@@ -1,25 +1,21 @@
 """
 # Koenig–Bräuninger power index.
 
-This index is based on minimal winning coalitions and assigns to each member of
-such a coalition a weight proportional to ``1/(|S|-1)``.
+Also known as the inclusiveness index: the share of winning coalitions that
+contain a given player.
 """
 
 from __future__ import annotations
 
 from ..base.types import GameProtocol
-from ._simple_utils import minimal_winning_coalitions, normalize
+from ._simple_utils import require_complete_simple_game
 
 
 def koenig_brauninger_index(game: GameProtocol) -> list[float]:
     """
-    Koenig-Bräuninger power index for a simple game.
+    Koenig-Bräuninger (inclusiveness) index for a simple game.
 
-    For each minimal winning coalition S containing player $i$:
-
-    $$KB_i += \\frac{1}{|S| - 1}.$$
-
-    The result is normalized to sum to $1$.
+    $$KB_i = \\frac{|\\{S \\text{ winning} : i \\in S\\}|}{|\\{S \\text{ winning}\\}|}.$$
 
     Parameters
     ----------
@@ -29,28 +25,24 @@ def koenig_brauninger_index(game: GameProtocol) -> list[float]:
     Returns
     -------
     list[float]
-        Koenig-Bräuninger index.
+        Koenig-Bräuninger index, each entry in $[0, 1]$ (zeros if no coalition wins).
 
     Notes
     -----
-    - Based only on minimal winning coalitions.
-    - Gives more weight to players in smaller minimal winning coalitions.
-    - Implemented as in CoopGame.
+    - The entries do **not** sum to 1 in general.
+    - A veto player has index 1; in a monotone game a null player has index 1/2.
+
+    References
+    ----------
+    König, T., & Bräuninger, T. (1998). The inclusiveness of European decision
+    rules. Journal of Theoretical Politics, 10(1), 125-142.
     """
-    mw = minimal_winning_coalitions(game)
+    require_complete_simple_game(game)
     n = game.n_players
-    raw = [0.0] * n
-
-    for S in mw:
-        k = int(S).bit_count()
-        if k <= 1:
-            continue
-        share = 1.0 / float(k - 1)
-        for i in range(n):
-            if S & (1 << i):
-                raw[i] += share
-
-    return normalize(raw)
+    winning = [S for S in range(1 << n) if float(game.value(S)) == 1.0]
+    if not winning:
+        return [0.0] * n
+    return [sum(1 for S in winning if S & (1 << i)) / float(len(winning)) for i in range(n)]
 
 
 __all__ = ["koenig_brauninger_index"]

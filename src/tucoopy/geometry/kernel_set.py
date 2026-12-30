@@ -46,7 +46,12 @@ from ..base.config import (
     DEFAULT_KERNEL_TOL,
 )
 from ..base.types import GameProtocol
-from ..base.exceptions import InvalidGameError, InvalidParameterError, NotSupportedError
+from ..base.exceptions import (
+    InvalidGameError,
+    InvalidParameterError,
+    MissingOptionalDependencyError,
+    NotSupportedError,
+)
 from ..backends.numpy_fast import require_numpy
 from ._surplus import SurplusEvaluator, _all_values_list, _coalition_sums_dp
 from .imputation_set import imputation_lower_bounds, project_to_imputation
@@ -72,6 +77,18 @@ def _is_efficient(game: GameProtocol, x: list[float], *, tol: float) -> bool:
 
 def _is_imputation(game: GameProtocol, x: list[float], *, tol: float) -> bool:
     return is_imputation(game, x, tol=tol)
+
+
+def _solver_point(target: PreKernelSet | KernelSet) -> list[list[float]]:
+    """
+    Solver output as a first candidate for random searches.
+
+    These sets are usually so thin that random imputations never hit them.
+    """
+    try:
+        return [target.element()]
+    except (InvalidGameError, MissingOptionalDependencyError):
+        return []
 
 
 @dataclass(frozen=True)
@@ -487,7 +504,7 @@ class PreKernelSet:
             raise NotSupportedError(f"PreKernelSet.sample_points is exponential; requires n<={self.max_players} (got n={n})")
 
         t = self.tol if tol is None else float(tol)
-        xs = sample_imputation_set(self.game, n_samples=int(n_samples), seed=seed)
+        xs = _solver_point(self) + sample_imputation_set(self.game, n_samples=int(n_samples), seed=seed)
         out: list[list[float]] = []
         for x in xs:
             if self.contains(x, tol=t):
@@ -806,7 +823,7 @@ class KernelSet:
             raise NotSupportedError(f"KernelSet.sample_points is exponential; requires n<={self.max_players} (got n={n})")
 
         t = self.tol if tol is None else float(tol)
-        xs = sample_imputation_set(self.game, n_samples=int(n_samples), seed=seed)
+        xs = _solver_point(self) + sample_imputation_set(self.game, n_samples=int(n_samples), seed=seed)
 
         out: list[list[float]] = []
         seen: list[list[float]] = []
@@ -1007,7 +1024,7 @@ def prekernel(
 
     Notes
     -----
-    - This is a **numerical heuristic** intended for small games and visualization.
+    - This is a **bounded numerical search** intended for small games and visualization.
       Convergence is not guaranteed for all games.
     - Requires NumPy (`pip install "tucoopy[fast]"`) for least-squares solves.
 
@@ -1158,22 +1175,16 @@ def kernel(
     This prevents a player with "weaker bargaining position" from receiving more
     than their minimal guaranteed payoff.
 
-    Method (active-set heuristic)
-    -----------------------------
-    This implementation is a practical small-n solver:
+    Method
+    ------
+    Bounded transfer scheme (Stearns, 1968) with a Newton-type finish:
 
-    1. Maintain $x$ in the imputation set (efficiency + individual rationality),
-       using projection.
-    2. Maintain an active-set ``active_bounds`` of players clamped at their
-       individual rationality bounds.
-    3. From the current $x$, derive which bounds must be active based on surplus
-       dominance relations.
-    4. With a fixed active-set, solve pre-kernel equalities (in least-squares form)
-       for the remaining free players, then project back to the imputation set.
-    5. Repeat until:
-       - argmax selections stabilize,
-       - the active-set stabilizes,
-       - kernel violations are below tolerance.
+    1. Start from an imputation (projecting $x_0$ if needed).
+    2. While some pair violates the kernel condition, move payoff from $j$ to $i$,
+       where $s_{ij} > s_{ji}$, up to balancing the pair or reaching $v(\\{j\\})$.
+       These transfers keep $x$ an imputation and converge to the kernel.
+    3. In every iteration, also solve the balance equations for the current argmax
+       coalitions and stop as soon as that point satisfies the kernel condition.
 
     Parameters
     ----------
@@ -1204,8 +1215,8 @@ def kernel(
 
     Notes
     -----
-    - This is a **heuristic** implementation intended primarily for small games
-      (e.g. $n \\leq 4$) and visualization use-cases.
+    - If `max_iter` is exhausted the last iterate is returned; `residual` is its
+      largest kernel violation, so check it against `tol`.
     - Requires NumPy (`pip install "tucoopy[fast]"`) for least-squares solves.
 
     Examples
@@ -1244,7 +1255,7 @@ def kernel(
     n = game.n_players
     vN = float(game.value(game.grand_coalition))
     l = imputation_lower_bounds(game)
-    evaluator = SurplusEvaluator.for_n_players(n)
+    evaluator = _get_evaluator(n)
     values = None if approx_max_coalitions_per_pair is not None else _all_values_list(game)
     rng = None
     if approx_max_coalitions_per_pair is not None:
@@ -1255,61 +1266,26 @@ def kernel(
     if x0 is None:
         from ..solutions.shapley import shapley_value
 
-        x = np.asarray(shapley_value(game), dtype=float)
+        start = [float(v) for v in shapley_value(game)]
     else:
         if len(x0) != n:
             raise InvalidParameterError("x0 must have length n_players")
-        x = np.asarray([float(v) for v in x0], dtype=float)
+        start = [float(v) for v in x0]
 
-    proj = project_to_imputation(game, x.tolist())
+    proj = project_to_imputation(game, start)
     if not proj.feasible:
         raise InvalidGameError("kernel undefined: imputation set is empty (sum v({i}) > v(N))")
-    x = np.asarray(proj.x, dtype=float)
+    x = [float(v) for v in proj.x]
 
-    # Active-set of players fixed at individual rationality bounds.
-    active_bounds: set[int] = set(i for i in range(n) if x[i] <= l[i] + tol)
-    last_argmax: dict[tuple[int, int], int] = {}
-
-    def kernel_violation(xv: list[float]) -> float:
-        # s_ij > s_ji implies x_j == v({j}) in the kernel.
-        viol = 0.0
+    def surpluses(xv: list[float]) -> tuple[list[list[float]], dict[tuple[int, int], int]]:
         x_sums = _coalition_sums_dp(xv, n_players=n)
-        for i in range(n):
-            for j in range(i + 1, n):
-                sij, _ = evaluator.surplus_and_argmax(
-                    game,
-                    xv,
-                    i,
-                    j,
-                    values=values,
-                    x_sums=x_sums,
-                    approx_max_coalitions=approx_max_coalitions_per_pair,
-                    rng=rng,
-                )
-                sji, _ = evaluator.surplus_and_argmax(
-                    game,
-                    xv,
-                    j,
-                    i,
-                    values=values,
-                    x_sums=x_sums,
-                    approx_max_coalitions=approx_max_coalitions_per_pair,
-                    rng=rng,
-                )
-                if sij > sji + tol and xv[j] > l[j] + tol:
-                    viol = max(viol, sij - sji)
-                if sji > sij + tol and xv[i] > l[i] + tol:
-                    viol = max(viol, sji - sij)
-        return float(viol)
-
-    def compute_required_bounds(xv: list[float]) -> set[int]:
-        req: set[int] = set(i for i in range(n) if xv[i] <= l[i] + tol)
-        x_sums = _coalition_sums_dp(xv, n_players=n)
+        s = [[0.0] * n for _ in range(n)]
+        arg: dict[tuple[int, int], int] = {}
         for i in range(n):
             for j in range(n):
                 if i == j:
                     continue
-                sij, _ = evaluator.surplus_and_argmax(
+                s[i][j], arg[(i, j)] = evaluator.surplus_and_argmax(
                     game,
                     xv,
                     i,
@@ -1319,128 +1295,76 @@ def kernel(
                     approx_max_coalitions=approx_max_coalitions_per_pair,
                     rng=rng,
                 )
-                sji, _ = evaluator.surplus_and_argmax(
-                    game,
-                    xv,
-                    j,
-                    i,
-                    values=values,
-                    x_sums=x_sums,
-                    approx_max_coalitions=approx_max_coalitions_per_pair,
-                    rng=rng,
-                )
-                if sij > sji + tol:
-                    req.add(j)
-        return req
+        return s, arg
 
+    def violation(xv: list[float], s: list[list[float]]) -> float:
+        return max(
+            (s[i][j] - s[j][i] for i in range(n) for j in range(n) if i != j and xv[j] > l[j] + tol),
+            default=0.0,
+        )
+
+    def newton_candidate(xv: list[float], arg: dict[tuple[int, int], int]) -> list[float] | None:
+        # Smallest move that balances the current argmax coalitions of all free pairs.
+        free = [i for i in range(n) if xv[i] > l[i] + tol]
+        at_bound = [i for i in range(n) if xv[i] <= l[i] + tol]
+        rows = [[1.0] * n]
+        rhs = [vN]
+        for i in at_bound:
+            rows.append([1.0 if k == i else 0.0 for k in range(n)])
+            rhs.append(l[i])
+        for a, i in enumerate(free):
+            for j in free[a + 1 :]:
+                Sij, Sji = arg[(i, j)], arg[(j, i)]
+                rows.append([p - q for p, q in zip(_indicator(Sji, n), _indicator(Sij, n))])
+                rhs.append(float(game.value(Sji)) - float(game.value(Sij)))
+        A = np.asarray(rows, dtype=float)
+        step, *_ = np.linalg.lstsq(A, np.asarray(rhs, dtype=float) - A @ np.asarray(xv, dtype=float), rcond=None)
+        cand = [float(v) + float(d) for v, d in zip(xv, step.tolist())]
+        if any(cand[i] < l[i] - tol for i in range(n)) or abs(sum(cand) - vN) > tol:
+            return None
+        return cand
+
+    def result(xv: list[float], arg: dict[tuple[int, int], int], it: int, viol: float, delta: float) -> KernelResult:
+        return KernelResult(
+            x=xv,
+            iterations=it,
+            residual=float(max(0.0, viol)),
+            delta=float(delta),
+            argmax=arg,
+            active_bounds={i for i in range(n) if xv[i] <= l[i] + tol},
+        )
+
+    s, arg = surpluses(x)
+    delta = 0.0
     for it in range(1, max_iter + 1):
-        argmax: dict[tuple[int, int], int] = {}
-        x_sums = _coalition_sums_dp(x.tolist(), n_players=n)
-        surpluses: list[list[float]] = [[0.0 for _ in range(n)] for _ in range(n)]
+        viol = violation(x, s)
+        if viol <= tol:
+            return result(x, arg, it, viol, delta)
 
-        for i in range(n):
-            for j in range(n):
-                if i == j:
-                    continue
-                s, S = evaluator.surplus_and_argmax(
-                    game,
-                    x.tolist(),
-                    i,
-                    j,
-                    values=values,
-                    x_sums=x_sums,
-                    approx_max_coalitions=approx_max_coalitions_per_pair,
-                    rng=rng,
-                )
-                argmax[(i, j)] = S
-                surpluses[i][j] = float(s)
+        cand = newton_candidate(x, arg)
+        if cand is not None:
+            s_c, arg_c = surpluses(cand)
+            viol_c = violation(cand, s_c)
+            if viol_c <= tol:
+                return result(cand, arg_c, it, viol_c, max(abs(p - q) for p, q in zip(cand, x)))
 
-        # Active-set update (allow add/remove) based on current kernel dominance relations.
-        req = compute_required_bounds([float(v) for v in x.tolist()])
-        if req != active_bounds:
-            active_bounds = req
-            # Clamp active players to bounds and reproject.
-            x_list = [float(v) for v in x.tolist()]
-            for j in active_bounds:
-                x_list[j] = float(l[j])
-            proj = project_to_imputation(game, x_list)
-            x = np.asarray(proj.x, dtype=float)
-            last_argmax = {}  # invalidate
-            continue
-
-        # Build least squares system for interior pairs where both players are not active.
-        rows = []
-        rhs = []
-        for i in range(n):
-            for j in range(i + 1, n):
-                if i in active_bounds or j in active_bounds:
-                    continue
-                Sij = argmax[(i, j)]
-                Sji = argmax[(j, i)]
-                a = np.asarray(_indicator(Sji, n), dtype=float) - np.asarray(_indicator(Sij, n), dtype=float)
-                b = float(game.value(Sji) - game.value(Sij))
-                rows.append(a)
-                rhs.append(b)
-
-        # Fix active bound players as equalities x_j = l_j by adding rows.
-        for j in sorted(active_bounds):
-            row = np.zeros(n, dtype=float)
-            row[j] = 1.0
-            rows.append(row)
-            rhs.append(float(l[j]))
-
-        rows.append(np.ones(n, dtype=float))
-        rhs.append(vN)
-
-        if len(rows) == 1:
-            # Only efficiency constraint => just keep the current imputation.
-            viol = kernel_violation([float(v) for v in x.tolist()])
-            if argmax == last_argmax and viol <= tol:
-                return KernelResult(
-                    x=[float(v) for v in x.tolist()],
-                    iterations=it,
-                    residual=float(viol),
-                    delta=0.0,
-                    argmax=argmax,
-                    active_bounds=set(active_bounds),
-                )
-            last_argmax = argmax
-            continue
-
-        A = np.vstack(rows)
-        bvec = np.asarray(rhs, dtype=float)
-        x_hat, *_ = np.linalg.lstsq(A, bvec, rcond=None)
-
-        proj = project_to_imputation(game, [float(v) for v in x_hat.tolist()])
-        x_new = np.asarray(proj.x, dtype=float)
-
-        viol = kernel_violation([float(v) for v in x_new.tolist()])
-
-        # Stop if:
-        # - argmax selections stable
-        # - active set stable
-        # - kernel violation small
-        if argmax == last_argmax and viol <= tol and compute_required_bounds([float(v) for v in x_new.tolist()]) == active_bounds:
-            return KernelResult(
-                x=[float(v) for v in x_new.tolist()],
-                iterations=it,
-                residual=float(viol),
-                delta=float(np.max(np.abs(x_new - x))),
-                argmax=argmax,
-                active_bounds=set(active_bounds),
+        previous = x[:]
+        for _ in range(n):
+            # Largest transfer from j to i that neither overshoots s_ij = s_ji nor j's bound.
+            amount, i, j = max(
+                (min(0.5 * (s[i][j] - s[j][i]), x[j] - l[j]), i, j)
+                for i in range(n)
+                for j in range(n)
+                if i != j
             )
+            if amount <= 0.0:
+                break
+            x[i] += amount
+            x[j] -= amount
+            s, arg = surpluses(x)
+        delta = max(abs(p - q) for p, q in zip(x, previous))
 
-        last_argmax = argmax
-        x = x_new
-
-    return KernelResult(
-        x=[float(v) for v in x.tolist()],
-        iterations=max_iter,
-        residual=float(kernel_violation([float(v) for v in x.tolist()])),
-        delta=float(0.0),
-        argmax=last_argmax,
-        active_bounds=set(active_bounds),
-    )
+    return result(x, arg, max_iter, violation(x, s), delta)
 
 
 __all__ = [

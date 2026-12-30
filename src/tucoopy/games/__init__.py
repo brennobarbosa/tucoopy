@@ -30,6 +30,9 @@ Examples
 1.0
 """
 
+from .additive import additive_game
+from .market import market_game
+from .production import production_game
 from .glove import glove_game
 from .weighted_voting import weighted_voting_game
 from .airport import airport_game
@@ -43,6 +46,9 @@ from .unanimity import unanimity_game
 from .apex import apex_game
 
 __all__ = [
+    "additive_game",
+    "market_game",
+    "production_game",
     "glove_game",
     "weighted_voting_game",
     "airport_game",

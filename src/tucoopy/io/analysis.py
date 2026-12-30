@@ -33,7 +33,7 @@ from ..base.exceptions import tucoopyError
 
 
 ANALYSIS_CONTRACT_VERSION = "0.1.0"
-ENGINE_ID = "tugcoopy"
+ENGINE_ID = "tucoopy"
 
 
 def _to_jsonable(x: Any) -> Any:
