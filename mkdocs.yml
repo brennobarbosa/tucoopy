@@ -57,7 +57,7 @@ nav:
       - Set Solutions: theory/set_solutions.md
       - Solution Concepts: theory/solution_concepts.md
       - Power in Simple Games: theory/power.md
-      - Decompositions ans Transforms: theory/transforms.md
+      - Decompositions and Transforms: theory/transforms.md
 
   - Guides:
       - Quickstart: guides/quickstart.md
@@ -74,7 +74,7 @@ nav:
   - Library:
       - Solutions: library/solutions.md
       - Geometry: library/geometry.md
-      - Geretating Games: library/games.md
+      - Game Generators: library/games.md
       - Power Index: library/power.md
       - Transformations: library/transforms.md
       - Visualization: library/viz.md
@@ -84,8 +84,8 @@ nav:
   - Project:
       - References: project/references.md
       - Roadmap: project/roadmap.md
-      - Public Api: project/public_api.md
-      - Deprecation Poly: project/deprecation.md
+      - Public API: project/public_api.md
+      - Deprecation Policy: project/deprecation.md
       - JS vs Python: project/js_vs_python.md
       - Contributing: project/contributions.md
 
