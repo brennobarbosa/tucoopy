@@ -34,8 +34,8 @@ Optional visualization:
 - `tucoopy.io`: JSON + animation spec helpers
 - `tucoopy.backends`: adapters for optional dependencies (LP, NumPy, ...)
 
-Docs (in this repo): see `packages/tucoopy-py/docs/en/index.md` (EN) and `packages/tucoopy-py/docs/pt/index.md` (PT).
-Examples (runnable scripts): see `packages/tucoopy-py/examples/README.md`.
+Docs (in this repo): see `docs/en/index.md` (EN) and `docs/pt/index.md` (PT).
+Examples (runnable scripts): see `examples/README.md`.
 
 ## Install
 
@@ -141,5 +141,7 @@ print(res.core_nonempty, res.objective, res.weights)
 
 ## Schema (Python <-> JS contract)
 
-- Canonical schema: `schema/tucoopy-animation.schema.json`
-- Bundled schema (package data): `packages/tucoopy-py/src/tucoopy/io/schemas/tucoopy-animation.schema.json`
+- Animation spec: `src/tucoopy/io/schemas/tucoop-animation.schema.json`
+- Game: `src/tucoopy/io/schemas/tucoop-game.schema.json`
+
+Both ship with the package and are available through `tucoopy.io.schema`.

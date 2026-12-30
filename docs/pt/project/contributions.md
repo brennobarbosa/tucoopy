@@ -8,10 +8,9 @@ Este documento descreve um fluxo simples para contribuir com o `tucoopy` (foco: 
 
 ## Setup (dev)
 
-Recomendado: criar um ambiente virtual na raiz de `packages/tucoopy-py` e instalar o pacote em modo editável.
+Recomendado: criar um ambiente virtual na raiz do repositório e instalar o pacote em modo editável.
 
 ```bash
-cd packages/tucoopy-py
 python -m venv .venv
 ```
 

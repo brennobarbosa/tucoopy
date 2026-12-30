@@ -1,12 +1,17 @@
 param(
   [Parameter(Mandatory = $false)]
-  [string]$TucoopJsRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\\..\\tucoopjs")).Path,
+  [string]$TucoopJsRoot = "",
 
   [Parameter(Mandatory = $false)]
   [switch]$Build
 )
 
 $ErrorActionPreference = "Stop"
+
+# $PSScriptRoot is empty in parameter defaults under Windows PowerShell 5.1.
+if (-not $TucoopJsRoot) {
+  $TucoopJsRoot = Join-Path $PSScriptRoot "..\\..\\tucoopjs"
+}
 
 if (-not (Test-Path -LiteralPath $TucoopJsRoot)) {
   throw "TucoopJsRoot not found: $TucoopJsRoot"

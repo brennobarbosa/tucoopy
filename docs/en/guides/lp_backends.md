@@ -41,3 +41,9 @@ res = linprog_solve(
 print(res.x.tolist())
 ```
 
+## Backend selection and PuLP versions
+
+The default `backend="auto"` uses SciPy when it is installed and falls back to PuLP.
+
+PuLP 4 and later do not bundle a solver. `pip install "tucoopy[lp_alt]"` also installs CBC;
+if you install PuLP on its own, use `pip install "pulp[cbc]"`.

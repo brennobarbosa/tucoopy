@@ -31,7 +31,7 @@ Notas:
 
 Representação de jogos + helpers “amigáveis” para IO:
 
-- Helpers de coalizÃ£o: `all_coalitions`, `subcoalitions`, `players`, `size`, `grand_coalition`, `mask_from_players`
+- Helpers de coalizão: `all_coalitions`, `subcoalitions`, `players`, `size`, `grand_coalition`, `mask_from_players`
 - Jogos: `Game`, `TabularGame`, `ValueFunctionGame`
 
 ### `tucoopy.properties`
@@ -53,7 +53,7 @@ Helpers de JSON + animation spec:
 
 ### `tucoopy.backends`
 
-Adapters para dependÃªncias opcionais:
+Adapters para dependências opcionais:
 
 - Adapter LP: `tucoopy.backends.lp.linprog_solve`
 - Helper NumPy: `tucoopy.backends.numpy_fast.require_numpy`
