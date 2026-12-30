@@ -1,4 +1,4 @@
-﻿# Stability: blocking and the core
+# Stability: blocking and the core
 
 So far, we described the imputation set: divisions that use all the value and guarantee that nobody is worse off than acting alone.
 
@@ -93,6 +93,38 @@ That is why it is often a smaller polygon[^1] inside the triangle -- and sometim
 
 [^1]: In higher dimensions we call it a polytope: an intersection of half-spaces.
 
+<div
+  class="tucoopjs-figure"
+  data-tucoopjs-demo="simplex"
+  data-tucoopjs-height="600"
+  data-tucoopjs-player='{
+  "enableBlockingRegionOverlay": true
+  }'
+  data-tucoopjs-draw='{
+  "showCore": true
+  }'
+  data-tucoopjs-spec='{
+    "schema_version": "0.1",
+    "game": {
+      "n_players": 3,
+      "player_labels": ["P1", "P2", "P3"],
+      "characteristic_function": [
+        { "coalition_mask": 1, "value": 0 },
+        { "coalition_mask": 2, "value": 0 },
+        { "coalition_mask": 4, "value": 0 },
+        { "coalition_mask": 3, "value": 60 },
+        { "coalition_mask": 5, "value": 60 },
+        { "coalition_mask": 6, "value": 60 },
+        { "coalition_mask": 7, "value": 120 }
+      ]
+    },
+    "series": []
+  }'
+></div>
+<div class="tucoopjs-caption">
+  Demo (tucoopjs): imputation simplex + core polygon (when non-empty).
+</div>
+
 ---
 
 ## An important fact: the core can be empty
@@ -105,3 +137,109 @@ When the core is empty, we need other, more flexible notions of stability -- suc
 
 (And this is where the theory starts getting really interesting.)
 
+---
+
+## Two examples: when the core exists, and when it does not
+
+Two games with three players. Only the value of the grand coalition changes, and that is enough to change everything.
+
+### A non-empty core
+
+$$
+\begin{aligned}
+v(\{1\}) &= v(\{2\}) = v(\{3\}) = 0, \\
+v(\{1,2\}) &= v(\{1,3\}) = v(\{2,3\}) = 60, \\
+v(\{1,2,3\}) &= 100.
+\end{aligned}
+$$
+
+<div
+  class="tucoopjs-figure"
+  data-tucoopjs-demo="simplex"
+  data-tucoopjs-height="600"
+  data-tucoopjs-player='{
+  "enableBlockingRegionOverlay": true
+  }'
+  data-tucoopjs-draw='{
+  "showCore": true
+  }'
+  data-tucoopjs-spec='{
+    "schema_version": "0.1",
+    "game": {
+      "n_players": 3,
+      "player_labels": ["P1", "P2", "P3"],
+      "characteristic_function": [
+        { "coalition_mask": 1, "value": 0 },
+        { "coalition_mask": 2, "value": 0 },
+        { "coalition_mask": 4, "value": 0 },
+        { "coalition_mask": 3, "value": 60 },
+        { "coalition_mask": 5, "value": 60 },
+        { "coalition_mask": 6, "value": 60 },
+        { "coalition_mask": 7, "value": 100 }
+      ]
+    },
+    "series": []
+  }'
+></div>
+<div class="tucoopjs-caption">
+  Demo (tucoopjs): imputation simplex + core polygon (when non-empty).
+</div>
+
+An imputation is in the core if it adds up to 100 and gives every pair at least 60. These three inequalities cut the triangle of imputations but do not destroy it. For example, $x = (40, 30, 30)$ is in the core, and so are its permutations.
+
+No player alone has a complaint, no pair can offer something better to both of its members, and the grand coalition is stable.
+
+### An empty core
+
+Now let $v(\{1,2,3\}) = 80$ and keep everything else. The pairs are worth the same as before, but there is less to share.
+
+<div
+  class="tucoopjs-figure"
+  data-tucoopjs-demo="simplex"
+  data-tucoopjs-height="600"
+  data-tucoopjs-player='{
+  "enableBlockingRegionOverlay": true
+  }'
+  data-tucoopjs-draw='{
+  "showCore": true
+  }'
+  data-tucoopjs-spec='{
+    "schema_version": "0.1",
+    "game": {
+      "n_players": 3,
+      "player_labels": ["P1", "P2", "P3"],
+      "characteristic_function": [
+        { "coalition_mask": 1, "value": 0 },
+        { "coalition_mask": 2, "value": 0 },
+        { "coalition_mask": 4, "value": 0 },
+        { "coalition_mask": 3, "value": 60 },
+        { "coalition_mask": 5, "value": 60 },
+        { "coalition_mask": 6, "value": 60 },
+        { "coalition_mask": 7, "value": 80 }
+      ]
+    },
+    "series": []
+  }'
+></div>
+<div class="tucoopjs-caption">
+  Demo (tucoopjs): imputation simplex + core polygon (when non-empty).
+</div>
+
+Adding up the three pair constraints gives
+
+$$
+2(x_1+x_2+x_3) \ge 180
+\quad\Rightarrow\quad
+x_1+x_2+x_3 \ge 90,
+$$
+
+but efficiency requires $x_1+x_2+x_3 = 80$. No point satisfies everything: giving more to one pair takes too much from the third player, who would then rather join another pair.
+
+This does not mean that the game is badly modeled, only that the core asks for too much here.
+
+### What we learn
+
+1. The core is a **very strong** notion of stability.
+2. Even simple games may have an empty core.
+
+When no imputation is perfectly stable, we can still ask **how unstable** each one is. That is the subject of [the next page](set_solutions.md).

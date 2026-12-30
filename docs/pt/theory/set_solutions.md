@@ -1,123 +1,70 @@
-# Afrouxando a estabilidade: do ε-core ao least-core
+# Afrouxando a estabilidade: do ε-núcleo ao least-core
 
-Quando o *core* é vazio, aprendemos algo importante:
-não existe nenhuma imputação que seja perfeitamente estável.
+Quando o núcleo é vazio, nenhuma imputação é perfeitamente estável. Isso não torna todas as divisões igualmente ruins: algumas geram pequenos incentivos para desvio, outras geram incentivos enormes.
 
-Mas isso não significa que todas as divisões sejam igualmente problemáticas.
-
-Algumas geram pequenos incentivos para desvio.
-Outras geram tensões enormes.
-
-Em vez de exigir estabilidade absoluta, podemos começar sendo **permissivos**.
+Em vez de exigir estabilidade absoluta, podemos permitir uma folga.
 
 ---
 
-## Permitindo uma tolerância comum
+## Uma tolerância comum
 
-Voltemos à restrição central do *core*:
-
-$$
-x(S) \ge v(S), \quad \text{para todo } S \subseteq N.
-$$
-
-Essa condição diz que nenhuma coalizão deve ter incentivo para se desviar.
-
-Quando isso é impossível de satisfazer simultaneamente, uma ideia natural é permitir uma pequena margem de tolerância $\varepsilon \ge 0$.
-
-Passamos então a aceitar alocações que satisfaçam
+O núcleo exige $x(S) \ge v(S)$ para toda coalizão. O **$\varepsilon$-núcleo** aceita alocações eficientes em que cada coalizão própria não vazia pode ficar no máximo $\varepsilon$ abaixo disso:
 
 $$
+x(N) = v(N),
+\qquad
 x(S) \ge v(S) - \varepsilon
-\quad \text{para todo } S \subseteq N.
+\quad \text{para todo } \emptyset \ne S \subsetneq N.
 $$
 
-Ou seja: permitimos que cada coalizão fique até (\varepsilon) abaixo do que conseguiria garantir sozinha.
+- Com $\varepsilon = 0$, este é o núcleo.
+- À medida que $\varepsilon$ aumenta, o conjunto cresce. Com três jogadores, cada reta $x(S) = v(S)$ se desloca para fora.
+- Para $\varepsilon$ grande o conjunto nunca é vazio, mas tolerar desvios grandes diz pouco.
+
+Por isso, a pergunta útil não é se algum $\varepsilon$-núcleo é não vazio, e sim **qual é a menor tolerância que funciona**.
 
 ---
 
-## O ε-core
+## O least-core
 
-Para um valor fixo de (\varepsilon), o conjunto das imputações que satisfazem essas desigualdades é chamado de **ε-core**.
-
-Esse conjunto depende do nível de tolerância escolhido:
-
-- Se $\varepsilon = 0$, recuperamos exatamente o núcleo.
-- Para $\varepsilon$ pequeno, poucas imputações são aceitáveis.
-- À medida que $\varepsilon$ aumenta, o conjunto cresce.
-
-Geometricamente, no caso de três jogadores, aumentar $\varepsilon$ significa deslocar cada uma das retas
+Reduza $\varepsilon$ até o conjunto estar prestes a ficar vazio. O menor valor para o qual ele ainda é não vazio é $\varepsilon^*$, e o conjunto correspondente é o **least-core**:
 
 $$
-x(S)=v(S)
+\varepsilon^* = \min_{x(N) = v(N)} \; \max_{\emptyset \ne S \subsetneq N} \bigl( v(S) - x(S) \bigr).
 $$
 
-para fora, expandindo gradualmente a região viável dentro do triângulo das imputações.
+O sinal de $\varepsilon^*$ diz se o núcleo é vazio:
 
----
+| $\varepsilon^*$ | Núcleo | Significado |
+|---|---|---|
+| positivo | vazio | a instabilidade inevitável do jogo |
+| zero | não vazio, mas sem folga | o least-core é o próprio núcleo |
+| negativo | não vazio | toda coalizão pode receber estritamente mais que seu valor, e o least-core é a parte mais estável do núcleo |
 
-## Sendo permissivos demais
+!!! example "Exemplo"
+    Três jogadores: sozinhos valem 0 e cada par vale 60.
 
-Se escolhermos $\varepsilon$ muito grande, quase qualquer imputação passa a ser aceitável.
+    - Com $v(N) = 80$, $\varepsilon^* = 20/3$: o núcleo é vazio.
+    - Com $v(N) = 100$, $\varepsilon^* = -20/3$: o núcleo é um triângulo, e o least-core é o seu centro.
 
-Nesse ponto, a noção de estabilidade perde sentido: estamos tolerando desvios grandes demais.
+```python
+from tucoopy import Game
+from tucoopy.geometry import Core, LeastCore
 
-Portanto, a pergunta relevante não é *se* existe um ε-core não vazio — para $\varepsilon$ grande sempre existe — mas sim:
-
-> **qual é o menor nível de tolerância necessário para que algum acordo seja possível?**
-
----
-
-## Apertando até o limite: o least-core
-
-À medida que reduzimos $\varepsilon$, o ε-core vai encolhendo.
-
-Chega um momento crítico em que ele deixa de ser vazio.
-
-Chamamos de $\varepsilon^*$ o **menor valor de $\varepsilon$** para o qual o ε-core ainda é não vazio.
-
-O conjunto correspondente é chamado de **least-core**.
-
-Em palavras:
-
-> o least-core contém as imputações que violam as restrições de estabilidade **o mínimo possível**.
-
----
-
-## Uma leitura conceitual
-
-* O ε-core nos permite explorar *o quão permissivos* estamos dispostos a ser.
-* O least-core identifica o ponto em que deixamos de ser excessivamente permissivos e nos tornamos **tão rigorosos quanto possível**, sem inviabilizar a cooperação.
-
-Se o núcleo existe, então $\varepsilon^*=0$, e o least-core coincide com o núcleo.
-
-Se o núcleo é vazio, o least-core nos diz qual é a **instabilidade mínima inevitável** do jogo.
+for total in (80.0, 100.0):
+    g = Game.from_coalitions(
+        n_players=3,
+        values={(0, 1): 60.0, (0, 2): 60.0, (1, 2): 60.0, (0, 1, 2): total},
+    )
+    print(total, len(Core(g).vertices()), round(LeastCore(g).epsilon, 3))
+# 80.0 0 6.667
+# 100.0 3 -6.667
+```
 
 ---
 
 ## O que ainda falta decidir
 
-Mesmo depois desse processo, ainda não escolhemos uma única imputação.
+O least-core é um **conjunto**: às vezes um ponto, às vezes um segmento ou um polígono. Ele controla a pior reclamação e não diz nada sobre as outras.
 
-O least-core continua sendo um **conjunto** — às vezes um segmento, às vezes um polígono.
-
-Ele nos diz *quais* acordos são aceitáveis sob o menor nível possível de tensão.
-
-Mas ainda não nos diz **qual** escolher.
-
----
-
-## O próximo passo
-
-A pergunta final agora é:
-
-> Entre todas as imputações do least-core, existe uma que distribua as tensões de forma equilibrada entre as coalizões?
-
-Responder a isso nos leva ao conceito mais refinado da teoria cooperativa:
-
-➡️ **O nucleolus** — a imputação que minimiza, de maneira lexicográfica, os excessos das coalizões.
-
-É nesse ponto que estabilidade e justiça finalmente se encontram.
-
----
-
-Se quiser, no próximo passo eu continuo diretamente com o **nucleolus**, já conectando com essa ideia de “apertar até o limite”, ou posso inserir **um exemplo geométrico** do ε-core se expandindo e depois contraindo até o least-core (combina lindamente com seu SVG).
+O **nucleolus** completa a tarefa. Entre as alocações com a menor pior reclamação, ele minimiza a segunda pior, depois a terceira, até restar uma única alocação. Veja [Conceitos de solução](solution_concepts.md).

@@ -1,35 +1,24 @@
-﻿#
-# Solutions (point-valued)
+# Solutions (single allocations)
 
-This page is a map of the `tucoopy.solutions` package.
+`tucoopy.solutions` returns one allocation per game. To pick one, see [Choosing a solution](../guides/choose_solution.md).
 
-Goal: explain **where to look** for each concept, without duplicating the API docstrings.
-For full details (signatures, examples, parameters), use the **API Reference** section.
+## Based on marginal contributions
 
-## See also
+- [`shapley_value`](../reference/solutions/shapley.md): with weighted and sampled variants
+- [`banzhaf_value`](../reference/solutions/banzhaf.md): raw and normalized
+- [`owen_value`](../reference/solutions/owen.md): players grouped in unions
+- [`myerson_value`](../reference/solutions/myerson.md): cooperation limited by a graph
 
-- API Reference -> solutions: `../reference/index.md`
-- `tucoopy.solutions` (API): `../reference/solutions/shapley.md`
+## Based on complaints (need an LP backend)
 
-## Contents
+- [`nucleolus`, `prenucleolus`](../reference/solutions/nucleolus.md)
+- [`modiclus`](../reference/solutions/modiclus.md): needs a value for all $2^n$ coalitions
 
-### Axiomatic / marginal values
+## Compromises
 
-- Shapley: `../reference/solutions/shapley.md`
-- Banzhaf (value): `../reference/solutions/banzhaf.md`
+- [`tau_value`](../reference/solutions/tau.md): quasi-balanced games only
+- [`gately_point`](../reference/solutions/gately.md): equal propensity to disrupt
 
-### LP-based solutions (optional deps)
+## By name
 
-> Warning
-> Modules like `nucleolus` / `modiclus` require an LP backend at runtime
-> (recommended: `pip install "tucoopy[lp]"`).
-
-- Least-core (set): `../reference/geometry/least_core_set.md`
-- Nucleolus: `../reference/solutions/nucleolus.md`
-- Modiclus: `../reference/solutions/modiclus.md`
-
-### Other
-
-- Tau value: `../reference/solutions/tau.md`
-- Gately point: `../reference/solutions/gately.md`
-- Dispatch (solve): `../reference/solutions/solve.md`
+- [`solve`](../reference/solutions/solve.md): calls a method given its name

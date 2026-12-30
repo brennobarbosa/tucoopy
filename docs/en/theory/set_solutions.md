@@ -1,40 +1,70 @@
-# The core and related polyhedra
+# Relaxing stability: from the ε-core to the least-core
 
-Many solution objects are defined as polyhedra.
+When the core is empty, no imputation is perfectly stable. That does not make all divisions equally bad: some create small incentives to deviate, others create enormous ones.
 
-## Core
+Instead of demanding absolute stability, we can allow some slack.
 
-Allocations in the core satisfy:
+---
 
-- Efficiency: $\sum_i x_i = v(N)$
-- Coalitional rationality: $x(S) \ge v(S)$ for every non-empty proper coalition $S$
+## A common tolerance
 
-!!! note "Definition (core)"
-    The core of a TU game $(N,v)$ is the set of allocations $x \in \mathbb{R}^n$ such that:
+The core requires $x(S) \ge v(S)$ for every coalition. The **$\varepsilon$-core** accepts efficient allocations in which each non-empty proper coalition may fall short by at most $\varepsilon$:
 
-    $$\sum_{i \in N} x_i = v(N),$$
-    and for every non-empty proper coalition $S$,
-    $$x(S) = \sum_{i \in S} x_i \ge v(S).$$
+$$
+x(N) = v(N),
+\qquad
+x(S) \ge v(S) - \varepsilon
+\quad \text{for all } \emptyset \ne S \subsetneq N.
+$$
 
-!!! tip "Intuition"
-    No coalition can profitably deviate: every coalition receives at least what it can guarantee on its own.
+- With $\varepsilon = 0$ this is the core.
+- As $\varepsilon$ grows, the set grows. For three players, each line $x(S) = v(S)$ moves outwards.
+- For a large enough $\varepsilon$ the set is never empty, but tolerating large deviations means little.
 
-## $\epsilon$-core / least-core
+So the useful question is not whether some $\varepsilon$-core is non-empty, but **which tolerance is the smallest one that works**.
 
-The $\epsilon$-core relaxes coalitional rationality by $\epsilon \ge 0$:
+---
 
-- $x(S) \ge v(S) - \epsilon$
+## The least-core
 
-The least-core chooses the smallest possible $\epsilon$ (computed via LP when SciPy is available).
+Shrink $\varepsilon$ until the set is about to become empty. The smallest value for which it is still non-empty is $\varepsilon^*$, and the corresponding set is the **least-core**:
 
-## Imputation set
+$$
+\varepsilon^* = \min_{x(N) = v(N)} \; \max_{\emptyset \ne S \subsetneq N} \bigl( v(S) - x(S) \bigr).
+$$
 
-- Efficiency + individual rationality ($x_i \ge v(\{i\})$)
+The sign of $\varepsilon^*$ tells whether the core is empty:
 
-!!! note "Definition (imputation set)"
-    The imputation set is:
+| $\varepsilon^*$ | Core | Meaning |
+|---|---|---|
+| positive | empty | the unavoidable instability of the game |
+| zero | non-empty, but with no slack | the least-core is the core |
+| negative | non-empty | every coalition can get strictly more than its value, and the least-core is the most stable part of the core |
 
-    $$I(v) = \left\{x \in \mathbb{R}^n : \sum_{i \in N} x_i = v(N),\; x_i \ge v(\{i\})\;\forall i\right\}.$$
+!!! example
+    Three players, single players worth 0 and each pair worth 60.
 
-For implementation-oriented details, see `../library/geometry.md`.
+    - With $v(N) = 80$, $\varepsilon^* = 20/3$: the core is empty.
+    - With $v(N) = 100$, $\varepsilon^* = -20/3$: the core is a triangle, and the least-core is its center.
 
+```python
+from tucoopy import Game
+from tucoopy.geometry import Core, LeastCore
+
+for total in (80.0, 100.0):
+    g = Game.from_coalitions(
+        n_players=3,
+        values={(0, 1): 60.0, (0, 2): 60.0, (1, 2): 60.0, (0, 1, 2): total},
+    )
+    print(total, len(Core(g).vertices()), round(LeastCore(g).epsilon, 3))
+# 80.0 0 6.667
+# 100.0 3 -6.667
+```
+
+---
+
+## What is still undecided
+
+The least-core is a **set**: sometimes a point, sometimes a segment or a polygon. It controls the worst complaint and says nothing about the others.
+
+The **nucleolus** finishes the job. Among the allocations with the smallest worst complaint, it minimizes the second worst, then the third, and so on until a single allocation is left. See [Solution concepts](solution_concepts.md).

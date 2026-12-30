@@ -1,30 +1,41 @@
-﻿# References
+# References
 
-These are the main references this project aligns with (notation/definitions vary by source).
+Main references for the definitions used in the library. Notation varies by source.
 
-## Books (core references)
+## Books
 
-- Moulin, H. *Axioms of Cooperative Decision Making*.
-- Peleg, Bezalel, and Peter Sudholter. 2007. *Introduction to the Theory of Cooperative Games*. 2nd ed. Springer. DOI: https://doi.org/10.1007/978-3-540-72945-7
-  - Broad coverage of cooperative games with and without transferable utility (TU/NTU).
-- Chakravarty, Satya R., Manipushpak Mitra, and Palash Sarkar. 2014. *A Course on Cooperative Game Theory*. Cambridge University Press. DOI: https://doi.org/10.1017/CBO9781107415997
-  - A comprehensive introduction with many examples and exercises.
-- Branzei, Rodica; Tijs, Stef; Dimitrov, Dinko. 2008. *Models in Cooperative Game Theory*. 2nd ed. Springer.
-  - Mathematical models for TU and NTU games, with applications in economics and social sciences.
-- Driessen, Theo. 1988. *Cooperative Games, Solutions and Applications*. Springer. DOI: https://doi.org/10.1007/978-94-015-7787-8
-  - Classic text on solution concepts (core, nucleolus, $\tau$ value, etc.).
-- Aumann, Robert J., & Hart, Sergiu (eds.). *Handbook of Game Theory with Economic Applications*.
-  - Volumes 1-2 contain extensive chapters on cooperative game theory; volumes 3-4 also contain relevant sections.
-- Chalkiadakis, Georgios; Elkind, Edith; Wooldridge, Michael J. 2012. *Computational Aspects of Cooperative Game Theory*. Morgan & Claypool.
-  - Focus on computational aspects, complexity, representations, and algorithms.
+- Peleg, B., and Sudhölter, P. (2007). *Introduction to the Theory of Cooperative Games*, 2nd ed. Springer. [doi:10.1007/978-3-540-72945-7](https://doi.org/10.1007/978-3-540-72945-7). Rigorous treatment of games with and without transferable utility.
+- Chakravarty, S. R., Mitra, M., and Sarkar, P. (2014). *A Course on Cooperative Game Theory*. Cambridge University Press. [doi:10.1017/CBO9781107415997](https://doi.org/10.1017/CBO9781107415997). Introduction with many examples and exercises.
+- Branzei, R., Dimitrov, D., and Tijs, S. (2008). *Models in Cooperative Game Theory*, 2nd ed. Springer.
+- Driessen, T. (1988). *Cooperative Games, Solutions and Applications*. Springer. [doi:10.1007/978-94-015-7787-8](https://doi.org/10.1007/978-94-015-7787-8). Includes the tau value.
+- Chalkiadakis, G., Elkind, E., and Wooldridge, M. (2012). *Computational Aspects of Cooperative Game Theory*. Morgan & Claypool. Representations, complexity and algorithms.
+- Moulin, H. (1988). *Axioms of Cooperative Decision Making*. Cambridge University Press.
+- Aumann, R. J., and Hart, S. (eds.). *Handbook of Game Theory with Economic Applications*. Elsevier.
 
-## Classic papers / concepts
+## Papers by topic
 
-- Shapley value (1953): original axiomatization.
-- Bondareva-Shapley theorem (balancedness / non-emptiness of the core).
-- Schmeidler's nucleolus (1969).
+**Shapley value**
 
-Notes:
+- Shapley, L. S. (1953). "A value for n-person games". *Contributions to the Theory of Games II*, 307-317.
 
-- In the docs, we cite these sources at the point of use and keep this page as a central bibliography.
+**Core and balancedness**
 
+- Bondareva, O. N. (1963). "Some applications of linear programming methods to the theory of cooperative games". *Problemy Kibernetiki* 10, 119-139 (in Russian).
+- Shapley, L. S. (1967). "On balanced sets and cores". *Naval Research Logistics Quarterly* 14, 453-460.
+
+**Nucleolus and modiclus**
+
+- Schmeidler, D. (1969). "The nucleolus of a characteristic function game". *SIAM Journal on Applied Mathematics* 17, 1163-1170.
+- Sudhölter, P. (1997). "The modified nucleolus: properties and axiomatizations". *International Journal of Game Theory* 26, 147-182.
+- Aumann, R. J., and Maschler, M. (1985). "Game theoretic analysis of a bankruptcy problem from the Talmud". *Journal of Economic Theory* 36, 195-213.
+
+**Kernel and bargaining set**
+
+- Davis, M., and Maschler, M. (1965). "The kernel of a cooperative game". *Naval Research Logistics Quarterly* 12, 223-259.
+- Stearns, R. E. (1968). "Convergent transfer schemes for n-person games". *Transactions of the American Mathematical Society* 134, 449-459.
+- Maschler, M., Peleg, B., and Shapley, L. S. (1979). "Geometric properties of the kernel, nucleolus, and related solution concepts". *Mathematics of Operations Research* 4, 303-338.
+
+**Other solutions**
+
+- Gately, D. (1974). "Sharing the gains from regional cooperation: a game theoretic application to planning investment in electric power". *International Economic Review* 15, 195-208.
+- Nowak, A. S., and Radzik, T. (1994). "A solidarity value for n-person transferable utility games". *International Journal of Game Theory* 23, 43-48.
