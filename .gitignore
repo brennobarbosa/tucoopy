@@ -9,6 +9,7 @@ dist/
 wheels/
 *.egg-info/
 *.whl
+site/
 
 # Virtual environment
 .venv/
@@ -23,3 +24,4 @@ wheels/
 *.pid
 *.mo
 *.pot
+tmp/

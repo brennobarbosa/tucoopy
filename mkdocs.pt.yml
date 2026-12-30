@@ -234,3 +234,5 @@ extra_javascript:
   - https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js
   - javascripts/katex.js
   - javascripts/cg-tooltips.js
+  - javascripts/tucoopcore.global.js
+  - javascripts/tucoopjs-demos.js
