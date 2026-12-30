@@ -206,6 +206,8 @@ plugins:
   - search
   - awesome-pages
   - git-revision-date-localized:
+      # Runs git once per page, which is slow on Windows. Set MKDOCS_GIT_DATES=false for local previews.
+      enabled: !ENV [MKDOCS_GIT_DATES, true]
       type: date
       locale: en
       enable_parallel_processing: false
