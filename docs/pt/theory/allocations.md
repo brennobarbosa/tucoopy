@@ -96,46 +96,37 @@ Geometricamente, as imputações formam um subconjunto de um hiperplano em $\mat
 
 Esse é o “espaço” onde todas as soluções clássicas da teoria vão viver.
 
-<div class="cg-figure">
-  <svg
-    class="cg-svg"
-    viewBox="0 0 600 450"
-    role="img"
-    aria-label="Imputation set para 3 jogadores (v(N)=100, v({i})=0)"
-  >
-    <!-- Triângulo: x1+x2+x3=100 com xi>=0 -->
-    <path
-      id="imputation-set"
-      class="region imputation"
-      d="M 300 60 L 100 420 L 500 420 Z"
-      data-tex=""
-      fill="currentColor"
-      fill-opacity="0.4"
-    ></path>
-
-    <path
-      class="outline"
-      d="M 300 60 L 100 420 L 500 420 Z"
-      fill="none"
-      stroke="currentColor"
-    ></path>
-
-    <!-- Vértices / rótulos (opcional) -->
-    <circle class="vertex" cx="300" cy="60" r="2"></circle>
-    <circle class="vertex" cx="100" cy="420" r="2"></circle>
-    <circle class="vertex" cx="500" cy="420" r="2"></circle>
-
-    <text class="label" x="300" y="40" text-anchor="middle">P1</text>
-    <text class="label" x="85" y="445" text-anchor="end">P2</text>
-    <text class="label" x="515" y="445" text-anchor="start">P3</text>
-  </svg>
-  <div class="cg-caption">
-    Conjunto das imputações do exemplo do gasoduto: <span class="arithmatex">$ \{(x_1,x_2,x_3) \, : \, x_1+x_2+x_3 = 100,\; x_i \ge 0\} $</span>
-  </div>
-  <!-- Tooltip bonito (opcional; usado pelo JS abaixo) -->
-  <div class="cg-tooltip" id="cgTip"></div>
+<div
+  class="tucoopjs-figure"
+  data-tucoopjs-demo="simplex"
+  data-tucoopjs-height="600"
+  data-tucoopjs-player='{
+  "enableBlockingRegionOverlay": false
+  }'
+  data-tucoopjs-draw='{
+  "showCore": false
+  }'
+  data-tucoopjs-spec='{
+    "schema_version": "0.1",
+    "game": {
+      "n_players": 3,
+      "player_labels": ["P1", "P2", "P3"],
+      "characteristic_function": [
+        { "coalition_mask": 1, "value": 0 },
+        { "coalition_mask": 2, "value": 0 },
+        { "coalition_mask": 4, "value": 0 },
+        { "coalition_mask": 3, "value": 60 },
+        { "coalition_mask": 5, "value": 60 },
+        { "coalition_mask": 6, "value": 60 },
+        { "coalition_mask": 7, "value": 100 }
+      ]
+    },
+    "series": []
+  }'
+></div>
+<div class="tucoopjs-caption">
+  Demo (tucoopjs): simplex das imputações + polígono do núcleo (quando não-vazio).
 </div>
-
 
 ---
 

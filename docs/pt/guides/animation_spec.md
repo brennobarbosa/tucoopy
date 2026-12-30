@@ -3,7 +3,8 @@
 O `tucoopy` consegue emitir uma “animation spec” em JSON que o renderizador JS pode consumir para desenhar alocações ao longo do tempo.
 
 Arquivo de schema (neste monorepo):
-- `schema/tucoopy-animation.schema.json`
+- `src/tucoopy/io/schemas/tucoop-animation.schema.json`
+- `src/tucoopy/io/schemas/tucoop-game.schema.json`
 
 ## Dataclasses
 
@@ -53,6 +54,17 @@ print(spec.to_json())
 Notas:
 - `analysis` é intencionalmente flexível, mas vale manter alinhado com o schema JSON.
 - Para visualização, o pacote JS pode renderizar apenas até 4 jogadores (simplex até 3-simplex).
+
+## `series` Ã© opcional
+
+Para specs manuais (especialmente em docs), `series` pode ser omitido (ou ser um array vazio).
+
+Quando `series` nÃ£o estÃ¡ presente, o consumidor pode **sintetizar uma sÃ©rie estÃ¡tica** com um Ãºnico frame.
+No `tucoopcore` (JS), a regra usada Ã©:
+
+- pegue `v(N)` e os singletons `v({i})` (se ausentes, tratam como 0);
+- se `v(N) >= sum_i v({i})`, use `x_i = v({i}) + (v(N) - sum_j v({j})) / n`;
+- caso contrÃ¡rio, use `x_i = v(N) / n` (fallback).
 
 ## Highlights por frame (`series[].frames[].highlights`)
 
