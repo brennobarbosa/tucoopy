@@ -78,7 +78,7 @@ A condição $x(S) \ge v(S)$ diz:
 
 ## Lendo isso geometricamente (caso de 3 jogadores)
 
-No caso $n=3$, o conjunto das imputações é um triângulo (como você viu anteriomente).
+No caso $n=3$, o conjunto das imputações é um triângulo (como você viu anteriormente).
 Cada restrição do tipo
 
 $$
@@ -137,13 +137,7 @@ Quando o núcleo é vazio, precisamos de outras noções de estabilidade — mai
 
 (E é aqui que a teoria começa a ficar realmente interessante.)
 
-Então vamos seguir **no fluxo natural**, sem quebrar o ritmo que você construiu.
-
-Agora o leitor já sabe:
-
-* o que é uma imputação
-* o que é estabilidade
-* o que é o núcleo
+---
 
 ## Dois exemplos: quando o núcleo existe — e quando não
 
@@ -159,11 +153,11 @@ Considere três jogadores $N=\{1,2,3\}$ com a seguinte função característica:
 
 $$
 \begin{aligned}
-v({1}) &= v({2}) = v({3}) = 0, \\\\
-v({1,2}) &= 60, \\\\
-v({1,3}) &= 60, \\\\
-v({2,3}) &= 60, \\\\
-v({1,2,3}) &= 100.
+v(\{1\}) &= v(\{2\}) = v(\{3\}) = 0, \\
+v(\{1,2\}) &= 60, \\
+v(\{1,3\}) &= 60, \\
+v(\{2,3\}) &= 60, \\
+v(\{1,2,3\}) &= 100.
 \end{aligned}
 $$
 
@@ -217,8 +211,8 @@ Uma imputação $x=(x_1,x_2,x_3)$ precisa satisfazer:
 
   $$
   \begin{aligned}
-  x_1+x_2 &\ge 60,\\\\
-  x_1+x_3 &\ge 60,\\\\
+  x_1+x_2 &\ge 60,\\
+  x_1+x_3 &\ge 60,\\
   x_2+x_3 &\ge 60.
   \end{aligned}
   $$
@@ -249,15 +243,15 @@ Considere o jogo:
 
 $$
 \begin{aligned}
-v({1}) &= v({2}) = v({3}) = 0, \\\\
-v({1,2}) &= 60, \\\\
-v({1,3}) &= 60, \\\\
-v({2,3}) &= 60, \\\\
-v({1,2,3}) &= 80.
+v(\{1\}) &= v(\{2\}) = v(\{3\}) = 0, \\
+v(\{1,2\}) &= 60, \\
+v(\{1,3\}) &= 60, \\
+v(\{2,3\}) &= 60, \\
+v(\{1,2,3\}) &= 80.
 \end{aligned}
 $$
 
-Os pares agora são muito mais fortes.
+Os pares valem o mesmo que antes, mas agora há menos a dividir. Em relação ao total, eles ficaram muito mais fortes.
 
 <div
   class="tucoopjs-figure"
@@ -299,8 +293,8 @@ As restrições passam a ser:
 
 $$
 \begin{aligned}
-x_1+x_2 &\ge 60,\\\\
-x_1+x_3 &\ge 60,\\\\
+x_1+x_2 &\ge 60,\\
+x_1+x_3 &\ge 60,\\
 x_2+x_3 &\ge 60.
 \end{aligned}
 $$

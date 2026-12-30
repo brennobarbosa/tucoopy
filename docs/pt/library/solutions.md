@@ -1,37 +1,24 @@
-#
-# Solucoes (point-valued)
+# Soluções (uma alocação)
 
-Esta pagina e um mapa da pasta `tucoopy.solutions`.
+`tucoopy.solutions` devolve uma alocação por jogo. Para escolher, veja [Escolhendo uma solução](../guides/choose_solution.md).
 
-Objetivo: explicar **onde procurar** cada conceito, sem duplicar as docstrings
-da API. Para detalhes completos (assinaturas, exemplos, parametros), use a
-secao **Referencia (API)**.
+## Baseadas em contribuições marginais
 
-See Also
---------
-- Referencia (API) -> solutions: `../reference/index.md`
-- `tucoopy.solutions` (API): `../reference/solutions/shapley.md`
+- [`shapley_value`](../reference/solutions/shapley.md): com variantes ponderada e por amostragem
+- [`banzhaf_value`](../reference/solutions/banzhaf.md): bruto e normalizado
+- [`owen_value`](../reference/solutions/owen.md): jogadores agrupados em uniões
+- [`myerson_value`](../reference/solutions/myerson.md): cooperação limitada por um grafo
 
-Conteudo
---------
+## Baseadas em reclamações (precisam de um backend de LP)
 
-## Valores axiomáticos / marginais
+- [`nucleolus`, `prenucleolus`](../reference/solutions/nucleolus.md)
+- [`modiclus`](../reference/solutions/modiclus.md): precisa do valor de todas as $2^n$ coalizões
 
-- Shapley: `../reference/solutions/shapley.md`
-- Banzhaf (valor): `../reference/solutions/banzhaf.md`
+## Compromissos
 
-## Solucoes baseadas em LP (deps opcionais)
+- [`tau_value`](../reference/solutions/tau.md): apenas jogos quase-balanceados
+- [`gately_point`](../reference/solutions/gately.md): igual propensão a romper
 
-> Warning
-> Modulos como `nucleolus`/`modiclus` dependem de um backend de LP em runtime
-> (recomendado: `pip install "tucoopy[lp]"`).
+## Pelo nome
 
-- Least-core (conjunto): `../reference/geometry/least_core_set.md`
-- Nucleolus: `../reference/solutions/nucleolus.md`
-- Modiclus: `../reference/solutions/modiclus.md`
-
-## Outros
-
-- Tau value: `../reference/solutions/tau.md`
-- Gately point: `../reference/solutions/gately.md`
-- Dispatch (solve): `../reference/solutions/solve.md`
+- [`solve`](../reference/solutions/solve.md): chama um método a partir do nome

@@ -1,4 +1,4 @@
-﻿# LP backends (SciPy vs PuLP)
+# LP backends (SciPy vs PuLP)
 
 Some `tucoopy` algorithms need to solve Linear Programming (LP) problems, for example:
 
@@ -35,10 +35,10 @@ res = linprog_solve(
     [1.0, 0.0],               # minimize x
     A_eq=[[1.0, 1.0]],         # x + y = 1
     b_eq=[1.0],
-    bounds=[(None, None), (None, None)],
+    bounds=[(0, None), (0, None)],
     backend="scipy",           # or "pulp"
 )
-print(res.x.tolist())
+print([float(xi) for xi in res.x])  # [0.0, 1.0]
 ```
 
 ## Backend selection and PuLP versions

@@ -35,10 +35,10 @@ res = linprog_solve(
     [1.0, 0.0],              # minimizar x
     A_eq=[[1.0, 1.0]],        # x + y = 1
     b_eq=[1.0],
-    bounds=[(None, None), (None, None)],
+    bounds=[(0, None), (0, None)],
     backend="scipy",          # ou "pulp"
 )
-print(res.x.tolist())
+print([float(xi) for xi in res.x])  # [0.0, 1.0]
 ```
 
 ## Seleção do backend e versões do PuLP

@@ -1,4 +1,4 @@
-﻿# Sharing the value: allocations and imputations
+# Sharing the value: allocations and imputations
 
 Now that we understand that a cooperative game is described by a function $v(S)$, a natural question arises:
 

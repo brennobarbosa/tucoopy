@@ -1,10 +1,10 @@
-﻿# Exemplos
+# Exemplos
 
-Os exemplos executaveis ficam em `examples/`.
+Os exemplos executáveis ficam em `examples/`.
 
 A partir da raiz do repositório.
 
-## Basicos (sem deps opcionais)
+## Básicos (sem deps opcionais)
 
 ```bash
 python examples/01_shapley_and_core.py
@@ -26,7 +26,7 @@ python examples/06_generate_specs_for_js_demo.py
 python examples/16_io_roundtrip_animation_spec.py
 ```
 
-## Exemplos com dependencias opcionais
+## Exemplos com dependências opcionais
 
 !!! warning
     Alguns exemplos exigem extras em runtime.
@@ -50,5 +50,5 @@ python examples/20_geometry_sets_with_lp_backend.py   # requer: tucoopy[lp]
 
 ## Flags
 
-Alguns exemplos aceitam --out DIR (e em alguns casos --spec-dir DIR) para controlar onde os arquivos sao escritos/lidos.
+Alguns exemplos aceitam --out DIR (e em alguns casos --spec-dir DIR) para controlar onde os arquivos são escritos/lidos.
 

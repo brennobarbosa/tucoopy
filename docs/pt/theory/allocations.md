@@ -68,7 +68,7 @@ Chamamos essa alocação de **imputação**.
 Em termos matemáticos, o conjunto de todas as imputações é
 
 $$
-\left\{ x \in \mathbb{R}^n \,:\, \sum_{i \in N} x_i = v(N) \text{ e } x_i \ge v({i}) \ \forall i \right\}.
+\left\{ x \in \mathbb{R}^n \,:\, \sum_{i \in N} x_i = v(N) \text{ e } x_i \ge v(\{i\}) \ \forall i \right\}.
 $$
 
 Esse conjunto é chamado de **conjunto das imputações**.

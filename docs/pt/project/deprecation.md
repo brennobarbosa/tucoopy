@@ -1,39 +1,39 @@
-# Politica de deprecacao
+# Política de depreciação
 
-Este documento define como o `tucoopy` (Python) lida com mudancas de API.
+Este documento define como o `tucoopy` (Python) lida com mudanças de API.
 
 ## Objetivo
 
 - Evitar "drift" e refactors repetidos.
-- Dar previsibilidade para usuarios e para a documentacao.
+- Dar previsibilidade para usuários e para a documentação.
 
-## Versoes `0.x`
+## Versões `0.x`
 
-O projeto esta em fase Alpha (`0.x`):
+O projeto está em fase Alpha (`0.x`):
 
-- Mudancas quebrando API ainda podem acontecer.
-- Mesmo assim, tentamos **depreciar antes de remover** quando isso nao custar caro.
+- Mudanças quebrando API ainda podem acontecer.
+- Mesmo assim, tentamos **depreciar antes de remover** quando isso não custar caro.
 
-## Processo recomendado (quando possivel)
+## Processo recomendado (quando possível)
 
 1. **Marcar como deprecated**
    - Documentar no changelog.
-   - Atualizar docs (pagina de referencia, exemplos).
+   - Atualizar docs (página de referência, exemplos).
 2. **Emitir aviso**
-   - Usar `DeprecationWarning` (ou excecao especifica) apenas quando fizer sentido.
+   - Usar `DeprecationWarning` (ou exceção específica) apenas quando fizer sentido.
 3. **Remover**
-   - Preferencia: remover no proximo "minor" (ex.: `0.2.0`), ou no maximo em `+2` releases.
+   - Preferência: remover no próximo "minor" (ex.: `0.2.0`), ou no máximo em `+2` releases.
 
 ## Arquivos "fantasma" e duplicados
 
-Arquivos vazios (ou com `# apagar`) nao devem permanecer:
+Arquivos vazios (ou com `# apagar`) não devem permanecer:
 
 - Preferir **remover de fato**.
-- Se nao for possivel remover (restricoes de ambiente), manter um modulo que:
-  - falhe no import com erro explicito, e
+- Se não for possível remover (restrições de ambiente), manter um módulo que:
+  - falhe no import com erro explícito, e
   - explique o replacement (novo caminho/camada source-of-truth).
 
 ## Compatibilidade com JS
 
-Compatibilidade deve ser mantida no **contrato JSON** (`tucoopy.io.schema`), nao por shims/aliases de modulo.
+Compatibilidade deve ser mantida no **contrato JSON** (`tucoopy.io.schema`), não por shims/aliases de módulo.
 

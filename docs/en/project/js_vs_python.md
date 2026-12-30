@@ -1,8 +1,6 @@
-﻿# JS vs Python (renderer vs library)
+# JS vs Python (renderer vs library)
 
-Historically, this project used a "Python produces JSON, JS renders it" split.
-
-In this repository you will find **the Python library** (`tucoopy`) and the JSON schemas used by `tucoopy.io`:
+Python produces JSON and JavaScript renders it. This repository contains **the Python library** (`tucoopy`) and the JSON schemas used by `tucoopy.io`. The renderer, `@tucoopjs/core`, lives in the `tucoopjs` repository.
 
 - `src/tucoopy/io/schemas/tucoop-animation.schema.json`
 - `src/tucoopy/io/schemas/tucoop-game.schema.json`
@@ -11,11 +9,11 @@ The main compatibility boundary is the **JSON contract** (schemas), not internal
 
 ## What the browser-side renderer typically does
 
-A (separate) JS/TS renderer can:
+`@tucoopjs/core` can:
 
 - validate specs against the schema;
 - render allocations/sets/diagnostics (Canvas/SVG);
-- optionally derive "cheap" analysis for very small `n` (when feasible).
+- fill in cheap analysis for up to 4 players with `deriveAnalysis`: Shapley and Banzhaf values, and the imputation, core and Weber sets.
 
 ## What should stay in Python
 
@@ -37,6 +35,6 @@ A reasonable pipeline is:
 
 ## See also
 
-- `../guides/animation_spec.md` (how to generate specs in Python)
-- `../guides/analysis_contract.md` (what goes into `analysis`)
+- [Animation spec](../guides/animation_spec.md) (how to generate specs in Python)
+- [Analysis contract](../guides/analysis_contract.md) (what goes into `analysis`)
 

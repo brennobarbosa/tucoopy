@@ -1,45 +1,24 @@
-﻿#
-# Geometry (set-valued)
+# Geometry (sets of allocations)
 
-This page is a map of the `tucoopy.geometry` subpackage.
+`tucoopy.geometry` represents solutions that are sets. Most classes offer `contains`, `vertices` and sampling.
 
-The focus here is **orientation**: what each set represents and where to find the API docs, without rewriting docstrings.
+## Stability
 
-## See also
+- [`Core`](../reference/geometry/core_set.md): no coalition gains by leaving
+- [`EpsilonCore`](../reference/geometry/epsilon_core_set.md): the core with a tolerance
+- [`LeastCore`](../reference/geometry/least_core_set.md): the smallest tolerance that leaves a solution
+- [`KernelSet`, `PreKernelSet`](../reference/geometry/kernel_set.md): balanced threats between pairs of players
+- [`BargainingSet`](../reference/geometry/bargaining_set.md): every objection has a counterobjection
 
-- API Reference -> geometry: `../reference/index.md`
-- `PolyhedralSet` (base): `../reference/geometry/polyhedron.md`
+## Reference sets
 
-## Main sets
+- [`ImputationSet`, `PreImputationSet`](../reference/geometry/imputation_set.md): efficient allocations, with or without individual rationality
+- [`CoreCover`](../reference/geometry/core_cover_set.md): between minimal rights and utopia payoffs
+- [`ReasonableSet`](../reference/geometry/reasonable_set.md): nobody gets more than their largest contribution
+- [`WeberSet`](../reference/geometry/weber_set.md): convex hull of the marginal vectors
 
-### ImputationSet
+## Tools
 
-- Class: `../reference/geometry/imputation_set.md`
-
-### Core / EpsilonCore / LeastCore
-
-- Core: `../reference/geometry/core_set.md`
-- Epsilon-core: `../reference/geometry/epsilon_core_set.md`
-- Least-core (as a set): `../reference/geometry/least_core_set.md`
-
-### CoreCover / ReasonableSet
-
-- Core cover: `../reference/geometry/core_cover_set.md`
-- Reasonable set: `../reference/geometry/reasonable_set.md`
-
-### KernelSet / BargainingSet (sampling)
-
-- Kernel set: `../reference/geometry/kernel_set.md`
-- Bargaining set: `../reference/geometry/bargaining_set.md`
-
-### WeberSet
-
-The Weber set is the convex hull of marginal vectors (V-rep). For visualization, the API may provide vertices/points for small `n`.
-
-- Weber set: `../reference/geometry/weber_set.md`
-
-## Utilities
-
-- Sampling: `../reference/geometry/sampling.md`
-- Projection: `../reference/geometry/projection.md`
-
+- [`PolyhedralSet`](../reference/geometry/polyhedron.md): the polyhedron behind these sets
+- [`sample_imputation_set`](../reference/geometry/sampling.md): random points
+- [`project_allocation`](../reference/geometry/projection.md): coordinates for plotting
