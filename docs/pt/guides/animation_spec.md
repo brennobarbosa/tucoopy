@@ -30,7 +30,6 @@ g = Game.from_coalitions(
 phi = shapley_value(g)
 spec = build_animation_spec(
     g,
-    schema_version="0.1.0",
     series_id="shapley",
     allocations=[phi] * 60,
     dt=1 / 30,
@@ -41,6 +40,27 @@ print(spec.to_json())
 O exemplo repete a mesma alocação em 60 quadros, o que produz uma imagem parada de dois segundos. Para obter movimento, passe em `allocations` uma alocação diferente para cada quadro.
 
 O renderizador consegue desenhar jogos com até quatro jogadores.
+
+## Versão
+
+Toda especificação tem um campo `schema_version`. A versão atual é `0.2.0`, disponível em `SCHEMA_VERSION`. Um leitor aceita arquivos com a mesma versão principal e com versão menor igual ou anterior à sua, e recusa os demais com uma mensagem de erro.
+
+- Campos opcionais novos aumentam a versão de correção. Os leitores ignoram os campos que não conhecem.
+- Mudanças que leitores antigos não entenderiam aumentam a versão menor, enquanto o formato estiver na série `0.x`, ou a versão principal, depois disso.
+
+O que mudou na `0.2.0`:
+
+- `analysis.core` deixou de existir. Use `analysis.sets.core`.
+- `analysis.meta.contract_version` deixou de existir. A única versão é `schema_version`.
+- `schema_version`, coalizões repetidas e o valor da coalizão vazia agora são verificados na leitura.
+
+## Regras que o esquema não expressa
+
+- O jogador `i` corresponde ao bit `i` de `coalition_mask`: a coalizão do primeiro com o terceiro jogador tem máscara 5.
+- Cada coalizão aparece no máximo uma vez. As que não aparecem valem 0, e a coalizão vazia deve valer 0.
+- `player_labels` e todas as alocações têm uma entrada por jogador.
+- Os quadros ficam em ordem crescente de `t`, em segundos.
+- Em `analysis.sets`, uma lista vazia significa que o conjunto é vazio. Se o campo não aparece, o conjunto não foi calculado.
 
 ## Classes e funções
 
@@ -67,7 +87,7 @@ O `@tucoopjs/core` faz isso da seguinte forma. Ele toma $v(N)$ e os valores dos 
 
 ## Destaques em cada quadro
 
-Um quadro pode ter um objeto `highlights`, em `series[].frames[].highlights`, com informações adicionais para a interface. Os exemplos do projeto usam o campo opcional `frame.highlights.diagnostics.core`, que contém o maior excesso (`max_excess`) e a coalizão que bloqueia a alocação (`blocking_coalition_mask`).
+Um quadro pode ter um objeto `highlights`, em `series[].frames[].highlights`, com informações adicionais para a interface. Com `include_frame_diagnostics=True`, a função `build_animation_spec` acrescenta `frame.highlights.diagnostics.core`, que informa se a alocação está no núcleo (`in_core`), o maior excesso (`max_excess`) e a coalizão que bloqueia a alocação (`blocking_coalition_mask`).
 
 ## A análise
 

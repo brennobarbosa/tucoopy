@@ -7,6 +7,27 @@ Schema files (in this repo):
 - `src/tucoopy/io/schemas/tucoop-animation.schema.json`
 - `src/tucoopy/io/schemas/tucoop-game.schema.json`
 
+## Version
+
+Every spec has a `schema_version`. The current version is `0.2.0`, available as `SCHEMA_VERSION`. A reader accepts a spec with the same major version and a minor version that is not newer than its own, and rejects any other with an error message.
+
+- New optional fields increase the patch version. Readers ignore fields they do not know.
+- Changes that older readers would not understand increase the minor version, while the format is in the `0.x` series, or the major version after that.
+
+What changed in `0.2.0`:
+
+- `analysis.core` no longer exists. Use `analysis.sets.core`.
+- `analysis.meta.contract_version` no longer exists. The only version is `schema_version`.
+- `schema_version`, repeated coalitions and the value of the empty coalition are now checked when a spec is read.
+
+## Rules that the schema does not express
+
+- Player `i` corresponds to bit `i` of `coalition_mask`: the coalition of the first and third players has mask 5.
+- Each coalition appears at most once. The ones left out have value 0, and the empty coalition must have value 0.
+- `player_labels` and every allocation have one entry per player.
+- Frames are in ascending order of `t`, in seconds.
+- In `analysis.sets`, an empty list means that the set is empty. A missing key means that it was not computed.
+
 ## Dataclasses
 
 The Python-side data model lives in `tucoopy.io.animation_spec`:
@@ -44,7 +65,6 @@ g = Game.from_coalitions(
 phi = shapley_value(g)
 spec = build_animation_spec(
     g,
-    schema_version="0.1.0",
     series_id="shapley",
     allocations=[phi] * 60,
     dt=1 / 30,
@@ -74,7 +94,7 @@ Each frame can carry a `highlights` object with extra UI information (e.g. a too
 
 Current (optional) convention used by the examples:
 
-- `frame.highlights.diagnostics.core`: contains a small payload with `max_excess` and `blocking_coalition_mask`.
+- `frame.highlights.diagnostics.core`: says whether the allocation is in the core (`in_core`), with `max_excess` and `blocking_coalition_mask`. `build_animation_spec` adds it when `include_frame_diagnostics=True`.
 
 ## Provenance (`analysis.meta`)
 

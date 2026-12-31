@@ -47,6 +47,6 @@ These parts can still change in any release:
 - `tucoopy.diagnostics`: fields and internal structure of the results;
 - `tucoopy.viz`: appearance and parameters of the plots;
 - `tucoopy.backends`: solver details in `LinprogResult`;
-- `tucoopy.io`: the JSON format, which is still under review.
+- `tucoopy.io`: the JSON format, which has [its own version and rules](../guides/animation_spec.md#version).
 
 To become stable, a feature needs a complete NumPy-style docstring, unit tests and a place on this page.

@@ -30,6 +30,7 @@ from typing import Any
 from ..base.game import Game
 from ..base.types import TabularGameProtocol
 from ..base.exceptions import InvalidParameterError, InvalidSpecError
+from .schema import check_schema_version
 
 
 # ----------------------------
@@ -161,6 +162,7 @@ def game_from_animation_spec(spec: Any) -> Game:
     g = get_field(spec, "game", None)
     if g is not None:
         root_game = g
+        check_schema_version(get_field(spec, "schema_version", None))
 
     n = get_field(root_game, "n_players")
     if not isinstance(n, int) or n < 1:
@@ -181,6 +183,8 @@ def game_from_animation_spec(spec: Any) -> Game:
             raise InvalidSpecError("characteristic_function entries must have int coalition_mask")
         if not isinstance(val, (int, float)):
             raise InvalidSpecError("characteristic_function entries must have numeric value")
+        if mask in values:
+            raise InvalidSpecError(f"characteristic_function has coalition mask {mask} more than once")
         values[int(mask)] = float(val)
 
     # Important: for consistency, ensure v(∅)=0 exists

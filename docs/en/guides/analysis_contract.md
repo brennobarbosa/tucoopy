@@ -17,7 +17,6 @@ Provenance and parameters used to generate `analysis`:
 - `analysis.meta.computed` (which sections were included)
 - `analysis.meta.skipped` (reasons for skipping sections)
 - `analysis.meta.limits` (applied limits/truncations, e.g. `diagnostics_max_list`)
-- `analysis.meta.contract_version` (`analysis` contract version)
 
 ## `analysis.solutions`
 

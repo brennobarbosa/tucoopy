@@ -132,6 +132,7 @@ def test_plots_from_a_spec(plot, game) -> None:
 
 def test_plots_use_the_analysis_stored_in_the_spec() -> None:
     spec = {
+        "schema_version": "0.2.0",
         "game": {
             "n_players": 3,
             "characteristic_function": [{"coalition_mask": 7, "value": 1.0}],

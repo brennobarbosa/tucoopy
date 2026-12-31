@@ -104,7 +104,7 @@ That is why it is often a smaller polygon[^1] inside the triangle -- and sometim
   "showCore": true
   }'
   data-tucoopjs-spec='{
-    "schema_version": "0.1",
+    "schema_version": "0.2.0",
     "game": {
       "n_players": 3,
       "player_labels": ["P1", "P2", "P3"],
@@ -164,7 +164,7 @@ $$
   "showCore": true
   }'
   data-tucoopjs-spec='{
-    "schema_version": "0.1",
+    "schema_version": "0.2.0",
     "game": {
       "n_players": 3,
       "player_labels": ["P1", "P2", "P3"],
@@ -204,7 +204,7 @@ Now let $v(\{1,2,3\}) = 80$ and keep everything else. The pairs are worth the sa
   "showCore": true
   }'
   data-tucoopjs-spec='{
-    "schema_version": "0.1",
+    "schema_version": "0.2.0",
     "game": {
       "n_players": 3,
       "player_labels": ["P1", "P2", "P3"],

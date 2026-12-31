@@ -17,11 +17,52 @@ True
 from __future__ import annotations
 
 import json
+import re
 from importlib import resources
 from pathlib import Path
 from typing import Any
 
 from ..base.exceptions import InvalidParameterError, InvalidSpecError
+
+
+SCHEMA_VERSION: str = "0.2.0"
+"""Version of the animation spec format that this package writes."""
+
+
+def check_schema_version(version: Any) -> None:
+    """
+    Raise an error if a spec was written in a version of the format this package cannot read.
+
+    A spec can be read if it has the same major version as `SCHEMA_VERSION` and a minor
+    version that is not newer.
+
+    Parameters
+    ----------
+    version
+        Value of the `schema_version` field.
+
+    Raises
+    ------
+    InvalidSpecError
+        If the version is malformed or not supported.
+
+    Examples
+    --------
+    >>> from tucoopy.io import check_schema_version
+    >>> check_schema_version("0.1.0")
+    >>> check_schema_version("1.0.0")
+    Traceback (most recent call last):
+    ...
+    tucoopy.base.exceptions.InvalidSpecError: schema_version 1.0.0 is not supported (this version reads up to 0.2)
+    """
+    if not isinstance(version, str) or not re.fullmatch(r"[0-9]+\.[0-9]+(\.[0-9]+)?", version):
+        raise InvalidSpecError(f"schema_version must look like {SCHEMA_VERSION!r} (got {version!r})")
+    major, minor = (int(k) for k in version.split(".")[:2])
+    own_major, own_minor = (int(k) for k in SCHEMA_VERSION.split(".")[:2])
+    if major != own_major or minor > own_minor:
+        raise InvalidSpecError(
+            f"schema_version {version} is not supported (this version reads up to {own_major}.{own_minor})"
+        )
 
 
 def _load_schema(filename: str) -> dict[str, Any]:
@@ -74,4 +115,4 @@ def write_schema(
     Path(path).write_text(json.dumps(data, indent=indent), encoding="utf-8")
 
 
-__all__ = ["animation_spec_schema", "game_schema", "write_schema"]
+__all__ = ["SCHEMA_VERSION", "check_schema_version", "animation_spec_schema", "game_schema", "write_schema"]
