@@ -1,6 +1,6 @@
 # JS vs Python (renderer vs library)
 
-Python produces JSON and JavaScript renders it. This repository contains **the Python library** (`tucoopy`) and the JSON schemas used by `tucoopy.io`. The renderer, `@tucoopjs/core`, lives in the `tucoopjs` repository.
+Python produces JSON and JavaScript renders it. This repository contains **the Python library** (`tucoopy`) and the JSON schemas used by `tucoopy.io`. The renderer, `tucoopjs`, lives in the `tucoopjs` repository.
 
 - `src/tucoopy/io/schemas/tucoop-animation.schema.json`
 - `src/tucoopy/io/schemas/tucoop-game.schema.json`
@@ -9,7 +9,7 @@ The main compatibility boundary is the **JSON contract** (schemas), not internal
 
 ## What the browser-side renderer typically does
 
-`@tucoopjs/core` can:
+`tucoopjs` can:
 
 - validate specs against the schema;
 - render allocations/sets/diagnostics (Canvas/SVG);

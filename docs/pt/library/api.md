@@ -27,11 +27,13 @@ A função `nucleolus` precisa de um backend de programação linear (PL) quando
 ### `tucoopy.solutions`
 
 - Contribuições marginais: `shapley_value`, `shapley_value_sample`, `weighted_shapley_value`, `banzhaf_value`, `normalized_banzhaf_value`, `weighted_banzhaf_value`, `semivalue`, `owen_value`, `myerson_value`
-- Reclamações (PL): `nucleolus`, `prenucleolus`, `modiclus`
+- Reclamações (PL): `nucleolus`, `prenucleolus`, `per_capita_nucleolus`, `per_capita_prenucleolus`, `proportional_nucleolus`, `disruption_nucleolus`, `modiclus`
+- Reclamações em frações, sem PL: `exact_nucleolus`, `exact_prenucleolus`
+- Verificação: `verify_nucleolus`, `verify_prenucleolus`
 - Soluções de compromisso: `tau_value`, `utopia_payoff`, `minimal_rights`, `gately_point`
 - Divisões simples: `egalitarian_value`, `cis_value`, `ensc_value`, `esd_value`, `proportional_value`
 - Escolha pelo nome: `solve`
-- Objetos de resultado: `NucleolusResult`, `ModiclusResult`, `GatelyResult`, `OwenResult`, `MyersonResult`, `SolveResult`
+- Objetos de resultado: `NucleolusResult`, `ExactNucleolusResult`, `NucleolusCheck`, `ModiclusResult`, `GatelyResult`, `OwenResult`, `MyersonResult`, `SolveResult`
 
 ### `tucoopy.geometry`
 

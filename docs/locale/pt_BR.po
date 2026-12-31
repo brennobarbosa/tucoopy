@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tucoopy VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 13:18-0300\n"
+"POT-Creation-Date: 2026-12-31 14:16-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -7746,6 +7746,97 @@ msgstr ""
 "É a mesma alocação do valor CIS. Os dois nomes são usados na literatura, e por isso a biblioteca "
 "tem uma função para cada um."
 
+#. tucoopy.solutions.exact
+msgid "Exact nucleolus."
+msgstr "Nucleolus exato."
+
+#. tucoopy.solutions.exact
+msgid ""
+"The nucleolus and the pre-nucleolus in fractions, without rounding errors and without an LP "
+"backend. Use them when the answer must be exact, or to check a result in floating point."
+msgstr ""
+"O nucleolus e o prenucleolus em frações, sem erros de arredondamento e sem backend de PL. Use "
+"estas funções quando a resposta precisar ser exata ou para conferir um resultado em ponto "
+"flutuante."
+
+#. tucoopy.solutions.exact.ExactNucleolusResult
+msgid "Nucleolus or pre-nucleolus in fractions."
+msgstr "Nucleolus ou prenucleolus em frações."
+
+#. tucoopy.solutions.exact.ExactNucleolusResult
+msgid "Allocation."
+msgstr "Alocação."
+
+#. tucoopy.solutions.exact.ExactNucleolusResult
+msgid "Largest excess left by each round, in decreasing order."
+msgstr "Maior excesso que resta em cada rodada, em ordem decrescente."
+
+#. tucoopy.solutions.exact.to_fraction
+msgid "Fraction with the value of a number, as it is written."
+msgstr "Fração com o valor de um número, tal como ele é escrito."
+
+#. tucoopy.solutions.exact.to_fraction
+msgid ""
+"A `float` is read as the decimal number that Python shows: `0.1` is 1/10, and not the binary "
+"number closest to it."
+msgstr ""
+"Um `float` é lido como o número decimal que o Python mostra: `0.1` é 1/10, e não o número binário"
+" mais próximo dele."
+
+#. tucoopy.solutions.exact.exact_nucleolus
+msgid "Compute the **nucleolus** in fractions."
+msgstr "Calcula o **nucleolus** em frações."
+
+#. tucoopy.solutions.exact.exact_nucleolus
+msgid ""
+"TU game. Values of type `float` are read as the decimal number that Python shows, so `0.1` is "
+"1/10. For values such as 1/3, use a game object whose `value` method returns `Fraction`."
+msgstr ""
+"Jogo TU. Valores do tipo `float` são lidos como o número decimal que o Python mostra; assim, "
+"`0.1` é 1/10. Para valores como 1/3, use um objeto de jogo cujo método `value` devolva "
+"`Fraction`."
+
+#. tucoopy.solutions.exact.exact_nucleolus
+msgid "Largest number of players accepted. The time grows with the $2^n$ coalitions."
+msgstr "Maior número de jogadores aceito. O tempo cresce com as $2^n$ coalizões."
+
+#. tucoopy.solutions.exact.exact_nucleolus
+msgid "Allocation and levels, in fractions."
+msgstr "Alocação e níveis, em frações."
+
+#. tucoopy.solutions.exact.exact_nucleolus
+#, python-brace-format
+msgid "If the imputation set is empty, i.e. $\\sum_i v(\\{i\\}) > v(N)$."
+msgstr "Se o conjunto de imputações for vazio, isto é, $\\sum_i v(\\{i\\}) > v(N)$."
+
+#. tucoopy.solutions.exact.exact_nucleolus
+msgid ""
+"Does not need SciPy. For games with more players, use "
+"[`nucleolus`][tucoopy.solutions.nucleolus.nucleolus]."
+msgstr ""
+"Não precisa do SciPy. Para jogos com mais jogadores, use "
+"[`nucleolus`][tucoopy.solutions.nucleolus.nucleolus]."
+
+#. tucoopy.solutions.exact.exact_nucleolus
+msgid "An estate of 100 divided among three creditors:"
+msgstr "Um patrimônio de 100 dividido entre três credores:"
+
+#. tucoopy.solutions.exact.exact_prenucleolus
+msgid "Compute the **pre-nucleolus** in fractions."
+msgstr "Calcula o **prenucleolus** em frações."
+
+#. tucoopy.solutions.exact.exact_prenucleolus
+msgid ""
+"It is like [`exact_nucleolus`][tucoopy.solutions.exact.exact_nucleolus], but the players may "
+"receive less than they are worth alone."
+msgstr ""
+"É como [`exact_nucleolus`][tucoopy.solutions.exact.exact_nucleolus], mas os jogadores podem "
+"receber menos do que valem sozinhos."
+
+#. tucoopy.solutions.exact.exact_prenucleolus
+msgid "Largest number of players accepted."
+msgstr "Maior número de jogadores aceito."
+
 #. tucoopy.solutions.gately
 msgid "Gately point."
 msgstr "Ponto de Gately."
@@ -7854,6 +7945,126 @@ msgstr ""
 #. tucoopy.solutions.gately.gately_point
 msgid "It balances the incentives of players to leave the grand coalition."
 msgstr "Equilibra os incentivos dos jogadores para sair da grande coalizão."
+
+#. tucoopy.solutions.kohlberg
+msgid "Kohlberg's criterion."
+msgstr "Critério de Kohlberg."
+
+#. tucoopy.solutions.kohlberg
+msgid ""
+"Checks whether an allocation is the nucleolus or the pre-nucleolus without computing it, and "
+"shows how to improve the allocation when it is not."
+msgstr ""
+"Verifica se uma alocação é o nucleolus ou o prenucleolus sem precisar calculá-lo e, quando não é,"
+" mostra como melhorar a alocação."
+
+#. tucoopy.solutions.kohlberg
+#, python-brace-format
+msgid ""
+"Let $\\mathcal{D}(\\alpha, x)$ be the set of proper coalitions with excess at least $\\alpha$. An"
+" efficient allocation $x$ is the pre-nucleolus if, and only if, every nonempty "
+"$\\mathcal{D}(\\alpha, x)$ is balanced: there are weights $\\lambda_S > 0$ with"
+msgstr ""
+"Seja $\\mathcal{D}(\\alpha, x)$ o conjunto das coalizões próprias com excesso de pelo menos "
+"$\\alpha$. Uma alocação eficiente $x$ é o prenucleolus se, e somente se, toda "
+"$\\mathcal{D}(\\alpha, x)$ não vazia é balanceada, isto é, se existem pesos $\\lambda_S > 0$ com"
+
+#. tucoopy.solutions.kohlberg
+#, python-brace-format
+msgid ""
+"For the nucleolus, the players who receive exactly $v(\\{i\\})$ may also enter the sum, with "
+"weights $\\mu_i \\ge 0$."
+msgstr ""
+"No caso do nucleolus, os jogadores que recebem exatamente $v(\\{i\\})$ também podem entrar na "
+"soma, com pesos $\\mu_i \\ge 0$."
+
+#. tucoopy.solutions.kohlberg.NucleolusCheck
+msgid "Result of the verification."
+msgstr "Resultado da verificação."
+
+#. tucoopy.solutions.kohlberg.NucleolusCheck
+msgid "Whether the allocation is the nucleolus (or the pre-nucleolus)."
+msgstr "Indica se a alocação é o nucleolus (ou o prenucleolus)."
+
+#. tucoopy.solutions.kohlberg.NucleolusCheck
+msgid "Explanation of the result."
+msgstr "Explicação do resultado."
+
+#. tucoopy.solutions.kohlberg.NucleolusCheck
+msgid "If a collection is not balanced, the smallest excess in it."
+msgstr "Se alguma coleção não é balanceada, o menor excesso nela."
+
+#. tucoopy.solutions.kohlberg.NucleolusCheck
+msgid "Coalitions whose excess can be reduced, as bitmasks."
+msgstr "Coalizões cujo excesso pode ser reduzido, como máscaras de bits."
+
+#. tucoopy.solutions.kohlberg.NucleolusCheck
+msgid ""
+"Change in the payoffs that reduces the excess of all these `coalitions`, at no cost to the "
+"coalitions with larger excess. It adds up to zero, and its largest entry is 1 in absolute value."
+msgstr ""
+"Mudança nos pagamentos que reduz o excesso de todas as coalizões de `coalitions`, sem prejudicar "
+"as que têm excesso maior. A soma é zero, e o maior valor absoluto é 1."
+
+#. tucoopy.solutions.kohlberg.verify_nucleolus
+msgid "Check whether an allocation is the **nucleolus**, by Kohlberg's criterion."
+msgstr "Verifica se uma alocação é o **nucleolus**, pelo critério de Kohlberg."
+
+#. tucoopy.solutions.kohlberg.verify_nucleolus
+msgid ""
+"The check does not depend on how `x` was found, so it can confirm results of this library, of "
+"another program, or worked out by hand."
+msgstr ""
+"A verificação não depende de como `x` foi obtida. Por isso, serve para confirmar resultados desta"
+" biblioteca, de outro programa ou de contas feitas à mão."
+
+#. tucoopy.solutions.kohlberg.verify_nucleolus
+msgid "Allocation, in `float` or `Fraction`."
+msgstr "Alocação, em `float` ou `Fraction`."
+
+#. tucoopy.solutions.kohlberg.verify_nucleolus
+msgid ""
+"Excesses that differ by less than `tol` are considered equal. With `tol=0` and an allocation in "
+"fractions, the answer is a proof: no step has rounding errors."
+msgstr ""
+"Excessos que diferem em menos de `tol` são considerados iguais. Com `tol=0` e uma alocação em "
+"frações, a resposta é uma prova, pois nenhuma etapa tem erro de arredondamento."
+
+#. tucoopy.solutions.kohlberg.verify_nucleolus
+msgid "Another excess function, as in [`nucleolus`][tucoopy.solutions.nucleolus.nucleolus]."
+msgstr "Outra função de excesso, como em [`nucleolus`][tucoopy.solutions.nucleolus.nucleolus]."
+
+#. tucoopy.solutions.kohlberg.verify_nucleolus
+msgid ""
+"True or false in a condition, with the reason and, if it is false, a way to improve the "
+"allocation."
+msgstr ""
+"Vale como verdadeiro ou falso em uma condição. Traz o motivo e, se for falso, uma forma de "
+"melhorar a alocação."
+
+#. tucoopy.solutions.kohlberg.verify_nucleolus
+msgid "In another split, players 0 and 1 can be helped by a transfer from player 2:"
+msgstr "Em outra divisão, uma transferência do jogador 2 pode ajudar os jogadores 0 e 1:"
+
+#. tucoopy.solutions.kohlberg.verify_prenucleolus
+msgid "Check whether an allocation is the **pre-nucleolus**, by Kohlberg's criterion."
+msgstr "Verifica se uma alocação é o **prenucleolus**, pelo critério de Kohlberg."
+
+#. tucoopy.solutions.kohlberg.verify_prenucleolus
+msgid ""
+"It is like [`verify_nucleolus`][tucoopy.solutions.kohlberg.verify_nucleolus], but the players may"
+" receive less than they are worth alone."
+msgstr ""
+"É como [`verify_nucleolus`][tucoopy.solutions.kohlberg.verify_nucleolus], mas os jogadores podem "
+"receber menos do que valem sozinhos."
+
+#. tucoopy.solutions.kohlberg.verify_prenucleolus
+msgid "Excesses that differ by less than `tol` are considered equal."
+msgstr "Excessos que diferem em menos de `tol` são considerados iguais."
+
+#. tucoopy.solutions.kohlberg.verify_prenucleolus
+msgid "Another excess function, as in [`prenucleolus`][tucoopy.solutions.nucleolus.prenucleolus]."
+msgstr "Outra função de excesso, como em [`prenucleolus`][tucoopy.solutions.nucleolus.prenucleolus]."
 
 #. tucoopy.solutions.modiclus
 msgid "Modiclus."
@@ -8273,11 +8484,6 @@ msgid "restricting the solution to the imputation set."
 msgstr "o que restringe a solução ao conjunto de imputações."
 
 #. tucoopy.solutions.nucleolus.nucleolus
-#, python-brace-format
-msgid "If the imputation set is empty, i.e. $\\sum_i v(\\{i\\}) > v(N)$."
-msgstr "Se o conjunto de imputações for vazio, isto é, $\\sum_i v(\\{i\\}) > v(N)$."
-
-#. tucoopy.solutions.nucleolus.nucleolus
 msgid "The nucleolus always lies in the imputation set."
 msgstr "O nucleolus está sempre no conjunto de imputações."
 
@@ -8294,80 +8500,116 @@ msgid "The algorithm terminates when enough tight coalitions determine the alloc
 msgstr "O algoritmo termina quando as coalizões fixadas determinam a alocação de forma única."
 
 #. tucoopy.solutions.nucleolus.per_capita_nucleolus
-msgid "Per-capita nucleolus."
-msgstr "Nucleolus per capita."
+msgid "Compute the **per-capita nucleolus**."
+msgstr "Calcula o **nucleolus per capita**."
 
 #. tucoopy.solutions.nucleolus.per_capita_nucleolus
-msgid "Minimizes the lexicographic vector of"
-msgstr "Minimiza lexicograficamente o vetor de"
-
-#. tucoopy.solutions.nucleolus.proportional_nucleolus
-msgid "Proportional nucleolus."
-msgstr "Nucleolus proporcional."
-
-#. tucoopy.solutions.nucleolus.proportional_nucleolus
-msgid "This solution minimizes the lexicographic vector of **relative (proportional) excesses**:"
-msgstr "Esta solução minimiza lexicograficamente o vetor dos **excessos relativos (proporcionais)**:"
-
-#. tucoopy.solutions.nucleolus.proportional_nucleolus
-msgid "Coalitions are evaluated by how large their dissatisfaction is *relative to their own worth*."
-msgstr "As coalizões são comparadas pelo tamanho da sua insatisfação *em relação ao próprio valor*."
-
-#. tucoopy.solutions.nucleolus.proportional_nucleolus
-msgid "Coalitions with larger worth are normalized accordingly."
-msgstr "As coalizões de maior valor são normalizadas de acordo."
-
-#. tucoopy.solutions.nucleolus.proportional_nucleolus
 msgid ""
-"Common in bankruptcy and allocation problems where proportional dissatisfaction is more "
-"meaningful than absolute dissatisfaction."
+"It is defined like the nucleolus, but the excess of a coalition is divided by its number of "
+"players:"
 msgstr ""
-"É comum em problemas de falência e de alocação, nos quais a insatisfação proporcional faz mais "
-"sentido do que a absoluta."
+"É definido como o nucleolus, mas o excesso de cada coalizão é dividido pelo número de jogadores "
+"dela:"
+
+#. tucoopy.solutions.nucleolus.per_capita_nucleolus
+msgid "A complaint of 10 weighs more in a coalition with 2 players than in one with 5."
+msgstr "Uma reclamação de 10 pesa mais em uma coalizão com 2 jogadores do que em uma com 5."
+
+#. tucoopy.solutions.nucleolus.per_capita_nucleolus
+msgid "Allocation in the imputation set, levels and optional diagnostics."
+msgstr "Alocação no conjunto de imputações, níveis e diagnósticos opcionais."
+
+#. tucoopy.solutions.nucleolus.per_capita_nucleolus
+msgid "If the imputation set is empty."
+msgstr "Se o conjunto de imputações for vazio."
+
+#. tucoopy.solutions.nucleolus.per_capita_prenucleolus
+msgid "Compute the **per-capita pre-nucleolus**."
+msgstr "Calcula o **prenucleolus per capita**."
+
+#. tucoopy.solutions.nucleolus.per_capita_prenucleolus
+msgid ""
+"It is like [`per_capita_nucleolus`][tucoopy.solutions.nucleolus.per_capita_nucleolus], but the "
+"players may receive less than they are worth alone."
+msgstr ""
+"É como [`per_capita_nucleolus`][tucoopy.solutions.nucleolus.per_capita_nucleolus], mas os "
+"jogadores podem receber menos do que valem sozinhos."
+
+#. tucoopy.solutions.nucleolus.per_capita_prenucleolus
+msgid "Allocation, levels and optional diagnostics."
+msgstr "Alocação, níveis e diagnósticos opcionais."
+
+#. tucoopy.solutions.nucleolus.per_capita_prenucleolus
+msgid ""
+"When only $v(N)$ changes, all players gain or lose the same amount. The pre-nucleolus does not "
+"have this property: some player may receive less when $v(N)$ increases (Young, Okada and "
+"Hashimoto, 1982)."
+msgstr ""
+"Quando apenas $v(N)$ muda, todos os jogadores ganham ou perdem a mesma quantia. O prenucleolus "
+"não tem essa propriedade: algum jogador pode passar a receber menos quando $v(N)$ aumenta (Young,"
+" Okada e Hashimoto, 1982)."
 
 #. tucoopy.solutions.nucleolus.proportional_nucleolus
-msgid "Coalitions with $v(S)=0$ are ignored (excess defined as 0)."
-msgstr "As coalizões com $v(S)=0$ são ignoradas (o excesso é definido como 0)."
+msgid "Compute the **proportional nucleolus**."
+msgstr "Calcula o **nucleolus proporcional**."
 
 #. tucoopy.solutions.nucleolus.proportional_nucleolus
-msgid "Allocation and diagnostic information."
-msgstr "A alocação e as informações de diagnóstico."
+msgid "It is defined like the nucleolus, but the excess of a coalition is divided by its worth:"
+msgstr "É definido como o nucleolus, mas o excesso de cada coalizão é dividido pelo valor dela:"
+
+#. tucoopy.solutions.nucleolus.proportional_nucleolus
+msgid "TU game with $v(S) \\ge 0$ for every coalition."
+msgstr "Jogo TU com $v(S) \\ge 0$ para toda coalizão."
+
+#. tucoopy.solutions.nucleolus.proportional_nucleolus
+msgid "If some coalition has negative worth, or the imputation set is empty."
+msgstr "Se alguma coalizão tiver valor negativo ou se o conjunto de imputações for vazio."
+
+#. tucoopy.solutions.nucleolus.proportional_nucleolus
+msgid "If the coalitions with positive worth do not determine a single allocation."
+msgstr "Se as coalizões de valor positivo não determinarem uma única alocação."
+
+#. tucoopy.solutions.nucleolus.proportional_nucleolus
+msgid "Coalitions with $v(S) = 0$ have no proportional excess and are left out of the comparison."
+msgstr "As coalizões com $v(S) = 0$ não têm excesso proporcional e ficam fora da comparação."
 
 #. tucoopy.solutions.nucleolus.disruption_nucleolus
-msgid "Disruption nucleolus."
-msgstr "Nucleolus de ruptura."
-
-#. tucoopy.solutions.nucleolus.disruption_nucleolus
-msgid "This variant minimizes the lexicographic vector of **disruption ratios**:"
-msgstr "Esta variante minimiza lexicograficamente o vetor das **razões de ruptura**:"
-
-#. tucoopy.solutions.nucleolus.disruption_nucleolus
-msgid "where $M$ is the utopia payoff vector and"
-msgstr "em que $M$ é o vetor de pagamentos de utopia e"
+msgid "Compute the **disruption nucleolus** (Littlechild and Vaidya, 1976)."
+msgstr "Calcula o **nucleolus de ruptura** (*disruption nucleolus*; Littlechild e Vaidya, 1976)."
 
 #. tucoopy.solutions.nucleolus.disruption_nucleolus
 msgid ""
-"The excess of a coalition is scaled by its *utopia potential*. Coalitions that could potentially "
-"demand more (high utopia value) are weighted accordingly."
+"The propensity of a coalition to disrupt an allocation compares what the others would lose if it "
+"left with what it would lose itself:"
 msgstr ""
-"O excesso de uma coalizão é dividido pelo seu *potencial de utopia*. As coalizões que poderiam "
-"exigir mais (alto valor de utopia) recebem o peso correspondente."
-
-#. tucoopy.solutions.nucleolus.disruption_nucleolus
-msgid "Closely related to the concept of *propensity to disrupt*."
-msgstr "É muito próximo do conceito de *propensão a romper*."
-
-#. tucoopy.solutions.nucleolus.disruption_nucleolus
-msgid "Used in bargaining and stability analyses."
-msgstr "Usado em análises de barganha e de estabilidade."
+"A propensão de uma coalizão a romper o acordo compara o que os outros perderiam se ela saísse com"
+" o que ela própria perderia:"
 
 #. tucoopy.solutions.nucleolus.disruption_nucleolus
 msgid ""
-"When all utopia payoffs are equal, excesses are divided by a multiple of the coalition size, as "
-"in the per-capita nucleolus."
+"The disruption nucleolus minimizes lexicographically these numbers. This is the same as using the"
+" excess"
+msgstr "O nucleolus de ruptura minimiza lexicograficamente esses números. Isso equivale a usar o excesso"
+
+#. tucoopy.solutions.nucleolus.disruption_nucleolus
+msgid "TU game in which $v(S) + v(N \\setminus S) < v(N)$ for every proper coalition."
+msgstr "Jogo TU em que $v(S) + v(N \\setminus S) < v(N)$ para toda coalizão própria."
+
+#. tucoopy.solutions.nucleolus.disruption_nucleolus
+msgid "Allocation, levels and optional diagnostics. The levels refer to the second formula."
+msgstr "Alocação, níveis e diagnósticos opcionais. Os níveis se referem à segunda fórmula."
+
+#. tucoopy.solutions.nucleolus.disruption_nucleolus
+msgid "If some coalition and its complement together are worth $v(N)$ or more."
+msgstr "Se alguma coalizão e seu complemento valerem juntos $v(N)$ ou mais."
+
+#. tucoopy.solutions.nucleolus.disruption_nucleolus
+msgid ""
+"The [Gately point][tucoopy.solutions.gately.gately_point] applies the same idea to single players"
+" only."
 msgstr ""
-"Quando todos os pagamentos de utopia são iguais, os excessos são divididos por um múltiplo do "
-"tamanho da coalizão, como no nucleolus per capita."
+"O [ponto de Gately][tucoopy.solutions.gately.gately_point] aplica a mesma ideia apenas aos "
+"jogadores individuais."
 
 #. tucoopy.solutions.owen
 msgid "Owen value (a priori unions)."

@@ -41,6 +41,8 @@ Main references for the definitions used in the library. Notation varies by sour
 - Sudhölter, P. (1997). "The modified nucleolus: properties and axiomatizations". *International Journal of Game Theory* 26, 147-182.
 - Aumann, R. J., and Maschler, M. (1985). "Game theoretic analysis of a bankruptcy problem from the Talmud". *Journal of Economic Theory* 36, 195-213.
 - Kohlberg, E. (1971). "On the nucleolus of a characteristic function game". *SIAM Journal on Applied Mathematics* 20, 62-66. [doi:10.1137/0120009](https://doi.org/10.1137/0120009).
+- Littlechild, S. C., and Vaidya, K. G. (1976). "The propensity to disrupt and the disruption nucleolus of a characteristic function game". *International Journal of Game Theory* 5, 151-161.
+- Young, H. P., Okada, N., and Hashimoto, T. (1982). "Cost allocation in water resources development". *Water Resources Research* 18, 463-475.
 
 **Kernel and bargaining set**
 
@@ -65,3 +67,7 @@ Main references for the definitions used in the library. Notation varies by sour
 
 - Gately, D. (1974). "Sharing the gains from regional cooperation: a game theoretic application to planning investment in electric power". *International Economic Review* 15, 195-208.
 - Nowak, A. S., and Radzik, T. (1994). "A solidarity value for n-person transferable utility games". *International Journal of Game Theory* 23, 43-48.
+
+## Software
+
+- **coopgame**, by matsu7874 (Rust and Python). [github.com/matsu7874/coopgame](https://github.com/matsu7874/coopgame). It is our reference for speed, and our tests compare the results of the two libraries. See [Other libraries](other_libraries.md).

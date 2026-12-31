@@ -78,6 +78,21 @@ Vamos aplicar o teste à alocação $x = (50, 30, 20)$, que calculamos acima:
 
 O critério confirma que $x$ é o prenucleolus. Como o jogo é superaditivo, o prenucleolus é individualmente racional e coincide com o nucleolus.
 
+A biblioteca faz esse teste com `verify_nucleolus`. Quando a alocação não é o nucleolus, a resposta inclui as coalizões que podem ser atendidas e uma transferência que ajuda todas elas:
+
+```python
+from tucoopy.solutions import exact_nucleolus, verify_nucleolus
+
+print(bool(verify_nucleolus(g, [50, 30, 20])))  # True
+
+check = verify_nucleolus(g, [40, 30, 30])
+print(check.coalitions, check.direction)  # [3] [1.0, 0.0, -1.0]
+```
+
+Na divisão $(40, 30, 30)$, a coalizão $\{1,2\}$, de máscara 3, é a mais insatisfeita. A transferência indicada tira do jogador 3 e dá ao jogador 1.
+
+As contas são feitas com números racionais. Se a alocação também estiver em frações, como a que `exact_nucleolus(g)` devolve, use `tol=0`: a resposta passa a ser uma prova, sem nenhum erro de arredondamento.
+
 ---
 
 ## O problema do Talmude
@@ -114,6 +129,8 @@ A explicação está em outra passagem do Talmude, sobre duas pessoas que disput
 - **Não é monótono.** Se $v(N)$ aumenta e nada mais muda, algum jogador pode passar a receber menos. O valor de Shapley não tem esse defeito.
 
 ### Variantes
+
+No **nucleolus per capita** (`per_capita_nucleolus`), o excesso é dividido pelo número de jogadores da coalizão. No **proporcional** (`proportional_nucleolus`), é dividido por $v(S)$. O **de ruptura** (`disruption_nucleolus`) compara o que os outros perderiam se a coalizão saísse com o que ela própria perderia (Littlechild e Vaidya, 1976).
 
 O **prenucleolus** (`prenucleolus`) é definido da mesma forma, mas sem exigir a racionalidade individual. É essa a versão caracterizada por axiomas.
 

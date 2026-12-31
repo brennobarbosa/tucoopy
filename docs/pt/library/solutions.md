@@ -13,8 +13,13 @@ As funções de `tucoopy.solutions` recebem um jogo e devolvem uma única aloca�
 
 Estas funções precisam de um [backend de programação linear](../guides/lp_backends.md).
 
-- [`nucleolus`, `prenucleolus`](../reference/solutions/nucleolus.md)
+- [`nucleolus`, `prenucleolus`](../reference/solutions/nucleolus.md), com as versões per capita, proporcional e de ruptura
 - [`modiclus`](../reference/solutions/modiclus.md): exige o valor de todas as $2^n$ coalizões
+
+Estas não precisam:
+
+- [`exact_nucleolus`, `exact_prenucleolus`](../reference/solutions/exact.md): resultado em frações, sem erros de arredondamento
+- [`verify_nucleolus`, `verify_prenucleolus`](../reference/solutions/kohlberg.md): verificam uma alocação e mostram como melhorá-la
 
 ## Soluções de compromisso
 
