@@ -67,4 +67,4 @@ for total in (80.0, 100.0):
 
 The least-core is a **set**: sometimes a point, sometimes a segment or a polygon. It controls the worst complaint and says nothing about the others.
 
-The **nucleolus** finishes the job. Among the allocations with the smallest worst complaint, it minimizes the second worst, then the third, and so on until a single allocation is left. See [Solution concepts](solution_concepts.md).
+The **nucleolus** finishes the job. Among the allocations with the smallest worst complaint, it minimizes the second worst, then the third, and so on until a single allocation is left. See [The nucleolus](nucleolus.md).

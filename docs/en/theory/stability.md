@@ -242,4 +242,6 @@ This does not mean that the game is badly modeled, only that the core asks for t
 1. The core is a **very strong** notion of stability.
 2. Even simple games may have an empty core.
 
-When no imputation is perfectly stable, we can still ask **how unstable** each one is. That is the subject of [the next page](set_solutions.md).
+When no imputation is perfectly stable, we can still ask **how unstable** each one is. That is the subject of [ε-core and least-core](set_solutions.md).
+
+There is also an exact test for whether the core is empty: the [Bondareva–Shapley theorem](balancedness.md).

@@ -1,0 +1,119 @@
+# O nucleolus
+
+O [least-core](set_solutions.md) minimiza a pior reclamação. O nucleolus não para aí: minimiza a pior, depois a segunda pior, e assim por diante, até não restar escolha.
+
+---
+
+## Definição
+
+Para uma imputação $x$, seja $\theta(x)$ a lista dos excessos $e(S,x) = v(S) - x(S)$ de todas as coalizões, em ordem **decrescente**. Compare listas como em um dicionário: na primeira posição em que diferem, a menor vence.
+
+!!! note "Definição"
+    O **nucleolus** é a imputação $x$ tal que $\theta(x)$ é lexicograficamente mínima. O **prenucleolus** faz o mesmo entre todas as alocações eficientes, sem exigir $x_i \ge v(\{i\})$.
+
+É uma ideia igualitária aplicada a coalizões: melhorar primeiro a situação da mais insatisfeita.
+
+!!! abstract "Teorema (Schmeidler, 1969)"
+    Se o conjunto de imputações é não vazio, o nucleolus existe e é único. Se o núcleo é não vazio, o nucleolus pertence a ele.
+
+??? note "Demonstração"
+    **Existência.** O conjunto de imputações é compacto e cada coordenada de $\theta$ é contínua. Minimize a primeira coordenada, depois a segunda no conjunto de minimizadores, e assim por diante. Em cada passo o conjunto que resta é compacto e não vazio.
+
+    **Unicidade.** Suponha dois minimizadores $x \ne y$, com $\theta(x) = \theta(y)$, e seja $z = \frac12(x+y)$, também uma imputação. Liste as coalizões na ordem dos excessos em $z$. Como $e(S,z) = \frac12 (e(S,x) + e(S,y))$, temos $\theta(z) = \frac12(a + b)$, em que $a$ e $b$ são as entradas de $\theta(x)$ e $\theta(y)$ rearranjadas nessa ordem.
+
+    Um rearranjo nunca é lexicograficamente maior que a lista decrescente. Logo $\theta(z)$ é no máximo $\theta(x)$, com igualdade apenas se $a = b = \theta(x)$. Como $x$ é mínimo, vale a igualdade. Então $e(S,x) = e(S,y)$ para toda $S$. Tomando $S = \{i\}$, vem $x = y$, contradição.
+
+    **Núcleo.** Se existe $x$ no núcleo, nenhum excesso em $x$ é positivo. O maior excesso no nucleolus não é maior que o de $x$, portanto também não é positivo. $\blacksquare$
+
+---
+
+## Fazendo à mão
+
+Considere $v(\{1,2\})=60$, $v(\{1,3\})=40$, $v(\{2,3\})=20$ e $v(N)=100$, com jogadores sozinhos valendo 0.
+
+**Passo 1: a pior reclamação.** Os excessos de $\{1,2\}$ e $\{3\}$ são $60 - (x_1+x_2)$ e $-x_3$. Somam sempre $60 - 100 = -40$, logo o maior deles é pelo menos $-20$. O valor $-20$ é atingido com $x_3 = 20$ e $x_1 + x_2 = 80$.
+
+**Passo 2: a segunda pior.** Com $x_3 = 20$ fixo, restam:
+
+| Coalizão | Excesso |
+|---|---|
+| $\{1,3\}$ | $20 - x_1$ |
+| $\{2,3\}$ | $-x_2$ |
+| $\{1\}$ | $-x_1$ |
+| $\{2\}$ | $-x_2$ |
+
+Os maiores são $20 - x_1$ e $-x_2$. Eles se igualam quando $x_1 = x_2 + 20$. Como $x_1 + x_2 = 80$, resulta $x = (50, 30, 20)$, com segundo nível $-30$.
+
+O algoritmo da biblioteca faz o mesmo: uma sequência de programas lineares, cada um fixando as coalizões que chegaram ao limite.
+
+```python
+from tucoopy import Game
+from tucoopy.solutions import nucleolus
+
+g = Game.from_coalitions(
+    n_players=3,
+    values={(0, 1): 60.0, (0, 2): 40.0, (1, 2): 20.0, (0, 1, 2): 100.0},
+)
+result = nucleolus(g)
+print([round(xi, 6) for xi in result.x])  # [50.0, 30.0, 20.0]
+print([round(level, 6) for level in result.levels])  # [-20.0, -30.0]
+```
+
+---
+
+## Como reconhecer o nucleolus
+
+Verificar a definição exigiria comparar $x$ com todas as outras alocações. Kohlberg (1971) encontrou um teste direto, que usa as [coleções balanceadas](balancedness.md).
+
+!!! abstract "Teorema (critério de Kohlberg, versão para o prenucleolus)"
+    Seja $x$ eficiente e, para cada $\alpha$, seja $\mathcal{D}(\alpha, x)$ o conjunto das coalizões próprias não vazias com $e(S,x) \ge \alpha$. Então $x$ é o prenucleolus se, e somente se, toda coleção $\mathcal{D}(\alpha,x)$ não vazia é balanceada.
+
+A intuição: se as coalizões mais insatisfeitas formam uma coleção balanceada, qualquer transferência que ajude uma delas prejudica outra. Não há como melhorar.
+
+No exemplo, com $x = (50, 30, 20)$:
+
+- $\mathcal{D}(-20, x) = \{\{1,2\}, \{3\}\}$ é uma partição, logo é balanceada.
+- $\mathcal{D}(-30, x)$ acrescenta $\{1,3\}$, $\{2,3\}$ e $\{2\}$. É balanceada com pesos $\frac12$ para $\{1,2\}$ e $\{1,3\}$, e $\frac14$ para $\{3\}$, $\{2,3\}$ e $\{2\}$.
+- $\mathcal{D}(-50, x)$ contém todas as coalizões próprias e é balanceada.
+
+O jogo é superaditivo, e nesse caso o prenucleolus é individualmente racional e coincide com o nucleolus.
+
+---
+
+## O problema do Talmude
+
+Um homem morre devendo 100, 200 e 300 a três credores. O Talmude prescreve divisões que, por séculos, pareceram não seguir uma regra única:
+
+| Patrimônio | Credor de 100 | Credor de 200 | Credor de 300 |
+|---|---|---|---|
+| 100 | 33⅓ | 33⅓ | 33⅓ |
+| 200 | 50 | 75 | 75 |
+| 300 | 50 | 100 | 150 |
+
+No primeiro caso a divisão é igual, no terceiro é proporcional, e o segundo parece um mistério. Aumann e Maschler (1985) mostraram que as três linhas são o **nucleolus** do [jogo de falência](convex_games.md#onde-aparecem) correspondente:
+
+```python
+from tucoopy.games import bankruptcy_game
+
+for estate in (100, 200, 300):
+    x = nucleolus(bankruptcy_game(estate, [100, 200, 300])).x
+    print(estate, [round(xi, 2) for xi in x])
+# 100 [33.33, 33.33, 33.33]
+# 200 [50.0, 75.0, 75.0]
+# 300 [50.0, 100.0, 150.0]
+```
+
+A explicação está em outra passagem do Talmude, sobre duas pessoas que disputam uma peça de roupa. Cada uma concede à outra a parte que não reivindica, e o restante, disputado, é dividido ao meio. As divisões da tabela são as únicas em que **cada par de credores** reparte o que recebeu segundo essa regra. É a mesma ideia de consistência dos [jogos reduzidos](reduced_games.md).
+
+---
+
+## Outras propriedades
+
+- Pertence sempre ao [kernel e ao conjunto de barganha](bargaining_set.md).
+- Varia continuamente com os valores de $v$.
+- **Não é monótono.** Se $v(N)$ aumenta e nada mais muda, algum jogador pode receber menos. O valor de Shapley não tem esse defeito.
+
+### Variantes
+
+- **Prenucleolus** (`prenucleolus`): sem a exigência de racionalidade individual. É a versão caracterizada por axiomas.
+- **Modiclus** (`modiclus`): minimiza lexicograficamente as diferenças $e(S,x) - e(T,x)$ entre pares de coalizões. Considera assim tanto o que uma coalizão consegue quanto o que pode impedir (Sudhölter, 1997).

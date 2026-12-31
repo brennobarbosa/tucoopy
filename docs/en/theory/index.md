@@ -1,4 +1,4 @@
-﻿# An introduction to cooperative game theory
+# An introduction to cooperative game theory
 
 **Game theory** studies situations where our outcomes depend not only on our own decisions, but also on the choices of others.
 
@@ -57,17 +57,31 @@ So a natural question arises:
 
 Cooperative game theory provides the tools to describe situations like this and to compare different ways of sharing the value created when agents decide to cooperate.
 
-The next sections are not meant to overwhelm you with formal definitions or technical proofs.
+---
 
-The goal here is different.
+## How to read this part
 
-It is to build **intuition**.
+The first pages build **intuition**. The later ones read like a textbook: definition, theorem, proof, and a numerical example. Proofs are collapsed, and you can follow the text without opening them.
 
-To understand what each concept is trying to capture, why it works the way it does, and how to interpret its results in practice.
+| Question | Pages |
+|---|---|
+| How do we describe cooperation? | [TU games](tu_games.md), [Allocations](allocations.md), [Notation](notation.md) |
+| What kinds of games are there? | [Game properties](game_classes.md), [Convex games](convex_games.md), [Transforms](transforms.md) |
+| Which agreements resist deviations? | [Stability and the core](stability.md), [Bondareva–Shapley](balancedness.md), [Domination](domination.md), [ε-core](set_solutions.md) |
+| What about threats and answers? | [Bargaining set and kernel](bargaining_set.md), [Nucleolus](nucleolus.md) |
+| What is a fair division? | [Solutions and axioms](axioms.md), [Shapley value](shapley_value.md), [Reduced games](reduced_games.md) |
+| Who is in charge in a vote? | [Simple games](simple_games.md), [Power indices](power.md) |
 
-If, by the end, you can look at an allocation and think:
+To compare everything on one page, see the [overview of solutions](solution_concepts.md). To practice, try the [solved exercises](exercises.md).
 
-> *"This makes sense, given what we value here: fairness, stability, or power."*
+Several examples use the same gas pipeline with three companies, so you can see how each concept answers the same situation:
 
-then you will already have grasped the essence of cooperative game theory.
+| Solution | Company 1 | Company 2 | Company 3 |
+|---|---|---|---|
+| Shapley value | 33.33 | 38.33 | 28.33 |
+| Nucleolus | 33.33 | 43.33 | 23.33 |
+| Myerson, without the 1–3 link | 23.33 | 58.33 | 18.33 |
 
+If, by the end, you can look at an allocation and say which principles it respects and which it sacrifices, you will have grasped the essence of cooperative game theory.
+
+The development closely follows the organization of Peleg and Sudhölter, *Introduction to the Theory of Cooperative Games*. See the [references](../project/references.md).

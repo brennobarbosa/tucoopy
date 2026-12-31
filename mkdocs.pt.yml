@@ -48,16 +48,29 @@ nav:
 
   - Teoria:
       - Visão geral: theory/index.md
-      - Jogos cooperativos TU: theory/tu_games.md
-      - Alocações e imputações: theory/allocations.md
-      - Bloqueio e estabilidade: theory/stability.md
-      - Classes de jogos e propriedades: theory/game_classes.md
-      - Jogos simples: theory/simple_games.md
       - Notação e convenções: theory/notation.md
-      - Set solutions (núcleo e afins): theory/set_solutions.md
-      - Conceitos de solução (visão geral): theory/solution_concepts.md
-      - Poder em jogos simples: theory/power.md
-      - Decomposição e transformações: theory/transforms.md
+      - Fundamentos:
+          - Jogos cooperativos TU: theory/tu_games.md
+          - Alocações e imputações: theory/allocations.md
+          - Classes de jogos e propriedades: theory/game_classes.md
+          - Decomposição e transformações: theory/transforms.md
+          - Soluções e axiomas: theory/axioms.md
+      - Estabilidade:
+          - Bloqueio e núcleo: theory/stability.md
+          - Teorema de Bondareva–Shapley: theory/balancedness.md
+          - Jogos convexos: theory/convex_games.md
+          - Dominação e conjuntos estáveis: theory/domination.md
+          - ε-núcleo e least-core: theory/set_solutions.md
+          - Conjunto de barganha e kernel: theory/bargaining_set.md
+      - Soluções pontuais:
+          - Nucleolus: theory/nucleolus.md
+          - Valor de Shapley: theory/shapley_value.md
+          - Jogos reduzidos e consistência: theory/reduced_games.md
+          - Comparação das soluções: theory/solution_concepts.md
+      - Votação e poder:
+          - Jogos simples: theory/simple_games.md
+          - Índices de poder: theory/power.md
+      - Exercícios resolvidos: theory/exercises.md
 
   - Uso:
       - Começando: guides/quickstart.md

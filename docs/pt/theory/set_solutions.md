@@ -67,4 +67,4 @@ for total in (80.0, 100.0):
 
 O least-core é um **conjunto**: às vezes um ponto, às vezes um segmento ou um polígono. Ele controla a pior reclamação e não diz nada sobre as outras.
 
-O **nucleolus** completa a tarefa. Entre as alocações com a menor pior reclamação, ele minimiza a segunda pior, depois a terceira, até restar uma única alocação. Veja [Conceitos de solução](solution_concepts.md).
+O **nucleolus** completa a tarefa. Entre as alocações com a menor pior reclamação, ele minimiza a segunda pior, depois a terceira, até restar uma única alocação. Veja [O nucleolus](nucleolus.md).
