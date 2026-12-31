@@ -1,8 +1,8 @@
 ﻿# Exemplos
 
-Os exemplos executaveis ficam em `packages/tucoopy-py/examples/`.
+Os exemplos executaveis ficam em `examples/`.
 
-A partir de `packages/tucoopy-py/`.
+A partir da raiz do repositório.
 
 ## Basicos (sem deps opcionais)
 

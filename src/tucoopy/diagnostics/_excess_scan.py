@@ -78,7 +78,7 @@ def scan_excesses(
     x_sum = coalition_sums(x, n_players=n)
 
     best = float("-inf")
-    argmax: list[int] = []
+    all_excesses: list[tuple[int, float]] = []
     violations: list[ExcessRow] = []
 
     for S in range(1 << n):
@@ -88,17 +88,15 @@ def scan_excesses(
         xS = float(x_sum[int(S)])
         e = float(vS - xS)
 
-        # Keep the maximum exact; use `tie_tol` only to decide ties.
+        all_excesses.append((int(S), e))
         if e > best:
             best = e
-            argmax = [int(S)]
-        elif abs(e - best) <= tie_tol:
-            argmax.append(int(S))
 
         if e > float(violation_threshold):
             violations.append(ExcessRow(coalition_mask=int(S), vS=vS, xS=xS, excess=e))
 
-    argmax.sort()
+    # Ties are decided against the final maximum, so they do not depend on scan order.
+    argmax = [S for S, e in all_excesses if best - e <= tie_tol]
     max_excess = float(best if best != float("-inf") else 0.0)
     return max_excess, argmax, violations
 

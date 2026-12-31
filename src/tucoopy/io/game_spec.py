@@ -215,9 +215,53 @@ def select_frame_allocation(
     frame_index: int | None,
     t: float | None,
 ) -> list[float] | None:
+    """
+    Best-effort extraction of a single allocation vector from a spec.
+
+    Priority:
+      1) `spec.series` (by series_id, then by frame_index / closest t / first frame)
+      2) If `series` is missing/empty, synthesize a default
+         static allocation from the game: distribute v(N) subject to singleton lower-bounds
+         when feasible (mirrors the JS renderer's fallback).
+    """
+
+    def _default_static_allocation_from_game(root: Any) -> list[float] | None:
+        # Accept either AnimationSpec-like { game: {...} } or a direct game dict.
+        g = get_field(root, "game", None)
+        game_obj = g if g is not None else root
+
+        n = get_field(game_obj, "n_players", None)
+        if not isinstance(n, int) or n < 1:
+            return None
+
+        cf = get_field(game_obj, "characteristic_function", None)
+        if not isinstance(cf, Sequence):
+            return None
+
+        values: dict[int, float] = {}
+        for e in cf:
+            mask = get_field(e, "coalition_mask", None)
+            val = get_field(e, "value", None)
+            if not isinstance(mask, int) or not isinstance(val, (int, float)):
+                continue
+            values[int(mask)] = float(val)
+
+        full = (1 << int(n)) - 1
+        vN = float(values.get(full, 0.0))
+        singletons = [float(values.get(1 << i, 0.0)) for i in range(int(n))]
+        sum_singletons = float(sum(singletons))
+
+        if vN >= sum_singletons - 1e-12:
+            rem = vN - sum_singletons
+            bonus = rem / float(n)
+            return [x + bonus for x in singletons]
+
+        # Infeasible lower-bounds: fall back to equal split.
+        return [vN / float(n) for _ in range(int(n))]
+
     series = get_field(spec, "series", None)
     if not isinstance(series, Sequence) or len(series) == 0:
-        return None
+        return _default_static_allocation_from_game(spec)
 
     chosen: Any | None = None
     if series_id is None:

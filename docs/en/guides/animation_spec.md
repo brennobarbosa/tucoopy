@@ -57,6 +57,17 @@ Notes:
 - `analysis` is intentionally flexible, but it is worth keeping it aligned with the JSON schema.
 - For visualization, the JS package can only render up to 4 players (simplex up to the 3-simplex).
 
+## `series` is optional
+
+For hand-written specs (especially in docs), `series` can be omitted (or be an empty array).
+
+When `series` is missing, a consumer may **synthesize a default static series** with a single frame.
+In `tucoopcore` (JS), the rule is:
+
+- take `v(N)` and singleton values `v({i})` (missing singletons are treated as 0);
+- if `v(N) >= sum_i v({i})`, use `x_i = v({i}) + (v(N) - sum_j v({j})) / n`;
+- otherwise, use `x_i = v(N) / n` (fallback).
+
 ## Per-frame highlights (`series[].frames[].highlights`)
 
 Each frame can carry a `highlights` object with extra UI information (e.g. a tooltip that follows the mouse).

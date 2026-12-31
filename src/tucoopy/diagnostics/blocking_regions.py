@@ -187,7 +187,7 @@ def _clip_polygon_halfplane(
 
     Notes
     -----
-    Uses Sutherlandâ€“Hodgman clipping. The output preserves input order.
+    Uses Sutherland–Hodgman clipping. The output preserves input order.
     """
     # Keep points where A*x + B*y >= d (within eps).
     def inside(p: tuple[float, float]) -> bool:

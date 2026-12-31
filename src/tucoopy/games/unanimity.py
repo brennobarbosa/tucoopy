@@ -109,6 +109,8 @@ def unanimity_game(
             n = int(n_players)
 
     n = _validate_n_players(n)
+    if T <= 0 or T >= (1 << n):
+        raise InvalidParameterError("coalition must be a non-empty subset of the players")
 
     v: dict[int, float] = {0: 0.0}
     for S in all_coalitions(n):

@@ -9,8 +9,8 @@ Este repo tem dois projetos que se complementam:
 
 A compatibilidade entre os dois projetos e pelo **contrato JSON** (schemas), nao pela arquitetura interna:
 
-- `schema/tucoopy-animation.schema.json` (canonico no repo)
-- schema empacotado no Python: `tucoopy.io.schemas/tucoopy-animation.schema.json`
+- `src/tucoopy/io/schemas/tucoop-animation.schema.json`
+- `src/tucoopy/io/schemas/tucoop-game.schema.json`
 
 Recomendacao: trate o schema como a "interface" entre os projetos.
 
@@ -28,7 +28,7 @@ O `@tucoopy/core` tem um modo de "completar" o spec quando ele chega "cru" (apen
 
 Essas computacoes estao concentradas em:
 
-- `packages/tucoopy-js/src/compute.ts` (`deriveAnalysis(spec, opts)`)
+- `src/compute.ts` (repositório `tucoopjs`) (`deriveAnalysis(spec, opts)`)
 
 Limites:
 
@@ -65,7 +65,7 @@ Isso evita que:
 
 ## See Also
 
-- `packages/tucoopy-js/README.md` (como usar o renderer e `deriveAnalysis`)
+- `README.md` do repositório `tucoopjs` (como usar o renderer e `deriveAnalysis`)
 - `guides/animation_spec.md` (como gerar specs no Python)
 - `guides/analysis_contract.md` (o que entra em `analysis`)
 
