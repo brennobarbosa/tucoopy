@@ -98,8 +98,8 @@ class PairSurplusDiagnostics:
 
     Fields correspond to:
 
-    - ``s_ij``: :math:`\\max_{S: i\\in S,\\ j\\notin S} e(S,x)`
-    - ``s_ji``: :math:`\\max_{S: j\\in S,\\ i\\notin S} e(S,x)`
+    - ``s_ij``: $\\max_{S: i\\in S,\\ j\\notin S} e(S,x)$
+    - ``s_ji``: $\\max_{S: j\\in S,\\ i\\notin S} e(S,x)$
     - ``delta``: ``s_ij - s_ji``
     - ``argmax_ij`` / ``argmax_ji``: coalition masks achieving the maxima
       (tie-broken by smaller mask)
@@ -148,9 +148,9 @@ class PreKernelCheckResult:
     max_abs_delta
         Maximum absolute surplus imbalance:
 
-        .. math::
-
-            \\max_{i<j} |s_{ij}(x) - s_{ji}(x)|.
+        $$
+        \\max_{i<j} |s_{ij}(x) - s_{ji}(x)|.
+        $$
     pairs
         A (possibly truncated) list of per-pair diagnostics, sorted by decreasing
         |delta|.
@@ -158,7 +158,7 @@ class PreKernelCheckResult:
     Notes
     -----
     - The pre-kernel condition requires efficiency and the equalities
-      :math:`s_{ij}(x)=s_{ji}(x)` for all i != j.
+      $s_{ij}(x)=s_{ji}(x)$ for all i != j.
     - ``pairs`` is intended for debugging/visualization: it contains the worst
       offending pairs.
 
@@ -211,11 +211,11 @@ class KernelCheckResult:
 
     - x is an imputation
     - for each pair (i, j):
-      if :math:`s_{ij}(x) > s_{ji}(x)` then player j must be at its lower bound
-      :math:`x_j = v(\\{j\\})`.
+      if $s_{ij}(x) > s_{ji}(x)$ then player j must be at its lower bound
+      $x_j = v(\\{j\\})$.
 
     Equivalently, whenever both i and j are interior (strictly above bounds),
-    we must have :math:`s_{ij}(x)=s_{ji}(x)` within tolerance.
+    we must have $s_{ij}(x)=s_{ji}(x)$ within tolerance.
 
     Examples
     --------
@@ -248,10 +248,10 @@ class PreKernelSet:
     ----------
     A (pre-)kernel element x (typically in the pre-imputation set) satisfies:
 
-    - efficiency: :math:`\\sum_i x_i = v(N)`
-    - pairwise surplus equalities: :math:`s_{ij}(x) = s_{ji}(x)` for all i != j
+    - efficiency: $\\sum_i x_i = v(N)$
+    - pairwise surplus equalities: $s_{ij}(x) = s_{ji}(x)$ for all i != j
 
-    where :math:`s_{ij}(x)` is the maximum excess over coalitions containing i
+    where $s_{ij}(x)$ is the maximum excess over coalitions containing i
     and excluding j.
 
     Practical notes
@@ -548,12 +548,12 @@ class KernelSet:
 
     - x is an imputation (efficiency + individual rationality)
     - for each pair (i, j):
-      if :math:`s_{ij}(x) > s_{ji}(x)` (by more than tolerance),
-      then player j must be at its lower bound: :math:`x_j = v(\\{j\\})`.
+      if $s_{ij}(x) > s_{ji}(x)$ (by more than tolerance),
+      then player j must be at its lower bound: $x_j = v(\\{j\\})$.
 
     Equivalently, whenever both i and j are interior
-    (:math:`x_i > v(\\{i\\})` and :math:`x_j > v(\\{j\\})`),
-    we must have :math:`s_{ij}(x) = s_{ji}(x)` within tolerance.
+    ($x_i > v(\\{i\\})$ and $x_j > v(\\{j\\})$),
+    we must have $s_{ij}(x) = s_{ji}(x)$ within tolerance.
 
     Practical notes
     ---------------
@@ -664,7 +664,7 @@ class KernelSet:
 
         Examples
         --------
-        Minimal 2-player game (kernel coincides with the imputation segment):
+        Minimal 2-player game:
 
         >>> from tucoopy import Game
         >>> from tucoopy.geometry.kernel_set import KernelSet

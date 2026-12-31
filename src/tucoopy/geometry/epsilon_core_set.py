@@ -301,7 +301,7 @@ class EpsilonCore:
 
         Notes
         -----
-        This delegates to :func:`tucoopy.diagnostics.epsilon_core_diagnostics.epsilon_core_diagnostics`.
+        This delegates to `tucoopy.diagnostics.epsilon_core_diagnostics.epsilon_core_diagnostics`.
 
         Examples
         --------

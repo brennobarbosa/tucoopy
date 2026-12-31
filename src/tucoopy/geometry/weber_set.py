@@ -7,8 +7,8 @@ vectors induced by permutations of players.
 This module provides:
 
 - functions to compute marginal vectors (exact/enumerative, and sampling-based),
-- :class:`WeberSet`, a set-valued object exposing a polyhedral representation for
-  small ``n`` via :class:`tucoopy.geometry.PolyhedralSet`.
+- `WeberSet`, a set-valued object exposing a polyhedral representation for
+  small ``n`` via `tucoopy.geometry.PolyhedralSet`.
 
 Notes
 -----
@@ -508,18 +508,18 @@ class WeberSet:
     Representation in this library
     ------------------------------
     This object provides access to the **generating point set**
-    $\\{m_\\pi\\}$ (V-representation) via :meth:`points` and :meth:`sample_points`.
+    $\\{m_\\pi\\}$ (V-representation) via `points` and `sample_points`.
 
     For ``n_players`` in ``{2, 3}``, this class also provides a lightweight
-    H-representation via :attr:`poly`, which is useful for plotting and for
-    reusing :class:`~tucoopy.geometry.polyhedron.PolyhedralSet` helpers.
+    H-representation via `poly`, which is useful for plotting and for
+    reusing `tucoopy.geometry.polyhedron.PolyhedralSet` helpers.
 
     Parameters
     ----------
     game
         TU game.
     max_permutations
-        Safety cap for full enumeration via :meth:`points`.
+        Safety cap for full enumeration via `points`.
 
     Examples
     --------
@@ -577,7 +577,7 @@ class WeberSet:
         Notes
         -----
         - Implemented only for n=2 and n=3.
-        - Requires enumerating all marginal vectors via :meth:`points`, so it is limited
+        - Requires enumerating all marginal vectors via `points`, so it is limited
           by ``max_permutations``.
         """
         if self._poly_cache is not None:
@@ -652,7 +652,7 @@ class WeberSet:
         """
         Enumerate vertices of the Weber set polytope (small n).
 
-        This is available only when :attr:`poly` is available (currently `n=2` or `n=3`).
+        This is available only when `poly` is available (currently `n=2` or `n=3`).
 
         Parameters
         ----------

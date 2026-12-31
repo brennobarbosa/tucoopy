@@ -231,7 +231,7 @@ class Core:
         """
         Return a short human-readable explanation of core membership.
 
-        This delegates to :func:`tucoopy.diagnostics.core_diagnostics.explain_core_membership`.
+        This delegates to `tucoopy.diagnostics.core_diagnostics.explain_core_membership`.
 
         Examples
         --------

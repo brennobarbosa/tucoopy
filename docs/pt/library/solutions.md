@@ -1,24 +1,26 @@
-# Soluções (uma alocação)
+# Soluções pontuais
 
-`tucoopy.solutions` devolve uma alocação por jogo. Para escolher, veja [Escolhendo uma solução](../guides/choose_solution.md).
+As funções de `tucoopy.solutions` recebem um jogo e devolvem uma única alocação. O guia [Escolhendo uma solução](../guides/choose_solution.md) ajuda a decidir qual usar.
 
 ## Baseadas em contribuições marginais
 
-- [`shapley_value`](../reference/solutions/shapley.md): com variantes ponderada e por amostragem
-- [`banzhaf_value`](../reference/solutions/banzhaf.md): bruto e normalizado
-- [`owen_value`](../reference/solutions/owen.md): jogadores agrupados em uniões
-- [`myerson_value`](../reference/solutions/myerson.md): cooperação limitada por um grafo
+- [`shapley_value`](../reference/solutions/shapley.md): valor de Shapley, com versões ponderada e por amostragem
+- [`banzhaf_value`](../reference/solutions/banzhaf.md): valor de Banzhaf, com ou sem normalização
+- [`owen_value`](../reference/solutions/owen.md): valor de Owen, para jogadores organizados em uniões
+- [`myerson_value`](../reference/solutions/myerson.md): valor de Myerson, em que um grafo limita a cooperação
 
-## Baseadas em reclamações (precisam de um backend de LP)
+## Baseadas em reclamações
+
+Estas funções precisam de um [backend de programação linear](../guides/lp_backends.md).
 
 - [`nucleolus`, `prenucleolus`](../reference/solutions/nucleolus.md)
-- [`modiclus`](../reference/solutions/modiclus.md): precisa do valor de todas as $2^n$ coalizões
+- [`modiclus`](../reference/solutions/modiclus.md): exige o valor de todas as $2^n$ coalizões
 
-## Compromissos
+## Soluções de compromisso
 
-- [`tau_value`](../reference/solutions/tau.md): apenas jogos quase-balanceados
-- [`gately_point`](../reference/solutions/gately.md): igual propensão a romper
+- [`tau_value`](../reference/solutions/tau.md): valor tau, definido para jogos quase-balanceados
+- [`gately_point`](../reference/solutions/gately.md): ponto de Gately, em que todos têm a mesma propensão a romper o acordo
 
-## Pelo nome
+## Escolha pelo nome
 
-- [`solve`](../reference/solutions/solve.md): chama um método a partir do nome
+- [`solve`](../reference/solutions/solve.md): chama o método cujo nome é informado como argumento

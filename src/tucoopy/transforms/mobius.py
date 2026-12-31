@@ -61,7 +61,7 @@ def mobius_transform(
     -----
     - Complexity is $O(n \cdot 2^n)$ using the standard in-place fast transform.
     - This function operates purely on dense numeric sequences and is agnostic
-      to the :class:`~tucoopy.base.game.Game` abstraction.
+      to the `tucoopy.base.game.Game` abstraction.
     - The Möbius transform is the algebraic foundation for:
         * Harsanyi dividends,
         * unanimity game decomposition,
@@ -115,7 +115,7 @@ def inverse_mobius_transform(
         Number of players $n$. If omitted, inferred from ``len(values)``.
     backend : {"auto", "numpy", "python"}, default="auto"
         Backend used for the computation (same semantics as
-        :func:`mobius_transform`).
+        `mobius_transform`).
 
     Returns
     -------

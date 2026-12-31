@@ -1,10 +1,8 @@
 # Jogos reduzidos e consistência
 
-Três sócios fecham um acordo $x$. Um deles recebe sua parte e vai embora. Os dois que ficam olham para a situação que restou e perguntam:
+Três sócios fecham um acordo $x$. Um deles recebe sua parte e vai embora, e os outros dois olham para a situação que restou. Se aplicassem a mesma regra de divisão agora, só entre eles, chegariam ao mesmo resultado?
 
-> Se aplicássemos a mesma regra agora, só entre nós, chegaríamos ao mesmo resultado?
-
-Uma solução que sempre responde "sim" é **consistente**. Para formalizar, é preciso dizer que jogo os remanescentes estão jogando.
+Uma solução para a qual a resposta é sempre "sim" é chamada de **consistente**. Para tornar essa ideia precisa, temos de dizer qual é o jogo que os sócios restantes estão jogando.
 
 ---
 
@@ -20,7 +18,7 @@ Uma solução que sempre responde "sim" é **consistente**. Para formalizar, é 
     \end{cases}
     $$
 
-O grupo $S$ inteiro divide o que sobrou. Uma coalizão menor $T$ pode chamar de volta quaisquer jogadores $Q$ que saíram, desde que lhes pague o que o acordo já dava, e fica com o resto.
+O grupo $S$ inteiro divide o que sobrou depois que os demais receberam sua parte. Uma coalizão menor $T$, por sua vez, pode cooperar com quaisquer jogadores $Q$ que já saíram, desde que lhes pague o que o acordo previa. O valor de $T$ é o melhor resultado que ela consegue dessa forma.
 
 !!! note "Definição"
     Uma solução $\sigma$ tem a **propriedade do jogo reduzido** (JR) se, para todo jogo, toda $x \in \sigma(N,v)$ e toda $S \ne \emptyset$, a restrição $x_S$ pertence a $\sigma(S, v_{S,x})$.
@@ -47,23 +45,23 @@ O grupo $S$ inteiro divide o que sobrou. Uma coalizão menor $T$ pode chamar de 
 
     isto é, $x(T) \ge v(T)$. $\blacksquare$
 
-A recíproca diz algo prático: para saber se um acordo é estável, basta que **cada par de jogadores** esteja satisfeito em seu jogo reduzido.
+A recíproca tem uma leitura prática: para saber se um acordo é estável, basta verificar se **cada par de jogadores** está satisfeito em seu jogo reduzido.
 
 ---
 
 ## Prekernel e prenucleolus
 
-Um jogo de dois jogadores tem uma solução natural, a **solução padrão**: cada um recebe o que garante sozinho, e o excedente é dividido ao meio.
+Um jogo de dois jogadores tem uma solução natural, chamada de **solução padrão**. Cada jogador recebe o que garante sozinho, e o ganho da cooperação é dividido ao meio:
 
 $$
 x_i = v(\{i\}) + \tfrac12\bigl(v(\{i,j\}) - v(\{i\}) - v(\{j\})\bigr).
 $$
 
-Para um par $S = \{i,j\}$ vale $v_{S,x}(\{i\}) - x_i = s_{ij}(x)$, o excedente usado na definição do [kernel](bargaining_set.md). Portanto, uma alocação eficiente está no **prekernel** exatamente quando cada par divide seu jogo reduzido segundo a solução padrão.
+Para um par $S = \{i,j\}$, vale $v_{S,x}(\{i\}) - x_i = s_{ij}(x)$, que é o excedente usado na definição do [kernel](bargaining_set.md). Segue-se que uma alocação eficiente está no **prekernel** exatamente quando cada par divide seu jogo reduzido segundo a solução padrão.
 
-O **prenucleolus** também satisfaz JR. Sobolev (1975) mostrou que, com covariância e anonimato, essa propriedade o determina entre as soluções pontuais.
+O **prenucleolus** também satisfaz a propriedade do jogo reduzido. Sobolev (1975) mostrou que, junto com a covariância e o anonimato, essa propriedade o distingue de todas as outras soluções pontuais.
 
-Vamos conferir no [gasoduto](tu_games.md):
+Podemos conferir isso com as [três empresas que constroem um gasoduto](tu_games.md). Suponha que a empresa 3 receba sua parte e saia, e que as outras duas refaçam a conta entre si:
 
 ```python
 from itertools import combinations
@@ -102,20 +100,20 @@ print(rounded(y))  # [33.33, 38.33, 28.33]
 print(rounded(shapley_value(reduced_game(pipeline, y, [0, 1]))))  # [30.83, 40.83]
 ```
 
-O prenucleolus se repete. O valor de Shapley, não.
+O prenucleolus do jogo reduzido repete os pagamentos originais, enquanto o valor de Shapley os altera.
 
 ---
 
 ## O valor de Shapley também é consistente, com outra redução
 
-Hart e Mas-Colell (1989) definem o jogo reduzido de outra forma. A coalizão $T$ leva consigo **todos** os que saíram e lhes paga o que a própria solução $\sigma$ daria no subjogo que formam:
+Hart e Mas-Colell (1989) definem o jogo reduzido de outra forma. Em vez de escolher com quem cooperar, a coalizão $T$ leva consigo **todos** os que saíram e lhes paga o que a própria solução $\sigma$ daria no subjogo que formam:
 
 $$
 v^{\sigma}_{S}(T) = v(T \cup S^c) - \sum_{j \in S^c} \sigma_j\bigl(T \cup S^c, v\bigr),
 \qquad S^c = N \setminus S.
 $$
 
-Com essa redução, o valor de Shapley é consistente. Mais ainda, é a única solução pontual consistente que coincide com a solução padrão em jogos de dois jogadores.
+Com essa definição, o valor de Shapley é consistente. Além disso, é a única solução pontual consistente que coincide com a solução padrão nos jogos de dois jogadores.
 
 !!! tip "O que comparar"
-    Prenucleolus e Shapley concordam em jogos de dois jogadores e são ambos consistentes. A diferença entre eles está em **como os que ficam avaliam suas alternativas**: escolhendo os melhores parceiros a preços já combinados, ou levando todos e refazendo a conta.
+    O prenucleolus e o valor de Shapley coincidem nos jogos de dois jogadores, e ambos são consistentes. A diferença está em **como os jogadores que ficam avaliam suas alternativas**. No primeiro caso, eles escolhem os melhores parceiros e lhes pagam o que já estava combinado. No segundo, cooperam com todos e refazem a conta.

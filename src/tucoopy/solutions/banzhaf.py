@@ -40,7 +40,7 @@ def banzhaf_value(game: GameProtocol) -> list[float]:
     Notes
     -----
     - This is the **raw** Banzhaf value (not normalized across players).
-    - It is a semivalue corresponding to uniform weights over coalition sizes.
+    - It is a semivalue that gives every coalition of the other players the same weight.
     - Often used in voting power analysis and simple games.
 
     Examples

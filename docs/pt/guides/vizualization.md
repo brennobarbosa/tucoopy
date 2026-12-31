@@ -1,10 +1,10 @@
-# Visualização (Matplotlib)
+# Visualização com Matplotlib
 
-O `tucoopy` inclui um pequeno módulo de visualização estática em `tucoopy.viz`
-(dependência opcional: `tucoopy[viz]`).
+O subpacote `tucoopy.viz` desenha gráficos estáticos para jogos com dois ou três jogadores. Ele depende do Matplotlib, que é instalado com o extra `tucoopy[viz]`.
 
-- Para $n=2$: segmentos no plano $(x_1, x_2)$
-- Para $n=3$: diagrama ternário (simplex)
+- Com $n=2$, as alocações aparecem como um segmento no plano $(x_1, x_2)$.
+- Com $n=3$, aparecem em um diagrama ternário, isto é, no triângulo das imputações.
 
-Veja a [página da biblioteca](../library/viz.md) e a referência da API em
-[mpl2](../reference/viz/mpl2.md) e [mpl3](../reference/viz/mpl3.md).
+As funções disponíveis estão na [página da biblioteca](../library/viz.md), e todos os parâmetros estão descritos na referência da API, em [mpl2](../reference/viz/mpl2.md) e [mpl3](../reference/viz/mpl3.md).
+
+Para figuras interativas no navegador, exporte uma [especificação de animação](animation_spec.md) e use o renderizador `tucoopjs`.

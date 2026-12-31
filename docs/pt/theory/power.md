@@ -1,6 +1,6 @@
-# Poder em jogos simples
+# Índices de poder
 
-Em uma votação, ter muitos votos não é o mesmo que ter muito poder. Um índice de poder mede com que frequência um jogador **muda o resultado**.
+Em uma votação, ter muitos votos não é o mesmo que ter muito poder. O que importa é a frequência com que um participante consegue **mudar o resultado**, e é isso que um índice de poder procura medir.
 
 !!! note "Definição"
     O jogador $i$ é **crítico** em uma coalizão vencedora $S \ni i$ se $S \setminus \{i\}$ é perdedora.
@@ -9,15 +9,15 @@ Em uma votação, ter muitos votos não é o mesmo que ter muito poder. Um índi
 
 ## Os dois índices clássicos
 
-**Shapley–Shubik** imagina os jogadores chegando em ordem aleatória. Em cada ordem, exatamente um jogador é o **pivô**: aquele cuja chegada transforma uma coalizão perdedora em vencedora. O índice é a fração das $n!$ ordens em que $i$ é o pivô:
+O índice de **Shapley–Shubik** imagina que os jogadores declaram apoio a uma proposta um após o outro, em ordem aleatória. Em cada ordem, exatamente um jogador é o **pivô**, isto é, aquele cuja chegada transforma uma coalizão perdedora em vencedora. O índice de $i$ é a fração das $n!$ ordens em que ele é o pivô:
 
 $$
 \varphi_i = \sum_{\substack{S \ni i \\ i \text{ crítico em } S}} \frac{(\lvert S\rvert-1)!\,(n-\lvert S\rvert)!}{n!}.
 $$
 
-É o valor de Shapley aplicado a um jogo simples.
+Essa expressão é o próprio valor de Shapley, calculado em um jogo simples.
 
-**Banzhaf** imagina cada um dos outros votando a favor ou contra com igual probabilidade, de forma independente. Se $\eta_i$ é o número de coalizões em que $i$ é crítico,
+O índice de **Banzhaf** não considera nenhuma ordem. Ele supõe que cada um dos outros jogadores vota a favor ou contra com igual probabilidade, de forma independente. Se $\eta_i$ é o número de coalizões em que $i$ é crítico, definem-se
 
 $$
 \beta_i = \frac{\eta_i}{2^{n-1}},
@@ -25,23 +25,23 @@ $$
 \bar\beta_i = \frac{\eta_i}{\sum_j \eta_j}.
 $$
 
-O primeiro é a probabilidade de $i$ ser decisivo. O segundo é normalizado para somar 1.
+O primeiro número é a probabilidade de o voto de $i$ ser decisivo. O segundo é a versão normalizada, em que os índices de todos os jogadores somam 1.
 
 !!! example "Fazendo à mão: $[51;\, 50, 49, 1]$"
-    As coalizões vencedoras são $\{1,2\}$, $\{1,3\}$ e $\{1,2,3\}$. O jogador 1 é crítico nas três, o 2 apenas em $\{1,2\}$ e o 3 apenas em $\{1,3\}$.
+    As coalizões vencedoras são $\{1,2\}$, $\{1,3\}$ e $\{1,2,3\}$. O jogador 1 é crítico nas três, o jogador 2 é crítico apenas em $\{1,2\}$ e o jogador 3, apenas em $\{1,3\}$.
 
-    - Banzhaf normalizado: $(3, 1, 1)/5 = (0{,}6;\; 0{,}2;\; 0{,}2)$.
-    - Shapley–Shubik: o jogador 2 só é pivô na ordem $1,2,3$, e o 3 só na ordem $1,3,2$. Resultado: $(4, 1, 1)/6$.
+    - O índice de Banzhaf normalizado é $(3, 1, 1)/5 = (0{,}6;\; 0{,}2;\; 0{,}2)$.
+    - Para o de Shapley–Shubik, observe que o jogador 2 só é pivô na ordem $1,2,3$, e o jogador 3 só na ordem $1,3,2$. O resultado é $(4, 1, 1)/6$.
 
-    O jogador com 49 votos tem o mesmo poder que o jogador com 1 voto.
+    Segundo os dois índices, o jogador com 49 votos tem exatamente o mesmo poder que o jogador com 1 voto.
 
 ---
 
 ## Dois casos reais
 
-**Conselho de Ministros da CEE (1958).** França, Alemanha e Itália tinham 4 votos cada, Bélgica e Holanda 2, Luxemburgo 1, e a cota era 12. Sem Luxemburgo, qualquer soma de votos é par. O voto de Luxemburgo nunca transforma 11 em 12, e seu poder era **zero**.
+**Conselho de Ministros da CEE (1958).** A Comunidade Econômica Europeia, precursora da União Europeia, tomava decisões por votação ponderada. França, Alemanha e Itália tinham 4 votos cada uma, Bélgica e Holanda tinham 2, Luxemburgo tinha 1, e a cota era 12. Como todos os outros países tinham um número par de votos, qualquer soma sem Luxemburgo também era par. Seu único voto nunca podia transformar 11 em 12, e o poder do país era, portanto, **zero**.
 
-**Conselho de Segurança da ONU.** São 15 membros, 5 deles permanentes com veto, e uma resolução exige 9 votos favoráveis. Ignorando abstenções, o jogo equivale a $[39;\, 7,7,7,7,7,1,\dots,1]$. Pelo índice de Shapley–Shubik, os cinco permanentes concentram cerca de 98% do poder.
+**Conselho de Segurança da ONU.** O conselho tem 15 membros, dos quais 5 são permanentes e têm direito a veto, e uma resolução exige 9 votos favoráveis. Se ignorarmos as abstenções, o jogo equivale a $[39;\, 7,7,7,7,7,1,\dots,1]$. Pelo índice de Shapley–Shubik, os cinco membros permanentes concentram cerca de 98% do poder.
 
 ```python
 from tucoopy.games import weighted_voting_game
@@ -62,11 +62,13 @@ print(round(un[0], 4), round(un[-1], 4))  # 0.1963 0.0019
 ```
 
 !!! tip "O paradoxo dos novos membros"
-    Em 1973, a CEE passou a $[41;\, 10,10,10,10,5,5,3,3,2]$. A parcela de votos de Luxemburgo caiu de $1/17$ para $2/58$, mas seu índice de Shapley–Shubik subiu de 0 para cerca de 0,0095. Acrescentar membros e diluir votos pode **aumentar** o poder de alguém.
+    Em 1973, com a entrada de novos países, a votação na CEE passou a ser $[41;\, 10,10,10,10,5,5,3,3,2]$. A parcela dos votos de Luxemburgo caiu de $1/17$ para $2/58$, mas seu índice de Shapley–Shubik subiu de 0 para cerca de 0,0095. Acrescentar membros e diluir os votos pode, portanto, **aumentar** o poder de um participante.
 
 ---
 
 ## Outras formas de contar
+
+Os demais índices partem de ideias parecidas, mas contam coisas diferentes:
 
 | Índice | O que conta |
 |---|---|
@@ -79,29 +81,29 @@ print(round(un[0], 4), round(un[-1], 4))  # 0.1963 0.0019
 | Rae | coalizões cujo resultado coincide com o voto de $i$ |
 | Koenig–Brauninger | fração das coalizões vencedoras que contêm $i$ |
 
-Os índices podem ordenar os jogadores de maneiras diferentes, e em alguns deles até um jogador nulo recebe valor positivo. Na CEE de 1958, o índice de Rae de Luxemburgo é 0,5: quem não influencia nada ainda concorda com o resultado metade das vezes. **Coincidir com o resultado não é ter poder sobre ele.**
+Por isso, eles podem ordenar os jogadores de maneiras diferentes, e em alguns até um jogador nulo recebe um valor positivo. No Conselho de Ministros de 1958, por exemplo, Luxemburgo não tinha poder algum, mas seu índice de Rae é 0,5, porque mesmo quem não tem influência alguma concorda com o resultado em metade das vezes. **Coincidir com o resultado não significa ter poder sobre ele.**
 
 ### Qual escolher?
 
-- **Shapley–Shubik** quando há um prêmio a dividir entre os vencedores.
-- **Banzhaf** quando interessa a chance de influenciar a decisão, sem prêmio a repartir.
-- **Coleman** quando bloquear e aprovar são poderes diferentes a medir.
-- **Deegan–Packel** e **Holler** quando só se espera a formação de coalizões minimais.
+- O índice de **Shapley–Shubik** é adequado quando há um prêmio a ser dividido entre os vencedores.
+- O de **Banzhaf** é preferível quando interessa apenas a chance de influenciar a decisão.
+- Os de **Coleman** servem para medir separadamente o poder de bloquear e o de aprovar propostas.
+- Os de **Deegan–Packel** e **Holler** fazem sentido quando se espera que apenas coalizões vencedoras minimais se formem.
 
 ---
 
 ## Por que esses índices, e não outros?
 
-Somar dois jogos simples geralmente não dá um jogo simples, então a aditividade usada na [caracterização de Shapley](shapley_value.md) deixa de fazer sentido. Dubey (1975) a substituiu pelo axioma de **transferência**:
+A [caracterização do valor de Shapley](shapley_value.md) usa a aditividade, mas a soma de dois jogos simples geralmente não é um jogo simples. Para contornar essa dificuldade, Dubey (1975) substituiu a aditividade pelo axioma de **transferência**:
 
 $$
 \sigma(v \vee w) + \sigma(v \wedge w) = \sigma(v) + \sigma(w),
 $$
 
-em que uma coalizão vence em $v \vee w$ se vence em pelo menos um dos jogos, e em $v \wedge w$ se vence nos dois. Nos jogos simples monótonos, transferência, eficiência, simetria e jogador nulo determinam o índice de Shapley–Shubik.
+Aqui, uma coalizão vence em $v \vee w$ se vence em pelo menos um dos dois jogos, e vence em $v \wedge w$ se vence em ambos. Nos jogos simples monótonos, os axiomas de transferência, eficiência, simetria e jogador nulo determinam o índice de Shapley–Shubik.
 
 ---
 
 ## Dois valores para jogos TU gerais
 
-`tucoopy.power` também traz o **valor de solidariedade** (Nowak–Radzik), que usa a média das contribuições marginais dentro de cada coalizão, e o **valor de Shapley igualitário** $\alpha\,\mathrm{Sh} + (1-\alpha)\,v(N)/n$. Ambos podem dar valor positivo a um jogador nulo, de propósito.
+O subpacote `tucoopy.power` contém também dois valores que se aplicam a qualquer jogo TU. O **valor de solidariedade** (Nowak–Radzik) usa a média das contribuições marginais dentro de cada coalizão, e o **valor de Shapley igualitário** é a combinação $\alpha\,\mathrm{Sh} + (1-\alpha)\,v(N)/n$. Os dois podem dar um valor positivo a um jogador nulo, e isso é intencional: eles foram concebidos para expressar alguma solidariedade entre os jogadores.

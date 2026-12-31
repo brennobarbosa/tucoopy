@@ -2,7 +2,7 @@
 Optional-dependency backends and runtime adapters.
 
 This package contains runtime adapters for optional dependencies (LP backends,
-NumPy fast paths, etc.). Type-level contracts live in :mod:`tucoopy.base.types`.
+NumPy fast paths, etc.). Type-level contracts live in `tucoopy.base.types`.
 
 Notes
 -----

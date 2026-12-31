@@ -1,7 +1,7 @@
 """
 Derived games.
 
-# This module implements standard operators that derive a new game from an
+This module implements standard operators that derive a new game from an
 existing one, such as:
 
 - Dual game,
@@ -81,7 +81,7 @@ def subgame(game: GameProtocol, coalition_mask: int) -> Game:
     v_T(S) = v(S), \\quad \\forall S \\subseteq T.
     $$
 
-    Since :class:`~tucoopy.base.game.Game` encodes coalitions as bitmasks over
+    Since `tucoopy.base.game.Game` encodes coalitions as bitmasks over
     players $0,\\ldots,n-1$, the returned subgame **renumbers** the players of $T$
     to a new index set $0,\\ldots,k-1$ (where $k = |T|$) using the induced order of
     `players(T)`.
@@ -167,7 +167,7 @@ def restrict_to_players(game: GameProtocol, ps: list[int]) -> Game:
     """
     Restrict a TU game to an explicit list of player indices.
 
-    This is a convenience wrapper around :func:`subgame` that first converts the
+    This is a convenience wrapper around `subgame` that first converts the
     player list to a coalition mask.
 
     Parameters

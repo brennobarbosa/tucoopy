@@ -6,7 +6,7 @@ This module provides quick recognizers for common properties of TU games:
 - Normalized: $v(\\varnothing)=0$,
 - Monotone: if $S \\subseteq T$ then $v(S) \\leq v(T)$,
 - Superadditive: if $S$ and $T$ are disjoint then $v(S)+v(T) \\leq v(S \\cup T)$,
-- Essential: $v(N) > \\sum_{i=1}^{n} v(\\{i\\})``.
+- Essential: $v(N) > \\sum_{i=1}^{n} v(\\{i\\})$.
 
 Notes
 -----
@@ -36,7 +36,7 @@ def is_normalized(game: GameProtocol, *, eps: float = 0.0) -> bool:
 
     Notes
     -----
-    :class:`~tucoopy.base.game.Game` enforces $v(\\varnothing)=0$, so this is mostly
+    `tucoopy.base.game.Game` enforces $v(\\varnothing)=0$, so this is mostly
     provided for completeness and for defensive checks when ingesting external
     game specifications.
     """

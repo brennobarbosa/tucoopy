@@ -1,8 +1,8 @@
 ﻿"""
 # Core cover (polyhedral superset of the core).
 
-This module provides :class:`CoreCover`, a set-valued object with a polyhedral
-representation (H-representation) accessible via the :attr:`CoreCover.poly`
+This module provides `CoreCover`, a set-valued object with a polyhedral
+representation (H-representation) accessible via the `CoreCover.poly`
 property.
 
 The core cover is a classical polyhedral superset of the core defined using the

@@ -12,7 +12,7 @@ extra).
 Notes
 -----
 The adapter is intentionally small: other modules should depend only on
-:func:`linprog_solve` and the result dataclasses, not directly on SciPy.
+`linprog_solve` and the result dataclasses, not directly on SciPy.
 
 Warnings
 --------

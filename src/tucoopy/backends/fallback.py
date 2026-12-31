@@ -1,7 +1,7 @@
 """
 Fallback helpers for missing optional dependencies.
 
-The canonical exception type is :class:`~tucoopy.base.exceptions.MissingOptionalDependencyError`.
+The canonical exception type is `tucoopy.base.exceptions.MissingOptionalDependencyError`.
 """
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ from tucoopy.base.exceptions import MissingOptionalDependencyError
 
 def raise_missing(*, extra: str, context: str | None = None) -> Any:
     """
-    Raise :class:`~tucoopy.base.exceptions.MissingOptionalDependencyError`.
+    Raise `tucoopy.base.exceptions.MissingOptionalDependencyError`.
 
     Parameters
     ----------

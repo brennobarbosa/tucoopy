@@ -1,14 +1,12 @@
-# Afrouxando a estabilidade: do ε-núcleo ao least-core
+# ε-núcleo e least-core
 
-Quando o núcleo é vazio, nenhuma imputação é perfeitamente estável. Isso não torna todas as divisões igualmente ruins: algumas geram pequenos incentivos para desvio, outras geram incentivos enormes.
-
-Em vez de exigir estabilidade absoluta, podemos permitir uma folga.
+Quando o núcleo é vazio, nenhuma divisão satisfaz todas as coalizões. Isso não quer dizer que todas as divisões sejam igualmente ruins: em algumas, o incentivo para abandonar o acordo é pequeno, e em outras é enorme. Em vez de exigir estabilidade perfeita, podemos admitir uma tolerância e procurar a menor que seja suficiente.
 
 ---
 
-## Uma tolerância comum
+## O ε-núcleo
 
-O núcleo exige $x(S) \ge v(S)$ para toda coalizão. O **$\varepsilon$-núcleo** aceita alocações eficientes em que cada coalizão própria não vazia pode ficar no máximo $\varepsilon$ abaixo disso:
+O núcleo exige que $x(S) \ge v(S)$ para toda coalizão. O **$\varepsilon$-núcleo** aceita também as alocações eficientes em que cada coalizão própria não vazia fica no máximo $\varepsilon$ abaixo desse valor:
 
 $$
 x(N) = v(N),
@@ -17,23 +15,21 @@ x(S) \ge v(S) - \varepsilon
 \quad \text{para todo } \emptyset \ne S \subsetneq N.
 $$
 
-- Com $\varepsilon = 0$, este é o núcleo.
-- À medida que $\varepsilon$ aumenta, o conjunto cresce. Com três jogadores, cada reta $x(S) = v(S)$ se desloca para fora.
-- Para $\varepsilon$ grande o conjunto nunca é vazio, mas tolerar desvios grandes diz pouco.
+Podemos pensar em $\varepsilon$ como o custo de romper o acordo: uma coalizão só sai se o ganho for maior do que ele.
 
-Por isso, a pergunta útil não é se algum $\varepsilon$-núcleo é não vazio, e sim **qual é a menor tolerância que funciona**.
+Com $\varepsilon = 0$, temos o próprio núcleo. À medida que $\varepsilon$ aumenta, o conjunto cresce e, para valores suficientemente grandes, nunca é vazio. Uma tolerância muito grande, porém, diz pouco sobre a estabilidade do acordo. A pergunta mais útil é, por isso, **qual é a menor tolerância que funciona**.
 
 ---
 
 ## O least-core
 
-Reduza $\varepsilon$ até o conjunto estar prestes a ficar vazio. O menor valor para o qual ele ainda é não vazio é $\varepsilon^*$, e o conjunto correspondente é o **least-core**:
+Imagine que $\varepsilon$ vá diminuindo até que o conjunto esteja prestes a ficar vazio. O menor valor para o qual o $\varepsilon$-núcleo ainda é não vazio é denotado por $\varepsilon^*$, e o conjunto correspondente é chamado de **least-core**:
 
 $$
 \varepsilon^* = \min_{x(N) = v(N)} \; \max_{\emptyset \ne S \subsetneq N} \bigl( v(S) - x(S) \bigr).
 $$
 
-O sinal de $\varepsilon^*$ diz se o núcleo é vazio:
+O sinal de $\varepsilon^*$ informa se o núcleo é vazio:
 
 | $\varepsilon^*$ | Núcleo | Significado |
 |---|---|---|
@@ -42,10 +38,10 @@ O sinal de $\varepsilon^*$ diz se o núcleo é vazio:
 | negativo | não vazio | toda coalizão pode receber estritamente mais que seu valor, e o least-core é a parte mais estável do núcleo |
 
 !!! example "Exemplo"
-    Três jogadores: sozinhos valem 0 e cada par vale 60.
+    Considere três jogadores que sozinhos valem 0 e cujos pares valem 60.
 
-    - Com $v(N) = 80$, $\varepsilon^* = 20/3$: o núcleo é vazio.
-    - Com $v(N) = 100$, $\varepsilon^* = -20/3$: o núcleo é um triângulo, e o least-core é o seu centro.
+    - Com $v(N) = 80$, temos $\varepsilon^* = 20/3$, e o núcleo é vazio.
+    - Com $v(N) = 100$, temos $\varepsilon^* = -20/3$. O núcleo é um triângulo, e o least-core se reduz ao seu centro.
 
 ```python
 from tucoopy import Game
@@ -65,6 +61,6 @@ for total in (80.0, 100.0):
 
 ## O que ainda falta decidir
 
-O least-core é um **conjunto**: às vezes um ponto, às vezes um segmento ou um polígono. Ele controla a pior reclamação e não diz nada sobre as outras.
+O least-core é um **conjunto**, que pode ser um ponto, um segmento ou um polígono. Ele controla a pior reclamação, mas não diz nada sobre as demais, e por isso pode conter várias alocações.
 
-O **nucleolus** completa a tarefa. Entre as alocações com a menor pior reclamação, ele minimiza a segunda pior, depois a terceira, até restar uma única alocação. Veja [O nucleolus](nucleolus.md).
+O **nucleolus** completa a escolha. Entre as alocações do least-core, ele minimiza a segunda pior reclamação, depois a terceira, e assim por diante, até restar uma única alocação. Veja [O nucleolus](nucleolus.md).
