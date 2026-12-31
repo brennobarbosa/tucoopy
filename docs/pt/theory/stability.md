@@ -60,7 +60,7 @@ elimina uma parte dele, e o núcleo é o que resta depois de aplicadas todas as 
   "showCore": true
   }'
   data-tucoopjs-spec='{
-    "schema_version": "0.1",
+    "schema_version": "0.2.0",
     "game": {
       "n_players": 3,
       "player_labels": ["P1", "P2", "P3"],
@@ -110,7 +110,7 @@ $$
   "showCore": true
   }'
   data-tucoopjs-spec='{
-    "schema_version": "0.1",
+    "schema_version": "0.2.0",
     "game": {
       "n_players": 3,
       "player_labels": ["P1", "P2", "P3"],
@@ -174,7 +174,7 @@ $$
   "showCore": true
   }'
   data-tucoopjs-spec='{
-    "schema_version": "0.1",
+    "schema_version": "0.2.0",
     "game": {
       "n_players": 3,
       "player_labels": ["P1", "P2", "P3"],

@@ -59,7 +59,6 @@ def main() -> None:
     phi = shapley_value(g)
     spec = build_animation_spec(
         g,
-        schema_version="0.1.0",
         series_id="shapley",
         allocations=[phi] * 60,
         dt=1 / 30,

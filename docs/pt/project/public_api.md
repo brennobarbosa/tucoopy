@@ -47,6 +47,6 @@ As partes abaixo ainda podem mudar em qualquer versão:
 - `tucoopy.diagnostics`: os campos e a estrutura interna dos resultados;
 - `tucoopy.viz`: a aparência e os parâmetros dos gráficos;
 - `tucoopy.backends`: os detalhes do solver em `LinprogResult`;
-- `tucoopy.io`: o formato JSON, que ainda está em revisão.
+- `tucoopy.io`: o formato JSON, que tem [sua própria versão e suas regras](../guides/animation_spec.md#versao).
 
 Para que um recurso passe a ser considerado estável, ele deve ter uma docstring completa, no estilo NumPy, ter testes unitários e ser incluído nesta página.

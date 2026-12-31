@@ -13,7 +13,7 @@ This page tracks what has been done and what is planned for the project. Items m
 - [x] Define what is public and stable, and the canonical imports
 - [x] Review the numerical tolerances and document the `tol` parameter and its limits
 - [x] Make error messages consistent, including those about optional extras
-- [ ] Review the JSON format, with its schemas and examples
+- [x] Review the JSON format, with its schemas and examples
 
 ## 3. Documentation
 

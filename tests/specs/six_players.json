@@ -1,0 +1,503 @@
+{
+ "schema_version": "0.2.0",
+ "game": {
+  "n_players": 6,
+  "characteristic_function": [
+   {
+    "coalition_mask": 0,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 1,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 2,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 3,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 4,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 5,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 6,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 7,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 8,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 9,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 10,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 11,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 12,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 13,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 14,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 15,
+    "value": 2.0
+   },
+   {
+    "coalition_mask": 16,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 17,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 18,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 19,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 20,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 21,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 22,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 23,
+    "value": 2.0
+   },
+   {
+    "coalition_mask": 24,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 25,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 26,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 27,
+    "value": 2.0
+   },
+   {
+    "coalition_mask": 28,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 29,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 30,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 31,
+    "value": 2.0
+   },
+   {
+    "coalition_mask": 32,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 33,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 34,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 35,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 36,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 37,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 38,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 39,
+    "value": 2.0
+   },
+   {
+    "coalition_mask": 40,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 41,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 42,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 43,
+    "value": 2.0
+   },
+   {
+    "coalition_mask": 44,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 45,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 46,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 47,
+    "value": 2.0
+   },
+   {
+    "coalition_mask": 48,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 49,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 50,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 51,
+    "value": 2.0
+   },
+   {
+    "coalition_mask": 52,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 53,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 54,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 55,
+    "value": 2.0
+   },
+   {
+    "coalition_mask": 56,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 57,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 58,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 59,
+    "value": 2.0
+   },
+   {
+    "coalition_mask": 60,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 61,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 62,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 63,
+    "value": 2.0
+   }
+  ]
+ },
+ "series": [
+  {
+   "id": "path",
+   "frames": [
+    {
+     "t": 0.0,
+     "allocation": [
+      0.5,
+      0.5,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "description": "Tables."
+  }
+ ],
+ "analysis": {
+  "meta": {
+   "computed_by": "tucoopy",
+   "build_analysis": {
+    "include_sets": true,
+    "include_solutions": true,
+    "include_diagnostics": true,
+    "include_blocking_regions": true,
+    "include_weber": true,
+    "include_bargaining": false,
+    "include_prekernel_set": false,
+    "include_kernel_set": false,
+    "bargaining_n_samples": 200,
+    "bargaining_max_attempts": null,
+    "prekernel_n_samples": 2000,
+    "kernel_n_samples": 5000,
+    "prekernel_max_points": 50,
+    "kernel_max_points": 50,
+    "sets_seed": 0,
+    "include_bundle": true,
+    "bundle_max_players": 12,
+    "bundle_include_power_indices": true,
+    "bundle_include_tau": true,
+    "bundle_include_approx_solutions": true,
+    "bundle_shapley_samples": 200,
+    "bundle_seed": 0,
+    "include_lp_explanations": false,
+    "lp_explanations_max_players": 4,
+    "max_players": 4,
+    "max_points": 5000,
+    "tol": 1e-09,
+    "diagnostics_top_k": 8,
+    "diagnostics_max_list": 256
+   },
+   "limits": {
+    "max_players": 4,
+    "max_points": 5000,
+    "bundle_max_players": 12,
+    "lp_explanations_max_players": 4,
+    "diagnostics_top_k": 8,
+    "diagnostics_max_list": 256
+   },
+   "computed": {
+    "solutions": false,
+    "diagnostics": true,
+    "sets": false,
+    "blocking_regions": false,
+    "bundle": true
+   },
+   "skipped": {
+    "solutions": "n=6 > max_players=4"
+   },
+   "approx": true,
+   "approx_reasons": [
+    "bundle.tables.approx_solutions.shapley sampled"
+   ]
+  },
+  "diagnostics": {
+   "input": {
+    "n_players": 6,
+    "grand_coalition_mask": 63,
+    "v0": 0.0,
+    "vN": 2.0,
+    "sum_singletons": 0.0,
+    "essential": true,
+    "simple_game": null,
+    "monotone_simple_game": null,
+    "monotone_counterexample": null,
+    "warnings": [],
+    "characteristic_function_complete": null,
+    "missing_coalition_mask_count": null,
+    "missing_coalition_masks": null,
+    "missing_coalition_masks_truncated": null,
+    "note": "Some checks are skipped for n>4."
+   }
+  },
+  "bundle": {
+   "game_summary": {
+    "n_players": 6,
+    "vN": 2.0,
+    "sum_singletons": 0.0,
+    "essential": true,
+    "player_labels": [
+     "P1",
+     "P2",
+     "P3",
+     "P4",
+     "P5",
+     "P6"
+    ],
+    "provided_coalitions": 64,
+    "characteristic_function_complete": true
+   },
+   "notes": [
+    "n=6 > max_players=4: set geometry (vertices) is skipped; prefer tables/lists.",
+    "To compute exact exponential solutions (e.g., Shapley) for larger n, call those solvers explicitly.",
+    "Power indices are included only for complete simple games."
+   ],
+   "meta": {
+    "computed_by": "tucoopy"
+   },
+   "tables": {
+    "players": [
+     {
+      "player": 0,
+      "label": "P1",
+      "v_singleton": 0.0
+     },
+     {
+      "player": 1,
+      "label": "P2",
+      "v_singleton": 0.0
+     },
+     {
+      "player": 2,
+      "label": "P3",
+      "v_singleton": 0.0
+     },
+     {
+      "player": 3,
+      "label": "P4",
+      "v_singleton": 0.0
+     },
+     {
+      "player": 4,
+      "label": "P5",
+      "v_singleton": 0.0
+     },
+     {
+      "player": 5,
+      "label": "P6",
+      "v_singleton": 0.0
+     }
+    ],
+    "tau_vectors": {
+     "utopia_payoff": [
+      {
+       "player": 0,
+       "value": 1.0
+      },
+      {
+       "player": 1,
+       "value": 1.0
+      },
+      {
+       "player": 2,
+       "value": 0.0
+      },
+      {
+       "player": 3,
+       "value": 0.0
+      },
+      {
+       "player": 4,
+       "value": 0.0
+      },
+      {
+       "player": 5,
+       "value": 0.0
+      }
+     ],
+     "minimal_rights": [
+      {
+       "player": 0,
+       "value": 1.0
+      },
+      {
+       "player": 1,
+       "value": 1.0
+      },
+      {
+       "player": 2,
+       "value": 0.0
+      },
+      {
+       "player": 3,
+       "value": 0.0
+      },
+      {
+       "player": 4,
+       "value": 0.0
+      },
+      {
+       "player": 5,
+       "value": 0.0
+      }
+     ]
+    },
+    "approx_solutions": {
+     "shapley": {
+      "allocation": [
+       0.7399999999999999,
+       0.6949999999999996,
+       0.16500000000000006,
+       0.13,
+       0.16000000000000003,
+       0.11000000000000001
+      ],
+      "stderr": [
+       0.031093957143700307,
+       0.03263741725420572,
+       0.026312291489284736,
+       0.023839918383725917,
+       0.02598801424545767,
+       0.02218016679366895
+      ],
+      "meta": {
+       "computed_by": "tucoopy",
+       "method": "shapley_value_sample",
+       "n_samples": 200,
+       "seed": 0
+      }
+     }
+    }
+   }
+  }
+ },
+ "meta": {
+  "generator": "tucoopy/tests/make_specs.py"
+ }
+}
