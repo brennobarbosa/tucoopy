@@ -53,6 +53,8 @@ Principais referências das definições usadas na biblioteca. A notação varia
 - Stearns, R. E. (1968). "Convergent transfer schemes for n-person games". *Transactions of the American Mathematical Society* 134, 449-459.
 - Maschler, M., Peleg, B., and Shapley, L. S. (1979). "Geometric properties of the kernel, nucleolus, and related solution concepts". *Mathematics of Operations Research* 4, 303-338.
 - Aumann, R. J., and Maschler, M. (1964). "The bargaining set for cooperative games". *Advances in Game Theory*, 443-476. [doi:10.1515/9781400882014-022](https://doi.org/10.1515/9781400882014-022).
+- Mas-Colell, A. (1989). "An equivalence theorem for a bargaining set". *Journal of Mathematical Economics* 18, 129-139. [doi:10.1016/0304-4068(89)90017-7](https://doi.org/10.1016/0304-4068%2889%2990017-7)
+- Holzman, R. (2001). "The comparability of the classical and the Mas-Colell bargaining sets". *International Journal of Game Theory* 29, 543-553. [doi:10.1007/s001820000057](https://doi.org/10.1007/s001820000057)
 - Maschler, M., Peleg, B., and Shapley, L. S. (1971). "The kernel and bargaining set for convex games". *International Journal of Game Theory* 1, 73-93. [doi:10.1007/BF01753435](https://doi.org/10.1007/BF01753435).
 
 **Consistência**

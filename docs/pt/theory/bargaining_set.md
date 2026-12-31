@@ -97,6 +97,47 @@ A segunda delas mostra a vantagem que motivou Aumann e Maschler (1964) a propor 
 
 ---
 
+## O conjunto de barganha de Mas-Colell
+
+Há dois conjuntos de barganha clássicos. O que vimos até aqui é o de Davis e Maschler, em que a disputa é sempre entre **dois jogadores**: $k$ ameaça $l$, e $l$ precisa responder sem a ajuda de $k$. Mas-Colell (1989) propôs outro, em que a disputa é entre **coalizões**, e ninguém é acusado em particular.
+
+!!! note "Definição"
+    Seja $x$ uma alocação eficiente.
+
+    - Uma **objeção** é um par $(P, y)$ com $y(P) = v(P)$ e $y_i \ge x_i$ para todo $i \in P$, com pelo menos uma desigualdade estrita.
+    - Uma **contraobjeção** é um par $(Q, z)$ com $z(Q) = v(Q)$, $z_i \ge y_i$ para todo $i \in P \cap Q$ e $z_i \ge x_i$ para todo $i \in Q \setminus P$, com pelo menos uma desigualdade estrita.
+
+    O **conjunto de barganha de Mas-Colell** $\mathcal{MB}$ reúne as alocações em que toda objeção tem contraobjeção.
+
+A diferença está em quem pode responder. Aqui, qualquer coalizão $Q$ serve, até mesmo uma que inclua quem fez a objeção. Como é mais fácil responder, menos objeções são justificadas, e o conjunto tende a ser maior.
+
+!!! example "Três sócios e uma maioria"
+    Ana, Bia e Caio dividem 60, e quaisquer dois deles já conseguem os 60 sem o terceiro. Considere a divisão $x = (10, 25, 25)$.
+
+    Ana faz uma objeção contra Bia: forma $\{\text{Ana}, \text{Caio}\}$ e propõe ficar com 24 e pagar 36 para Caio.
+
+    - **Davis–Maschler.** Bia precisa responder sem Ana. Com Caio, teria de pagar 36 e ficar com 25, o que soma 61. A objeção é justificada, e $x \notin \mathcal{M}$.
+    - **Mas-Colell.** Bia pode procurar a própria Ana. As duas dispõem de 60, e bastam 24 para Ana e 25 para Bia. A objeção tem resposta. O mesmo acontece com todas as outras, e $x \in \mathcal{MB}$.
+
+    Neste jogo, $\mathcal{M}$ contém apenas a divisão igual, $(20, 20, 20)$. Já $\mathcal{MB}$ contém, entre as imputações, todas aquelas em que ninguém recebe 30 ou mais.
+
+??? note "Demonstração"
+    **Davis–Maschler.** Suponha $x_1 < x_2$. O jogador 1 propõe a 3 a quantia $y_3 = 60 - x_2 + \varepsilon$ e fica com $y_1 = x_2 - \varepsilon$, que é maior que $x_1$ para $\varepsilon$ pequeno. Além disso, $y_3 > 60 - x_2 \ge x_3$. Para responder com 3, o jogador 2 precisaria de $x_2 + y_3 = 60 + \varepsilon$. Sozinho, ele vale $0 < x_2$. A objeção é justificada. Pela simetria, em $\mathcal{M}$ todos recebem o mesmo, e a divisão igual pertence a ele porque é o nucleolus.
+
+    **Mas-Colell.** Só uma dupla $\{i,j\}$ pode fazer uma objeção $(\{i,j\}, y)$. O terceiro jogador, $k$, responde com $i$ quando $y_i + x_k < 60$, e com $j$ quando $y_j + x_k < 60$. A objeção é justificada exatamente quando $y_i \ge 60 - x_k$ e $y_j \ge 60 - x_k$. Como $y_i + y_j = 60$, existe uma objeção assim se, e somente se, $2(60 - x_k) \le 60$, isto é, $x_k \ge 30$. $\blacksquare$
+
+O que se sabe sobre a relação entre os dois:
+
+- Ambos contêm o núcleo, pois nele não há objeções.
+- $\mathcal{MB}$ contém o prekernel em qualquer jogo TU, e por isso nunca é vazio (Mas-Colell, 1989).
+- Nos jogos superaditivos, $\mathcal{M} \subseteq \mathcal{MB}$. Sem a superaditividade, a inclusão pode falhar (Holzman, 2001).
+
+O nome do artigo de Mas-Colell, "um teorema de equivalência", vem de outro resultado: em uma economia de trocas com um contínuo de participantes, o seu conjunto de barganha coincide com as alocações de equilíbrio de mercado. É a versão, para objeções com resposta, do teorema de Aumann sobre o núcleo.
+
+A classe `BargainingSet` da biblioteca verifica o conjunto de Davis e Maschler.
+
+---
+
 ## No código
 
 ```python
