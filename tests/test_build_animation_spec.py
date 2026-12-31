@@ -34,7 +34,7 @@ class TestBuildAnimationSpec(unittest.TestCase):
             frame_diagnostics_max_players=4,
         )
 
-        self.assertEqual(spec.schema_version, "0.1.0")
+        self.assertEqual(spec.schema_version, "0.2.0")
         self.assertIsNotNone(spec.analysis)
         self.assertIn("meta", spec.analysis)
         self.assertEqual(len(spec.series), 1)

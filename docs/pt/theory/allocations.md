@@ -72,7 +72,7 @@ Com três jogadores, as imputações formam um triângulo. Cada vértice corresp
   "showCore": false
   }'
   data-tucoopjs-spec='{
-    "schema_version": "0.1",
+    "schema_version": "0.2.0",
     "game": {
       "n_players": 3,
       "player_labels": ["P1", "P2", "P3"],

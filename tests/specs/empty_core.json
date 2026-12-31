@@ -1,0 +1,659 @@
+{
+ "schema_version": "0.2.0",
+ "game": {
+  "n_players": 3,
+  "characteristic_function": [
+   {
+    "coalition_mask": 0,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 1,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 2,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 3,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 4,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 5,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 6,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 7,
+    "value": 1.0
+   }
+  ]
+ },
+ "series": [
+  {
+   "id": "path",
+   "frames": [
+    {
+     "t": 0.0,
+     "allocation": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+     ],
+     "highlights": {
+      "diagnostics": {
+       "core": {
+        "in_core": false,
+        "efficient": true,
+        "max_excess": 0.33333333333333337,
+        "tight_coalitions": [
+         3,
+         5,
+         6
+        ],
+        "blocking_coalitions": [
+         3,
+         5,
+         6
+        ],
+        "blocking_coalition_mask": 3,
+        "blocking_players": [
+         0,
+         1
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "description": "Majority game."
+  }
+ ],
+ "analysis": {
+  "meta": {
+   "computed_by": "tucoopy",
+   "build_analysis": {
+    "include_sets": true,
+    "include_solutions": true,
+    "include_diagnostics": true,
+    "include_blocking_regions": true,
+    "include_weber": true,
+    "include_bargaining": false,
+    "include_prekernel_set": false,
+    "include_kernel_set": false,
+    "bargaining_n_samples": 200,
+    "bargaining_max_attempts": null,
+    "prekernel_n_samples": 2000,
+    "kernel_n_samples": 5000,
+    "prekernel_max_points": 50,
+    "kernel_max_points": 50,
+    "sets_seed": 0,
+    "include_bundle": true,
+    "bundle_max_players": 12,
+    "bundle_include_power_indices": true,
+    "bundle_include_tau": true,
+    "bundle_include_approx_solutions": true,
+    "bundle_shapley_samples": 2000,
+    "bundle_seed": null,
+    "include_lp_explanations": false,
+    "lp_explanations_max_players": 4,
+    "max_players": 4,
+    "max_points": 5000,
+    "tol": 1e-09,
+    "diagnostics_top_k": 8,
+    "diagnostics_max_list": 256
+   },
+   "limits": {
+    "max_players": 4,
+    "max_points": 5000,
+    "bundle_max_players": 12,
+    "lp_explanations_max_players": 4,
+    "diagnostics_top_k": 8,
+    "diagnostics_max_list": 256
+   },
+   "computed": {
+    "solutions": true,
+    "diagnostics": true,
+    "sets": true,
+    "blocking_regions": true,
+    "bundle": false
+   },
+   "skipped": {},
+   "approx": false,
+   "approx_reasons": []
+  },
+  "solutions": {
+   "shapley": {
+    "allocation": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "meta": {
+     "computed_by": "tucoopy",
+     "method": "shapley_value"
+    }
+   },
+   "normalized_banzhaf": {
+    "allocation": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "meta": {
+     "computed_by": "tucoopy",
+     "method": "normalized_banzhaf_value"
+    }
+   },
+   "nucleolus": {
+    "allocation": [
+     0.33333333333333326,
+     0.33333333333333337,
+     0.33333333333333337
+    ],
+    "meta": {
+     "computed_by": "tucoopy",
+     "method": "nucleolus"
+    }
+   }
+  },
+  "diagnostics": {
+   "input": {
+    "n_players": 3,
+    "grand_coalition_mask": 7,
+    "v0": 0.0,
+    "vN": 1.0,
+    "sum_singletons": 0.0,
+    "essential": true,
+    "simple_game": true,
+    "monotone_simple_game": true,
+    "monotone_counterexample": null,
+    "warnings": [],
+    "characteristic_function_complete": true,
+    "missing_coalition_mask_count": 0,
+    "missing_coalition_masks": [],
+    "missing_coalition_masks_truncated": false
+   },
+   "solutions": {
+    "shapley": {
+     "core": {
+      "n_players": 3,
+      "vN": 1.0,
+      "sum_x": 1.0,
+      "efficient": true,
+      "in_core": false,
+      "max_excess": 0.33333333333333337,
+      "tight_coalitions": [
+       3,
+       5,
+       6
+      ],
+      "blocking_coalitions": [
+       3,
+       5,
+       6
+      ],
+      "violations": [
+       {
+        "coalition_mask": 3,
+        "players": [
+         0,
+         1
+        ],
+        "vS": 1.0,
+        "xS": 0.6666666666666666,
+        "excess": 0.33333333333333337
+       },
+       {
+        "coalition_mask": 5,
+        "players": [
+         0,
+         2
+        ],
+        "vS": 1.0,
+        "xS": 0.6666666666666666,
+        "excess": 0.33333333333333337
+       },
+       {
+        "coalition_mask": 6,
+        "players": [
+         1,
+         2
+        ],
+        "vS": 1.0,
+        "xS": 0.6666666666666666,
+        "excess": 0.33333333333333337
+       }
+      ],
+      "explanation": [
+       "Not in the core (max excess=0.333333 > tol=1e-09).",
+       "Most violated coalition: S=3 players=[0, 1] excess=0.333333 (v(S)=1, x(S)=0.666667).",
+       "Tight coalitions (mask): [3, 5, 6]."
+      ]
+     }
+    },
+    "normalized_banzhaf": {
+     "core": {
+      "n_players": 3,
+      "vN": 1.0,
+      "sum_x": 1.0,
+      "efficient": true,
+      "in_core": false,
+      "max_excess": 0.33333333333333337,
+      "tight_coalitions": [
+       3,
+       5,
+       6
+      ],
+      "blocking_coalitions": [
+       3,
+       5,
+       6
+      ],
+      "violations": [
+       {
+        "coalition_mask": 3,
+        "players": [
+         0,
+         1
+        ],
+        "vS": 1.0,
+        "xS": 0.6666666666666666,
+        "excess": 0.33333333333333337
+       },
+       {
+        "coalition_mask": 5,
+        "players": [
+         0,
+         2
+        ],
+        "vS": 1.0,
+        "xS": 0.6666666666666666,
+        "excess": 0.33333333333333337
+       },
+       {
+        "coalition_mask": 6,
+        "players": [
+         1,
+         2
+        ],
+        "vS": 1.0,
+        "xS": 0.6666666666666666,
+        "excess": 0.33333333333333337
+       }
+      ],
+      "explanation": [
+       "Not in the core (max excess=0.333333 > tol=1e-09).",
+       "Most violated coalition: S=3 players=[0, 1] excess=0.333333 (v(S)=1, x(S)=0.666667).",
+       "Tight coalitions (mask): [3, 5, 6]."
+      ]
+     }
+    },
+    "nucleolus": {
+     "core": {
+      "n_players": 3,
+      "vN": 1.0,
+      "sum_x": 1.0,
+      "efficient": true,
+      "in_core": false,
+      "max_excess": 0.33333333333333337,
+      "tight_coalitions": [
+       3,
+       5,
+       6
+      ],
+      "blocking_coalitions": [
+       3,
+       5,
+       6
+      ],
+      "violations": [
+       {
+        "coalition_mask": 3,
+        "players": [
+         0,
+         1
+        ],
+        "vS": 1.0,
+        "xS": 0.6666666666666666,
+        "excess": 0.33333333333333337
+       },
+       {
+        "coalition_mask": 5,
+        "players": [
+         0,
+         2
+        ],
+        "vS": 1.0,
+        "xS": 0.6666666666666666,
+        "excess": 0.33333333333333337
+       },
+       {
+        "coalition_mask": 6,
+        "players": [
+         1,
+         2
+        ],
+        "vS": 1.0,
+        "xS": 0.6666666666666667,
+        "excess": 0.33333333333333326
+       }
+      ],
+      "explanation": [
+       "Not in the core (max excess=0.333333 > tol=1e-09).",
+       "Most violated coalition: S=3 players=[0, 1] excess=0.333333 (v(S)=1, x(S)=0.666667).",
+       "Tight coalitions (mask): [3, 5, 6]."
+      ]
+     }
+    }
+   }
+  },
+  "sets": {
+   "imputation": {
+    "vertices": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "meta": {
+     "computed_by": "tucoopy",
+     "count_total": 3,
+     "count_returned": 3,
+     "truncated": false
+    }
+   },
+   "core": {
+    "vertices": [],
+    "meta": {
+     "computed_by": "tucoopy",
+     "count_total": 0,
+     "count_returned": 0,
+     "truncated": false
+    }
+   },
+   "core_cover": {
+    "vertices": [],
+    "bounds": {
+     "minimal_rights": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "utopia_payoff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "meta": {
+     "computed_by": "tucoopy",
+     "count_total": 0,
+     "count_returned": 0,
+     "truncated": false
+    }
+   },
+   "reasonable": {
+    "vertices": [],
+    "bounds": {
+     "imputation_lower_bounds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "utopia_payoff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "meta": {
+     "computed_by": "tucoopy",
+     "count_total": 0,
+     "count_returned": 0,
+     "truncated": false
+    }
+   },
+   "weber": {
+    "points": [
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ]
+    ],
+    "mean_marginal": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "meta": {
+     "computed_by": "tucoopy",
+     "count_total": 6,
+     "count_returned": 6,
+     "truncated": false
+    }
+   }
+  },
+  "blocking_regions": {
+   "coordinate_system": "barycentric_imputation",
+   "regions": [
+    {
+     "coalition_mask": 3,
+     "vertices": [
+      [
+       0.0,
+       0.5,
+       0.5
+      ],
+      [
+       0.33333333333333337,
+       0.3333333333333333,
+       0.3333333333333333
+      ],
+      [
+       0.5,
+       0.0,
+       0.5
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "coalition_excess_at_vertices": [
+      0.5,
+      0.33333333333333326,
+      0.5,
+      1.0
+     ],
+     "max_excess_at_vertices": [
+      0.5,
+      0.33333333333333337,
+      0.5,
+      1.0
+     ],
+     "ties": [
+      [
+       3,
+       5
+      ],
+      [
+       3,
+       5,
+       6
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       3
+      ]
+     ]
+    },
+    {
+     "coalition_mask": 5,
+     "vertices": [
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.5,
+       0.5,
+       0.0
+      ],
+      [
+       0.3333333333333333,
+       0.33333333333333337,
+       0.33333333333333337
+      ],
+      [
+       0.0,
+       0.5,
+       0.5
+      ]
+     ],
+     "coalition_excess_at_vertices": [
+      1.0,
+      0.5,
+      0.33333333333333326,
+      0.5
+     ],
+     "max_excess_at_vertices": [
+      1.0,
+      0.5,
+      0.33333333333333326,
+      0.5
+     ],
+     "ties": [
+      [
+       5
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       3,
+       5,
+       6
+      ],
+      [
+       3,
+       5
+      ]
+     ]
+    },
+    {
+     "coalition_mask": 6,
+     "vertices": [
+      [
+       0.3333333333333333,
+       0.33333333333333337,
+       0.33333333333333337
+      ],
+      [
+       0.5,
+       0.5,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.5,
+       0.0,
+       0.5
+      ]
+     ],
+     "coalition_excess_at_vertices": [
+      0.33333333333333326,
+      0.5,
+      1.0,
+      0.5
+     ],
+     "max_excess_at_vertices": [
+      0.33333333333333326,
+      0.5,
+      1.0,
+      0.5
+     ],
+     "ties": [
+      [
+       3,
+       5,
+       6
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       6
+      ],
+      [
+       3,
+       6
+      ]
+     ]
+    }
+   ],
+   "meta": {
+    "computed_by": "tucoopy"
+   }
+  }
+ },
+ "meta": {
+  "generator": "tucoopy/tests/make_specs.py"
+ }
+}

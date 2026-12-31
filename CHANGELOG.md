@@ -27,6 +27,13 @@ breaking changes may still occur. When possible, changes are documented here.
   allocation has the wrong length. They returned `False`, and `is_efficient` could return `True`.
 - **Breaking**: `coalition_sum` raises `InvalidParameterError` instead of `InvalidCoalitionError` when `x` has
   the wrong length, like the other functions.
+- **Breaking**: version 0.2.0 of the JSON format. `analysis.core` (use `analysis.sets.core`) and
+  `analysis.meta.contract_version` no longer exist, and `build_animation_spec` always writes the current version,
+  without the `schema_version` parameter. `game_from_animation_spec` rejects versions it cannot read and repeated
+  coalitions. Specs in version 0.1 can still be read.
+- `build_animation_spec(include_frame_diagnostics=True)` writes the fields described in the guides, including
+  `blocking_coalition_mask` and `blocking_players`.
+- `AnimationSpec.to_json` raises `InvalidSpecError` for `nan` and infinite numbers, which made invalid JSON files.
 - Comparisons add to `tol` a margin of `1e-11` times the size of the values, except with `tol=0`. Games with
   large values no longer fail membership tests because of rounding errors.
 - Data are rescaled before calling the LP solver, so the unit of the game does not affect the results.
@@ -36,6 +43,9 @@ breaking changes may still occur. When possible, changes are documented here.
 - `tucoopy.geometry` exports `least_core`, `least_core_point`, `least_core_epsilon_star`, `kernel`,
   `prekernel`, `core_polyhedron` and the result classes.
 - `tucoopy.base.tolerance`, with the margin used in comparisons.
+
+- `SCHEMA_VERSION` and `check_schema_version` in `tucoopy.io`, and example specs in `tests/specs`, tested here and
+  in tucoopjs.
 
 ### Removed
 - `tucoopy.backends.fallback`, which nothing used.

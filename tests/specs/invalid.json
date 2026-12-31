@@ -1,0 +1,12 @@
+{
+ "version_missing": {"game": {"n_players": 2, "characteristic_function": [{"coalition_mask": 3, "value": 1.0}]}},
+ "version_malformed": {"schema_version": "latest", "game": {"n_players": 2, "characteristic_function": [{"coalition_mask": 3, "value": 1.0}]}},
+ "version_newer_minor": {"schema_version": "0.99.0", "game": {"n_players": 2, "characteristic_function": [{"coalition_mask": 3, "value": 1.0}]}},
+ "version_other_major": {"schema_version": "1.0.0", "game": {"n_players": 2, "characteristic_function": [{"coalition_mask": 3, "value": 1.0}]}},
+ "no_players": {"schema_version": "0.2.0", "game": {"n_players": 0, "characteristic_function": [{"coalition_mask": 3, "value": 1.0}]}},
+ "mask_out_of_range": {"schema_version": "0.2.0", "game": {"n_players": 2, "characteristic_function": [{"coalition_mask": 4, "value": 1.0}]}},
+ "repeated_mask": {"schema_version": "0.2.0", "game": {"n_players": 2, "characteristic_function": [{"coalition_mask": 3, "value": 1.0}, {"coalition_mask": 3, "value": 2.0}]}},
+ "empty_coalition_not_zero": {"schema_version": "0.2.0", "game": {"n_players": 2, "characteristic_function": [{"coalition_mask": 0, "value": 1.0}, {"coalition_mask": 3, "value": 2.0}]}},
+ "wrong_number_of_labels": {"schema_version": "0.2.0", "game": {"n_players": 2, "characteristic_function": [{"coalition_mask": 3, "value": 1.0}], "player_labels": ["A"]}},
+ "value_is_text": {"schema_version": "0.2.0", "game": {"n_players": 2, "characteristic_function": [{"coalition_mask": 3, "value": "1"}]}}
+}

@@ -70,7 +70,7 @@ Considere o jogo em que $v(\{1,2\})=60$, $v(\{1,3\})=40$, $v(\{2,3\})=20$ e $v(N
   "showCore": true
   }'
   data-tucoopjs-spec='{
-    "schema_version": "0.1",
+    "schema_version": "0.2.0",
     "game": {
       "n_players": 3,
       "player_labels": ["P1", "P2", "P3"],

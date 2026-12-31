@@ -23,7 +23,7 @@ Examples
 ... )
 >>> spec = build_animation_spec(game=g, series_id="demo", allocations=[[0.0, 1.0]], dt=1/60)
 >>> spec.schema_version
-'0.1.0'
+'0.2.0'
 """
 from __future__ import annotations
 
@@ -32,8 +32,9 @@ import json
 from pathlib import Path
 from typing import Any, Callable, Sequence
 
-from ..base.exceptions import InvalidParameterError
+from ..base.exceptions import InvalidParameterError, InvalidSpecError
 from ..base.types import GameProtocol, require_tabular_game
+from .schema import SCHEMA_VERSION
 
 
 @dataclass(frozen=True)
@@ -95,7 +96,10 @@ class AnimationSpec:
         return out
 
     def to_json(self, *, indent: int = 2) -> str:
-        return json.dumps(self.to_dict(), indent=indent, ensure_ascii=True)
+        try:
+            return json.dumps(self.to_dict(), indent=indent, ensure_ascii=True, allow_nan=False)
+        except ValueError as e:
+            raise InvalidSpecError("the spec has a number that is not finite, which JSON cannot represent") from e
 
     def write_json(self, path: str | Path, *, indent: int = 2) -> None:
         Path(path).write_text(self.to_json(indent=indent), encoding="utf-8")
@@ -152,16 +156,15 @@ def build_animation_spec(
     analysis: dict[str, Any] | None = None,
     meta: dict[str, Any] | None = None,
     visualization_hints: dict[str, Any] | None = None,
-    schema_version: str = "0.1.0",
 ) -> AnimationSpec:
     s = series_from_allocations(series_id=series_id, allocations=allocations, dt=dt, description=series_description)
 
     if include_frame_diagnostics and game.n_players <= int(frame_diagnostics_max_players):
-        from ..diagnostics.core_diagnostics import is_in_core, max_excess
+        from ..diagnostics.core_diagnostics import core_frame_highlight
 
         new_frames: list[FrameSpec] = []
         for fr in s.frames:
-            diag = {"core": {"in_core": bool(is_in_core(game, fr.allocation)), "max_excess": float(max_excess(game, fr.allocation))}}
+            diag = {"core": core_frame_highlight(game, fr.allocation)}
             h = dict(fr.highlights) if isinstance(fr.highlights, dict) else {}
             h["diagnostics"] = diag
             new_frames.append(replace(fr, highlights=h))
@@ -173,7 +176,7 @@ def build_animation_spec(
         analysis = _build_analysis(game, **(analysis_kwargs or {}))
 
     return AnimationSpec(
-        schema_version=str(schema_version),
+        schema_version=SCHEMA_VERSION,
         game=game_to_spec(game),
         series=[s],
         analysis=analysis,

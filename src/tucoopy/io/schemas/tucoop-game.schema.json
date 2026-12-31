@@ -1,23 +1,40 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "tucoopy Game JSON (game_to_dict)",
+  "$id": "https://raw.githubusercontent.com/brennobarbosa/tucoopy/main/src/tucoopy/io/schemas/tucoop-game.schema.json",
+  "title": "tucoop game (game_to_wire_dict)",
   "type": "object",
-  "required": ["n_players", "values"],
+  "required": [
+    "n_players",
+    "values"
+  ],
   "properties": {
-    "n_players": { "type": "integer", "minimum": 1 },
+    "n_players": {
+      "type": "integer",
+      "minimum": 1
+    },
     "player_labels": {
       "anyOf": [
-        { "type": "null" },
-        { "type": "array", "items": { "type": "string" } }
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       ]
     },
     "values": {
       "type": "object",
       "description": "Mapping from coalition mask (as string) to value.",
-      "propertyNames": { "pattern": "^[0-9]+$" },
-      "additionalProperties": { "type": "number" }
+      "propertyNames": {
+        "pattern": "^[0-9]+$"
+      },
+      "additionalProperties": {
+        "type": "number"
+      }
     }
   },
   "additionalProperties": false
 }
-
