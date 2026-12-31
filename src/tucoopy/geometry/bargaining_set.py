@@ -46,6 +46,7 @@ from ..base.config import DEFAULT_BARGAINING_TOL, DEFAULT_MAX_PLAYERS
 from ..base.coalition import Coalition, all_coalitions, coalition_sum, players
 from ..base.types import GameProtocol
 from ..base.exceptions import InvalidParameterError, NotSupportedError
+from ._objections import cheapest_gains
 from .imputation_set import ImputationSet, imputation_lower_bounds
 from .sampling import sample_imputation_set
 
@@ -355,31 +356,13 @@ class BargainingSet:
             else:
                 need[R] = max(need.get(R, 0.0), e_T + tol)
 
-        d = [0.0] * n
         others = [k for k in players(S, n_players=n) if k != i]
-        for k in others:
-            d[k] = max(0.0, need.get(1 << k, 0.0))
-        if len(others) == 2:
-            pair = need.get((1 << others[0]) | (1 << others[1]), 0.0)
-            d[others[0]] += max(0.0, pair - d[others[0]] - d[others[1]])
-        elif len(others) > 2:
-            from ..backends.lp import linprog_solve
-
-            res = linprog_solve(
-                [1.0] * len(others),
-                A_ub=[[-1.0 if R & (1 << k) else 0.0 for k in others] for R in need],
-                b_ub=[-v for v in need.values()],
-                bounds=[(0.0, None)] * len(others),
-                context="bargaining_set",
-            )
-            for k, dk in zip(others, res.x.tolist()):
-                d[k] = float(dk)
-
-        spare = budget - sum(d)
+        d = cheapest_gains(others, need, context="bargaining_set")
+        spare = budget - sum(d.values())
         if spare <= tol:
             return None
         share = spare / float(len(others) + 1)
-        return [float(x[k]) + d[k] + share if S & (1 << k) else 0.0 for k in range(n)]
+        return [float(x[k]) + d.get(k, 0.0) + share if S & (1 << k) else 0.0 for k in range(n)]
 
     def _counterobjection_exists(
         self,

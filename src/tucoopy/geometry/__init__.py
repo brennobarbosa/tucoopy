@@ -60,6 +60,7 @@ from .kernel_set import (
     kernel,
     prekernel,
 )
+from .mas_colell_set import CoalitionObjection, MasColellBargainingSet, MasColellCheckResult
 from .projection import allocation_to_barycentric_imputation, project_allocation
 from .sampling import sample_imputation_set
 
@@ -101,4 +102,7 @@ __all__ = [
     "BargainingSet",
     "BargainingCheckResult",
     "Objection",
+    "MasColellBargainingSet",
+    "MasColellCheckResult",
+    "CoalitionObjection",
 ]

@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from collections.abc import Sized
+from collections.abc import Sequence, Sized
+from math import isfinite
 
 from .exceptions import InvalidGameError, InvalidParameterError, NotSupportedError
 from .types import GameProtocol, require_tabular_game
@@ -13,6 +14,12 @@ def check_length(x: Sized, n_players: int, *, name: str = "x", per: str = "playe
         raise InvalidParameterError(
             f"{name} must have one entry per {per} (expected {n_players}, got {len(x)})"
         )
+
+
+def check_finite(x: Sequence[float], *, name: str = "x") -> None:
+    """Reject `nan` and infinite values, for which every comparison with a limit may seem to hold."""
+    if not all(map(isfinite, x)):
+        raise InvalidParameterError(f"{name} must have finite values (got {list(x)})")
 
 
 def check_max_players(

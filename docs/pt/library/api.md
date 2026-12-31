@@ -37,11 +37,11 @@ A função `nucleolus` precisa de um backend de programação linear (PL) quando
 
 ### `tucoopy.geometry`
 
-- Estabilidade: `Core`, `EpsilonCore`, `LeastCore`, `KernelSet`, `PreKernelSet`, `BargainingSet`
+- Estabilidade: `Core`, `EpsilonCore`, `LeastCore`, `KernelSet`, `PreKernelSet`, `BargainingSet`, `MasColellBargainingSet`
 - Conjuntos de referência: `ImputationSet`, `PreImputationSet`, `CoreCover`, `ReasonableSet`, `WeberSet`
 - Ferramentas: `PolyhedralSet`, `core_polyhedron`, `sample_imputation_set`, `project_to_imputation`, `imputation_lower_bounds`, `project_allocation`, `allocation_to_barycentric_imputation`, `marginal_vector`, `mean_marginal_vector`, `weber_marginal_vectors`, `weber_sample`
 - Cálculo de um elemento: `least_core`, `least_core_point`, `least_core_epsilon_star`, `kernel`, `prekernel`
-- Objetos de resultado: `LeastCoreResult`, `LeastCorePointResult`, `KernelResult`, `PreKernelResult`, `KernelCheckResult`, `PreKernelCheckResult`, `PairSurplusDiagnostics`, `BargainingCheckResult`, `Objection`, `ImputationProjection`
+- Objetos de resultado: `LeastCoreResult`, `LeastCorePointResult`, `KernelResult`, `PreKernelResult`, `KernelCheckResult`, `PreKernelCheckResult`, `PairSurplusDiagnostics`, `BargainingCheckResult`, `MasColellCheckResult`, `CoalitionObjection`, `Objection`, `ImputationProjection`
 
 ### `tucoopy.diagnostics`
 

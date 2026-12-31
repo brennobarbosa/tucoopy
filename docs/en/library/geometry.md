@@ -8,7 +8,8 @@
 - [`EpsilonCore`](../reference/geometry/epsilon_core_set.md): the core with a tolerance
 - [`LeastCore`](../reference/geometry/least_core_set.md): the smallest tolerance that leaves a solution
 - [`KernelSet`, `PreKernelSet`](../reference/geometry/kernel_set.md): balanced threats between pairs of players
-- [`BargainingSet`](../reference/geometry/bargaining_set.md): every objection has a counterobjection
+- [`BargainingSet`](../reference/geometry/bargaining_set.md): every objection of a player against another has a counterobjection
+- [`MasColellBargainingSet`](../reference/geometry/mas_colell_set.md): every objection of a coalition has an answer from another coalition
 
 ## Reference sets
 

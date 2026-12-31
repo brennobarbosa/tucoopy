@@ -137,7 +137,7 @@ What is known about the relation between the two:
 
 The title of Mas-Colell's paper, "an equivalence theorem", comes from another result: in an exchange economy with a continuum of participants, his bargaining set coincides with the market equilibrium allocations. It is the counterpart, for objections with answers, of Aumann's theorem about the core.
 
-The class `BargainingSet` of the library checks the set of Davis and Maschler.
+In the library, the class `BargainingSet` checks the set of Davis and Maschler, and `MasColellBargainingSet` checks this one.
 
 ---
 
@@ -162,7 +162,25 @@ w = BargainingSet(pipeline).check(equal).witness
 print(w.i, w.j)  # 0 2: player 0 has a justified objection against player 2
 ```
 
-The bargaining set check is a bounded search meant for few players. Finding a justified objection proves that the point is outside. Finding none is strong evidence, not a proof.
+The game of the majority, from the example above:
+
+```python
+from tucoopy.geometry import MasColellBargainingSet
+
+majority = Game.from_coalitions(
+    n_players=3,
+    values={(0, 1): 60.0, (0, 2): 60.0, (1, 2): 60.0, (0, 1, 2): 60.0},
+)
+x = [10, 25, 25]
+print(BargainingSet(majority).contains(x), MasColellBargainingSet(majority).contains(x))  # False True
+
+w = MasColellBargainingSet(majority).check([0, 20, 40]).witness
+print(w.coalition, w.y)  # 3 [30.0, 30.0, 0.0]
+```
+
+Coalition 3 is $\{0, 1\}$ in binary. If its players take 30 each, player 2 has nothing better to offer to either of them.
+
+Both checks go through all the coalitions, so they are exact up to rounding, but only fit few players: 4 by default for `BargainingSet`, and 8 for `MasColellBargainingSet`. The parameter `n_max` changes the limit.
 
 !!! info "Coalition structures"
     In the literature, these concepts are usually defined for any partition of the players into coalitions. Here we assume that the grand coalition has formed, as the library does.

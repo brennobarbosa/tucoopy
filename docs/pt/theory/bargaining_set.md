@@ -134,7 +134,7 @@ O que se sabe sobre a relação entre os dois:
 
 O nome do artigo de Mas-Colell, "um teorema de equivalência", vem de outro resultado: em uma economia de trocas com um contínuo de participantes, o seu conjunto de barganha coincide com as alocações de equilíbrio de mercado. É a versão, para objeções com resposta, do teorema de Aumann sobre o núcleo.
 
-A classe `BargainingSet` da biblioteca verifica o conjunto de Davis e Maschler.
+Na biblioteca, a classe `BargainingSet` verifica o conjunto de Davis e Maschler, e `MasColellBargainingSet` verifica este.
 
 ---
 
@@ -159,7 +159,25 @@ w = BargainingSet(pipeline).check(equal).witness
 print(w.i, w.j)  # 0 2: o jogador 0 tem uma objeção justificada contra o 2
 ```
 
-A verificação do conjunto de barganha é feita por uma busca limitada, pensada para poucos jogadores. Quando a busca encontra uma objeção justificada, está provado que o ponto fica fora do conjunto. Quando não encontra nenhuma, há um forte indício de que o ponto pertence a ele, mas não uma demonstração.
+O jogo da maioria, do exemplo acima:
+
+```python
+from tucoopy.geometry import MasColellBargainingSet
+
+majority = Game.from_coalitions(
+    n_players=3,
+    values={(0, 1): 60.0, (0, 2): 60.0, (1, 2): 60.0, (0, 1, 2): 60.0},
+)
+x = [10, 25, 25]
+print(BargainingSet(majority).contains(x), MasColellBargainingSet(majority).contains(x))  # False True
+
+w = MasColellBargainingSet(majority).check([0, 20, 40]).witness
+print(w.coalition, w.y)  # 3 [30.0, 30.0, 0.0]
+```
+
+A coalizão 3 é $\{0, 1\}$ em binário. Se cada um dos seus jogadores ficar com 30, o jogador 2 não tem nada melhor a oferecer a nenhum dos dois.
+
+As duas verificações percorrem todas as coalizões. Por isso são exatas, a menos de arredondamento, mas só servem para poucos jogadores: até 4 por padrão em `BargainingSet` e até 8 em `MasColellBargainingSet`. O parâmetro `n_max` muda o limite.
 
 !!! info "Estruturas de coalizão"
     Na literatura, esses conceitos costumam ser definidos para qualquer partição dos jogadores em coalizões. Aqui supomos que a grande coalizão se formou, como faz a biblioteca.

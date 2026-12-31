@@ -8,7 +8,8 @@ Algumas soluções não são uma única alocação, e sim um conjunto delas. O s
 - [`EpsilonCore`](../reference/geometry/epsilon_core_set.md): o núcleo com uma tolerância para pequenas insatisfações
 - [`LeastCore`](../reference/geometry/least_core_set.md): o ε-núcleo com a menor tolerância possível
 - [`KernelSet`, `PreKernelSet`](../reference/geometry/kernel_set.md): alocações em que as ameaças entre pares de jogadores se equilibram
-- [`BargainingSet`](../reference/geometry/bargaining_set.md): alocações em que toda objeção tem uma contraobjeção
+- [`BargainingSet`](../reference/geometry/bargaining_set.md): alocações em que toda objeção de um jogador contra outro tem uma contraobjeção
+- [`MasColellBargainingSet`](../reference/geometry/mas_colell_set.md): alocações em que toda objeção de uma coalizão tem resposta de outra
 
 ## Conjuntos de referência
 

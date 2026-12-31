@@ -40,6 +40,7 @@ breaking changes may still occur. When possible, changes are documented here.
 - The same mistake gives the same error message everywhere: wrong length, too many players, missing values.
 
 ### Added
+- `MasColellBargainingSet`: the bargaining set of Mas-Colell (1989), in which coalitions object and answer.
 - `tucoopy.geometry` exports `least_core`, `least_core_point`, `least_core_epsilon_star`, `kernel`,
   `prekernel`, `core_polyhedron` and the result classes.
 - `tucoopy.base.tolerance`, with the margin used in comparisons.
@@ -62,6 +63,7 @@ breaking changes may still occur. When possible, changes are documented here.
 - `tucoopy.backends.fallback`, which nothing used.
 
 ### Fixed
+- `contains` rejects allocations with `nan` or infinite values. `Core` and other sets answered `True`.
 - `prekernel` could return a point outside the prekernel when the iteration did not converge. It now returns the
   prenucleolus in that case (an LP backend is needed).
 - `ensc_value` did not distribute `v(N)`: the payoffs did not add up to it.
