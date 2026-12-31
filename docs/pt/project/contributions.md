@@ -72,3 +72,16 @@ Antes de abrir PR:
 - rode `pytest` e `mypy`;
 - valide `mkdocs build` (EN/PT) se mexer em docs/docstrings;
 - descreva impacto de API e mudanças em extras/dependências opcionais quando aplicável.
+
+## Lançar uma versão
+
+1. Em um pull request, altere `version` no `pyproject.toml` e mova os itens de *Unreleased* do `CHANGELOG.md` para uma seção da nova versão.
+2. Depois do merge, se quiser, rode o workflow `publish` manualmente no GitHub: ele testa e monta o pacote sem publicar.
+3. Crie a tag no commit do merge e envie:
+
+    ```bash
+    git tag v0.2.0
+    git push origin v0.2.0
+    ```
+
+A tag dispara o workflow `publish`, que confere se ela corresponde à versão, roda todos os testes e só então publica no PyPI. Uma versão publicada no PyPI não pode ser substituída: um erro exige um novo número de versão.
