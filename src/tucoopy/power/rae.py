@@ -66,9 +66,11 @@ def rae_index(game: GameProtocol) -> list[float]:
 
     Examples
     --------
-    >>> rae = rae_index(g)
-    >>> len(rae) == g.n_players
-    True
+    >>> from tucoopy import weighted_voting_game
+    >>> g = weighted_voting_game([2, 1, 1], quota=3)
+    >>> from tucoopy.power.rae import rae_index
+    >>> rae_index(g)
+    [0.875, 0.625, 0.625]
     """
     require_complete_simple_game(game)
 

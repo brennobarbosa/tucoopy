@@ -387,8 +387,11 @@ def linprog_solve(
 
     Examples
     --------
-    >>> linprog_solve([1, 2], A_ub=[[1, 1]], b_ub=[2])  # doctest: +SKIP
-    LinprogResult(...)
+    Maximize $x + 2y$ subject to $x + y \\leq 2$ and $x, y \\geq 0$:
+
+    >>> res = linprog_solve([-1, -2], A_ub=[[1, 1]], b_ub=[2])
+    >>> [round(v, 6) for v in res.x.tolist()], round(res.fun, 6)
+    ([0.0, 2.0], -4.0)
     """
     backend = str(backend).strip().lower()
     if backend == "auto":

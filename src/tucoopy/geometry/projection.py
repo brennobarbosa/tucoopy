@@ -94,9 +94,10 @@ def allocation_to_barycentric_imputation(
 
     Examples
     --------
-    >>> b = allocation_to_barycentric_imputation(g, [1.0, 1.0, 1.0])
-    >>> sum(b)
-    1.0
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> [round(b, 4) for b in allocation_to_barycentric_imputation(g, [60, 40, 20])]
+    [0.5, 0.3333, 0.1667]
     """
     n = game.n_players
     if len(x) != n:
@@ -166,8 +167,10 @@ def project_allocation(
 
     Examples
     --------
-    >>> project_allocation(g, [1.0, 1.0, 1.0])
-    [x_coord, y_coord]
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> [round(c, 4) for c in project_allocation(g, [60, 40, 20])]
+    [0.4167, 0.1443]
     """
     if space != "imputation_simplex":
         raise InvalidParameterError("unsupported space")

@@ -17,7 +17,7 @@ Examples
 >>> from tucoopy.geometry import LeastCore
 >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
 >>> lc = LeastCore(g)
->>> lc.contains([0.5, 0.5])  # doctest: +SKIP
+>>> lc.contains([0.5, 0.5])
 True
 """
 
@@ -158,8 +158,8 @@ class LeastCore:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import LeastCore
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> LeastCore(g).epsilon  # doctest: +SKIP
-        0.0
+        >>> LeastCore(g).epsilon
+        -0.5
         """
         if self._epsilon is None:
             self._epsilon = float(least_core_epsilon_star(self.game, tol=float(self.tol)))
@@ -176,8 +176,8 @@ class LeastCore:
         >>> from tucoopy.geometry import LeastCore
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
         >>> lc = LeastCore(g)
-        >>> lc.epsilon_core.epsilon  # doctest: +SKIP
-        0.0
+        >>> lc.epsilon_core.epsilon
+        -0.5
         """
         return EpsilonCore(self.game, self.epsilon, restrict_to_imputation=self.restrict_to_imputation)
 
@@ -191,7 +191,7 @@ class LeastCore:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import LeastCore
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> LeastCore(g).poly.n_vars  # doctest: +SKIP
+        >>> LeastCore(g).poly.n_vars
         2
         """
         return self.epsilon_core.poly
@@ -205,7 +205,7 @@ class LeastCore:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import LeastCore
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> LeastCore(g).contains([0.5, 0.5])  # doctest: +SKIP
+        >>> LeastCore(g).contains([0.5, 0.5])
         True
         """
         t = float(self.tol if tol is None else tol)
@@ -235,8 +235,8 @@ class LeastCore:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import LeastCore
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> LeastCore(g).explain([0.5, 0.5])[0]  # doctest: +SKIP
-        'In the least-core (epsilon*=0).'
+        >>> LeastCore(g).explain([0.5, 0.5])[0]
+        'In the least-core (epsilon*=-0.5).'
         """
         d = self.check(x, tol=tol, top_k=top_k)
         if not d.available:
@@ -260,7 +260,7 @@ class LeastCore:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import LeastCore
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> LeastCore(g).is_empty()  # doctest: +SKIP
+        >>> LeastCore(g).is_empty()
         False
         """
         return self.poly.is_empty()
@@ -274,7 +274,7 @@ class LeastCore:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import LeastCore
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> LeastCore(g).sample_point()  # doctest: +SKIP
+        >>> LeastCore(g).sample_point()
         [0.5, 0.5]
         """
         return self.poly.sample_point()
@@ -288,8 +288,12 @@ class LeastCore:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import LeastCore
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> LeastCore(g).chebyshev_center()  # doctest: +SKIP
-        ([0.5, 0.5], 0.0)
+        >>> S = LeastCore(g)
+        >>> center, radius = S.chebyshev_center()
+        >>> [round(v, 4) for v in center]
+        [0.5, 0.5]
+        >>> round(abs(radius), 4)
+        0.0
         """
         return self.poly.chebyshev_center()
 
@@ -304,8 +308,8 @@ class LeastCore:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import LeastCore
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> LeastCore(g).extreme_points(max_dim=2)  # doctest: +SKIP
-        [[0.0, 1.0], [1.0, 0.0]]
+        >>> LeastCore(g).extreme_points(max_dim=2)
+        [[0.5, 0.5]]
         """
         return self.poly.extreme_points(tol=tol, max_dim=max_dim)
 
@@ -324,8 +328,8 @@ class LeastCore:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import LeastCore
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> LeastCore(g).project((0,), max_dim=2)  # doctest: +SKIP
-        [[0.0], [1.0]]
+        >>> LeastCore(g).project((0,), max_dim=2)
+        [[0.5]]
         """
         return self.poly.project(dims, tol=tol, max_dim=max_dim)
 
@@ -345,8 +349,8 @@ class LeastCore:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import LeastCore
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> LeastCore(g).vertices(max_dim=2)  # doctest: +SKIP
-        [[0.0, 1.0], [1.0, 0.0]]
+        >>> LeastCore(g).vertices(max_dim=2)
+        [[0.5, 0.5]]
         """
         return self.epsilon_core.vertices(tol=tol, max_players=max_players, max_dim=max_dim)
 

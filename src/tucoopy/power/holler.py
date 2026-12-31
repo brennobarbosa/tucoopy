@@ -53,9 +53,11 @@ def holler_index(game: GameProtocol, *, normalized: bool = True) -> list[float]:
 
     Examples
     --------
-    >>> hi = holler_index(g)
-    >>> len(hi) == g.n_players
-    True
+    >>> from tucoopy import weighted_voting_game
+    >>> g = weighted_voting_game([2, 1, 1], quota=3)
+    >>> from tucoopy.power.holler import holler_index
+    >>> holler_index(g)
+    [0.5, 0.25, 0.25]
     """
     mw = minimal_winning_coalitions(game)
     n = game.n_players

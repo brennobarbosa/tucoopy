@@ -59,9 +59,11 @@ def banzhaf_index(game: GameProtocol, *, normalized: bool = True) -> list[float]
 
     Examples
     --------
-    >>> bi = banzhaf_index(g)
-    >>> len(bi) == g.n_players
-    True
+    >>> from tucoopy import weighted_voting_game
+    >>> g = weighted_voting_game([2, 1, 1], quota=3)
+    >>> from tucoopy.power.banzhaf import banzhaf_index
+    >>> banzhaf_index(g)
+    [0.6, 0.2, 0.2]
     """
     validate_simple_game(game)
     return normalized_banzhaf_value(game) if normalized else banzhaf_value(game)
@@ -112,8 +114,9 @@ def banzhaf_index_weighted_voting(
 
     Examples
     --------
+    >>> from tucoopy.power.banzhaf import banzhaf_index_weighted_voting
     >>> banzhaf_index_weighted_voting([2, 1, 1], quota=3)
-    [0.5, 0.25, 0.25]
+    [0.6, 0.2, 0.2]
     """
     w, q = validate_int_weights(weights, quota)
     n = len(w)

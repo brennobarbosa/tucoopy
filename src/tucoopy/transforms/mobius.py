@@ -131,10 +131,13 @@ def inverse_mobius_transform(
 
     Examples
     --------
-    >>> g = mobius_transform(f, n_players=2)
-    >>> f_rec = inverse_mobius_transform(g, n_players=2)
-    >>> f_rec == f
-    True
+    >>> from tucoopy.transforms.mobius import inverse_mobius_transform, mobius_transform
+    >>> f = [0.0, 1.0, 2.0, 5.0]
+    >>> dividends = mobius_transform(f, n_players=2)
+    >>> dividends
+    [0.0, 1.0, 2.0, 2.0]
+    >>> inverse_mobius_transform(dividends, n_players=2)
+    [0.0, 1.0, 2.0, 5.0]
     """
     _, n = _validate(values, n_players)
 

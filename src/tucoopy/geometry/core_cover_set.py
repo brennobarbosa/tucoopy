@@ -80,13 +80,13 @@ class CoreCover:
     Examples
     --------
     >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
     >>> from tucoopy.geometry import CoreCover
-    >>> g = Game.from_value_function(3, lambda S: float(len(S)))
     >>> cc = CoreCover(g)
-    >>> cc.is_empty()
-    False
-    >>> cc.sample_point()
-    [1.0, 1.0, 1.0]
+    >>> cc.contains([60, 40, 20])
+    True
+    >>> cc.vertices()
+    [[20.0, 60.0, 40.0], [60.0, 60.0, 0.0], [80.0, 0.0, 40.0], [80.0, 40.0, 0.0]]
     """
 
     game: GameProtocol
@@ -180,7 +180,7 @@ class CoreCover:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import CoreCover
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> CoreCover(g).is_empty()  # doctest: +SKIP
+        >>> CoreCover(g).is_empty()
         False
         """
         return self.poly.is_empty()
@@ -194,8 +194,9 @@ class CoreCover:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import CoreCover
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> CoreCover(g).sample_point()  # doctest: +SKIP
-        [0.5, 0.5]
+        >>> S = CoreCover(g)
+        >>> S.contains(S.sample_point())
+        True
         """
         return self.poly.sample_point()
 
@@ -208,8 +209,12 @@ class CoreCover:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import CoreCover
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> CoreCover(g).chebyshev_center()  # doctest: +SKIP
-        ([0.5, 0.5], 0.0)
+        >>> S = CoreCover(g)
+        >>> center, radius = S.chebyshev_center()
+        >>> [round(v, 4) for v in center]
+        [0.5, 0.5]
+        >>> round(abs(radius), 4)
+        0.5
         """
         return self.poly.chebyshev_center()
 

@@ -385,8 +385,9 @@ class Game:
 
         Examples
         --------
-        >>> Game.from_coalitions(n_players=2, values={(): 0, (0,): 1, (1,): 2, (0, 1): 3})
-        Game(n_players=2, v={0: 0.0, 1: 1.0, 2: 2.0, 3: 3.0})
+        >>> g = Game.from_coalitions(n_players=2, values={(): 0, (0,): 1, (1,): 2, (0, 1): 3})
+        >>> g.v
+        {0: 0.0, 1: 1.0, 2: 2.0, 3: 3.0}
         """
         v: dict[int, float] = {}
         for k, val in values.items():

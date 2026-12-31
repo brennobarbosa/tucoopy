@@ -177,7 +177,7 @@ class ReasonableSet:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import ReasonableSet
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> ReasonableSet(g).is_empty()  # doctest: +SKIP
+        >>> ReasonableSet(g).is_empty()
         False
         """
         return self.poly.is_empty()
@@ -191,8 +191,9 @@ class ReasonableSet:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import ReasonableSet
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> ReasonableSet(g).sample_point()  # doctest: +SKIP
-        [0.5, 0.5]
+        >>> S = ReasonableSet(g)
+        >>> S.contains(S.sample_point())
+        True
         """
         return self.poly.sample_point()
 
@@ -205,8 +206,12 @@ class ReasonableSet:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import ReasonableSet
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> ReasonableSet(g).chebyshev_center()  # doctest: +SKIP
-        ([0.5, 0.5], 0.0)
+        >>> S = ReasonableSet(g)
+        >>> center, radius = S.chebyshev_center()
+        >>> [round(v, 4) for v in center]
+        [0.5, 0.5]
+        >>> round(abs(radius), 4)
+        0.5
         """
         return self.poly.chebyshev_center()
 

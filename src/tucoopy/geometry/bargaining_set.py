@@ -193,7 +193,8 @@ class BargainingSet:
         Numerical tolerance used for comparisons (excess positivity, strict improvements, etc.).
     max_objections_per_pair
         Limit the number of candidate coalitions S tried for each ordered pair (i, j).
-        Candidates are sorted by descending excess and truncated.
+        Candidates are sorted by descending excess and truncated. None (default) tries
+        all of them, which makes the membership test exact.
     n_max
         Safety limit on the number of players. The search is exponential in n.
 
@@ -201,8 +202,8 @@ class BargainingSet:
     -----
     - This is **not** a complete bargaining-set algorithm for arbitrary $n$.
       It is meant for pedagogical use and visualization.
-    - The method can return false negatives/positives in principle, because it
-      truncates the search (`max_objections_per_pair`) and uses simple tie-breaking.
+    - With a limit in `max_objections_per_pair`, an objection may be missed, and a point
+      outside the set may be reported as a member.
 
     Examples
     --------
@@ -222,14 +223,14 @@ class BargainingSet:
 
     Sampling imputations (deterministic with a seed):
 
-    >>> pts = bs.sample_points(n_samples=20, seed=0, max_points=5)
+    >>> pts = bs.sample_points(n_samples=5, seed=0)
     >>> len(pts) <= 5
     True
     """
 
     game: GameProtocol
     tol: float = DEFAULT_BARGAINING_TOL
-    max_objections_per_pair: int = 8
+    max_objections_per_pair: int | None = None
     n_max: int = DEFAULT_MAX_PLAYERS
     _last_counter_attempts: list[CounterobjectionAttempt] | None = field(
         default=None, init=False, repr=False, compare=False
@@ -567,8 +568,7 @@ class BargainingSet:
         -----
         - Candidate coalitions S are sorted by descending excess to find strong
           objections first.
-        - The test is exact as long as `max_objections_per_pair` does not truncate the
-          enumeration; the default (8) covers all coalitions for $n \\leq 5$.
+        - The test is exact unless `max_objections_per_pair` truncates the enumeration.
         - For $n \\geq 5$ it may need an LP backend (`pip install "tucoopy[lp]"`).
         """
         n = self.game.n_players
@@ -587,7 +587,7 @@ class BargainingSet:
         policy = str(search)
         if policy not in {"top_excess", "random", "all"}:
             raise InvalidParameterError("search must be one of: 'top_excess', 'random', 'all'")
-        max_S = int(self.max_objections_per_pair) if max_objections_per_pair is None else int(max_objections_per_pair)
+        max_S = self.max_objections_per_pair if max_objections_per_pair is None else max_objections_per_pair
 
         for i in range(n):
             for j in range(n):
@@ -841,8 +841,8 @@ class BargainingSet:
         ...     },
         ... )
         >>> bs = BargainingSet(g)
-        >>> pts = bs.scan_imputation_grid(step=0.5)  # doctest: +SKIP
-        >>> len(pts) > 0  # doctest: +SKIP
+        >>> pts = bs.scan_imputation_grid(step=0.5)
+        >>> len(pts) > 0
         True
         """
         n = int(self.game.n_players)

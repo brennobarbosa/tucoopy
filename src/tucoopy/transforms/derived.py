@@ -54,11 +54,13 @@ def dual_game(game: GameProtocol) -> Game:
 
     Examples
     --------
-    >>> v_star = dual_game(g)
-    >>> N = g.grand_coalition
-    >>> # For a coalition S, v*(S) = v(N) - v(N \\ S)
-    >>> S = 0b011
-    >>> v_star.value(S) == g.value(N) - g.value(N & ~S)
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.transforms import dual_game
+    >>> dual = dual_game(g)
+    >>> dual.value(0b001)  # v(N) - v({1, 2})
+    80.0
+    >>> dual_game(dual).v == {S: g.value(S) for S in range(8)}
     True
     """
 
@@ -118,18 +120,14 @@ def subgame(game: GameProtocol, coalition_mask: int) -> Game:
     --------
     Restrict a 4-player game to coalition T = {1, 3}:
 
-    >>> from tucoopy.base.coalition import mask_from_players
-    >>> T = mask_from_players([1, 3])
-    >>> gT = subgame(g, T)
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.transforms import subgame
+    >>> gT = subgame(g, 0b101)  # players 0 and 2, renumbered 0 and 1
     >>> gT.n_players
     2
-
-    The new player 0 corresponds to original player 1, and new player 1 corresponds
-    to original player 3, so:
-
-    >>> # In the subgame, coalition {new 0} corresponds to {old 1}
-    >>> gT.value(0b01) == g.value(mask_from_players([1]))
-    True
+    >>> gT.value(0b11)
+    60.0
     """
     T = int(coalition_mask)
     if T == 0:
@@ -185,8 +183,10 @@ def restrict_to_players(game: GameProtocol, ps: list[int]) -> Game:
 
     Examples
     --------
-    >>> gT = restrict_to_players(g, [1, 3])
-    >>> gT.n_players
-    2
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.transforms.derived import restrict_to_players
+    >>> restrict_to_players(g, [0, 2]).v
+    {0: 0.0, 1: 0.0, 2: 0.0, 3: 60.0}
     """
     return subgame(game, mask_from_players(ps))

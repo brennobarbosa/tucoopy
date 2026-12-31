@@ -209,7 +209,11 @@ def prenucleolus(
 
     Examples
     --------
-    >>> prenucleolus(g).x
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.solutions import prenucleolus
+    >>> [round(v, 4) for v in prenucleolus(g).x]
+    [60.0, 40.0, 20.0]
     """
     return _solve(game, excess=excess, lower_bounds=None, tol=tol, max_rounds=max_rounds, context="prenucleolus")
 
@@ -284,7 +288,11 @@ def nucleolus(
 
     Examples
     --------
-    >>> nucleolus(g).x
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.solutions import nucleolus
+    >>> [round(v, 4) for v in nucleolus(g).x]
+    [60.0, 40.0, 20.0]
     """
     lb = [float(game.value(1 << i)) for i in range(game.n_players)]
     vN = float(game.value(game.grand_coalition))

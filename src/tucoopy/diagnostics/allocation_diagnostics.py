@@ -115,16 +115,15 @@ class AllocationChecks:
 
     Examples
     --------
-    >>> from tucoopy.base.game import Game
-    >>> from tucoopy.diagnostics.allocation_diagnostics import check_allocation
-    >>> g = Game([0, 0, 0, 1, 1, 1, 2])
-    >>> x = [1, 1]
-    >>> result = check_allocation(g, x)
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.diagnostics import check_allocation
+    >>> result = check_allocation(g, [60, 40, 20])
     >>> result.efficient
     True
     >>> result.imputation
     True
-    >>> isinstance(result.core, object)
+    >>> result.core.in_core
     True
     """
 
@@ -180,15 +179,16 @@ def check_allocation(
 
     Examples
     --------
-    >>> from tucoopy.base.game import Game
-    >>> from tucoopy.diagnostics.allocation_diagnostics import check_allocation
-    >>> g = Game([0, 0, 0, 1, 1, 1, 2])
-    >>> x = [1, 1]
-    >>> result = check_allocation(g, x)
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.diagnostics import check_allocation
+    >>> result = check_allocation(g, [100, 10, 10])
     >>> result.efficient
     True
     >>> result.imputation
     True
+    >>> result.core.in_core  # players 1 and 2 can get 40 on their own
+    False
     """
     eff = bool(is_efficient(game, x, tol=tol))
     imp = bool(is_imputation(game, x, tol=tol))
