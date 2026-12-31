@@ -47,6 +47,16 @@ O grupo $S$ inteiro divide o que sobrou depois que os demais receberam sua parte
 
 A recíproca tem uma leitura prática: para saber se um acordo é estável, basta verificar se **cada par de jogadores** está satisfeito em seu jogo reduzido.
 
+O desenho abaixo mostra o que o teorema diz com quatro sócios. Cada ponto do tetraedro é uma divisão, e o sólido verde é o núcleo. Davi recebe a sua parte e sai, o que corta o tetraedro. No triângulo que resulta, Ana, Bia e Caio dividem o que sobrou:
+
+<div
+  data-drawing="four"
+  data-options='{ "controls": false }'
+  data-game='{ "v": { "Ana,Bia": 60, "Ana,Caio": 40, "Bia,Caio": 20, "Ana,Davi": 30, "Bia,Davi": 20, "Caio,Davi": 10, "Ana,Bia,Caio": 100, "Ana,Bia,Davi": 90, "Ana,Caio,Davi": 70, "Bia,Caio,Davi": 50, "Ana,Bia,Caio,Davi": 140 } }'
+></div>
+
+A parte verde do triângulo é o núcleo do jogo reduzido entre os três. Mova a barra para mudar a parte de Davi: enquanto ela estiver na faixa verde, existe um acordo estável entre os que ficam. Também é possível escolher outro sócio para sair.
+
 ---
 
 ## Prekernel e prenucleolus

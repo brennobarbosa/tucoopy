@@ -100,6 +100,47 @@ The bargaining set exists even when the core is empty, which was the motivation 
 
 ---
 
+## The Mas-Colell bargaining set
+
+There are two classical bargaining sets. The one above is due to Davis and Maschler, and its disputes are always between **two players**: $k$ threatens $l$, and $l$ must answer without the help of $k$. Mas-Colell (1989) proposed another one, in which the dispute is between **coalitions** and nobody is accused in particular.
+
+!!! note "Definition"
+    Let $x$ be an efficient allocation.
+
+    - An **objection** is a pair $(P, y)$ with $y(P) = v(P)$ and $y_i \ge x_i$ for all $i \in P$, with at least one strict inequality.
+    - A **counterobjection** is a pair $(Q, z)$ with $z(Q) = v(Q)$, $z_i \ge y_i$ for all $i \in P \cap Q$ and $z_i \ge x_i$ for all $i \in Q \setminus P$, with at least one strict inequality.
+
+    The **Mas-Colell bargaining set** $\mathcal{MB}$ is the set of allocations at which every objection has a counterobjection.
+
+The difference is who can answer. Here any coalition $Q$ will do, even one that includes the player who objected. Answering is easier, so fewer objections are justified, and the set tends to be larger.
+
+!!! example "Three partners and a majority"
+    Ana, Bia and Caio share 60, and any two of them can get the 60 without the third. Take the split $x = (10, 25, 25)$.
+
+    Ana objects against Bia: they form $\{\text{Ana}, \text{Caio}\}$ and proposes 24 for Ana and 36 for Caio.
+
+    - **Davis–Maschler.** Bia must answer without Ana. With Caio, that means paying 36 and keeping 25, which adds up to 61. The objection is justified, and $x \notin \mathcal{M}$.
+    - **Mas-Colell.** Bia can turn to Ana, who made the objection. Together they have 60, and 24 for Ana and 25 for Bia are enough. The objection has an answer. So do all the others, and $x \in \mathcal{MB}$.
+
+    In this game, $\mathcal{M}$ contains only the equal split, $(20, 20, 20)$. Among the imputations, $\mathcal{MB}$ contains all those in which nobody receives 30 or more.
+
+??? note "Proof"
+    **Davis–Maschler.** Suppose $x_1 < x_2$. Player 1 offers player 3 the amount $y_3 = 60 - x_2 + \varepsilon$ and keeps $y_1 = x_2 - \varepsilon$, which is more than $x_1$ for small $\varepsilon$. Also, $y_3 > 60 - x_2 \ge x_3$. To answer with player 3, player 2 would need $x_2 + y_3 = 60 + \varepsilon$. Alone, player 2 is worth $0 < x_2$. The objection is justified. By symmetry, everyone receives the same in $\mathcal{M}$, and the equal split belongs to it because it is the nucleolus.
+
+    **Mas-Colell.** Only a pair $\{i,j\}$ can make an objection $(\{i,j\}, y)$. The third player, $k$, answers with $i$ when $y_i + x_k < 60$, and with $j$ when $y_j + x_k < 60$. The objection is justified exactly when $y_i \ge 60 - x_k$ and $y_j \ge 60 - x_k$. Since $y_i + y_j = 60$, there is such an objection if and only if $2(60 - x_k) \le 60$, that is, $x_k \ge 30$. $\blacksquare$
+
+What is known about the relation between the two:
+
+- Both contain the core, where there are no objections.
+- $\mathcal{MB}$ contains the prekernel in every TU game, so it is never empty (Mas-Colell, 1989).
+- In superadditive games, $\mathcal{M} \subseteq \mathcal{MB}$. Without superadditivity, the inclusion can fail (Holzman, 2001).
+
+The title of Mas-Colell's paper, "an equivalence theorem", comes from another result: in an exchange economy with a continuum of participants, his bargaining set coincides with the market equilibrium allocations. It is the counterpart, for objections with answers, of Aumann's theorem about the core.
+
+The class `BargainingSet` of the library checks the set of Davis and Maschler.
+
+---
+
 ## In code
 
 ```python

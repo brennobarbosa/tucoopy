@@ -49,6 +49,16 @@ The whole group $S$ shares what is left. A smaller coalition $T$ may call back a
 
 The converse says something practical: to know whether an agreement is stable, it is enough that **every pair of players** is satisfied in its reduced game.
 
+The drawing below shows what the theorem says with four partners. Each point of the tetrahedron is a split, and the green solid is the core. Davi receives a share and leaves, which cuts the tetrahedron. In the triangle that results, Ana, Bia and Caio share what is left:
+
+<div
+  data-drawing="four"
+  data-options='{ "controls": false }'
+  data-game='{ "v": { "Ana,Bia": 60, "Ana,Caio": 40, "Bia,Caio": 20, "Ana,Davi": 30, "Bia,Davi": 20, "Caio,Davi": 10, "Ana,Bia,Caio": 100, "Ana,Bia,Davi": 90, "Ana,Caio,Davi": 70, "Bia,Caio,Davi": 50, "Ana,Bia,Caio,Davi": 140 } }'
+></div>
+
+The green part of the triangle is the core of the reduced game among the three. Move the slider to change what Davi receives: while it is in the green strip, there is a stable agreement for those who stay. You can also choose another partner to leave.
+
 ---
 
 ## Prekernel and prenucleolus

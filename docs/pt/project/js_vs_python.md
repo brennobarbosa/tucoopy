@@ -3,7 +3,7 @@
 O projeto tem duas partes complementares, cada uma em seu próprio repositório:
 
 - **`tucoopy`**, em Python, contém os métodos da teoria dos jogos cooperativos, incluindo os cálculos mais pesados, e exporta os resultados em JSON;
-- **`tucoopjs`**, em TypeScript, **valida, completa e desenha** esses resultados no navegador.
+- **`tucoopjs`**, em TypeScript, **desenha** jogos pequenos no navegador, com valores e divisões que podem ser alterados.
 
 ## O que liga os dois projetos
 
@@ -14,17 +14,15 @@ Os projetos se comunicam apenas pelo **formato JSON**, definido por dois esquema
 
 A organização interna de cada um pode mudar livremente, desde que esses esquemas continuem sendo respeitados.
 
-## O que o JavaScript consegue calcular
+## O que o JavaScript calcula
 
-Se o arquivo recebido contém apenas o jogo e a série de alocações, o `tucoopjs` pode calcular parte da análise no próprio navegador, por meio da função `deriveAnalysis(spec, opts)`, no arquivo `src/compute.ts` do repositório `tucoopjs`. Para jogos pequenos, ela obtém:
+Os desenhos do `tucoopjs` aceitam o arquivo exportado pelo Python no lugar do jogo, e leem dele apenas o jogo. Como a pessoa pode mudar os valores na tela, as soluções são calculadas de novo no navegador, para jogos com 2 a 4 jogadores:
 
-- em `analysis.solutions`, os valores de Shapley e de Banzhaf, este também na versão normalizada, com custo $O(n 2^n)$;
-- em `analysis.sets`:
-    - os vértices do conjunto de imputações, cujo cálculo é imediato;
-    - os vértices do núcleo, obtidos pela combinação das restrições ativas;
-    - os vetores marginais que geram o conjunto de Weber, com custo $n!$.
+- o núcleo e o conjunto de imputações;
+- o valor de Shapley, com todas as ordens de chegada;
+- o nucleolus, rodada a rodada.
 
-Por padrão, isso só é feito quando `n_players <= 4`, limite que pode ser alterado pela opção `maxPlayers`. Além disso, não há no navegador um solver de programação linear, de modo que os métodos que dependem dele não estão disponíveis.
+Os testes do `tucoopjs` conferem que esses resultados são iguais aos do Python. Veja [Jogos do Python](https://brennobarbosa.github.io/tucoopjs/pt/guides/python/).
 
 ## O que deve ser calculado em Python
 
@@ -40,7 +38,7 @@ O fluxo recomendado tem três etapas:
 
 1. O Python calcula as soluções, os conjuntos e os diagnósticos.
 2. O resultado é exportado em JSON.
-3. O JavaScript desenha o que recebeu e, se necessário, completa o que for barato de calcular.
+3. O JavaScript desenha o jogo, e a divisão calculada em Python pode ser o ponto de partida.
 
 ## Por que manter dois projetos
 
@@ -50,6 +48,6 @@ Sem essa divisão, o renderizador acabaria se tornando uma biblioteca numérica 
 
 ## Veja também
 
-- O `README.md` do repositório `tucoopjs`, que explica como usar o renderizador e a função `deriveAnalysis`.
+- A [documentação do `tucoopjs`](https://brennobarbosa.github.io/tucoopjs/pt/), que apresenta cada desenho.
 - [Especificação de animação](../guides/animation_spec.md), que mostra como gerar os arquivos em Python.
 - [Conteúdo de `analysis`](../guides/analysis_contract.md), que descreve os campos da análise.
