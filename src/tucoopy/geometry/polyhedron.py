@@ -50,7 +50,7 @@ from ..base.config import (
 )
 from ..base.exceptions import BackendError, InvalidParameterError, NotSupportedError
 from ..backends.lp import linprog_solve
-from ..base._checks import check_length
+from ..base._checks import check_finite, check_length
 from ..base.tolerance import RELATIVE_TOL, margin
 from ._linalg import solve_linear_system
 from ._vertices import enumerate_vertices
@@ -590,7 +590,7 @@ class PolyhedralSet:
         Raises
         ------
         InvalidParameterError
-            If ``x`` has the wrong length.
+            If ``x`` has the wrong length, or a value that is not finite.
 
         Notes
         -----
@@ -612,6 +612,7 @@ class PolyhedralSet:
         check_length(x, n, per="variable")
 
         xt = [float(v) for v in x]
+        check_finite(xt)
         limits = [v for pair in self.bounds for v in pair if v is not None]
         t = margin(tol, max((abs(v) for v in [*xt, *self.b_ub, *self.b_eq, *limits]), default=0.0))
 

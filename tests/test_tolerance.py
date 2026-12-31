@@ -18,6 +18,7 @@ from tucoopy.geometry import (
     CoreCover,
     ImputationSet,
     KernelSet,
+    MasColellBargainingSet,
     LeastCore,
     PolyhedralSet,
     PreKernelSet,
@@ -186,6 +187,14 @@ def test_wrong_length_gives_the_same_message_everywhere() -> None:
     ):
         with pytest.raises(InvalidParameterError, match=r"must have one entry per (player|variable) \(expected 3, got 2\)"):
             f([0.5, 0.5])
+
+
+@pytest.mark.parametrize("x", [[float("nan"), 1.0], [float("inf"), float("-inf")]])
+def test_allocations_with_values_that_are_not_finite_are_rejected(x: list[float]) -> None:
+    g = Game.from_coalitions(n_players=2, values={3: 1})
+    for S in (Core, ImputationSet, ReasonableSet, BargainingSet, MasColellBargainingSet):
+        with pytest.raises(InvalidParameterError, match="finite"):
+            S(g).contains(x)
 
 
 def test_limits_name_the_parameter_that_raises_them() -> None:
