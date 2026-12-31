@@ -37,11 +37,11 @@ from tucoopy import Core, Game, glove_game, mask_from_players, nucleolus, shaple
 
 ### `tucoopy.geometry`
 
-- Stability: `Core`, `EpsilonCore`, `LeastCore`, `KernelSet`, `PreKernelSet`, `BargainingSet`
+- Stability: `Core`, `EpsilonCore`, `LeastCore`, `KernelSet`, `PreKernelSet`, `BargainingSet`, `MasColellBargainingSet`
 - Reference sets: `ImputationSet`, `PreImputationSet`, `CoreCover`, `ReasonableSet`, `WeberSet`
 - Tools: `PolyhedralSet`, `core_polyhedron`, `sample_imputation_set`, `project_to_imputation`, `imputation_lower_bounds`, `project_allocation`, `allocation_to_barycentric_imputation`, `marginal_vector`, `mean_marginal_vector`, `weber_marginal_vectors`, `weber_sample`
 - Computing one element: `least_core`, `least_core_point`, `least_core_epsilon_star`, `kernel`, `prekernel`
-- Result objects: `LeastCoreResult`, `LeastCorePointResult`, `KernelResult`, `PreKernelResult`, `KernelCheckResult`, `PreKernelCheckResult`, `PairSurplusDiagnostics`, `BargainingCheckResult`, `Objection`, `ImputationProjection`
+- Result objects: `LeastCoreResult`, `LeastCorePointResult`, `KernelResult`, `PreKernelResult`, `KernelCheckResult`, `PreKernelCheckResult`, `PairSurplusDiagnostics`, `BargainingCheckResult`, `MasColellCheckResult`, `CoalitionObjection`, `Objection`, `ImputationProjection`
 
 ### `tucoopy.diagnostics`
 

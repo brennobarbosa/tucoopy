@@ -40,6 +40,7 @@ breaking changes may still occur. When possible, changes are documented here.
 - The same mistake gives the same error message everywhere: wrong length, too many players, missing values.
 
 ### Added
+- `MasColellBargainingSet`: the bargaining set of Mas-Colell (1989), in which coalitions object and answer.
 - `tucoopy.geometry` exports `least_core`, `least_core_point`, `least_core_epsilon_star`, `kernel`,
   `prekernel`, `core_polyhedron` and the result classes.
 - `tucoopy.base.tolerance`, with the margin used in comparisons.

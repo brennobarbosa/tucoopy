@@ -154,6 +154,7 @@ nav:
           - reference/geometry/imputation_set.md
           - reference/geometry/kernel_set.md
           - reference/geometry/least_core_set.md
+          - reference/geometry/mas_colell_set.md
           - reference/geometry/polyhedron.md
           - reference/geometry/projection.md
           - reference/geometry/reasonable_set.md

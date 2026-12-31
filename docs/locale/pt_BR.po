@@ -4,16 +4,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tucoopy VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 15:28-0300\n"
+"POT-Creation-Date: 2026-12-31 17:22-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
 "Language-Team: pt_BR <LL@li.org>\n"
-"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 #. tucoopy.base.coalition
 msgid "Coalition (bitmask) utilities."
@@ -4896,6 +4896,139 @@ msgstr "Calcula o valor do least-core, epsilon*."
 msgid "Select a single allocation from the least-core set."
 msgstr "Escolhe uma única alocação do least-core."
 
+#. tucoopy.geometry.mas_colell_set
+msgid "Mas-Colell bargaining set."
+msgstr "Conjunto de barganha de Mas-Colell."
+
+#. tucoopy.geometry.mas_colell_set
+msgid ""
+"In the bargaining set of Davis and Maschler (`tucoopy.geometry.bargaining_set`), one player "
+"objects against another. In the one of Mas-Colell (1989), a coalition objects against the "
+"allocation as a whole, and any other coalition may answer, even with members of the first."
+msgstr ""
+"No conjunto de barganha de Davis e Maschler (`tucoopy.geometry.bargaining_set`), um jogador faz "
+"uma objeção contra outro. No de Mas-Colell (1989), uma coalizão faz uma objeção à alocação como "
+"um todo, e qualquer outra coalizão pode responder, mesmo com membros da primeira."
+
+#. tucoopy.geometry.mas_colell_set
+msgid "Three partners share 60, and any two of them can get the 60 without the third:"
+msgstr "Três sócios dividem 60, e dois quaisquer conseguem os 60 sem o terceiro:"
+
+#. tucoopy.geometry.mas_colell_set.CoalitionObjection
+msgid "Objection of a coalition that no other coalition can answer."
+msgstr "Objeção de uma coalizão a que nenhuma outra coalizão consegue responder."
+
+#. tucoopy.geometry.mas_colell_set.CoalitionObjection
+msgid "Coalition $P$ that objects."
+msgstr "Coalizão $P$ que faz a objeção."
+
+#. tucoopy.geometry.mas_colell_set.CoalitionObjection
+msgid "What each member of $P$ would receive, with $y(P) = v(P)$. Players outside $P$ have 0."
+msgstr "Quanto cada membro de $P$ receberia, com $y(P) = v(P)$. Os jogadores fora de $P$ ficam com 0."
+
+#. tucoopy.geometry.mas_colell_set.MasColellCheckResult
+msgid "Result of a membership check in the Mas-Colell bargaining set."
+msgstr "Resultado da verificação de pertencimento ao conjunto de barganha de Mas-Colell."
+
+#. tucoopy.geometry.mas_colell_set.MasColellCheckResult
+msgid "True if every objection has a counterobjection."
+msgstr "True se toda objeção tem uma contraobjeção."
+
+#. tucoopy.geometry.mas_colell_set.MasColellCheckResult
+msgid ""
+"An objection without a counterobjection. It is None if `in_set` is True or if the allocation is "
+"not efficient."
+msgstr "Uma objeção sem contraobjeção. É None se `in_set` for True ou se a alocação não for eficiente."
+
+#. tucoopy.geometry.mas_colell_set.MasColellBargainingSet
+msgid "Mas-Colell bargaining set (membership test)."
+msgstr "Conjunto de barganha de Mas-Colell (teste de pertencimento)."
+
+#. tucoopy.geometry.mas_colell_set.MasColellBargainingSet
+msgid "Let $x$ be an efficient allocation."
+msgstr "Seja $x$ uma alocação eficiente."
+
+#. tucoopy.geometry.mas_colell_set.MasColellBargainingSet
+msgid ""
+"An **objection** is a pair $(P, y)$ with $y(P) = v(P)$ and $y_i \\ge x_i$ for all $i \\in P$, "
+"with at least one strict inequality."
+msgstr ""
+"Uma **objeção** é um par $(P, y)$ com $y(P) = v(P)$ e $y_i \\ge x_i$ para todo $i \\in P$, com "
+"pelo menos uma desigualdade estrita."
+
+#. tucoopy.geometry.mas_colell_set.MasColellBargainingSet
+msgid ""
+"A **counterobjection** is a pair $(Q, z)$ with $z(Q) = v(Q)$, $z_i \\ge y_i$ for all $i \\in P "
+"\\cap Q$ and $z_i \\ge x_i$ for all $i \\in Q \\setminus P$, with at least one strict inequality."
+msgstr ""
+"Uma **contraobjeção** é um par $(Q, z)$ com $z(Q) = v(Q)$, $z_i \\ge y_i$ para todo $i \\in P "
+"\\cap Q$ e $z_i \\ge x_i$ para todo $i \\in Q \\setminus P$, com pelo menos uma desigualdade "
+"estrita."
+
+#. tucoopy.geometry.mas_colell_set.MasColellBargainingSet
+msgid ""
+"The set has the efficient allocations at which every objection has a counterobjection. They do "
+"not have to be individually rational. It contains the core and the prekernel, so it is never "
+"empty."
+msgstr ""
+"O conjunto tem as alocações eficientes em que toda objeção tem uma contraobjeção. Elas não "
+"precisam ser individualmente racionais. Ele contém o núcleo e o prekernel e, por isso, nunca é "
+"vazio."
+
+#. tucoopy.geometry.mas_colell_set.MasColellBargainingSet
+msgid "Tolerance used in the comparisons."
+msgstr "Tolerância usada nas comparações."
+
+#. tucoopy.geometry.mas_colell_set.MasColellBargainingSet
+msgid "Largest number of players accepted. The time grows exponentially with it."
+msgstr "Maior número de jogadores aceito. O tempo cresce exponencialmente com ele."
+
+#. tucoopy.geometry.mas_colell_set.MasColellBargainingSet
+msgid ""
+"The test is exact, up to `tol`. Write $y_i = x_i + d_i$. Coalition $Q$ can answer if and only if "
+"its excess is larger than $d(P \\cap Q)$, so $P$ has an objection without an answer if and only "
+"if some $d \\ge 0$ satisfies"
+msgstr ""
+"O teste é exato, a menos de `tol`. Escreva $y_i = x_i + d_i$. A coalizão $Q$ consegue responder "
+"se, e somente se, o seu excesso é maior que $d(P \\cap Q)$. Portanto, $P$ tem uma objeção sem "
+"resposta se, e somente se, algum $d \\ge 0$ satisfaz"
+
+#. tucoopy.geometry.mas_colell_set.MasColellBargainingSet
+msgid ""
+"which is a linear program for each $P$. Coalitions with 3 members or more may need an LP backend "
+"(`pip install \"tucoopy[lp]\"`)."
+msgstr ""
+"que é um problema de programação linear para cada $P$. Coalizões com 3 membros ou mais podem "
+"precisar de um backend de PL (`pip install \"tucoopy[lp]\"`)."
+
+#. tucoopy.geometry.mas_colell_set.MasColellBargainingSet
+msgid "References"
+msgstr "Referências"
+
+#. tucoopy.geometry.mas_colell_set.MasColellBargainingSet
+msgid ""
+"Mas-Colell, A. (1989). An equivalence theorem for a bargaining set. *Journal of Mathematical "
+"Economics*, 18(2), 129-139."
+msgstr ""
+"Mas-Colell, A. (1989). An equivalence theorem for a bargaining set. *Journal of Mathematical "
+"Economics*, 18(2), 129-139."
+
+#. tucoopy.geometry.mas_colell_set.MasColellBargainingSet.check
+msgid "Look for an objection that no coalition can answer."
+msgstr "Procura uma objeção a que nenhuma coalizão consiga responder."
+
+#. tucoopy.geometry.mas_colell_set.MasColellBargainingSet.check
+msgid "Allocation."
+msgstr "Alocação."
+
+#. tucoopy.geometry.mas_colell_set.MasColellBargainingSet.check
+msgid "Whether the allocation is in the set and, if it is not, the objection found."
+msgstr "Se a alocação está no conjunto e, quando não está, a objeção encontrada."
+
+#. tucoopy.geometry.mas_colell_set.MasColellBargainingSet.contains
+msgid "Return True if every objection to `x` has a counterobjection."
+msgstr "Retorna True se toda objeção a `x` tem uma contraobjeção."
+
 #. tucoopy.geometry.polyhedron
 msgid "Polyhedral sets (H-representation) for geometry modules."
 msgstr "Poliedros (representação por desigualdades) para os módulos de geometria."
@@ -6819,10 +6952,6 @@ msgid "Egalitarian Shapley allocation (efficient: it sums to $v(N)$)."
 msgstr "Alocação de Shapley igualitária (eficiente: soma $v(N)$)."
 
 #. tucoopy.power.egalitarian_shapley.egalitarian_shapley_value
-msgid "References"
-msgstr "Referências"
-
-#. tucoopy.power.egalitarian_shapley.egalitarian_shapley_value
 msgid "Joosten, R. (1996). Dynamics, equilibria and values. PhD thesis, Maastricht University."
 msgstr "Joosten, R. (1996). Dynamics, equilibria and values. PhD thesis, Maastricht University."
 
@@ -7762,10 +7891,6 @@ msgstr ""
 #. tucoopy.solutions.exact.ExactNucleolusResult
 msgid "Nucleolus or pre-nucleolus in fractions."
 msgstr "Nucleolus ou prenucleolus em frações."
-
-#. tucoopy.solutions.exact.ExactNucleolusResult
-msgid "Allocation."
-msgstr "Alocação."
 
 #. tucoopy.solutions.exact.ExactNucleolusResult
 msgid "Largest excess left by each round, in decreasing order."
