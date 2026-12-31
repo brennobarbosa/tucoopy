@@ -1,49 +1,36 @@
-# Roadmap (do zero)
+# Roadmap
 
-Este roadmap foi resetado para iniciar uma nova fase do projeto (lançamento do produto).
-Use as caixinhas para acompanhar o andamento.
+Esta página acompanha o que já foi feito e o que está planejado para o projeto. Os itens marcados com `(*)` são opcionais ou ficaram para depois.
 
-## Legenda
-- `[x]` feito
-- `[ ]` pendente
-- `(*)` opcional / depois
+## 1. Confiabilidade dos resultados
 
----
+- [x] Executar o `pytest` e o `mypy` em Windows e Linux na integração contínua
+- [ ] Testar os módulos pouco cobertos, comparando os resultados com exemplos da literatura e propriedades conhecidas: geradores de jogos, transformações, geometria, conjunto de barganha, diagnósticos e gráficos
+- [ ] Acelerar o cálculo dos vértices do núcleo e dos demais conjuntos a partir de 6 jogadores
 
-## 1) MVP (mínimo teórico + estabilidade)
+## 2. Estabilidade da API
 
-- [ ] Definir escopo do MVP (o que entra / o que fica fora)
-- [ ] Fixar "API pública mínima" e imports canônicos
-- [ ] Revisar numérica / tolerâncias (documentar `tol` e limites)
-- [ ] Revisar mensagens de erro (padrão + extras opcionais)
-- [ ] Revisar contrato JSON (schema + exemplos)
+- [ ] Definir o que é público e estável, e os caminhos de importação
+- [ ] Revisar as tolerâncias numéricas e documentar o parâmetro `tol` e seus limites
+- [ ] Padronizar as mensagens de erro, inclusive as que tratam de extras opcionais
+- [ ] Revisar o formato JSON, com seus esquemas e exemplos
 
-## 2) Documentação PT (release)
+## 3. Documentação
 
-- [ ] Revisar páginas de teoria (mínimo teórico)
-- [ ] Revisar guias (quickstart, diagnostics, large games, performance)
-- [ ] Revisar página de exemplos (mais exemplos curtos e canônicos)
-- [ ] Revisar referência (mkdocstrings): docstrings com exemplos onde fizer sentido
-- [ ] Checar navegação do MkDocs (nav completo e sem páginas órfãs)
+- [x] Traduzir a documentação para o inglês
+- [x] Revisar as páginas de teoria e os guias em português
+- [x] Traduzir a referência da API para o português
+- [x] Gerar o site, em inglês e em português, na integração contínua
+- [ ] Ampliar a página de exemplos, com casos mais curtos e representativos
 
-## 3) Qualidade (CI + testes)
+## 4. Empacotamento
 
-- [x] Rodar `pytest` em Windows e Linux (CI)
-- [x] Rodar `mypy` em Windows e Linux (CI)
-- [x] Rodar `mkdocs build` (EN + PT) como parte do CI
-- [ ] Aumentar cobertura em pontos com maior risco (LP/geometry/diagnostics)
-- [ ] Avaliar possibilidade de paralelização (hotspots em loops de coalizões, sampling e scans de excessos)
+- [x] Revisar o `pyproject.toml`: extras, classificadores e versões do Python
+- [x] Revisar o `CHANGELOG.md`
+- [x] Documentar os passos para lançar uma versão, em [Como contribuir](contributions.md#lancar-uma-versao)
+- [ ] Enxugar o README
 
-## 4) Produto (empacotamento)
+## 5. Depois
 
-- [ ] Revisar `pyproject.toml` (extras, classifiers, python_requires)
-- [ ] Revisar README do pacote Python (curto, com tabela "feature -> extra")
-- [x] Revisar `CHANGELOG.md` (mínimo para release)
-- [x] Preparar checklist de release (tag, build, publish): ver [Contribuições](contributions.md#lancar-uma-versao)
-
-## 5) Depois (não bloquear o lançamento)
-
-- [x] (*) Traduzir docs para EN
-- [ ] (*) Integração opcional com backend de poliedros (cddlib/polymake) para `n>3`
-- [ ] (*) Mais soluções/sets (conforme necessidade)
-- [ ] (*) Paralelização: implementar via `concurrent.futures` (process) em tarefas naturalmente independentes (permutações, coalizões, amostragem), com controle por `max_workers`
+- [ ] (*) Acrescentar outras soluções e outros conjuntos, conforme a necessidade
+- [ ] (*) Integrar uma biblioteca de poliedros, como cddlib, caso o cálculo em Python não seja suficiente

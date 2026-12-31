@@ -1,17 +1,10 @@
-# API pública (contrato mínimo)
+# API pública
 
-Este documento define o **contrato público mínimo** do `tucoopy` (Python).
-Ele existe para reduzir retrabalho: os imports listados aqui devem permanecer estáveis.
+Esta página define a parte da biblioteca em que você pode confiar ao escrever seu código. Os nomes e caminhos listados aqui devem permanecer estáveis, e o que não está documentado pode mudar com mais liberdade, especialmente durante a série `0.x`.
 
-## Regra geral
+## De onde importar
 
-- O top-level `tucoopy` é **pequeno** e serve como "porta de entrada".
-- A superfície completa vive nos subpacotes (`tucoopy.geometry`, `tucoopy.solutions`, etc.).
-- Se algo não estiver documentado aqui, pode mudar com mais liberdade (especialmente no `0.x`).
-
-## Imports canônicos (estáveis)
-
-Recomendado para usuários:
+O pacote principal, `tucoopy`, é pequeno e serve como porta de entrada. A biblioteca completa está nos subpacotes, e recomendamos importar diretamente deles:
 
 ```py
 from tucoopy import Game
@@ -21,43 +14,39 @@ from tucoopy.geometry import Core, EpsilonCore, LeastCore
 from tucoopy.power import banzhaf_index, shapley_shubik_index
 ```
 
-## Top-level (`tucoopy`)
+## Pacote principal
 
-O top-level deve expor apenas alguns itens de alto nível (conveniência).
-O restante deve ser importado dos subpacotes.
-
-Itens expostos atualmente:
+Por conveniência, alguns nomes de uso frequente também podem ser importados diretamente de `tucoopy`:
 
 - `Game`
 - `mask_from_players`
 - `glove_game`, `weighted_voting_game`
 - `Core`
 - `shapley_value`
-- `nucleolus` (requer backend de LP quando chamado)
+- `nucleolus`, que precisa de um backend de programação linear quando é chamado
 
-## Subpacotes (source of truth)
+## Subpacotes
 
-- `tucoopy.base`: primitivas (coalizões, jogos, config, types/exceptions)
+- `tucoopy.base`: coalizões, jogos, configuração, tipos e exceções
 - `tucoopy.games`: geradores de jogos clássicos
-- `tucoopy.solutions`: soluções pontuais (vetor payoff)
-- `tucoopy.geometry`: conjuntos/poliedros (core, least-core, etc.)
-- `tucoopy.diagnostics`: checks e explicações (por set e por alocação)
-- `tucoopy.power`: índices de poder para jogos simples/votação
-- `tucoopy.transforms`: transformações e representações
-- `tucoopy.io`: especificações JSON e schema
+- `tucoopy.solutions`: soluções que devolvem uma única alocação
+- `tucoopy.geometry`: conjuntos de alocações, como o núcleo e o least-core
+- `tucoopy.diagnostics`: verificações e explicações sobre conjuntos e alocações
+- `tucoopy.properties`: verificação de propriedades dos jogos
+- `tucoopy.power`: índices de poder para votações e outros jogos simples
+- `tucoopy.transforms`: transformações e outras representações
+- `tucoopy.io`: especificações em JSON e seus esquemas
+- `tucoopy.viz`: gráficos com Matplotlib
 - `tucoopy.backends`: adaptadores para dependências opcionais
 
-## O que é experimental?
+A lista completa de nomes está no [mapa da API](../library/api.md).
 
-Enquanto o projeto estiver no `0.x`, consideramos mais sujeito a mudanca:
+## O que ainda é experimental
 
-- detalhes de diagnósticos (campos adicionais, estruturas internas);
-- implementações de LP e explicações detalhadas do solver;
-- algumas utilidades de visualização e sampling.
+Enquanto o projeto estiver na série `0.x`, as seguintes partes estão mais sujeitas a mudanças:
 
-Quando um recurso migrar de "experimental" para "estável", ele deve:
+- os detalhes dos diagnósticos, como campos adicionais e estruturas internas;
+- a implementação dos métodos de programação linear e as informações detalhadas do solver;
+- algumas funções de visualização e de amostragem.
 
-- ter docstring completa (Numpy style),
-- ter testes unitários,
-- entrar neste documento.
-
+Para que um recurso experimental passe a ser considerado estável, ele deve ter uma docstring completa, no estilo NumPy, ter testes unitários e ser incluído nesta página.

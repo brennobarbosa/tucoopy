@@ -371,7 +371,8 @@ def disruption_nucleolus(game: GameProtocol) -> NucleolusResult:
     -----
     - Closely related to the concept of *propensity to disrupt*.
     - Used in bargaining and stability analyses.
-    - Reduces to the standard nucleolus when utopia payoffs are uniform.
+    - When all utopia payoffs are equal, excesses are divided by a multiple of the
+      coalition size, as in the per-capita nucleolus.
 
     Returns
     -------

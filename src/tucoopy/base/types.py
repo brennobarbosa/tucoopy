@@ -1,7 +1,7 @@
 """
 ## Shared typing contracts (Protocols).
 
-This module contains small :class:`typing.Protocol` definitions that describe the
+This module contains small `typing.Protocol` definitions that describe the
 minimum interface expected by parts of the library (e.g. LP backends). Keeping
 them here avoids circular imports and makes the intended “contract” explicit.
 

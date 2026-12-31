@@ -1,20 +1,20 @@
 # O teorema de Bondareva–Shapley
 
-[Vimos](stability.md) que o núcleo pode ser vazio. Existe um teste que decida isso olhando apenas para $v$, sem procurar uma alocação? Bondareva (1963) e Shapley (1967) responderam, de forma independente, que sim.
+Como [vimos](stability.md), o núcleo pode ser vazio. Seria útil ter um teste que decidisse isso olhando apenas para a função $v$, sem precisar procurar uma alocação. Bondareva (1963) e Shapley (1967) descobriram esse teste de forma independente.
 
 ---
 
 ## A ideia: dividir o tempo entre coalizões
 
-No [exemplo do gasoduto](tu_games.md), $v(\{1,2\})=80$, $v(\{1,3\})=60$, $v(\{2,3\})=70$ e $v(N)=100$.
-
-Imagine que cada empresa tenha uma unidade de tempo e dedique metade dele a cada um dos dois pares de que participa. Cada par funciona então por meio período, e a produção total é
+Voltemos ao [exemplo das três empresas que querem construir um gasoduto](tu_games.md), em que $v(\{1,2\})=80$, $v(\{1,3\})=60$, $v(\{2,3\})=70$ e $v(N)=100$. Cada empresa participa de dois pares. Imagine que ela disponha de uma unidade de tempo e dedique metade a cada um deles. Todos os pares funcionariam então por meio período, e a produção total seria
 
 $$
 \tfrac12 \cdot 80 + \tfrac12 \cdot 60 + \tfrac12 \cdot 70 = 105 > 100.
 $$
 
-Trabalhar em pares renderia mais do que a grande coalizão. Nenhuma divisão de 100 pode satisfazer todos os pares, e o núcleo é vazio.
+Trabalhando em pares, portanto, as empresas renderiam mais do que na grande coalizão. Isso já basta para concluir que o núcleo é vazio: se uma divisão de 100 desse a cada par o que ele exige, a mesma conta mostraria que o total distribuído é pelo menos 105.
+
+O teorema diz que esse tipo de argumento é o único obstáculo possível à existência do núcleo.
 
 ---
 
@@ -27,7 +27,7 @@ Trabalhar em pares renderia mais do que a grande coalizão. Nenhuma divisão de 
     \sum_{S \in \mathcal{B},\; S \ni i} \lambda_S = 1 \quad \text{para todo } i \in N.
     $$
 
-Os pesos são as frações de tempo, e a condição diz que cada jogador usa exatamente todo o seu tempo. Toda partição de $N$ é balanceada, com pesos iguais a 1. Nesse sentido, coleções balanceadas são partições generalizadas.
+Os pesos correspondem às frações de tempo do exemplo, e a condição diz que cada jogador usa exatamente todo o tempo de que dispõe. Toda partição de $N$ é balanceada, com pesos iguais a 1. Por isso, as coleções balanceadas podem ser vistas como uma generalização das partições.
 
 !!! abstract "Teorema (Bondareva–Shapley)"
     O núcleo de $(N,v)$ é não vazio se, e somente se, para toda coleção balanceada $\mathcal{B}$ com pesos $(\lambda_S)$,
@@ -62,7 +62,7 @@ Os pesos são as frações de tempo, e a condição diz que cada jogador usa exa
 
 ## Basta testar as coleções minimais
 
-Uma coleção balanceada é **minimal** se nenhuma subcoleção própria é balanceada. Seus pesos são únicos e correspondem aos vértices do problema dual, portanto basta testar essas coleções. Com três jogadores são seis:
+Uma coleção balanceada é **minimal** se nenhuma subcoleção própria é balanceada. Nesse caso os pesos são únicos e correspondem aos vértices do problema dual que aparece na demonstração, de modo que basta testar essas coleções. Com três jogadores, elas são seis:
 
 | Coleção | Pesos | Condição |
 |---|---|---|
@@ -71,7 +71,7 @@ Uma coleção balanceada é **minimal** se nenhuma subcoleção própria é bala
 | $\{i\}, \{j,k\}$ (três casos) | $1, 1$ | $v(i) + v(jk) \le v(N)$ |
 | $\{1,2\}, \{1,3\}, \{2,3\}$ | $\tfrac12, \tfrac12, \tfrac12$ | $v(12)+v(13)+v(23) \le 2v(N)$ |
 
-Em um jogo superaditivo, apenas a última condição pode falhar. Com quatro jogadores já são 42 coleções, e o número cresce muito depressa. Na prática, resolve-se o programa linear:
+Em um jogo superaditivo de três jogadores, apenas a última condição pode falhar. O número de coleções cresce muito depressa, porém: com quatro jogadores já são 42. Na prática, em vez de enumerá-las, resolve-se o programa linear:
 
 ```python
 from tucoopy import Game
@@ -87,18 +87,20 @@ print({bin(S): round(w, 6) for S, w in result.weights.items()})
 # {'0b11': 0.5, '0b101': 0.5, '0b110': 0.5}
 ```
 
-`weights` é o **certificado**: a combinação de coalizões que torna o acordo impossível. Cada chave é uma máscara de bits, e `0b11` representa os jogadores 0 e 1. O valor 105 também diz quanto a grande coalizão precisaria valer para que o núcleo deixasse de ser vazio.
+O campo `weights` contém o **certificado** de que o núcleo é vazio, ou seja, a combinação de coalizões que torna o acordo impossível. Cada chave é uma máscara de bits, e `0b11`, por exemplo, representa a coalizão dos jogadores 0 e 1. O valor 105 informa também quanto a grande coalizão precisaria gerar para que o núcleo deixasse de ser vazio.
 
 ---
 
 ## Jogos de mercado
 
-Suponha que cada agente possua uma dotação de bens e uma função de utilidade côncava e contínua, medida em dinheiro. O valor de $S$ é o máximo que seus membros obtêm redistribuindo entre si as próprias dotações. O resultado é um **jogo de mercado**.
+Suponha que cada agente possua uma dotação de bens e uma função de utilidade côncava e contínua, medida em dinheiro. Defina o valor de $S$ como o máximo que seus membros obtêm redistribuindo entre si as próprias dotações. O jogo resultante é chamado de **jogo de mercado**.
 
 !!! abstract "Teorema (Shapley–Shubik, 1969)"
     Um jogo é de mercado se, e somente se, é totalmente balanceado, isto é, se todos os seus subjogos têm núcleo não vazio.
 
-Em particular, mercados com utilidades côncavas sempre têm núcleo não vazio. O mesmo vale para jogos de atribuição, em que compradores e vendedores formam pares (Shapley e Shubik, 1971). Exemplo mínimo: dois jogadores têm uma luva esquerda cada, e um terceiro tem a única luva direita.
+Em particular, os mercados com utilidades côncavas sempre têm núcleo não vazio. O mesmo vale para os jogos de atribuição, em que compradores e vendedores formam pares (Shapley e Shubik, 1971).
+
+Um exemplo simples de mercado é o chamado **jogo das luvas**. Dois jogadores têm uma luva esquerda cada um, e um terceiro tem a única luva direita. Como uma luva sozinha não serve para nada, só um par completo tem valor:
 
 ```python
 from tucoopy.games import glove_game
@@ -108,4 +110,4 @@ gloves = glove_game([1, 1, 0], [0, 0, 1])
 print([[round(xi, 6) + 0.0 for xi in x] for x in Core(gloves).vertices()])  # [[0.0, 0.0, 1.0]]
 ```
 
-O núcleo dá tudo a quem tem o bem escasso. É estável, porque os donos de luvas esquerdas concorrem entre si até o preço cair a zero. Se é justo, é outra pergunta: o [valor de Shapley](shapley_value.md) do mesmo jogo é $(1/6, 1/6, 2/3)$.
+O núcleo atribui todo o valor ao dono do bem escasso. Essa divisão é estável porque os donos de luvas esquerdas concorrem entre si: enquanto um deles receber algo, o outro pode oferecer sua luva por menos. Que ela seja também justa é outra questão. O [valor de Shapley](shapley_value.md) do mesmo jogo é $(1/6, 1/6, 2/3)$, que reconhece alguma contribuição dos outros dois.

@@ -1,6 +1,6 @@
 # Classes de jogos e propriedades
 
-Muitos teoremas da teoria só valem para certas classes de jogos. Esta página define as principais, mostra como se encaixam e indica o verificador correspondente em `tucoopy.properties`.
+Muitos resultados da teoria valem apenas para certas classes de jogos. Esta página apresenta as principais, explica como elas se relacionam e indica a função de `tucoopy.properties` que verifica cada propriedade.
 
 | Propriedade | Condição | Função |
 |---|---|---|
@@ -18,9 +18,9 @@ Muitos teoremas da teoria só valem para certas classes de jogos. Esta página d
 !!! note "Definição"
     $(N,v)$ é **superaditivo** se $v(S \cup T) \ge v(S) + v(T)$ sempre que $S \cap T = \emptyset$.
 
-Dois grupos separados nunca perdem ao se juntar, pois no pior caso continuam fazendo o que já faziam. É essa hipótese que justifica supor que a grande coalizão se forma.
+Em um jogo superaditivo, dois grupos separados nunca perdem ao se juntar. Essa hipótese é natural em muitas situações, porque, no pior dos casos, os dois grupos podem continuar fazendo o que já faziam. É ela também que justifica supor que a grande coalizão se forma.
 
-Superaditividade não garante estabilidade. Com três jogadores, pares valendo 60 e $v(N)=80$, o jogo é superaditivo e seu [núcleo é vazio](stability.md).
+A superaditividade não garante, porém, que o acordo seja estável. Um jogo com três jogadores em que os pares valem 60 e $v(N)=80$ é superaditivo, e ainda assim seu [núcleo é vazio](stability.md).
 
 ---
 
@@ -29,7 +29,7 @@ Superaditividade não garante estabilidade. Com três jogadores, pares valendo 6
 !!! note "Definição"
     $(N,v)$ é **convexo** se $v(S \cup T) + v(S \cap T) \ge v(S) + v(T)$ para quaisquer $S, T \subseteq N$.
 
-A definição fica mais clara em termos de contribuições marginais: **quanto maior o grupo, mais vale a chegada de um jogador**.
+A definição fica mais clara em termos de contribuições marginais: em um jogo convexo, **quanto maior é o grupo, mais ele ganha com a chegada de um jogador**.
 
 !!! abstract "Proposição"
     $(N,v)$ é convexo se, e somente se, para todo jogador $i$ e todas as coalizões $S \subseteq T \subseteq N \setminus \{i\}$,
@@ -47,13 +47,13 @@ A definição fica mais clara em termos de contribuições marginais: **quanto m
     v(S \cup T) - v(T) \;\ge\; v(S) - v(S \cap T). \qquad \blacksquare
     $$
 
-Jogos convexos são os mais bem-comportados da teoria e têm [uma página própria](convex_games.md).
+Os jogos convexos são os mais bem-comportados da teoria e têm [uma página própria](convex_games.md).
 
 ---
 
 ## Equivalência estratégica
 
-Trocar a moeda ou dar a cada jogador um valor fixo antecipado não deveria mudar a análise.
+Medir os valores em outra moeda ou entregar a cada jogador uma quantia fixa antes da negociação não deveria alterar a análise de um jogo. A noção de equivalência estratégica formaliza essa ideia.
 
 !!! note "Definição"
     $(N,v)$ e $(N,w)$ são **estrategicamente equivalentes** se existem $\alpha > 0$ e $b \in \mathbb{R}^N$ tais que
@@ -62,15 +62,15 @@ Trocar a moeda ou dar a cada jogador um valor fixo antecipado não deveria mudar
     w(S) = \alpha\, v(S) + b(S) \quad \text{para todo } S \subseteq N.
     $$
 
-Tomando $\alpha = 1$ e $b_i = -v(\{i\})$, todo jogo é equivalente a um jogo **0-normalizado**, em que cada jogador sozinho vale zero. Superaditividade, convexidade e balanceamento são preservados. Monotonicidade não é: um $b_i$ muito negativo a destrói.
+Tomando $\alpha = 1$ e $b_i = -v(\{i\})$, vemos que todo jogo é equivalente a um jogo **0-normalizado**, em que cada jogador sozinho vale zero. Essa transformação preserva a superaditividade, a convexidade e o balanceamento. A monotonicidade, por outro lado, pode se perder, pois basta que algum $b_i$ seja suficientemente negativo.
 
-Se um jogo é superaditivo e **não** é essencial, então ele é aditivo: $v(S) = \sum_{i \in S} v(\{i\})$. Não há ganho a dividir, e o conjunto de imputações tem um único ponto.
+Vale notar ainda que um jogo superaditivo que **não** é essencial é necessariamente aditivo, ou seja, $v(S) = \sum_{i \in S} v(\{i\})$. Nesse caso a cooperação não traz nenhum ganho a ser dividido, e o conjunto de imputações tem um único ponto.
 
 ---
 
 ## Como as classes se encaixam
 
-Um jogo é **totalmente balanceado** se todos os seus subjogos têm núcleo não vazio. É **exato** se, para toda coalizão $S$, existe $x$ no núcleo com $x(S) = v(S)$.
+Precisamos de mais duas definições. Um jogo é **totalmente balanceado** se todos os seus subjogos têm núcleo não vazio, e é **exato** se, para toda coalizão $S$, existe $x$ no núcleo com $x(S) = v(S)$. As classes se relacionam da seguinte forma:
 
 $$
 \text{convexo} \;\Rightarrow\; \text{exato} \;\Rightarrow\; \text{totalmente balanceado} \;\Rightarrow\;
@@ -83,10 +83,9 @@ $$
     - **Totalmente balanceado ⇒ superaditivo.** Sejam $S,T$ disjuntas e $x$ no núcleo do subjogo em $S \cup T$. Então $v(S \cup T) = x(S) + x(T) \ge v(S) + v(T)$.
     - **Totalmente balanceado ⇒ balanceado.** Basta tomar o subjogo em $N$.
 
-Balanceado e superaditivo são independentes entre si:
+As duas propriedades no fim da cadeia, porém, são independentes entre si. O jogo em que os pares valem 60 e $v(N)=80$ é superaditivo, mas não é balanceado. Já o jogo em que $v(\{1\})=v(\{2\})=1$, $v(N)=10$ e as demais coalizões valem 0 é balanceado, mas não é superaditivo, pois os jogadores 1 e 2 perdem ao se juntar.
 
-- Pares valendo 60 e $v(N)=80$: superaditivo, mas não balanceado.
-- $v(\{1\})=v(\{2\})=1$, $v(N)=10$ e as demais coalizões valendo 0: balanceado, mas não superaditivo, pois 1 e 2 perdem ao se juntar.
+O código abaixo classifica esses jogos e mais dois:
 
 ```python
 from tucoopy import Game
@@ -107,5 +106,4 @@ for name, g in games.items():
 # singles False True False
 ```
 
-A maioria das verificações enumera pares de coalizões e por isso aceita um limite `max_players`.
-`balancedness_check` resolve um programa linear e precisa de um backend de LP.
+A maioria das verificações percorre pares de coalizões e, por isso, aceita um limite de jogadores no parâmetro `max_players`. A função `balancedness_check` é diferente: ela resolve um programa linear e precisa de um [backend de PL](../guides/lp_backends.md).

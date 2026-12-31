@@ -9,7 +9,7 @@ The `tucoopy.geometry` package groups **set-valued** objects such as:
 
 Many objects expose a polyhedral representation via a ``.poly`` property when
 appropriate. Heavy computations (vertex enumeration, projections) are intended
-for small $n$ and are guarded by explicit limits in :mod:`tucoopy.base.config`.
+for small $n$ and are guarded by explicit limits in `tucoopy.base.config`.
 
 Examples
 --------

@@ -1,38 +1,28 @@
-# Estrutura do tucoopy
+# Estrutura do pacote
 
-Este pacote é organizado para manter a API pública explícita, pequena e fácil de navegar.
+O `tucoopy` é dividido em subpacotes, cada um com uma responsabilidade bem definida. Esta página explica o papel de cada um e as regras que mantêm a organização do código. Se você quer apenas saber de onde importar uma função, veja o [mapa da API](api.md).
 
-## Módulos canônicos
+## Subpacotes
 
-- `tucoopy.base`
-  - estruturas fundamentais (`Coalition` bitmask, `Game`)
+| Subpacote | Conteúdo |
+|---|---|
+| `tucoopy.base` | estruturas fundamentais: os jogos (`Game`) e as coalizões como máscaras de bits (`Coalition`) |
+| `tucoopy.games` | geradores de jogos clássicos |
+| `tucoopy.solutions` | soluções que devolvem uma única alocação, como Shapley e Banzhaf |
+| `tucoopy.geometry` | conjuntos de alocações e operações geométricas, como o cálculo dos vértices do núcleo |
+| `tucoopy.power` | índices de poder para votações e outros jogos simples |
+| `tucoopy.properties` | verificação de propriedades, como convexidade e balanceamento |
+| `tucoopy.transforms` | transformações e outras representações, como os dividendos de Harsanyi |
+| `tucoopy.diagnostics` | explicações sobre uma alocação ou um conjunto |
+| `tucoopy.io` | leitura e escrita de JSON, no formato compartilhado com o projeto em JavaScript |
+| `tucoopy.viz` | gráficos com Matplotlib |
+| `tucoopy.backends` | adaptadores para dependências opcionais, como SciPy e NumPy |
 
-- `tucoopy.properties`
-  - propriedades / reconhecedores
+## Regras de importação
 
-- `tucoopy.io`
-  - IO JSON + helpers de animation spec (contrato compartilhado com o JS)
+O código interno deve importar cada nome do módulo em que ele está definido. Os nomes públicos são reexportados em apenas dois lugares:
 
-- `tucoopy.backends`
-  - adapters para dependências opcionais (LP, NumPy, ...)
+- no `__init__.py` de cada subpacote, como `tucoopy.geometry.__init__`;
+- no `tucoopy/__init__.py`, que reúne alguns nomes de uso frequente.
 
-- `tucoopy.power`
-  - índices de poder (votação / jogos simples)
-
-- `tucoopy.solutions`
-  - conceitos de solução (Shapley, Banzhaf, ...)
-
-- `tucoopy.transforms`
-  - representações / transformações (ex.: dividendos de Harsanyi)
-
-- `tucoopy.geometry`
-  - objetos/operações geométricas usadas para visualização (ex.: vértices do núcleo)
-
-## Regras de importação (restritas)
-
-- Código interno deve importar dos módulos canônicos acima.
-- Re-exports públicos ficam em:
-  - o `__init__.py` de cada subpacote (ex.: `tucoopy.geometry.__init__`)
-  - o `tucoopy/__init__.py` no topo, por conveniência
-
-Evite introduzir “shims”/atalhos de módulo extras como `tucoopy/core.py`: isso deixa o pacote mais difícil de navegar.
+Não crie módulos que sirvam apenas de atalho para outros, como seria um `tucoopy/core.py`. Eles fazem com que a mesma função tenha vários endereços e dificultam a navegação pelo código.

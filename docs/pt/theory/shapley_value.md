@@ -1,12 +1,12 @@
 # O valor de Shapley
 
-> Quanto vale, em média, a chegada de um jogador?
+O valor de Shapley é provavelmente a resposta mais conhecida para a pergunta de como dividir um resultado de forma justa. A ideia é pagar a cada jogador o que ele contribui, em média, para os grupos aos quais se junta.
 
 ---
 
 ## Definição
 
-Imagine os jogadores entrando em uma sala em ordem aleatória, com todas as $n!$ ordens igualmente prováveis. Cada um recebe o que acrescenta a quem já está lá.
+Imagine que os jogadores entrem em uma sala, um de cada vez, em ordem aleatória, e que todas as $n!$ ordens sejam igualmente prováveis. Ao entrar, cada um recebe o valor que acrescenta ao grupo que já está lá. O valor de Shapley é o pagamento médio de cada jogador nesse processo.
 
 !!! note "Definição"
     O **valor de Shapley** do jogador $i$ é
@@ -15,13 +15,13 @@ Imagine os jogadores entrando em uma sala em ordem aleatória, com todas as $n!$
     \varphi_i(v) = \sum_{S \subseteq N \setminus \{i\}} \frac{\lvert S\rvert!\,(n-\lvert S\rvert-1)!}{n!}\,\bigl(v(S \cup \{i\}) - v(S)\bigr).
     $$
 
-O peso de $S$ é a probabilidade de que exatamente os membros de $S$ cheguem antes de $i$: há $\lvert S\rvert!$ maneiras de ordenar quem chegou e $(n-\lvert S\rvert-1)!$ de ordenar quem falta.
+O peso de cada coalizão $S$ é a probabilidade de que exatamente os seus membros cheguem antes de $i$. De fato, há $\lvert S\rvert!$ maneiras de ordenar os que chegaram antes e $(n-\lvert S\rvert-1)!$ maneiras de ordenar os que chegam depois.
 
 ---
 
 ## Fazendo à mão
 
-No [gasoduto](tu_games.md), $v(\{1,2\})=80$, $v(\{1,3\})=60$, $v(\{2,3\})=70$, $v(N)=100$:
+Voltemos às [três empresas que querem construir um gasoduto](tu_games.md). Os valores dos grupos são $v(\{1,2\})=80$, $v(\{1,3\})=60$, $v(\{2,3\})=70$ e $v(N)=100$. A tabela mostra quanto cada empresa acrescenta em cada uma das seis ordens de chegada possíveis:
 
 | Ordem | Empresa 1 | Empresa 2 | Empresa 3 |
 |---|---|---|---|
@@ -33,7 +33,7 @@ No [gasoduto](tu_games.md), $v(\{1,2\})=80$, $v(\{1,3\})=60$, $v(\{2,3\})=70$, $
 | 3, 2, 1 | 30 | 70 | 0 |
 | **Média** | **33,33** | **38,33** | **28,33** |
 
-Cada linha soma 100, portanto a média também: o valor é eficiente. A empresa 2 lidera porque participa dos dois pares mais valiosos.
+Como cada linha soma 100, a média também soma 100, e o valor é eficiente. A empresa 2 recebe a maior parte porque participa dos dois pares mais valiosos.
 
 ```python
 from tucoopy import Game
@@ -50,6 +50,8 @@ print([round(xi, 2) for xi in shapley_value(pipeline)])  # [33.33, 38.33, 28.33]
 
 ## A caracterização de Shapley
 
+A ordem aleatória é uma boa história, mas a justificativa mais forte para o valor de Shapley é axiomática.
+
 !!! abstract "Teorema (Shapley, 1953)"
     O valor de Shapley é a única solução pontual, definida em todos os jogos com jogadores $N$, que satisfaz **eficiência**, **simetria**, **jogador nulo** e **aditividade**.
 
@@ -64,9 +66,9 @@ print([round(xi, 2) for xi in shapley_value(pipeline)])  # [33.33, 38.33, 28.33]
 
     Todo jogo se escreve de modo único como $v = \sum_T d(T)\,u_T$. Pela aditividade, $\sigma_i(v) = \sum_{T \ni i} d(T)/\lvert T\rvert$. Os axiomas determinam $\sigma$ por completo e, como $\varphi$ também os satisfaz, $\sigma = \varphi$. $\blacksquare$
 
-A demonstração entrega uma segunda fórmula: cada dividendo $d(T)$ é dividido igualmente entre os membros de $T$.
+A demonstração revela também uma segunda fórmula para o valor: cada dividendo $d(T)$ é dividido igualmente entre os membros de $T$.
 
-Nenhum dos quatro axiomas é supérfluo. Retirando um, surge outra solução:
+Nenhum dos quatro axiomas é supérfluo. Se retirarmos qualquer um deles, passa a existir outra solução que satisfaz os outros três:
 
 | Sem | Também satisfaz os outros três |
 |---|---|
@@ -79,17 +81,19 @@ Nenhum dos quatro axiomas é supérfluo. Retirando um, surge outra solução:
 
 ## Outros caminhos para o mesmo valor
 
-**Monotonicidade (Young, 1985).** Suponha que as contribuições marginais de $i$ em $v$ sejam todas pelo menos tão grandes quanto em $w$. É razoável exigir que $i$ não receba menos em $v$. O valor de Shapley é a única solução pontual com essa propriedade, eficiência e simetria, sem precisar de aditividade.
+Desde o artigo original, foram encontradas várias caracterizações que não usam a aditividade. É notável que ideias tão diferentes levem à mesma solução.
 
-**Contribuições equilibradas (Myerson, 1980).** Escreva $v_{-j}$ para o subjogo sem $j$. Para quaisquer $i$ e $j$,
+**Monotonicidade (Young, 1985).** Suponha que todas as contribuições marginais de $i$ sejam, em $v$, pelo menos tão grandes quanto em $w$. É razoável exigir que $i$ não receba menos em $v$ do que em $w$. O valor de Shapley é a única solução pontual que satisfaz essa exigência junto com a eficiência e a simetria.
+
+**Contribuições equilibradas (Myerson, 1980).** Escreva $v_{-j}$ para o subjogo sem o jogador $j$. Para quaisquer $i$ e $j$, o valor de Shapley satisfaz
 
 $$
 \varphi_i(v) - \varphi_i(v_{-j}) = \varphi_j(v) - \varphi_j(v_{-i}).
 $$
 
-O que $i$ perde se $j$ vai embora é igual ao que $j$ perde se $i$ vai embora. Com eficiência, essa igualdade determina o valor.
+Em palavras, o que $i$ perde quando $j$ vai embora é igual ao que $j$ perde quando $i$ vai embora. Junto com a eficiência, essa igualdade determina o valor.
 
-**Potencial (Hart e Mas-Colell, 1989).** Existe uma única função $P$ dos jogos em números, com $P(\emptyset) = 0$, cujas variações somam exatamente $v(N)$:
+**Potencial (Hart e Mas-Colell, 1989).** Existe uma única função $P$, que associa um número a cada jogo e satisfaz $P(\emptyset) = 0$, cujas variações somam exatamente $v(N)$. O valor de Shapley de cada jogador é a variação causada por sua saída:
 
 $$
 \sum_{i \in N} \bigl(P(N,v) - P(N \setminus \{i\}, v)\bigr) = v(N),
@@ -103,9 +107,9 @@ Em termos dos dividendos, $P(N,v) = \sum_{T} d(T)/\lvert T\rvert$.
 
 ## Shapley e o núcleo
 
-O valor de Shapley nem sempre pertence ao núcleo, mesmo quando o núcleo existe. No [jogo das luvas](balancedness.md#jogos-de-mercado), o núcleo é $\{(0,0,1)\}$, mas o valor é $(1/6, 1/6, 2/3)$. Ele recompensa os donos de luvas esquerdas porque às vezes a contribuição deles é decisiva, mesmo que a concorrência os deixe sem poder de barganha.
+O valor de Shapley pode ficar fora do núcleo, mesmo quando o núcleo é não vazio. No [jogo das luvas](balancedness.md#jogos-de-mercado), por exemplo, dois jogadores têm uma luva esquerda, um terceiro tem a única direita, e só um par completo tem valor. O núcleo é $\{(0,0,1)\}$, mas o valor de Shapley é $(1/6, 1/6, 2/3)$. Ele recompensa os donos de luvas esquerdas porque, em algumas ordens de chegada, a contribuição deles é decisiva, ainda que a concorrência entre os dois lhes tire o poder de barganha.
 
-Em [jogos convexos](convex_games.md) o conflito desaparece, e o valor está sempre no núcleo.
+Nos [jogos convexos](convex_games.md) esse conflito desaparece, e o valor de Shapley sempre pertence ao núcleo.
 
 ---
 
@@ -119,4 +123,4 @@ Em [jogos convexos](convex_games.md) o conflito desaparece, e o valor está semp
 | Owen | jogadores organizados em uniões | `owen_value` |
 | Myerson | comunicação limitada por um grafo | `myerson_value` |
 
-O cálculo exato percorre todas as $2^n$ coalizões. Para muitos jogadores, `shapley_value_sample` sorteia ordens e devolve também o erro padrão. Veja [Trabalhando com jogos grandes](../guides/large_games.md).
+O cálculo exato percorre todas as $2^n$ coalizões. Quando há muitos jogadores, a função `shapley_value_sample` estima o valor sorteando ordens de chegada e devolve também o erro padrão da estimativa. Veja [Trabalhando com jogos grandes](../guides/large_games.md).

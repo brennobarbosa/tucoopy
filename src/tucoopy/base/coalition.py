@@ -71,7 +71,7 @@ def all_coalitions(n_players: int) -> Iterator[Coalition]:
 
     Examples
     --------
-    All coalitions for ``n=2``::
+    All coalitions for ``n=2``:
 
         >>> list(all_coalitions(2))
         [0, 1, 2, 3]
@@ -118,7 +118,7 @@ def subcoalitions(coalition: Coalition) -> Iterator[Coalition]:
 
     Examples
     --------
-    Subcoalitions of ``S = 0b101`` (players {0,2})::
+    Subcoalitions of ``S = 0b101`` (players {0,2}):
 
         >>> list(subcoalitions(0b101))
         [5, 4, 1, 0]

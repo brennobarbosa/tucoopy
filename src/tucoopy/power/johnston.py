@@ -47,7 +47,7 @@ def johnston_index(game: GameProtocol) -> list[float]:
     ------
     InvalidGameError
         If the game is not a complete simple game (checked by
-        :func:`require_complete_simple_game`).
+        `require_complete_simple_game`).
     NotSupportedError
         If `n_players` exceeds the supported limit for completeness checks.
 

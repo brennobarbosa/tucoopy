@@ -1,13 +1,13 @@
 # Jogos convexos
 
-Em um jogo **convexo**, a contribuição de cada jogador cresce com o tamanho do grupo ao qual ele se junta. É um efeito bola de neve, e com ele quase todas as dificuldades da teoria desaparecem. A definição e a forma equivalente por contribuições marginais estão em [Classes de jogos](game_classes.md#convexidade).
+Em um jogo **convexo**, a contribuição de um jogador é tanto maior quanto maior é o grupo ao qual ele se junta. A cooperação funciona como uma bola de neve, e isso traz consequências muito favoráveis: o núcleo nunca é vazio, o valor de Shapley pertence a ele e vários conceitos de solução passam a coincidir. A definição formal e sua versão em termos de contribuições marginais estão em [Classes de jogos](game_classes.md#convexidade).
 
 ---
 
 ## Vetores marginais
 
 !!! note "Definição"
-    Seja $\pi = (i_1, \dots, i_n)$ uma ordem dos jogadores. O **vetor marginal** $x^\pi$ paga a cada um o que ele acrescenta ao chegar:
+    Seja $\pi = (i_1, \dots, i_n)$ uma ordem dos jogadores. O **vetor marginal** $x^\pi$ paga a cada jogador o que ele acrescenta ao chegar nessa ordem:
 
     $$
     x^\pi_{i_k} = v(\{i_1, \dots, i_k\}) - v(\{i_1, \dots, i_{k-1}\}).
@@ -15,7 +15,7 @@ Em um jogo **convexo**, a contribuição de cada jogador cresce com o tamanho do
 
     O **conjunto de Weber** é o fecho convexo dos $n!$ vetores marginais.
 
-Todo vetor marginal é eficiente, e a média deles é o [valor de Shapley](shapley_value.md).
+Todo vetor marginal é eficiente, e a média de todos eles é o [valor de Shapley](shapley_value.md).
 
 !!! abstract "Teorema (Shapley, 1971; Ichiishi, 1981)"
     São equivalentes:
@@ -45,17 +45,19 @@ Todo vetor marginal é eficiente, e a média deles é o [valor de Shapley](shapl
 
 ## O que se ganha com a convexidade
 
+O teorema tem várias consequências, e outros resultados clássicos reforçam a ideia de que os jogos convexos são os mais bem-comportados da teoria:
+
 - O núcleo é não vazio, e seus vértices são exatamente os vetores marginais.
-- O valor de Shapley está no núcleo. Justiça e estabilidade deixam de competir.
+- O valor de Shapley pertence ao núcleo, de modo que não é preciso escolher entre a justiça de um e a estabilidade do outro.
 - O núcleo é o único [conjunto estável](domination.md) (Shapley, 1971).
 - O [conjunto de barganha](bargaining_set.md) coincide com o núcleo, e o kernel se reduz ao nucleolus (Maschler, Peleg e Shapley, 1971).
 - Todo subjogo também é convexo.
 
 ---
 
-## Vendo o núcleo como conjunto de Weber
+## O núcleo e os vetores marginais na figura
 
-Considere $v(\{1,2\})=60$, $v(\{1,3\})=40$, $v(\{2,3\})=20$ e $v(N)=100$, com jogadores sozinhos valendo 0.
+Considere o jogo em que $v(\{1,2\})=60$, $v(\{1,3\})=40$, $v(\{2,3\})=20$ e $v(N)=100$, com valor 0 para os jogadores sozinhos.
 
 <div
   class="tucoopjs-figure"
@@ -89,6 +91,8 @@ Considere $v(\{1,2\})=60$, $v(\{1,3\})=40$, $v(\{2,3\})=20$ e $v(N)=100$, com jo
   Demo (tucoopjs): em um jogo convexo, os vértices do núcleo são os vetores marginais.
 </div>
 
+O código a seguir confirma que o jogo é convexo, que os vértices do núcleo são os vetores marginais e que o valor de Shapley pertence ao núcleo:
+
 ```python
 from tucoopy import Game
 from tucoopy.geometry import Core, weber_marginal_vectors
@@ -110,15 +114,17 @@ print(Core(g).contains(shapley_value(g)))  # True
 
 ## Onde aparecem
 
-**Falências.** Um patrimônio $E$ não cobre as dívidas $d_1, \dots, d_n$. O valor de $S$ é o que sobra depois de pagar integralmente os outros credores:
+Os jogos convexos surgem naturalmente em alguns problemas conhecidos de divisão.
+
+**Falências.** Um patrimônio $E$ não é suficiente para pagar as dívidas $d_1, \dots, d_n$. Definimos o valor de um grupo $S$ de credores como o que sobra depois que todos os outros são pagos integralmente:
 
 $$
 v(S) = \max\{0,\; E - d(N \setminus S)\}.
 $$
 
-Esse jogo é convexo. Ele reaparece na página do [nucleolus](nucleolus.md#o-problema-do-talmude), ligado a um problema do Talmude.
+Esse jogo é convexo. Ele reaparece na página do [nucleolus](nucleolus.md#o-problema-do-talmude), onde ajuda a resolver um problema antigo do Talmude.
 
-**Aeroportos.** Aviões maiores exigem pistas mais longas, e o custo de $S$ é o da maior pista necessária: $c(S) = \max_{i \in S} c_i$. A função de custo é côncava, logo $v = -c$ é convexo. O valor de Shapley tem uma leitura simples: cada trecho da pista é dividido igualmente entre os aviões que o usam (Littlechild e Owen, 1973).
+**Aeroportos.** Aviões maiores exigem pistas mais longas, e o custo de atender um grupo $S$ é o da maior pista necessária: $c(S) = \max_{i \in S} c_i$. Essa função de custo é côncava, portanto o jogo $v = -c$ é convexo. O valor de Shapley tem aqui uma leitura simples, pois o custo de cada trecho da pista é dividido igualmente entre os aviões que o utilizam (Littlechild e Owen, 1973).
 
 ```python
 from tucoopy.games import airport_game, bankruptcy_game
@@ -130,4 +136,4 @@ print(is_convex(airport), [round(-xi, 3) for xi in shapley_value(airport)])
 # True [0.333, 0.833, 2.833]
 ```
 
-O primeiro trecho, de custo 1, é dividido por três. O segundo, também de custo 1, por dois. O último, de custo 2, fica com o maior avião.
+Nesse exemplo, o primeiro trecho custa 1 e é dividido entre os três aviões. O segundo também custa 1, mas é usado apenas pelos dois aviões maiores. O último, de custo 2, é pago inteiramente pelo maior.

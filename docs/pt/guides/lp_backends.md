@@ -1,32 +1,32 @@
-# Backends de LP (SciPy vs PuLP)
+# Backends de programação linear
 
-Alguns algoritmos do `tucoopy` precisam resolver problemas de Programação Linear (LP), por exemplo:
+Alguns métodos do `tucoopy` precisam resolver problemas de programação linear (PL). É o caso do least-core, do nucleolus, do modiclus e do teste de balanceamento de Bondareva–Shapley.
 
-- least-core / nucleolus / modiclus
-- checagem de balancedness (Bondareva–Shapley)
+A biblioteca não traz um solver próprio. Todos esses métodos chamam a função `tucoopy.backends.lp.linprog_solve`, que repassa o problema a uma biblioteca externa, chamada aqui de *backend*. Há duas opções.
 
-Esses métodos usam um único adapter: `tucoopy.backends.lp.linprog_solve`.
+## SciPy (recomendado)
 
-## Opções
+```bash
+pip install "tucoopy[lp]"
+```
 
-### SciPy (recomendado)
+O problema é resolvido por `scipy.optimize.linprog`, com o solver HiGHS. É a opção mais rápida e robusta, porque o `tucoopy` já formula os problemas em forma matricial, que é a que o SciPy espera.
 
-- Extra: `pip install "tucoopy[lp]"`
-- Implementação: `scipy.optimize.linprog` (HiGHS)
-- Melhor quando você já tem as restrições em forma matricial (`A_ub`, `A_eq`, ...), que é como os solvers do `tucoopy` são escritos.
+## PuLP
 
-### PuLP (alternativa / fallback)
+```bash
+pip install "tucoopy[lp_alt]"
+```
 
-- Extra: `pip install "tucoopy[lp_alt]"`
-- Implementação: modelo PuLP resolvido pelo CBC (padrão)
-- Útil se você não consegue instalar SciPy, ou se futuramente precisar de MILP (inteiro/binário).
+O problema é convertido em um modelo do PuLP e resolvido pelo CBC. Use essa opção quando não for possível instalar o SciPy.
 
-## Como escolher
+A partir da versão 4, o PuLP não traz mais um solver embutido. O extra `lp_alt` já instala o CBC, mas, se você instalar o PuLP separadamente, use `pip install "pulp[cbc]"`.
 
-- Prefira SciPy por performance/robustez em LP contínuo.
-- Use PuLP quando SciPy não estiver disponível ou você precisar de MILP (o `tucoopy` não usa MILP hoje).
+## Como o backend é escolhido
 
-## Exemplo
+O padrão é `backend="auto"`, que usa o SciPy quando ele está instalado e recorre ao PuLP caso contrário. Na maioria dos casos, portanto, basta instalar um dos dois.
+
+Se quiser, você também pode indicar o backend ou resolver diretamente um problema seu:
 
 ```py
 from tucoopy.backends.lp import linprog_solve
@@ -40,10 +40,3 @@ res = linprog_solve(
 )
 print([float(xi) for xi in res.x])  # [0.0, 1.0]
 ```
-
-## Seleção do backend e versões do PuLP
-
-O padrão `backend="auto"` usa o SciPy quando ele está instalado e, caso contrário, o PuLP.
-
-A partir da versão 4, o PuLP não traz mais um solver embutido. `pip install "tucoopy[lp_alt]"`
-também instala o CBC; se você instalar o PuLP separadamente, use `pip install "pulp[cbc]"`.

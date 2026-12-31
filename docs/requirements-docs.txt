@@ -7,3 +7,4 @@ mkdocs-minify-plugin>=0.7
 pymdown-extensions>=10.0
 griffe>=0.49
 ruff>=0.15
+babel>=2.10

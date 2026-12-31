@@ -1,39 +1,27 @@
 # Política de depreciação
 
-Este documento define como o `tucoopy` (Python) lida com mudanças de API.
-
-## Objetivo
-
-- Evitar "drift" e refactors repetidos.
-- Dar previsibilidade para usuários e para a documentação.
+Esta página explica como o `tucoopy` lida com mudanças que afetam quem já usa a biblioteca. O objetivo é que essas mudanças sejam previsíveis, bem documentadas e não se acumulem no código.
 
 ## Versões `0.x`
 
-O projeto está em fase Alpha (`0.x`):
+O projeto ainda está em fase alfa, e por isso mudanças incompatíveis podem acontecer entre uma versão e outra. Mesmo assim, procuramos **avisar antes de remover** um recurso sempre que isso não for custoso demais.
 
-- Mudanças quebrando API ainda podem acontecer.
-- Mesmo assim, tentamos **depreciar antes de remover** quando isso não custar caro.
+## Como um recurso é removido
 
-## Processo recomendado (quando possível)
+Sempre que possível, a remoção segue três passos:
 
-1. **Marcar como deprecated**
-   - Documentar no changelog.
-   - Atualizar docs (página de referência, exemplos).
-2. **Emitir aviso**
-   - Usar `DeprecationWarning` (ou exceção específica) apenas quando fizer sentido.
-3. **Remover**
-   - Preferência: remover no próximo "minor" (ex.: `0.2.0`), ou no máximo em `+2` releases.
+1. **Anunciar.** A mudança é registrada no changelog, e a documentação passa a indicar o que usar no lugar.
+2. **Avisar no código.** Quando fizer sentido, o recurso emite um `DeprecationWarning` ao ser usado.
+3. **Remover.** O recurso é retirado de preferência na versão menor seguinte (por exemplo, `0.2.0`) e no máximo duas versões depois.
 
-## Arquivos "fantasma" e duplicados
+Quando não for possível avisar com antecedência, o changelog da versão deve explicar como atualizar o código.
 
-Arquivos vazios (ou com `# apagar`) não devem permanecer:
+## Sem apelidos para nomes antigos
 
-- Preferir **remover de fato**.
-- Se não for possível remover (restrições de ambiente), manter um módulo que:
-  - falhe no import com erro explícito, e
-  - explique o replacement (novo caminho/camada source-of-truth).
+Depois que um recurso muda de lugar, não mantemos o caminho antigo funcionando por meio de apelidos ou módulos intermediários. Eles parecem ajudar, mas fazem com que o mesmo recurso tenha vários endereços.
 
-## Compatibilidade com JS
+Pelo mesmo motivo, arquivos vazios ou marcados com `# apagar` devem ser de fato removidos. Se alguma restrição impedir a remoção, o módulo deve falhar ao ser importado, com uma mensagem que informe o novo caminho.
 
-Compatibilidade deve ser mantida no **contrato JSON** (`tucoopy.io.schema`), não por shims/aliases de módulo.
+## Compatibilidade com o projeto em JavaScript
 
+A compatibilidade com o `tucoopjs` é garantida pelo **formato JSON** (`tucoopy.io.schema`), e não pelos nomes dos módulos em Python.

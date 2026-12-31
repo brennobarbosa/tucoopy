@@ -10,7 +10,7 @@ It provides:
 - Classic game generators (glove, weighted voting, airport, bankruptcy, unanimity, ...)
 - Classic solution concepts (Shapley, Banzhaf, least-core / nucleolus, kernel / prekernel, tau value, ...)
 - Geometric helpers intended for **visualization** (core, epsilon-core, imputation set, Weber set, bargaining set)
-- A JSON-friendly **animation spec** generator compatible with the `tucoopyjs` package
+- A JSON-friendly **animation spec** generator compatible with the `tucoopjs` package
 
 ## Scope and design goals
 

@@ -1,24 +1,25 @@
 # Escolhendo uma solução
 
-Comece pela pergunta que você quer responder.
+Não existe uma solução melhor do que as outras em todas as situações. O ponto de partida deve ser a pergunta que você quer responder:
 
-| Pergunta | Use | Requer |
+| Pergunta | Função | O que exige |
 |---|---|---|
-| Qual é a divisão justa segundo as contribuições? | `shapley_value` | - |
+| Qual é a divisão justa segundo as contribuições de cada um? | `shapley_value` | - |
 | Quais divisões nenhuma coalizão quer abandonar? | `Core` | - |
-| O núcleo é vazio: o que chega mais perto? | `LeastCore` | LP |
-| Qual divisão única minimiza as piores reclamações? | `nucleolus` | LP |
-| O mesmo, contando também o que coalizões podem bloquear? | `modiclus` | LP |
-| Um meio-termo entre o melhor caso e o mínimo garantido? | `tau_value` | jogo quase-balanceado |
-| Igual incentivo para romper a grande coalizão? | `gately_point` | veja abaixo |
-| Quem tem poder de voto? | `shapley_shubik_index`, `banzhaf_index` | jogo simples |
+| Se o núcleo é vazio, o que chega mais perto dele? | `LeastCore` | PL |
+| Que divisão única torna as reclamações tão pequenas quanto possível? | `nucleolus` | PL |
+| E se o poder de bloqueio das coalizões também contar? | `modiclus` | PL |
+| Que divisão fica entre o melhor caso e o mínimo garantido de cada um? | `tau_value` | jogo quase-balanceado |
+| Em que divisão todos têm o mesmo incentivo para romper o acordo? | `gately_point` | veja abaixo |
+| Quem tem mais poder em uma votação? | `shapley_shubik_index`, `banzhaf_index` | jogo simples |
 
-## O que lembrar
+As funções marcadas com PL resolvem problemas de programação linear e precisam de uma biblioteca adicional, como explicado em [Backends de programação linear](lp_backends.md).
 
-- O valor de Shapley sempre existe, mas pode ficar fora do núcleo.
+## O que convém lembrar
+
+- O valor de Shapley existe para todo jogo, mas pode ficar fora do núcleo.
 - O nucleolus pertence ao núcleo sempre que o núcleo é não vazio.
-- `tau_value` e `gately_point` lançam `InvalidGameError` quando a solução não está definida para
-  o jogo, em vez de devolver um vetor sem sentido.
-- Com muitos jogadores, prefira estimativas por amostragem: veja
-  [Trabalhando com jogos grandes](large_games.md).
-- Métodos de LP precisam de um backend: veja [Backends de LP](lp_backends.md).
+- As funções `tau_value` e `gately_point` lançam `InvalidGameError` quando a solução não está definida para o jogo, em vez de devolver um vetor sem sentido.
+- Quando há muitos jogadores, o cálculo exato pode ser inviável. Nesse caso, prefira as estimativas por amostragem descritas em [Trabalhando com jogos grandes](large_games.md).
+
+A página [Comparação das soluções](../theory/solution_concepts.md) explica a ideia por trás de cada conceito.

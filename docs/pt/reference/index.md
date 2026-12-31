@@ -1,5 +1,5 @@
-﻿# Referencia
+# Referência da API
 
-Paginas de referencia da API geradas a partir de docstrings via `mkdocstrings`.
+Esta seção documenta cada módulo, classe e função da biblioteca, com seus parâmetros, resultados e exemplos. As páginas são geradas a partir das docstrings do código e traduzidas para o português.
 
-Dica: use a barra lateral de navegacao para navegar por modulo.
+Use a barra lateral para navegar pelos subpacotes. Se você ainda não sabe em qual deles procurar, comece pelo [mapa da API](../library/api.md) ou pelo guia [Escolhendo uma solução](../guides/choose_solution.md).

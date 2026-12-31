@@ -1,51 +1,36 @@
-# Roadmap (reset)
+# Roadmap
 
-This roadmap was reset to start a new phase of the project (product release).
-Use the checkboxes to track progress.
+This page tracks what has been done and what is planned for the project. Items marked with `(*)` are optional or left for later.
 
-## Legend
+## 1. Reliable results
 
-- `[x]` done
-- `[ ]` pending
-- `(*)` optional / later
+- [x] Run `pytest` and `mypy` on Windows and Linux in CI
+- [ ] Test the modules with low coverage against examples from the literature and known properties: game generators, transforms, geometry, bargaining set, diagnostics and plots
+- [ ] Speed up the vertices of the core and of the other sets from 6 players on
 
----
+## 2. API stability
 
-## 1) MVP (minimal theory + stability)
+- [ ] Define what is public and stable, and the canonical imports
+- [ ] Review the numerical tolerances and document the `tol` parameter and its limits
+- [ ] Make error messages consistent, including those about optional extras
+- [ ] Review the JSON format, with its schemas and examples
 
-- [ ] Define MVP scope (what's in / what's out)
-- [ ] Lock down a "minimal public API" and canonical imports
-- [ ] Review numerics / tolerances (document `tol` and limits)
-- [ ] Review error messages (baseline + optional extras)
-- [ ] Review the JSON contract (schemas + examples)
+## 3. Documentation
 
-## 2) Docs (release)
+- [x] Translate the documentation to English
+- [x] Review the theory pages and guides in Portuguese
+- [x] Translate the API reference to Portuguese
+- [x] Build the site, in English and Portuguese, in CI
+- [ ] Extend the examples page with shorter, representative cases
 
-- [ ] Review theory pages (minimal theory)
-- [ ] Review guides (quickstart, diagnostics, large games, performance)
-- [ ] Review the examples page (more short, canonical examples)
-- [ ] Review API reference (mkdocstrings): docstrings with examples where it makes sense
-- [ ] Check MkDocs navigation (complete nav, no orphan pages)
+## 4. Packaging
 
-## 3) Quality (CI + tests)
+- [x] Review `pyproject.toml`: extras, classifiers and Python versions
+- [x] Review `CHANGELOG.md`
+- [x] Document the release steps: see [Contributing](contributions.md#releasing)
+- [ ] Shorten the README
 
-- [x] Run `pytest` on Windows and Linux (CI)
-- [x] Run `mypy` on Windows and Linux (CI)
-- [x] Run `mkdocs build` (EN + PT) as part of CI
-- [ ] Increase coverage in higher-risk areas (LP/geometry/diagnostics)
-- [ ] Evaluate parallelization (hotspots in coalition loops, sampling, excess scans)
+## 5. Later
 
-## 4) Product (packaging)
-
-- [ ] Review `pyproject.toml` (extras, classifiers, python_requires)
-- [ ] Review Python package README (short, with a "feature -> extra" table)
-- [x] Review `CHANGELOG.md` (minimal for release)
-- [x] Prepare release checklist (tag, build, publish): see [Contributing](contributions.md#releasing)
-
-## 5) Later (do not block the release)
-
-- [x] (*) Translate docs to EN
-- [ ] (*) Optional integration with a polyhedron backend (cddlib/polymake) for `n>3`
-- [ ] (*) More solutions/sets (as needed)
-- [ ] (*) Parallelization: implement via `concurrent.futures` (process) for naturally independent tasks (permutations, coalitions, sampling), controlled by `max_workers`
-
+- [ ] (*) Add other solutions and sets, as needed
+- [ ] (*) Integrate a polyhedron library, such as cddlib, if the Python implementation is not enough

@@ -42,7 +42,7 @@ def animation_spec_schema() -> dict[str, Any]:
 
 def game_schema() -> dict[str, Any]:
     """
-    Return the JSON Schema for `tucoop.io.json.game_to_dict` output.
+    Return the JSON Schema for `tucoopy.io.game_to_wire_dict` output.
     """
     return _load_schema("tucoop-game.schema.json")
 

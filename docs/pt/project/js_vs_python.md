@@ -1,71 +1,55 @@
-# JS vs Python (projetos paralelos)
+# Python e JavaScript
 
-Dois projetos se complementam, cada um em seu repositório:
+O projeto tem duas partes complementares, cada uma em seu próprio repositório:
 
-- **`tucoopy` (Python)**: biblioteca de teoria dos jogos cooperativos (TU), com métodos pesados (LP, varreduras maiores, diagnósticos completos) e geração de JSON.
-- **`tucoopjs` / `@tucoopjs/core` (TypeScript/JS)**: runtime leve para **validar, completar análises baratas e renderizar** specs no browser (Canvas).
+- **`tucoopy`**, em Python, contém os métodos da teoria dos jogos cooperativos, incluindo os cálculos mais pesados, e exporta os resultados em JSON;
+- **`tucoopjs`**, em TypeScript, publicado como `@tucoopjs/core`, **valida, completa e desenha** esses resultados no navegador.
 
-## Contrato de compatibilidade
+## O que liga os dois projetos
 
-A compatibilidade entre os dois projetos é pelo **contrato JSON** (schemas), não pela arquitetura interna:
+Os projetos se comunicam apenas pelo **formato JSON**, definido por dois esquemas:
 
 - `src/tucoopy/io/schemas/tucoop-animation.schema.json`
 - `src/tucoopy/io/schemas/tucoop-game.schema.json`
 
-Recomendação: trate o schema como a "interface" entre os projetos.
+A organização interna de cada um pode mudar livremente, desde que esses esquemas continuem sendo respeitados.
 
-## O que o JS consegue computar sozinho (client-side)
+## O que o JavaScript consegue calcular
 
-O `@tucoopjs/core` tem um modo de "completar" o spec quando ele chega "cru" (apenas `game` + `series`):
+Se o arquivo recebido contém apenas o jogo e a série de alocações, o `@tucoopjs/core` pode calcular parte da análise no próprio navegador, por meio da função `deriveAnalysis(spec, opts)`, no arquivo `src/compute.ts` do repositório `tucoopjs`. Para jogos pequenos, ela obtém:
 
-- `analysis.solutions` (quando viável para `n` pequeno):
-  - Shapley (enumeração direta, custo $O(n 2^n)$)
-  - Banzhaf e Banzhaf normalizado (enumeração direta)
-- `analysis.sets` (quando viável para `n` pequeno):
-  - vértices do **imputation set** (simplex deslocado; barato)
-  - vértices do **core** (enumeração por ativação de restrições + solve linear; pensado para `n` pequeno)
-  - pontos geradores do **Weber set** (vetores marginais por permutações; custo $n!$)
+- em `analysis.solutions`, os valores de Shapley e de Banzhaf, este também na versão normalizada, com custo $O(n 2^n)$;
+- em `analysis.sets`:
+    - os vértices do conjunto de imputações, cujo cálculo é imediato;
+    - os vértices do núcleo, obtidos pela combinação das restrições ativas;
+    - os vetores marginais que geram o conjunto de Weber, com custo $n!$.
 
-Essas computações estão concentradas em:
+Por padrão, isso só é feito quando `n_players <= 4`, limite que pode ser alterado pela opção `maxPlayers`. Além disso, não há no navegador um solver de programação linear, de modo que os métodos que dependem dele não estão disponíveis.
 
-- `src/compute.ts` (repositório `tucoopjs`) (`deriveAnalysis(spec, opts)`)
+## O que deve ser calculado em Python
 
-Limites:
+Como regra prática, devem ser calculados em Python os métodos que usam **programação linear** e os que são numericamente mais delicados:
 
-- Por padrão, o JS só tenta completar `analysis` se `n_players <= 4` (`maxPlayers`).
-- Não há backend de LP no browser: o JS evita algoritmos que exigem solver.
+- least-core, nucleolus e modiclus;
+- o teste de balanceamento de Bondareva–Shapley;
+- o conjunto de barganha, cujo cálculo é caro;
+- kernel e prekernel, que usam métodos iterativos;
+- vértices e projeções em dimensões maiores.
 
-## O que deve ficar no Python (offline ou backend)
+O fluxo recomendado tem três etapas:
 
-Regra prática: tudo que depende de **LP** ou algoritmos mais instáveis/numericamente delicados deve ser computado no Python.
+1. O Python calcula as soluções, os conjuntos e os diagnósticos.
+2. O resultado é exportado em JSON.
+3. O JavaScript desenha o que recebeu e, se necessário, completa o que for barato de calcular.
 
-Exemplos típicos:
+## Por que manter dois projetos
 
-- least-core, nucleolus, modiclus (LP)
-- balancedness (Bondareva-Shapley via LP)
-- bargaining set (caro; sampling/LP)
-- kernel/pre-kernel (iterativo; pode exigir rotinas numéricas e cuidados com degenerescência)
-- enumeração de vértices/projeções para dimensões maiores
+A separação permite que cada parte se concentre no que faz melhor. O projeto em JavaScript cuida da **visualização** e permanece leve, sem dependências pesadas. O projeto em Python cuida da **correção** dos algoritmos e dos **diagnósticos**, podendo contar com bibliotecas como SciPy e NumPy.
 
-O pipeline recomendado é:
-
-1. Rodar o Python para computar `analysis` (soluções, sets, diagnósticos).
-2. Exportar o spec JSON.
-3. O JS só **renderiza** e, opcionalmente, completa o que estiver faltando e for barato.
-
-## Por que manter separado?
-
-- JS: foco em **experiência de visualização** e runtime leve (zero dependências pesadas).
-- Python: foco em **correção**, **diagnósticos** e algoritmos clássicos (com dependências opcionais como `scipy/numpy`).
-
-Isso evita que:
-
-- o JS vire uma biblioteca numérica pesada, e
-- o Python fique "preso" ao design do renderer.
+Sem essa divisão, o renderizador acabaria se tornando uma biblioteca numérica pesada, e a biblioteca Python ficaria presa às decisões de desenho.
 
 ## Veja também
 
-- `README.md` do repositório `tucoopjs` (como usar o renderer e `deriveAnalysis`)
-- [Especificação de animação](../guides/animation_spec.md) (como gerar specs no Python)
-- [Contrato de analysis](../guides/analysis_contract.md) (o que entra em `analysis`)
-
+- O `README.md` do repositório `tucoopjs`, que explica como usar o renderizador e a função `deriveAnalysis`.
+- [Especificação de animação](../guides/animation_spec.md), que mostra como gerar os arquivos em Python.
+- [Conteúdo de `analysis`](../guides/analysis_contract.md), que descreve os campos da análise.
