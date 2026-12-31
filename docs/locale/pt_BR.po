@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tucoopy VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 14:16-0300\n"
+"POT-Creation-Date: 2026-12-31 14:31-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -9276,6 +9276,259 @@ msgstr ""
 #. tucoopy.solutions.tau.tau_value
 msgid "If $\\sum M_i = \\sum m_i = v(N)$, the tau value coincides with $m$."
 msgstr "Se $\\sum M_i = \\sum m_i = v(N)$, o valor tau coincide com $m$."
+
+#. tucoopy.structured.airport
+msgid "Airport game, from the costs."
+msgstr "Jogo do aeroporto, a partir dos custos."
+
+#. tucoopy.structured.airport
+msgid ""
+"Player $i$ needs a runway that costs $c_i$, and a runway serves everyone who needs a shorter one,"
+" so a coalition pays the largest cost among its members. The game is the one built by "
+"[`airport_game`][tucoopy.games.airport.airport_game], but here the result is **what each player "
+"pays**, a positive number."
+msgstr ""
+"O jogador $i$ precisa de uma pista que custa $c_i$, e uma pista atende a todos os que precisam de"
+" uma mais curta. Por isso, uma coalizão paga o maior custo entre seus membros. O jogo é o mesmo "
+"construído por [`airport_game`][tucoopy.games.airport.airport_game], mas aqui o resultado é "
+"**quanto cada jogador paga**, um número positivo."
+
+#. tucoopy.structured.airport.airport_shapley
+msgid "Compute what each player pays under the **Shapley value** of an airport game."
+msgstr "Calcula quanto cada jogador paga segundo o **valor de Shapley** de um jogo do aeroporto."
+
+#. tucoopy.structured.airport.airport_shapley
+msgid ""
+"Order the players by cost. The first section of the runway is used by all of them, the second by "
+"all but the first, and so on. Each section is divided equally among those who use it (Littlechild"
+" and Owen, 1973):"
+msgstr ""
+"Ordene os jogadores pelo custo. O primeiro trecho da pista é usado por todos, o segundo por todos"
+" menos o primeiro jogador, e assim por diante. Cada trecho é dividido igualmente entre os que o "
+"usam (Littlechild e Owen, 1973):"
+
+#. tucoopy.structured.airport.airport_shapley
+msgid "Cost of the runway that each player needs. With `Fraction` values, the result is exact."
+msgstr "Custo da pista de que cada jogador precisa. Com valores do tipo `Fraction`, o resultado é exato."
+
+#. tucoopy.structured.airport.airport_shapley
+msgid "Payment of each player, in the order of `costs`."
+msgstr "Pagamento de cada jogador, na ordem de `costs`."
+
+#. tucoopy.structured.airport.airport_shapley
+msgid "If there are no costs, or some cost is negative or not finite."
+msgstr "Se não houver custos ou se algum deles for negativo ou não for finito."
+
+#. tucoopy.structured.airport.airport_shapley
+msgid "Takes $O(n \\log n)$ operations."
+msgstr "Faz $O(n \\log n)$ operações."
+
+#. tucoopy.structured.airport.airport_nucleolus
+msgid "Compute what each player pays under the **nucleolus** of an airport game."
+msgstr "Calcula quanto cada jogador paga segundo o **nucleolus** de um jogo do aeroporto."
+
+#. tucoopy.structured.airport.airport_nucleolus
+msgid ""
+"Order the players by cost. In each step, the players $1, \\dots, m$ who still have to pay would "
+"settle for"
+msgstr ""
+"Ordene os jogadores pelo custo. Em cada etapa, sejam $1, \\dots, m$ os jogadores que ainda não "
+"pagaram, e calcule"
+
+#. tucoopy.structured.airport.airport_nucleolus
+msgid ""
+"Everyone up to the last player who attains the minimum pays $\\lambda$. The amount collected is "
+"subtracted from the other costs, and the next step deals with the players who are left."
+msgstr ""
+"Todos os jogadores até o último que atinge o mínimo pagam $\\lambda$. O valor arrecadado é "
+"descontado dos outros custos, e a etapa seguinte trata dos jogadores que restam."
+
+#. tucoopy.structured.airport.airport_nucleolus
+msgid "Takes at most $O(n^2)$ operations, and no linear program. See Littlechild (1974)."
+msgstr "Faz no máximo $O(n^2)$ operações, sem programação linear. Veja Littlechild (1974)."
+
+#. tucoopy.structured.bankruptcy
+msgid "Bankruptcy game, from the claims."
+msgstr "Jogo de falência, a partir das dívidas."
+
+#. tucoopy.structured.bankruptcy
+msgid ""
+"An estate $E$ is not enough to pay the claims $d_1, \\dots, d_n$. The game is the one built by "
+"[`bankruptcy_game`][tucoopy.games.bankruptcy.bankruptcy_game]."
+msgstr ""
+"Um patrimônio $E$ não é suficiente para pagar as dívidas $d_1, \\dots, d_n$. O jogo é o mesmo "
+"construído por [`bankruptcy_game`][tucoopy.games.bankruptcy.bankruptcy_game]."
+
+#. tucoopy.structured.bankruptcy.bankruptcy_nucleolus
+msgid "Compute the **nucleolus** of a bankruptcy game."
+msgstr "Calcula o **nucleolus** de um jogo de falência."
+
+#. tucoopy.structured.bankruptcy.bankruptcy_nucleolus
+msgid ""
+"It is the rule of the Talmud (Aumann and Maschler, 1985). If the estate is at most half of the "
+"total claims, everyone receives the same amount, up to half of their claim. Otherwise, everyone "
+"loses the same amount, up to half of their claim."
+msgstr ""
+"É a regra do Talmude (Aumann e Maschler, 1985). Se o patrimônio é no máximo a metade do total das"
+" dívidas, todos recebem a mesma quantia, até o limite da metade do que têm a receber. Caso "
+"contrário, todos perdem a mesma quantia, até esse mesmo limite."
+
+#. tucoopy.structured.bankruptcy.bankruptcy_nucleolus
+msgid "Amount to be divided, between zero and the sum of the claims."
+msgstr "Quantia a ser dividida, entre zero e a soma das dívidas."
+
+#. tucoopy.structured.bankruptcy.bankruptcy_nucleolus
+msgid "Claim of each player. If all values are `Fraction`, the result is exact."
+msgstr ""
+"Quantia que cada jogador tem a receber. Se todos os valores forem do tipo `Fraction`, o resultado"
+" é exato."
+
+#. tucoopy.structured.bankruptcy.bankruptcy_nucleolus
+msgid "Amount that each player receives."
+msgstr "Quantia que cada jogador recebe."
+
+#. tucoopy.structured.bankruptcy.bankruptcy_nucleolus
+msgid "If some value is negative or not finite, or the estate is larger than the sum of the claims."
+msgstr ""
+"Se algum valor for negativo ou não for finito, ou se o patrimônio for maior que a soma das "
+"dívidas."
+
+#. tucoopy.structured.bankruptcy.bankruptcy_nucleolus
+msgid "Takes $O(n \\log n)$ operations, and no linear program."
+msgstr "Faz $O(n \\log n)$ operações, sem programação linear."
+
+#. tucoopy.structured.bankruptcy.bankruptcy_shapley
+msgid "Compute the **Shapley value** of a bankruptcy game with integer values."
+msgstr "Calcula o **valor de Shapley** de um jogo de falência com valores inteiros."
+
+#. tucoopy.structured.bankruptcy.bankruptcy_shapley
+msgid ""
+"The players arrive in random order, and each one takes their claim, or what is left of the "
+"estate. The Shapley value is the average of what they receive (O'Neill, 1982)."
+msgstr ""
+"Os jogadores chegam em ordem aleatória, e cada um leva o que tem a receber ou o que sobrou do "
+"patrimônio. O valor de Shapley é a média do que eles recebem (O'Neill, 1982)."
+
+#. tucoopy.structured.bankruptcy.bankruptcy_shapley
+msgid "Amount to be divided. It must be an integer."
+msgstr "Quantia a ser dividida. Deve ser um número inteiro."
+
+#. tucoopy.structured.bankruptcy.bankruptcy_shapley
+msgid "Claim of each player. They must be integers."
+msgstr "Quantia que cada jogador tem a receber. Devem ser números inteiros."
+
+#. tucoopy.structured.bankruptcy.bankruptcy_shapley
+msgid "If some value is negative or not an integer, or the estate is larger than the sum of the claims."
+msgstr ""
+"Se algum valor for negativo ou não for inteiro, ou se o patrimônio for maior que a soma das "
+"dívidas."
+
+#. tucoopy.structured.bankruptcy.bankruptcy_shapley
+msgid ""
+"Counts the groups with each size and each sum of claims, in $O(n^2 E)$ operations. The time "
+"depends on the estate: use a larger unit, such as thousands, when the values are large."
+msgstr ""
+"Conta os grupos de cada tamanho e com cada soma de dívidas, em $O(n^2 E)$ operações. O tempo "
+"depende do patrimônio: se os valores forem altos, use uma unidade maior, como milhares."
+
+#. tucoopy.structured.rules
+msgid "Games written as rules."
+msgstr "Jogos escritos como regras."
+
+#. tucoopy.structured.rules
+msgid ""
+"Many games are a sum of simple rules: a link that is worth 5 if both ends take part, a fee that "
+"is paid if a certain player is not there. Each rule says who must be in the coalition, who must "
+"be out, and how much it adds:"
+msgstr ""
+"Muitos jogos são a soma de regras simples: uma ligação que vale 5 se as duas pontas participam, "
+"ou uma taxa cobrada quando certo jogador não está presente. Cada regra diz quem precisa estar na "
+"coalizão, quem precisa ficar de fora e quanto ela acrescenta:"
+
+#. tucoopy.structured.rules
+msgid ""
+"The Shapley value is the sum of the values of the rules, so it depends on the number of rules, "
+"and not on the number of coalitions (Ieong and Shoham, 2005)."
+msgstr ""
+"O valor de Shapley é a soma dos valores das regras. Por isso, o cálculo depende do número de "
+"regras, e não do número de coalizões (Ieong e Shoham, 2005)."
+
+#. tucoopy.structured.rules.Rule
+msgid ""
+"One rule: `value` is added when every player in `present` is in the coalition and nobody in "
+"`absent` is."
+msgstr ""
+"Uma regra: `value` é acrescentado quando todos os jogadores de `present` estão na coalizão e "
+"nenhum dos de `absent` está."
+
+#. tucoopy.structured.rules.Rule
+msgid "Players who must be in the coalition. At least one, because the empty coalition is worth zero."
+msgstr ""
+"Jogadores que precisam estar na coalizão. Deve haver pelo menos um, porque a coalizão vazia vale "
+"zero."
+
+#. tucoopy.structured.rules.Rule
+msgid "Amount that the rule adds. It may be negative."
+msgstr "Quantia que a regra acrescenta. Pode ser negativa."
+
+#. tucoopy.structured.rules.Rule
+msgid "Players who must be out of the coalition."
+msgstr "Jogadores que precisam ficar fora da coalizão."
+
+#. tucoopy.structured.rules.rules_shapley
+msgid "Compute the **Shapley value** of a game written as rules."
+msgstr "Calcula o **valor de Shapley** de um jogo escrito como regras."
+
+#. tucoopy.structured.rules.rules_shapley
+msgid ""
+"In a rule with $p$ players present, $q$ absent and value $w$, each player who must be present "
+"receives"
+msgstr ""
+"Em uma regra de valor $w$ com $p$ jogadores presentes e $q$ ausentes, cada jogador que precisa "
+"estar presente recebe"
+
+#. tucoopy.structured.rules.rules_shapley
+#, python-brace-format
+msgid "and each player who must be absent receives $-w / \\left(q \\binom{p+q}{p}\\right)$."
+msgstr "e cada jogador que precisa ficar de fora recebe $-w / \\left(q \\binom{p+q}{p}\\right)$."
+
+#. tucoopy.structured.rules.rules_shapley
+msgid "Rules of the game."
+msgstr "Regras do jogo."
+
+#. tucoopy.structured.rules.rules_shapley
+msgid "Shapley value."
+msgstr "Valor de Shapley."
+
+#. tucoopy.structured.rules.rules_shapley
+msgid "If some rule has no player present, or has invalid players."
+msgstr "Se alguma regra não tiver nenhum jogador presente ou tiver jogadores inválidos."
+
+#. tucoopy.structured.rules.rules_shapley
+msgid ""
+"The time is proportional to the total size of the rules. If every rule has two players present, "
+"the game is a network: each link is divided equally between its two ends."
+msgstr ""
+"O tempo é proporcional ao tamanho total das regras. Se toda regra tem dois jogadores presentes, o"
+" jogo é uma rede: o valor de cada ligação é dividido igualmente entre as duas pontas."
+
+#. tucoopy.structured.rules.rules_shapley
+msgid "A network with three links, and a fee of 6 that players 0 and 1 pay unless player 2 is there:"
+msgstr ""
+"Uma rede com três ligações e uma taxa de 6 que os jogadores 0 e 1 pagam quando o jogador 2 não "
+"está presente:"
+
+#. tucoopy.structured.rules.rules_game
+msgid "Build the game described by the rules."
+msgstr "Constrói o jogo descrito pelas regras."
+
+#. tucoopy.structured.rules.rules_game
+msgid ""
+"The values are computed when they are needed, so building the game is fast. The other functions "
+"of the library accept it, but most of them go through all coalitions."
+msgstr ""
+"Os valores são calculados quando são necessários, e por isso construir o jogo é rápido. As outras"
+" funções da biblioteca aceitam esse jogo, mas a maioria delas percorre todas as coalizões."
 
 #. tucoopy.transforms.algebra
 msgid "Algebraic transformations of TU games."

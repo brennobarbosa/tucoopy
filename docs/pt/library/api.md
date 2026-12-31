@@ -64,6 +64,11 @@ A função `nucleolus` precisa de um backend de programação linear (PL) quando
 - Versões rápidas para pesos inteiros: `shapley_shubik_index_weighted_voting`, `banzhaf_index_weighted_voting`
 - Valores para jogos gerais: `solidarity_value`, `egalitarian_shapley_value`
 
+### `tucoopy.structured`
+
+- A partir dos dados, sem percorrer as coalizões: `airport_shapley`, `airport_nucleolus`, `bankruptcy_shapley`, `bankruptcy_nucleolus`, `rules_shapley`
+- Jogos escritos como regras: `Rule`, `rules_game`
+
 ### `tucoopy.transforms`
 
 - `mobius_transform`, `inverse_mobius_transform`, `harsanyi_dividends`, `to_dense_values`

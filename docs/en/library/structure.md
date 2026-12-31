@@ -22,6 +22,9 @@ This package is organized to keep the public API explicit, small, and easy to na
 - `tucoopy.solutions`
   - solution concepts (Shapley, Banzhaf, ...)
 
+- `tucoopy.structured`
+  - methods that use the structure of the game, for hundreds of players
+
 - `tucoopy.transforms`
   - representations / transforms (e.g. Harsanyi dividends)
 
