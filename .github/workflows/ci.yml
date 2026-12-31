@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_call: # the publish workflow runs these tests before a release
 
 # A new commit replaces the run still in progress for the same pull request.
 concurrency:
