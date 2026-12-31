@@ -153,7 +153,8 @@ def plot_ternary(
 
 def _draw_axes(ax: Any, names: Sequence[str], lower: Sequence[float], spare: float) -> None:
     """Draw the triangle, the grid and the scale of each player."""
-    from matplotlib.ticker import MaxNLocator
+    matplotlib, _ = require_pyplot()
+    locator = matplotlib.ticker.MaxNLocator(nbins=6, steps=[1, 2, 2.5, 5, 10])
 
     ax.fill(*zip(*CORNERS), facecolor="none", edgecolor="#8a8a8a", linewidth=1.5, joinstyle="round", zorder=1.5)
     # Player i has the scale on the side that goes from the corner of `start` to the corner of i,
@@ -166,7 +167,7 @@ def _draw_axes(ax: Any, names: Sequence[str], lower: Sequence[float], spare: flo
         # Unit vector of the grid lines, from the corner of `other` to the one of `start`.
         dx = CORNERS[start][0] - CORNERS[other][0]
         dy = CORNERS[start][1] - CORNERS[other][1]
-        for value in MaxNLocator(nbins=6, steps=[1, 2, 2.5, 5, 10]).tick_values(lower[i], lower[i] + spare):
+        for value in locator.tick_values(lower[i], lower[i] + spare):
             share = (value - lower[i]) / spare
             if not 0.03 < share < 0.97:
                 continue
