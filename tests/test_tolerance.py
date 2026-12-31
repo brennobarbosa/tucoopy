@@ -178,7 +178,7 @@ def test_wrong_length_gives_the_same_message_everywhere() -> None:
         lambda x: is_in_core(g, x),
         lambda x: Core(g).contains(x),
         lambda x: ImputationSet(g).contains(x),
-        lambda x: LeastCore(g).contains(x),
+        lambda x: ReasonableSet(g).contains(x),
         lambda x: check_allocation(g, x),
         lambda x: KernelSet(g).check(x),
         lambda x: BargainingSet(g).check(x),
