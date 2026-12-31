@@ -1,17 +1,10 @@
-﻿# Public API (minimal contract)
+# Public API
 
-This document defines the **minimal public contract** of `tucoopy` (Python).
-It exists to reduce churn: the imports listed here should remain stable.
+This page defines the part of the library you can rely on when writing your code.
 
-## General rule
+## What is public
 
-- The top-level `tucoopy` is **small** and serves as an entry point.
-- The full surface lives in subpackages (`tucoopy.geometry`, `tucoopy.solutions`, etc.).
-- If something is not documented here, it may change more freely (especially in `0.x`).
-
-## Canonical imports (stable)
-
-Recommended for users:
+A name is public if it appears in the [API map](../library/api.md). Import it from the subpackage where it is listed, not from the inner module that defines it:
 
 ```py
 from tucoopy import Game
@@ -21,43 +14,39 @@ from tucoopy.geometry import Core, EpsilonCore, LeastCore
 from tucoopy.power import banzhaf_index, shapley_shubik_index
 ```
 
-## Top-level (`tucoopy`)
+The top-level package, `tucoopy`, is small and serves as an entry point. For convenience, it also exposes a few frequently used names: `Game`, `mask_from_players`, `glove_game`, `weighted_voting_game`, `Core`, `shapley_value` and `nucleolus`.
 
-The top-level should expose only a few high-level items (convenience).
-Everything else should be imported from subpackages.
+Four modules of `tucoopy.base` are also public and are imported directly: `exceptions`, `config`, `types` and `tolerance`.
 
-Currently exposed:
+Everything else is internal and may change without notice. This includes names that start with an underscore and the location of the inner modules.
 
-- `Game`
-- `mask_from_players`
-- `glove_game`, `weighted_voting_game`
-- `Core`
-- `shapley_value`
-- `nucleolus` (requires an LP backend at runtime when called)
+## What is stable
 
-## Subpackages (source of truth)
+These subpackages are stable: `tucoopy.base`, `tucoopy.games`, `tucoopy.solutions`, `tucoopy.geometry`, `tucoopy.properties`, `tucoopy.power` and `tucoopy.transforms`. For their public names:
 
-- `tucoopy.base`: primitives (coalitions, games, config, types/exceptions)
-- `tucoopy.games`: classic game generators
-- `tucoopy.solutions`: point solutions (payoff vectors)
-- `tucoopy.geometry`: sets/polyhedra (core, least-core, etc.)
-- `tucoopy.diagnostics`: checks and explanations (per set / per allocation)
-- `tucoopy.power`: power indices for simple games/voting
-- `tucoopy.transforms`: transforms and representations
-- `tucoopy.io`: JSON specs and schemas
-- `tucoopy.backends`: adapters for optional dependencies
+- names, parameters and the attributes of result objects do not change in a patch release (from `0.3.0` to `0.3.1`, for example);
+- a change that breaks existing code only happens in a minor release (from `0.3` to `0.4`) while the project is in the `0.x` series, and the changelog explains how to update;
+- an invalid argument raises one of the exceptions in `tucoopy.base.exceptions`, all of which derive from the same base class.
 
-## What is experimental?
+A bug fix may change a result that was wrong, even in a patch release. The changelog lists these cases.
 
-While the project is in `0.x`, we consider the following more subject to change:
+## What is not guaranteed
 
-- diagnostic details (additional fields, internal structures);
-- LP implementations and detailed solver explanations;
-- some visualization and sampling utilities.
+Even in the stable subpackages, do not rely on:
 
-When a feature moves from "experimental" to "stable", it should:
+- the last digits of a result, which depend on the solver and on the platform (see [Numerical tolerances](../guides/tolerances.md));
+- which element is returned when there are several, as in `least_core_point` and `prekernel`;
+- the order of vertices and sampled points;
+- the text of error messages;
+- the content of `meta` dictionaries.
 
-- have a complete docstring (NumPy style),
-- have unit tests,
-- be added to this document.
+## What is experimental
 
+These parts can still change in any release:
+
+- `tucoopy.diagnostics`: fields and internal structure of the results;
+- `tucoopy.viz`: appearance and parameters of the plots;
+- `tucoopy.backends`: solver details in `LinprogResult`;
+- `tucoopy.io`: the JSON format, which is still under review.
+
+To become stable, a feature needs a complete NumPy-style docstring, unit tests and a place on this page.

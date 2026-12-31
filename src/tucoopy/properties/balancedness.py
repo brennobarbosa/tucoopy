@@ -23,6 +23,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from ..base.tolerance import game_margin
 from ..base.config import DEFAULT_LP_TOL
 from ..base.coalition import all_coalitions
 from ..base.exceptions import BackendError
@@ -117,7 +118,7 @@ def balancedness_check(game: GameProtocol, *, tol: float = DEFAULT_LP_TOL) -> Ba
     obj = float(-float(fun))
     weights = {coalitions[j]: lamb[j] for j in range(m) if lamb[j] > tol}
 
-    core_nonempty = obj <= vN + tol
+    core_nonempty = obj <= vN + game_margin(game, tol)
     diag = None
     try:
         from ..diagnostics.linprog_diagnostics import linprog_diagnostics

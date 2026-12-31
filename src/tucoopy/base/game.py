@@ -32,6 +32,7 @@ Using "Pythonic" coalition keys:
 from __future__ import annotations
 
 from dataclasses import dataclass
+from math import isfinite
 from typing import Callable, Sequence, overload
 from collections.abc import Iterable as AbcIterable, Mapping
 
@@ -81,7 +82,7 @@ class Game:
 
     def __post_init__(self) -> None:
         if self.n_players < 1:
-            raise InvalidGameError("n_players must be >= 1")
+            raise InvalidGameError("a game needs at least 1 player")
         normalized: dict[int, float] = {}
         for key, val in list(self.v.items()):
             if isinstance(key, int):
@@ -95,6 +96,9 @@ class Game:
         if self.v[0] != 0:
             raise InvalidGameError("v(0) must be 0 for TU games")
         max_mask = (1 << self.n_players) - 1
+        bad = next((mask for mask, val in self.v.items() if not isfinite(val)), None)
+        if bad is not None:
+            raise InvalidGameError(f"the value of coalition mask {bad} is not a finite number ({self.v[bad]})")
         for mask in self.v.keys():
             if mask < 0 or mask > max_mask:
                 raise InvalidGameError(f"coalition mask out of range: {mask}")
@@ -402,7 +406,7 @@ class Game:
         if require_complete:
             for mask in all_coalitions(n_players):
                 if mask not in game.v:
-                    raise InvalidGameError(f"Missing coalition value for mask={mask}")
+                    raise InvalidGameError(f"the value of every coalition must be given (missing mask {mask})")
 
         return game
 
@@ -519,7 +523,7 @@ class ValueFunctionGame:
             Optional player labels.
         """
         if n_players < 1:
-            raise InvalidGameError("n_players must be >= 1")
+            raise InvalidGameError("a game needs at least 1 player")
         self.n_players = int(n_players)
         self._value_fn = value_fn
         self.player_labels = player_labels

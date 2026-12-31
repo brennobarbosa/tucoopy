@@ -37,6 +37,7 @@ from math import factorial
 from random import Random
 from typing import Literal, Sequence, overload
 
+from ..base._checks import check_max_players
 from ..base.types import GameProtocol
 from ..base.exceptions import BackendError, InvalidParameterError, NotSupportedError
 from ..base.config import DEFAULT_GEOMETRY_MAX_PLAYERS, DEFAULT_GEOMETRY_TOL
@@ -677,8 +678,7 @@ class WeberSet:
         [[0.0, 1.0], [1.0, 0.0]]
         """
         n = int(self.game.n_players)
-        if n > int(max_players):
-            raise NotSupportedError(f"WeberSet.vertices is intended for small n (got n={n})")
+        check_max_players(n, max_players, context="WeberSet.vertices")
         return self.poly.extreme_points(tol=float(tol), max_dim=int(max_dim))
 
     def project(

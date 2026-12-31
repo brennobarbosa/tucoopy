@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tucoopy VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 10:30-0300\n"
+"POT-Creation-Date: 2026-12-31 13:07-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -306,11 +306,11 @@ msgstr ""
 "escapar `ValueError`/`RuntimeError` por toda parte. Assim fica mais fácil capturar e tratar os "
 "erros de modo consistente."
 
-#. tucoopy.base.exceptions.tucoopyError
+#. tucoopy.base.exceptions.TucoopyError
 msgid "Base error for tucoopy."
 msgstr "Erro base do tucoopy."
 
-#. tucoopy.base.exceptions.tucoopyError
+#. tucoopy.base.exceptions.TucoopyError
 msgid "This is the root exception for all errors raised by the tucoopy package."
 msgstr "É a exceção raiz de todos os erros lançados pelo pacote tucoopy."
 
@@ -600,6 +600,57 @@ msgstr ""
 msgid "A \"size\" game (value equals coalition size):"
 msgstr "Um jogo de \"tamanho\" (o valor é o número de membros da coalizão):"
 
+#. tucoopy.base.tolerance
+msgid "Numerical tolerances."
+msgstr "Tolerâncias numéricas."
+
+#. tucoopy.base.tolerance
+msgid ""
+"Every comparison in the library uses a tolerance `tol`, in the same unit as the values of the "
+"game. Sums of large numbers carry a larger rounding error, so a small margin proportional to the "
+"size of the values is added to it:"
+msgstr ""
+"Toda comparação na biblioteca usa uma tolerância `tol`, na mesma unidade dos valores do jogo. "
+"Como a soma de números grandes tem um erro de arredondamento maior, acrescenta-se a ela uma "
+"pequena margem, proporcional ao tamanho dos valores:"
+
+#. tucoopy.base.tolerance
+msgid "With `tol=0` there is no margin, and the comparison is exact."
+msgstr "Com `tol=0`, não há margem, e a comparação é exata."
+
+#. tucoopy.base.tolerance.margin
+msgid "Tolerance for comparing numbers whose size is about `scale`."
+msgstr "Tolerância para comparar números cujo tamanho é próximo de `scale`."
+
+#. tucoopy.base.tolerance.margin
+msgid "Absolute tolerance. If it is zero, the comparison is exact."
+msgstr "Tolerância absoluta. Se for zero, a comparação é exata."
+
+#. tucoopy.base.tolerance.margin
+msgid "Largest absolute value involved in the comparison."
+msgstr "Maior valor absoluto que participa da comparação."
+
+#. tucoopy.base.tolerance.margin
+msgid "`tol` plus the margin for rounding errors."
+msgstr "`tol` mais a margem para erros de arredondamento."
+
+#. tucoopy.base.tolerance.game_margin
+msgid "Tolerance for comparing payoffs and excesses of a game."
+msgstr "Tolerância para comparar pagamentos e excessos de um jogo."
+
+#. tucoopy.base.tolerance.game_margin
+#, python-brace-format
+msgid ""
+"The size of the game is the largest absolute value among $v(N)$, $v(\\{i\\})$ and $v(N \\setminus"
+" \\{i\\})$, which can be found without listing all coalitions."
+msgstr ""
+"O tamanho do jogo é o maior valor absoluto entre $v(N)$, $v(\\{i\\})$ e $v(N \\setminus "
+"\\{i\\})$, que pode ser obtido sem listar todas as coalizões."
+
+#. tucoopy.base.tolerance.game_margin
+msgid "TU game."
+msgstr "Jogo TU."
+
 #. tucoopy.base.types
 msgid "Shared typing contracts (Protocols)."
 msgstr "Contratos de tipos compartilhados (Protocols)."
@@ -696,10 +747,6 @@ msgstr "As funções são leves, estáveis e fáceis de serializar."
 #, python-brace-format
 msgid "Check efficiency: $\\sum_{i=1}^n x_i = v(N)$ within tolerance."
 msgstr "Verifica a eficiência, $\\sum_{i=1}^n x_i = v(N)$, dentro da tolerância."
-
-#. tucoopy.diagnostics.allocation_diagnostics.is_efficient
-msgid "TU game."
-msgstr "Jogo TU."
 
 #. tucoopy.diagnostics.allocation_diagnostics.is_efficient
 msgid "Allocation vector."
@@ -4523,6 +4570,20 @@ msgstr ""
 "não é garantida para todos os jogos."
 
 #. tucoopy.geometry.kernel_set.prekernel
+msgid ""
+"If the iteration does not converge from the default starting point, the result is the "
+"prenucleolus, which always belongs to the pre-kernel. This step needs an LP backend. Without one,"
+" or with `x0` or an approximation, the last iterate is returned, so check `residual`."
+msgstr ""
+"Se a iteração não convergir a partir do ponto inicial padrão, o resultado é o prenucleolus, que "
+"sempre pertence ao prekernel. Essa etapa precisa de um backend de PL. Sem ele, ou quando se usa "
+"`x0` ou uma aproximação, a função devolve o último ponto calculado; por isso, confira `residual`."
+
+#. tucoopy.geometry.kernel_set.prekernel
+msgid "The pre-kernel may have several elements, and the result is one of them."
+msgstr "O prekernel pode ter vários elementos, e o resultado é um deles."
+
+#. tucoopy.geometry.kernel_set.prekernel
 msgid "Requires NumPy (`pip install \"tucoopy[fast]\"`) for least-squares solves."
 msgstr "Exige o NumPy (`pip install \"tucoopy[fast]\"`) para resolver os mínimos quadrados."
 
@@ -5022,6 +5083,14 @@ msgstr "As desigualdades são aceitas se $A_{ub} x \\leq b_{ub} + \\text{tol}$."
 msgid "Equalities are accepted if $|A_{eq} x - b_{eq}| \\leq \\text{tol}$ row-wise."
 msgstr "As igualdades são aceitas se $|A_{eq} x - b_{eq}| \\leq \\text{tol}$ em cada linha."
 
+#. tucoopy.geometry.polyhedron.PolyhedralSet.contains
+msgid ""
+"In both, `tol` includes a small margin for rounding errors, proportional to the largest number "
+"involved."
+msgstr ""
+"Nos dois casos, `tol` inclui uma pequena margem para erros de arredondamento, proporcional ao "
+"maior número envolvido."
+
 #. tucoopy.geometry.polyhedron.PolyhedralSet.is_empty
 msgid "Feasibility check via LP."
 msgstr "Verificação de viabilidade por PL."
@@ -5159,38 +5228,45 @@ msgstr ""
 "backend de PL."
 
 #. tucoopy.geometry.polyhedron.PolyhedralSet.chebyshev_center
-msgid "Chebyshev center via LP (maximum inscribed ball)."
-msgstr "Centro de Chebyshev por PL (maior bola inscrita)."
+msgid "Center and radius of the largest ball contained in the set (Chebyshev center)."
+msgstr "Centro e raio da maior bola contida no conjunto (centro de Chebyshev)."
 
 #. tucoopy.geometry.polyhedron.PolyhedralSet.chebyshev_center
 msgid ""
-"The Chebyshev center is the point maximizing the radius of an Euclidean ball contained in the "
-"polyhedron. For inequalities $a_k^T x \\leq b_k$, the ball constraint becomes:"
+"The core and most sets in this library are flat: the equality $x(N) = v(N)$ keeps them inside a "
+"hyperplane, and some have an even smaller dimension. The ball is taken inside the smallest affine"
+" subspace that contains the set. For the inequalities $a_k^T x \\leq b_k$, the center maximizes "
+"$r$ subject to"
 msgstr ""
-"O centro de Chebyshev é o ponto que maximiza o raio de uma bola euclidiana contida no poliedro. "
-"Para desigualdades $a_k^T x \\leq b_k$, a restrição da bola é:"
+"O núcleo e a maioria dos conjuntos desta biblioteca são achatados: a igualdade $x(N) = v(N)$ os "
+"mantém dentro de um hiperplano, e alguns têm dimensão ainda menor. A bola é tomada dentro do "
+"menor subespaço afim que contém o conjunto. Para as desigualdades $a_k^T x \\leq b_k$, o centro "
+"maximiza $r$ sujeito a"
 
 #. tucoopy.geometry.polyhedron.PolyhedralSet.chebyshev_center
-msgid "Equalities are kept as $a^T x = b$ (they do not involve $r$)."
-msgstr "As igualdades são mantidas como $a^T x = b$ (não envolvem $r$)."
-
-#. tucoopy.geometry.polyhedron.PolyhedralSet.chebyshev_center
-msgid "The center `x` and radius `r` of the largest inscribed ball, or None if infeasible."
-msgstr "O centro `x` e o raio `r` da maior bola inscrita, ou None se o conjunto for inviável."
-
-#. tucoopy.geometry.polyhedron.PolyhedralSet.chebyshev_center
-msgid "Variable bounds count as inequalities."
-msgstr "Os limites das variáveis contam como desigualdades."
+msgid "where $P$ is the orthogonal projection onto the directions of that subspace."
+msgstr "em que $P$ é a projeção ortogonal sobre as direções desse subespaço."
 
 #. tucoopy.geometry.polyhedron.PolyhedralSet.chebyshev_center
 msgid ""
-"If there are **no inequalities at all** (only equalities), a meaningful inscribed-ball radius is "
-"not defined in the same way. In that case we return any feasible point and $r = +\\infty$ as a "
-"sentinel."
+"The center and the radius of the ball, or None if the set is empty. The radius is zero if the set"
+" is a single point, and infinite if the set contains balls of any size."
 msgstr ""
-"Se não houver **nenhuma desigualdade** (só igualdades), o raio da bola inscrita não tem um "
-"significado equivalente. Nesse caso, retorna um ponto viável qualquer e $r = +\\infty$ como "
-"sinal."
+"O centro e o raio da bola, ou None se o conjunto for vazio. O raio é zero quando o conjunto é um "
+"único ponto e infinito quando o conjunto contém bolas de qualquer tamanho."
+
+#. tucoopy.geometry.polyhedron.PolyhedralSet.chebyshev_center
+msgid ""
+"The center may not be unique. In a long rectangle, for example, the largest ball can slide along "
+"the longer side."
+msgstr ""
+"O centro pode não ser único. Em um retângulo comprido, por exemplo, a maior bola pode deslizar ao"
+" longo do lado maior."
+
+#. tucoopy.geometry.polyhedron.PolyhedralSet.chebyshev_center
+#, python-brace-format
+msgid "The segment between $(0, 1)$ and $(1, 0)$, whose length is $\\sqrt{2}$:"
+msgstr "O segmento entre $(0, 1)$ e $(1, 0)$, cujo comprimento é $\\sqrt{2}$:"
 
 #. tucoopy.geometry.polyhedron.PolyhedralSet.chebyshev_center_with_diag
 msgid "Chebyshev center via LP with diagnostics."
@@ -5220,11 +5296,11 @@ msgstr ""
 
 #. tucoopy.geometry.polyhedron.PolyhedralSet.extreme_points
 msgid ""
-"Numerical tolerance for deciding whether a constraint is tight. It is absolute for data of order "
-"1 or smaller, and relative to the largest right-hand side otherwise."
+"Numerical tolerance for deciding whether a constraint is tight. It is absolute and includes a "
+"small margin for rounding errors, proportional to the size of the right-hand sides."
 msgstr ""
-"Tolerância numérica para decidir se uma restrição vale com igualdade. É absoluta quando os dados "
-"são da ordem de 1 ou menores e, nos demais casos, relativa ao maior termo independente."
+"Tolerância numérica para decidir se uma restrição vale com igualdade. É absoluta e inclui uma "
+"pequena margem para erros de arredondamento, proporcional ao tamanho dos termos independentes."
 
 #. tucoopy.geometry.polyhedron.PolyhedralSet.extreme_points
 msgid "Safety limit: only dimensions `n <= max_dim` are supported."
@@ -7524,6 +7600,126 @@ msgstr "Vetor de alocação de comprimento n_players."
 msgid "If p is outside [0, 1]."
 msgstr "Se p estiver fora de [0, 1]."
 
+#. tucoopy.solutions.cis
+msgid "CIS value (Center of the Imputation Set)."
+msgstr "Valor CIS (centro do conjunto de imputações)."
+
+#. tucoopy.solutions.cis
+msgid ""
+"The CIS value is a classical imputation defined from singleton values and the grand coalition "
+"value."
+msgstr ""
+"O valor CIS é uma alocação clássica, definida a partir dos valores individuais e do valor da "
+"grande coalizão."
+
+#. tucoopy.solutions.cis.cis_value
+msgid "Compute the **CIS value** (Center of the Imputation Set)."
+msgstr ""
+"Calcula o **valor CIS** (centro do conjunto de imputações, do inglês *Center of the Imputation "
+"Set*)."
+
+#. tucoopy.solutions.cis.cis_value
+msgid "The CIS value is defined as:"
+msgstr "O valor CIS é definido por:"
+
+#. tucoopy.solutions.cis.cis_value
+msgid "CIS allocation vector."
+msgstr "Vetor de pagamentos do valor CIS."
+
+#. tucoopy.solutions.cis.cis_value
+msgid "Interpreted as the center of the imputation set."
+msgstr "Pode ser interpretado como o centro do conjunto de imputações."
+
+#. tucoopy.solutions.cis.cis_value
+msgid "Adds an equal share of the surplus to singleton payoffs."
+msgstr "Acrescenta ao valor individual de cada jogador uma parte igual do excedente."
+
+#. tucoopy.solutions.egalitarian
+msgid "Egalitarian value."
+msgstr "Divisão igualitária."
+
+#. tucoopy.solutions.egalitarian
+msgid "The egalitarian solution splits the grand coalition worth equally among players."
+msgstr "A solução igualitária divide o valor da grande coalizão igualmente entre os jogadores."
+
+#. tucoopy.solutions.egalitarian.egalitarian_value
+msgid "Compute the **egalitarian solution** for a TU game."
+msgstr "Calcula a **solução igualitária** de um jogo TU."
+
+#. tucoopy.solutions.egalitarian.egalitarian_value
+msgid "The egalitarian solution divides the value of the grand coalition equally among all players:"
+msgstr "A solução igualitária divide o valor da grande coalizão em partes iguais entre todos os jogadores:"
+
+#. tucoopy.solutions.egalitarian.egalitarian_value
+msgid "Egalitarian allocation vector."
+msgstr "Vetor de pagamentos da divisão igualitária."
+
+#. tucoopy.solutions.egalitarian.egalitarian_value
+msgid "This solution ignores all coalition structure."
+msgstr "Esta solução ignora os valores das demais coalizões."
+
+#. tucoopy.solutions.egalitarian.egalitarian_value
+msgid "Often used as a baseline comparison in cooperative game analysis."
+msgstr "Costuma servir como ponto de comparação para outras soluções."
+
+#. tucoopy.solutions.ensc
+msgid "ENSC value (Equal Non-Separable Contribution)."
+msgstr "Valor ENSC (divisão igual da contribuição não separável)."
+
+#. tucoopy.solutions.ensc.ensc_value
+msgid "Compute the **ENSC value** (Equal Non-Separable Contribution)."
+msgstr ""
+"Calcula o **valor ENSC** (divisão igual da contribuição não separável, do inglês *Equal Non-"
+"Separable Contribution*)."
+
+#. tucoopy.solutions.ensc.ensc_value
+msgid ""
+"Each player receives the marginal contribution to the grand coalition, and what is missing (or "
+"left over) to reach $v(N)$ is split equally:"
+msgstr ""
+"Cada jogador recebe sua contribuição marginal à grande coalizão, e o que falta (ou sobra) para "
+"chegar a $v(N)$ é dividido igualmente:"
+
+#. tucoopy.solutions.ensc.ensc_value
+msgid "ENSC allocation vector."
+msgstr "Vetor de pagamentos do valor ENSC."
+
+#. tucoopy.solutions.ensc.ensc_value
+msgid ""
+"$M_i$ is the *separable contribution* of player $i$, and the amount split equally is the *non-"
+"separable contribution*."
+msgstr ""
+"$M_i$ é a *contribuição separável* do jogador $i$, e a quantia dividida igualmente é a "
+"*contribuição não separável*."
+
+#. tucoopy.solutions.ensc.ensc_value
+msgid "The ENSC value of a game is the CIS value of its dual game."
+msgstr "O valor ENSC de um jogo é o valor CIS do jogo dual."
+
+#. tucoopy.solutions.esd
+msgid "ESD value (Equal Surplus Division)."
+msgstr "Valor ESD (divisão igual do excedente)."
+
+#. tucoopy.solutions.esd.esd_value
+msgid "Compute the **Equal Surplus Division (ESD)** value."
+msgstr "Calcula o valor da **divisão igual do excedente (ESD)**, do inglês *Equal Surplus Division*."
+
+#. tucoopy.solutions.esd.esd_value
+msgid "The ESD value distributes the surplus equally on top of singleton values:"
+msgstr "O valor ESD dá a cada jogador seu valor individual mais uma parte igual do excedente:"
+
+#. tucoopy.solutions.esd.esd_value
+msgid "ESD allocation vector."
+msgstr "Vetor de pagamentos do valor ESD."
+
+#. tucoopy.solutions.esd.esd_value
+msgid ""
+"It is the same allocation as the CIS value. Both names are used in the literature, so the library"
+" has a function for each."
+msgstr ""
+"É a mesma alocação do valor CIS. Os dois nomes são usados na literatura, e por isso a biblioteca "
+"tem uma função para cada um."
+
 #. tucoopy.solutions.gately
 msgid "Gately point."
 msgstr "Ponto de Gately."
@@ -8250,6 +8446,40 @@ msgid ""
 msgstr ""
 "O valor de Owen é central em jogos cooperativos com **estruturas de coalizões** e modela "
 "situações em que a cooperação é limitada por grupos já existentes."
+
+#. tucoopy.solutions.proportional
+msgid "Proportional value."
+msgstr "Valor proporcional."
+
+#. tucoopy.solutions.proportional
+msgid "The proportional solution allocates the grand coalition value proportionally to singleton worths."
+msgstr "A solução proporcional divide o valor da grande coalizão em proporção aos valores individuais."
+
+#. tucoopy.solutions.proportional.proportional_value
+msgid "Compute the **proportional solution** for a TU game."
+msgstr "Calcula a **solução proporcional** de um jogo TU."
+
+#. tucoopy.solutions.proportional.proportional_value
+msgid ""
+"The proportional solution distributes the grand coalition value proportionally to singleton "
+"values:"
+msgstr "A solução proporcional distribui o valor da grande coalizão em proporção aos valores individuais:"
+
+#. tucoopy.solutions.proportional.proportional_value
+msgid "Proportional allocation vector."
+msgstr "Vetor de pagamentos da solução proporcional."
+
+#. tucoopy.solutions.proportional.proportional_value
+msgid "If the singleton values add up to zero and $v(N) \\ne 0$: there is no proportion to follow."
+msgstr "Se a soma dos valores individuais for zero e $v(N) \\ne 0$: não há proporção a seguir."
+
+#. tucoopy.solutions.proportional.proportional_value
+msgid "If the singleton values add up to zero and $v(N) = 0$, returns the zero vector."
+msgstr "Se a soma dos valores individuais for zero e $v(N) = 0$, devolve o vetor nulo."
+
+#. tucoopy.solutions.proportional.proportional_value
+msgid "Used frequently in introductory examples and comparisons."
+msgstr "Aparece com frequência em exemplos introdutórios e comparações."
 
 #. tucoopy.solutions.shapley
 msgid "Shapley value and semivalues."

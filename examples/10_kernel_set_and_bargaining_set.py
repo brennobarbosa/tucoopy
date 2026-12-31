@@ -15,7 +15,7 @@ add_src_to_path()
 
 from tucoopy.base.game import Game
 from tucoopy.geometry.bargaining_set import BargainingSet
-from tucoopy.geometry.kernel_set import KernelSet
+from tucoopy.geometry import KernelSet
 from tucoopy.solutions.shapley import shapley_value
 
 

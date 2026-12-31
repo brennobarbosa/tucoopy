@@ -214,7 +214,7 @@ class CoreCover:
         >>> [round(v, 4) for v in center]
         [0.5, 0.5]
         >>> round(abs(radius), 4)
-        0.5
+        0.7071
         """
         return self.poly.chebyshev_center()
 

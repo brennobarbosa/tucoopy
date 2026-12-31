@@ -15,13 +15,11 @@ from collections.abc import Iterator
 
 from ..base.types import GameProtocol
 from ..base.coalition import all_coalitions
-from ..base.exceptions import NotSupportedError
+from ..base._checks import check_max_players
 
 
 def require_max_players(game: GameProtocol, *, max_players: int | None, context: str) -> None:
-    n = game.n_players
-    if max_players is not None and n > max_players:
-        raise NotSupportedError(f"{context} is exponential in n; use n<={max_players} (got n={n})")
+    check_max_players(game.n_players, max_players, context=context)
 
 
 def iter_all_coalitions(game: GameProtocol, *, max_players: int | None, context: str) -> Iterator[int]:

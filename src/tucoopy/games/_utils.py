@@ -41,5 +41,5 @@ def _validate_n_players(n: int) -> int:
     """
     n = int(n)
     if n < 1:
-        raise InvalidParameterError("need at least 1 player")
+        raise InvalidParameterError("a game needs at least 1 player")
     return n

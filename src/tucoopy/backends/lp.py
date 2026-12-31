@@ -25,6 +25,7 @@ Warnings
 
 from __future__ import annotations
 from dataclasses import dataclass
+from math import isfinite, log2
 from typing import Any
 
 from .lp_scipy import SciPyLPBackend
@@ -217,7 +218,7 @@ def _get_pulp_solver(pulp: Any) -> Any:
             return solver
     raise MissingOptionalDependencyError(
         "PuLP is installed but no LP solver was found. "
-        "Install one with: pip install \"pulp[cbc]\""
+        "Install one with: pip install \"tucoopy[lp_alt]\""
     )
 
 
@@ -327,6 +328,38 @@ def _linprog_solve_pulp(
         raise LinprogFailure(prefix + res.message, status=res.status)
     return res
 
+def _power_of_two(*groups: Any) -> float:
+    """Power of two close to the largest absolute value (dividing by it adds no rounding error)."""
+    top = max(
+        (abs(float(v)) for group in groups if group is not None for v in group if v is not None and isfinite(v)),
+        default=0.0,
+    )
+    return 2.0 ** round(log2(top)) if top > 0.0 else 1.0
+
+
+def _divide(values: Any, factor: float) -> Any:
+    return None if values is None else [None if v is None else float(v) / factor for v in values]
+
+
+def _undo_scaling(res: Any, *, size: float, cost: float) -> None:
+    def times(v: Any, k: float) -> Any:
+        return _VectorLike([x * k for x in v.values]) if isinstance(v, _VectorLike) else v * k
+
+    if getattr(res, "x", None) is not None:
+        res.x = times(res.x, size)
+    if getattr(res, "fun", None) is not None:
+        res.fun = res.fun * size * cost
+    for name in ("ineqlin", "eqlin", "lower", "upper"):
+        info = getattr(res, name, None)
+        if info is not None and getattr(info, "marginals", None) is not None:
+            info.residual = times(info.residual, size)
+            info.marginals = times(info.marginals, cost)
+    if getattr(res, "slack", None) is not None:
+        res.slack = res.slack * size
+    if getattr(res, "con", None) is not None:
+        res.con = res.con * size
+
+
 def linprog_solve(
     c: Any,
     *,
@@ -404,37 +437,32 @@ def linprog_solve(
                 backend = "pulp"
             except MissingOptionalDependencyError:
                 pass  # report the recommended backend (SciPy) as missing
+    if backend not in ("scipy", "pulp"):
+        raise InvalidParameterError(f"backend must be one of: 'auto', 'scipy', 'pulp' (got {backend!r})")
+
+    # Solvers use absolute tolerances (about 1e-7), so the data are brought to order 1 first.
+    norm_bounds = _normalize_bounds(bounds, len(c))
+    size = _power_of_two(b_ub, b_eq, [v for pair in norm_bounds for v in pair])
+    cost = _power_of_two(c)
+    data: dict[str, Any] = {
+        "A_ub": A_ub,
+        "b_ub": _divide(b_ub, size),
+        "A_eq": A_eq,
+        "b_eq": _divide(b_eq, size),
+        "bounds": [tuple(_divide(pair, size)) for pair in norm_bounds],
+        "options": options,
+    }
     if backend == "pulp":
-        return _linprog_solve_pulp(
-            c,
-            A_ub=A_ub,
-            b_ub=b_ub,
-            A_eq=A_eq,
-            b_eq=b_eq,
-            bounds=bounds,
-            options=options,
-            require_success=require_success,
-            context=context,
-        )
-    if backend != "scipy":
-        raise InvalidParameterError(f"Unknown LP backend: {backend!r}")
-    solve = _get_scipy_solver()
-    res = solve(
-        c,
-        A_ub=A_ub,
-        b_ub=b_ub,
-        A_eq=A_eq,
-        b_eq=b_eq,
-        bounds=bounds,
-        method=method,
-        options=options,
-    )
+        res = _linprog_solve_pulp(_divide(c, cost), require_success=False, context=context, **data)
+    else:
+        res = _get_scipy_solver()(_divide(c, cost), method=method, **data)
     if require_success and not getattr(res, "success", False):
         msg = str(getattr(res, "message", "linprog failed"))
-        status = getattr(res, "status", None)
         prefix = f"{context}: " if context else ""
-        raise LinprogFailure(prefix + msg, status=status)
+        raise LinprogFailure(prefix + msg, status=getattr(res, "status", None))
+    _undo_scaling(res, size=size, cost=cost)
     return res
+
 
 __all__ = ["LinprogFailure", "LinprogResult", "linprog_solve"]
 

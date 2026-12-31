@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Callable
 
+from ..base.tolerance import game_margin
 from ..base.types import GameProtocol
 from ..base.coalition import all_coalitions
 from ..base.exceptions import InvalidGameError, InvalidParameterError
@@ -296,7 +297,7 @@ def nucleolus(
     """
     lb = [float(game.value(1 << i)) for i in range(game.n_players)]
     vN = float(game.value(game.grand_coalition))
-    if sum(lb) > vN + tol:
+    if sum(lb) > vN + game_margin(game, tol):
         raise InvalidGameError("nucleolus undefined: imputation set is empty (sum v({i}) > v(N))")
     return _solve(game, excess=excess, lower_bounds=lb, tol=tol, max_rounds=max_rounds, context="nucleolus")
 

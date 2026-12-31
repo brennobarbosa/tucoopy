@@ -36,9 +36,10 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 
+from ..base.tolerance import game_margin
+from ..base._checks import check_length
 from ..base.config import DEFAULT_GEOMETRY_TOL
 from ..base.types import GameProtocol
-from ..base.exceptions import InvalidParameterError
 from ..base.coalition import players
 from ._excess_scan import scan_excesses
 
@@ -218,15 +219,15 @@ def epsilon_core_diagnostics(
     True
     """
     n = game.n_players
-    if len(x) != n:
-        raise InvalidParameterError("x must have length n_players")
+    check_length(x, n)
 
     grand = game.grand_coalition
     vN = float(game.value(grand))
     sum_x = float(sum(x))
-    efficient = abs(sum_x - vN) <= tol
+    t = game_margin(game, tol)
+    efficient = abs(sum_x - vN) <= t
 
-    mx, tight, raw = scan_excesses(game, x, tie_tol=float(tol), violation_threshold=float(epsilon) + float(tol))
+    mx, tight, raw = scan_excesses(game, x, tie_tol=t, violation_threshold=float(epsilon) + t)
     rows: list[EpsilonCoreViolation] = []
     for r in raw:
         rows.append(
@@ -239,7 +240,7 @@ def epsilon_core_diagnostics(
             )
         )
     rows.sort(key=lambda rr: (-rr.excess, rr.coalition_mask))
-    in_set = efficient and mx <= float(epsilon) + tol
+    in_set = efficient and mx <= float(epsilon) + t
     return EpsilonCoreDiagnostics(
         n_players=n,
         vN=vN,

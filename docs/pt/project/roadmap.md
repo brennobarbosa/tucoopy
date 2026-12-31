@@ -10,9 +10,9 @@ Esta página acompanha o que já foi feito e o que está planejado para o projet
 
 ## 2. Estabilidade da API
 
-- [ ] Definir o que é público e estável, e os caminhos de importação
-- [ ] Revisar as tolerâncias numéricas e documentar o parâmetro `tol` e seus limites
-- [ ] Padronizar as mensagens de erro, inclusive as que tratam de extras opcionais
+- [x] Definir o que é público e estável, e os caminhos de importação
+- [x] Revisar as tolerâncias numéricas e documentar o parâmetro `tol` e seus limites
+- [x] Padronizar as mensagens de erro, inclusive as que tratam de extras opcionais
 - [ ] Revisar o formato JSON, com seus esquemas e exemplos
 
 ## 3. Documentação

@@ -136,7 +136,6 @@ def subgame(game: GameProtocol, coalition_mask: int) -> Game:
         raise InvalidCoalitionError("coalition_mask out of range")
 
     ps = players(T, n_players=game.n_players)
-    mapping = {p: i for i, p in enumerate(ps)}
     k = len(ps)
 
     def lift(mask_sub: int) -> int:

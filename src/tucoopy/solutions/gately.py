@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from ..base.tolerance import game_margin
 from ..base.types import GameProtocol
 from ..base.exceptions import InvalidGameError, InvalidParameterError
 from .tau import utopia_payoff
@@ -104,6 +105,7 @@ def gately_point(game: GameProtocol, *, tol: float = 1e-12) -> GatelyResult:
     v1 = [float(game.value(1 << i)) for i in range(n)]
     M = utopia_payoff(game)
 
+    tol = game_margin(game, tol)
     surplus = vN - float(sum(v1))
     if surplus <= tol:
         raise InvalidGameError("gately_point undefined for non-essential games (need v(N) > sum v({i}))")

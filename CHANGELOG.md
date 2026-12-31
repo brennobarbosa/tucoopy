@@ -16,11 +16,33 @@ breaking changes may still occur. When possible, changes are documented here.
 - **Breaking**: `mst_game` rejects asymmetric weights, and `production_game` rejects resources that do not
   match the prices.
 - `BargainingSet` tries all coalitions by default (`max_objections_per_pair=None`).
+- **Breaking**: `chebyshev_center` returns the largest ball inside the smallest affine subspace that contains
+  the set, so the radius of the core and of other sets in the hyperplane `x(N) = v(N)` is larger than before
+  (for 2 players, by a factor of `sqrt(2)`) and the center may be different. It also handles sets with an even
+  smaller dimension, a single point (radius 0) and unbounded sets (infinite radius).
+- **Breaking**: the base exception `tucoopyError` is now called `TucoopyError`. Replace the name in `except` clauses
+  and imports; the other exceptions keep their names.
+- **Breaking**: `Game` rejects values that are not finite (`nan` and `inf`).
+- **Breaking**: `contains`, `is_efficient` and `is_individually_rational` raise `InvalidParameterError` when the
+  allocation has the wrong length. They returned `False`, and `is_efficient` could return `True`.
+- **Breaking**: `coalition_sum` raises `InvalidParameterError` instead of `InvalidCoalitionError` when `x` has
+  the wrong length, like the other functions.
+- Comparisons add to `tol` a margin of `1e-11` times the size of the values, except with `tol=0`. Games with
+  large values no longer fail membership tests because of rounding errors.
+- Data are rescaled before calling the LP solver, so the unit of the game does not affect the results.
+- The same mistake gives the same error message everywhere: wrong length, too many players, missing values.
+
+### Added
+- `tucoopy.geometry` exports `least_core`, `least_core_point`, `least_core_epsilon_star`, `kernel`,
+  `prekernel`, `core_polyhedron` and the result classes.
+- `tucoopy.base.tolerance`, with the margin used in comparisons.
 
 ### Removed
 - `tucoopy.backends.fallback`, which nothing used.
 
 ### Fixed
+- `prekernel` could return a point outside the prekernel when the iteration did not converge. It now returns the
+  prenucleolus in that case (an LP backend is needed).
 - `ensc_value` did not distribute `v(N)`: the payoffs did not add up to it.
 - `extreme_points` lost vertices when the values of the game were large (from about 1e6), and could return
   points that are not vertices.
@@ -31,6 +53,8 @@ breaking changes may still occur. When possible, changes are documented here.
 - `plot_segment` did not draw sets with a single point.
 
 ### Documentation
+- New guide on numerical tolerances, a definition of what is public and stable, and reference pages for the
+  CIS, ENSC, ESD, egalitarian and proportional values.
 - All examples of the API reference now run and are tested. More than 60 did not run or showed wrong results.
 - The API reference of the Portuguese site is now in Portuguese. Translations live in `docs/locale/pt_BR.po`.
 - Portuguese guides and theory pages rewritten for readability.
