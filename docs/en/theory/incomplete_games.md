@@ -109,6 +109,13 @@ The second is to find out more. Suppose that Ana and Caio run a trial and earn 4
 | Convex | 30 to 50 | 30 to 50 | 13.3 to 26.7 |
 | Convex, and Ana and Caio earn 40 | 36.7 to 50 | 30 to 36.7 | 20 to 26.7 |
 
+Try both in the drawing. The darker area has the divisions that are stable in every case, and the light one has those that depend on the missing values:
+
+<div
+  data-drawing="incomplete"
+  data-game='{"players": ["Ana", "Bia", "Caio"], "v": {"Ana,Bia": 60, "Ana,Caio": null, "Bia,Caio": null, "Ana,Bia,Caio": 100}}'
+></div>
+
 The Shapley value is a weighted sum of the values of the coalitions, so each limit is the optimum of a linear program whose variables are the missing values.
 
 !!! warning "The conclusion is as good as the assumption"

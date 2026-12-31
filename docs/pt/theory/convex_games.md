@@ -59,37 +59,12 @@ O teorema tem várias consequências, e outros resultados clássicos reforçam a
 
 Considere o jogo em que $v(\{1,2\})=60$, $v(\{1,3\})=40$, $v(\{2,3\})=20$ e $v(N)=100$, com valor 0 para os jogadores sozinhos.
 
+Cada ordem de chegada dá um vetor marginal. Assista ao desenho para ver os seis e compare-os com os vértices do núcleo, que o código abaixo calcula:
+
 <div
-  class="tucoopjs-figure"
-  data-tucoopjs-demo="simplex"
-  data-tucoopjs-height="600"
-  data-tucoopjs-player='{
-  "enableBlockingRegionOverlay": true
-  }'
-  data-tucoopjs-draw='{
-  "showCore": true
-  }'
-  data-tucoopjs-spec='{
-    "schema_version": "0.2.0",
-    "game": {
-      "n_players": 3,
-      "player_labels": ["P1", "P2", "P3"],
-      "characteristic_function": [
-        { "coalition_mask": 1, "value": 0 },
-        { "coalition_mask": 2, "value": 0 },
-        { "coalition_mask": 4, "value": 0 },
-        { "coalition_mask": 3, "value": 60 },
-        { "coalition_mask": 5, "value": 40 },
-        { "coalition_mask": 6, "value": 20 },
-        { "coalition_mask": 7, "value": 100 }
-      ]
-    },
-    "series": []
-  }'
+  data-drawing="shapley"
+  data-game='{"players": ["1", "2", "3"], "v": {"12": 60, "13": 40, "23": 20, "123": 100}}'
 ></div>
-<div class="tucoopjs-caption">
-  Demo (tucoopjs): em um jogo convexo, os vértices do núcleo são os vetores marginais.
-</div>
 
 O código a seguir confirma que o jogo é convexo, que os vértices do núcleo são os vetores marginais e que o valor de Shapley pertence ao núcleo:
 

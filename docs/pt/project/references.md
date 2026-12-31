@@ -22,9 +22,12 @@ Principais referências das definições usadas na biblioteca. A notação varia
 - Myerson, R. B. (1980). "Conference structures and fair allocation rules". *International Journal of Game Theory* 9, 169-182. [doi:10.1007/BF01781371](https://doi.org/10.1007/BF01781371).
 - Weber, R. J. (1988). "Probabilistic values for games". In *The Shapley Value*, 101-120. Cambridge University Press. [doi:10.1017/CBO9780511528446.008](https://doi.org/10.1017/CBO9780511528446.008).
 - Littlechild, S. C., and Owen, G. (1973). "A simple expression for the Shapley value in a special case". *Management Science* 20, 370-372. [doi:10.1287/mnsc.20.3.370](https://doi.org/10.1287/mnsc.20.3.370).
+- Štrumbelj, E., and Kononenko, I. (2010). "An efficient explanation of individual classifications using game theory". *Journal of Machine Learning Research* 11, 1-18.
+- Lundberg, S. M., and Lee, S.-I. (2017). "A unified approach to interpreting model predictions". *Advances in Neural Information Processing Systems* 30, 4765-4774.
 
 **Núcleo e balanceamento**
 
+- Fisher, R., and Ury, W. (1981). *Getting to Yes: Negotiating Agreement Without Giving In*. Houghton Mifflin. Apresenta a BATNA.
 - Bondareva, O. N. (1963). "Some applications of linear programming methods to the theory of cooperative games". *Problemy Kibernetiki* 10, 119-139 (em russo).
 - Shapley, L. S. (1967). "On balanced sets and cores". *Naval Research Logistics Quarterly* 14, 453-460.
 - Shapley, L. S. (1971). "Cores of convex games". *International Journal of Game Theory* 1, 11-26. [doi:10.1007/BF01753431](https://doi.org/10.1007/BF01753431).

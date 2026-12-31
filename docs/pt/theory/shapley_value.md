@@ -35,6 +35,13 @@ Voltemos às [três empresas que querem construir um gasoduto](tu_games.md). Os 
 
 Como cada linha soma 100, a média também soma 100, e o valor é eficiente. A empresa 2 recebe a maior parte porque participa dos dois pares mais valiosos.
 
+O desenho monta a mesma tabela, uma chegada de cada vez:
+
+<div
+  data-drawing="shapley"
+  data-game='{"players": ["1", "2", "3"], "v": {"12": 80, "13": 60, "23": 70, "123": 100}}'
+></div>
+
 ```python
 from tucoopy import Game
 from tucoopy.solutions import shapley_value
@@ -110,6 +117,34 @@ Em termos dos dividendos, $P(N,v) = \sum_{T} d(T)/\lvert T\rvert$.
 O valor de Shapley pode ficar fora do núcleo, mesmo quando o núcleo é não vazio. No [jogo das luvas](balancedness.md#jogos-de-mercado), por exemplo, dois jogadores têm uma luva esquerda, um terceiro tem a única direita, e só um par completo tem valor. O núcleo é $\{(0,0,1)\}$, mas o valor de Shapley é $(1/6, 1/6, 2/3)$. Ele recompensa os donos de luvas esquerdas porque, em algumas ordens de chegada, a contribuição deles é decisiva, ainda que a concorrência entre os dois lhes tire o poder de barganha.
 
 Nos [jogos convexos](convex_games.md) esse conflito desaparece, e o valor de Shapley sempre pertence ao núcleo.
+
+---
+
+## Explicar um modelo de aprendizado de máquina
+
+Um modelo estima o preço de casas. A resposta média é 300 mil, e para uma certa casa ele respondeu 400 mil. Quanto dessa diferença vem da área, quanto vem do bairro e quanto vem da idade?
+
+Isso é um jogo. Os jogadores são as características, e $v(S)$ é o quanto a resposta média muda quando o modelo conhece apenas as características de $S$. Suponha que os valores sejam estes:
+
+<div
+  data-drawing="shapley"
+  data-game='{"players": ["Área", "Bairro", "Idade"], "v": {"Área": 40, "Bairro": 30, "Área,Bairro": 90, "Área,Idade": 50, "Bairro,Idade": 40, "Área,Bairro,Idade": 100}}'
+></div>
+
+```python
+house = Game.from_coalitions(
+    n_players=3,
+    values={(0,): 40.0, (1,): 30.0, (0, 1): 90.0, (0, 2): 50.0, (1, 2): 40.0, (0, 1, 2): 100.0},
+)
+print([round(xi, 2) for xi in shapley_value(house)])  # [51.67, 41.67, 6.67]
+```
+
+A área explica cerca de 52 mil, o bairro, 42 mil, e a idade, 7 mil. Pela eficiência, as partes somam exatamente a diferença de 100. A idade não tem efeito sozinha, mas recebe algo porque importa em conjunto com as outras.
+
+Štrumbelj e Kononenko (2010) propuseram esse uso do valor de Shapley, e Lundberg e Lee (2017) o tornaram popular com o nome de **SHAP**. Dois cuidados:
+
+- Com muitas características, há coalizões demais, e os métodos usados na prática recorrem a aproximações ou à estrutura do modelo.
+- O resultado explica **o modelo**, e não o mundo. Ele também depende do que significa "não conhecer" uma característica, principalmente quando elas são correlacionadas.
 
 ---
 

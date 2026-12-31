@@ -44,6 +44,13 @@ Consider $v(\{1,2\})=60$, $v(\{1,3\})=40$, $v(\{2,3\})=20$, and $v(N)=100$, with
 
 The largest are $20 - x_1$ and $-x_2$. They are equal when $x_1 = x_2 + 20$. Since $x_1 + x_2 = 80$, we get $x = (50, 30, 20)$, with second level $-30$.
 
+The drawing repeats these steps. Each round lowers the largest excess allowed, until no division would suit every coalition:
+
+<div
+  data-drawing="nucleolus"
+  data-game='{"players": ["1", "2", "3"], "v": {"12": 60, "13": 40, "23": 20, "123": 100}}'
+></div>
+
 The library's algorithm does the same: a sequence of linear programs, each fixing the coalitions that have reached their limit.
 
 ```python
@@ -117,6 +124,13 @@ for estate in (100, 200, 300):
 # 200 [50.0, 75.0, 75.0]
 # 300 [50.0, 100.0, 150.0]
 ```
+
+Here is how the second row, with an estate of 200, comes out:
+
+<div
+  data-drawing="nucleolus"
+  data-game='{"players": ["1", "2", "3"], "v": {"23": 100, "123": 200}}'
+></div>
 
 The explanation lies in another passage of the Talmud, about two people disputing a garment. Each concedes to the other the part they do not claim, and the disputed remainder is split in half. The divisions in the table are the only ones in which **every pair of creditors** shares what it received by this rule. It is the same idea of consistency as in [reduced games](reduced_games.md).
 

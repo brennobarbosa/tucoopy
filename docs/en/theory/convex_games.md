@@ -57,37 +57,12 @@ Every marginal vector is efficient, and their average is the [Shapley value](sha
 
 Consider $v(\{1,2\})=60$, $v(\{1,3\})=40$, $v(\{2,3\})=20$, and $v(N)=100$, with single players worth 0.
 
+Each order of arrival gives one marginal vector. Play the drawing to see the six of them, and compare them with the vertices of the core that the code below computes:
+
 <div
-  class="tucoopjs-figure"
-  data-tucoopjs-demo="simplex"
-  data-tucoopjs-height="600"
-  data-tucoopjs-player='{
-  "enableBlockingRegionOverlay": true
-  }'
-  data-tucoopjs-draw='{
-  "showCore": true
-  }'
-  data-tucoopjs-spec='{
-    "schema_version": "0.2.0",
-    "game": {
-      "n_players": 3,
-      "player_labels": ["P1", "P2", "P3"],
-      "characteristic_function": [
-        { "coalition_mask": 1, "value": 0 },
-        { "coalition_mask": 2, "value": 0 },
-        { "coalition_mask": 4, "value": 0 },
-        { "coalition_mask": 3, "value": 60 },
-        { "coalition_mask": 5, "value": 40 },
-        { "coalition_mask": 6, "value": 20 },
-        { "coalition_mask": 7, "value": 100 }
-      ]
-    },
-    "series": []
-  }'
+  data-drawing="shapley"
+  data-game='{"players": ["1", "2", "3"], "v": {"12": 60, "13": 40, "23": 20, "123": 100}}'
 ></div>
-<div class="tucoopjs-caption">
-  Demo (tucoopjs): in a convex game, the vertices of the core are the marginal vectors.
-</div>
 
 ```python
 from tucoopy import Game
