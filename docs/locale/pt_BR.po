@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tucoopy VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 07:26-0300\n"
+"POT-Creation-Date: 2026-12-31 10:30-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -2262,16 +2262,16 @@ msgid "This constructor returns a worth game by taking $v(S) = -c(S)$."
 msgstr "O jogo retornado usa $v(S) = -c(S)$."
 
 #. tucoopy.games.mst.mst_game
-msgid "Edge weights for the complete graph (n x n matrix)."
-msgstr "Pesos das arestas do grafo completo (matriz n x n)."
+msgid "Edge weights for the complete graph (symmetric n x n matrix)."
+msgstr "Pesos das arestas do grafo completo (matriz simétrica n x n)."
 
 #. tucoopy.games.mst.mst_game
 msgid "Cooperative game instance representing the MST cost game."
 msgstr "O jogo cooperativo que representa o jogo de custos da árvore geradora mínima."
 
 #. tucoopy.games.mst.mst_game
-msgid "If weights is not a square n x n matrix or the graph is disconnected."
-msgstr "Se weights não for uma matriz quadrada n x n ou se o grafo for desconexo."
+msgid "If weights is not a symmetric n x n matrix or the graph is disconnected."
+msgstr "Se os pesos não formarem uma matriz simétrica n x n ou se o grafo for desconexo."
 
 #. tucoopy.games.production
 msgid "Production games."
@@ -2317,6 +2317,10 @@ msgstr "Preço por unidade de cada recurso."
 #. tucoopy.games.production.production_game
 msgid "Production cooperative game."
 msgstr "O jogo cooperativo de produção."
+
+#. tucoopy.games.production.production_game
+msgid "If a player does not have exactly one amount per price."
+msgstr "Se algum jogador não tiver exatamente uma quantidade para cada preço."
 
 #. tucoopy.games.production.production_game
 msgid "Coalition value is total market value of combined resources."
@@ -2689,10 +2693,12 @@ msgstr "Tolerância numérica usada nas comparações (excesso positivo, melhora
 #. tucoopy.geometry.bargaining_set.BargainingSet
 msgid ""
 "Limit the number of candidate coalitions S tried for each ordered pair (i, j). Candidates are "
-"sorted by descending excess and truncated."
+"sorted by descending excess and truncated. None (default) tries all of them, which makes the "
+"membership test exact."
 msgstr ""
-"Limite do número de coalizões candidatas S testadas para cada par ordenado (i, j). As candidatas "
-"são ordenadas por excesso decrescente e a lista é cortada nesse ponto."
+"Limita o número de coalizões candidatas S examinadas para cada par ordenado (i, j). As candidatas"
+" são ordenadas do maior para o menor excesso, e a lista é cortada no limite. Com None (padrão), "
+"todas são examinadas, o que torna exato o teste de pertinência."
 
 #. tucoopy.geometry.bargaining_set.BargainingSet
 msgid "Safety limit on the number of players. The search is exponential in n."
@@ -2708,11 +2714,11 @@ msgstr ""
 
 #. tucoopy.geometry.bargaining_set.BargainingSet
 msgid ""
-"The method can return false negatives/positives in principle, because it truncates the search "
-"(`max_objections_per_pair`) and uses simple tie-breaking."
+"With a limit in `max_objections_per_pair`, an objection may be missed, and a point outside the "
+"set may be reported as a member."
 msgstr ""
-"Em princípio, o método pode errar nos dois sentidos, porque corta a busca "
-"(`max_objections_per_pair`) e usa um critério de desempate simples."
+"Com um limite em `max_objections_per_pair`, uma objeção pode passar despercebida, e um ponto fora"
+" do conjunto pode ser dado como pertencente a ele."
 
 #. tucoopy.geometry.bargaining_set.BargainingSet
 msgid "Basic construction and type-checking:"
@@ -2796,12 +2802,8 @@ msgstr ""
 "objeções fortes."
 
 #. tucoopy.geometry.bargaining_set.BargainingSet.check
-msgid ""
-"The test is exact as long as `max_objections_per_pair` does not truncate the enumeration; the "
-"default (8) covers all coalitions for $n \\leq 5$."
-msgstr ""
-"O teste é exato desde que `max_objections_per_pair` não corte a enumeração; o padrão (8) cobre "
-"todas as coalizões para $n \\leq 5$."
+msgid "The test is exact unless `max_objections_per_pair` truncates the enumeration."
+msgstr "O teste é exato, a menos que `max_objections_per_pair` interrompa a enumeração."
 
 #. tucoopy.geometry.bargaining_set.BargainingSet.check
 msgid "For $n \\geq 5$ it may need an LP backend (`pip install \"tucoopy[lp]\"`)."
@@ -5206,44 +5208,23 @@ msgstr "Lista os pontos extremos (vértices) de politopos de dimensão pequena."
 
 #. tucoopy.geometry.polyhedron.PolyhedralSet.extreme_points
 msgid ""
-"A point is a vertex if it is the unique intersection of $n$ linearly independent active "
-"constraints (equalities plus tight inequalities/bounds)."
+"The equalities are used to eliminate variables, and the vertices of the remaining full system of "
+"inequalities are built with the double description method, which adds one inequality at a time "
+"and keeps the extreme points of the intermediate polyhedra. Each vertex is then recomputed from "
+"the constraints that are tight at it."
 msgstr ""
-"Um ponto é um vértice se for a única interseção de $n$ restrições ativas linearmente "
-"independentes (igualdades e desigualdades ou limites que valem com igualdade)."
+"As igualdades são usadas para eliminar variáveis. Os vértices do sistema de desigualdades que "
+"resta são construídos pelo método da dupla descrição, que acrescenta uma desigualdade por vez e "
+"mantém os pontos extremos dos poliedros intermediários. No fim, cada vértice é recalculado a "
+"partir das restrições que valem nele com igualdade."
 
 #. tucoopy.geometry.polyhedron.PolyhedralSet.extreme_points
-msgid "This brute-force enumerator proceeds as follows:"
-msgstr "A enumeração por força bruta segue estes passos:"
-
-#. tucoopy.geometry.polyhedron.PolyhedralSet.extreme_points
-msgid "Convert variable bounds to additional inequalities."
-msgstr "Converte os limites das variáveis em desigualdades adicionais."
-
-#. tucoopy.geometry.polyhedron.PolyhedralSet.extreme_points
-#, python-brace-format
 msgid ""
-"Choose $n - m_{eq}$ inequalities to add to the $m_{eq}$ equalities, yielding a square linear "
-"system $A x = b$."
+"Numerical tolerance for deciding whether a constraint is tight. It is absolute for data of order "
+"1 or smaller, and relative to the largest right-hand side otherwise."
 msgstr ""
-"Escolhe $n - m_{eq}$ desigualdades para juntar às $m_{eq}$ igualdades, o que dá um sistema linear"
-" quadrado $A x = b$."
-
-#. tucoopy.geometry.polyhedron.PolyhedralSet.extreme_points
-msgid "Solve this system."
-msgstr "Resolve esse sistema."
-
-#. tucoopy.geometry.polyhedron.PolyhedralSet.extreme_points
-msgid "Keep the solution if it satisfies the original polyhedron constraints."
-msgstr "Guarda a solução se ela satisfizer as restrições originais do poliedro."
-
-#. tucoopy.geometry.polyhedron.PolyhedralSet.extreme_points
-msgid "De-duplicate solutions by quantizing coordinates."
-msgstr "Elimina as soluções repetidas, arredondando as coordenadas."
-
-#. tucoopy.geometry.polyhedron.PolyhedralSet.extreme_points
-msgid "Numerical tolerance used both in the linear solve and membership tests."
-msgstr "Tolerância numérica usada na solução do sistema linear e nos testes de pertinência."
+"Tolerância numérica para decidir se uma restrição vale com igualdade. É absoluta quando os dados "
+"são da ordem de 1 ou menores e, nos demais casos, relativa ao maior termo independente."
 
 #. tucoopy.geometry.polyhedron.PolyhedralSet.extreme_points
 msgid "Safety limit: only dimensions `n <= max_dim` are supported."
@@ -5257,19 +5238,19 @@ msgstr ""
 
 #. tucoopy.geometry.polyhedron.PolyhedralSet.extreme_points
 msgid ""
-"This routine is exponential in the number of inequalities and is intended for visualization (e.g."
-" $n=2,3,4$) rather than serious polyhedral computation."
+"The number of vertices itself can grow very fast with the dimension: the core of a strictly "
+"convex game with $n$ players has $n!$ vertices."
 msgstr ""
-"A rotina é exponencial no número de desigualdades e se destina à visualização (por exemplo, "
-"$n=2,3,4$), não a cálculos poliedrais pesados."
+"O próprio número de vértices pode crescer muito depressa com a dimensão: o núcleo de um jogo "
+"estritamente convexo com $n$ jogadores tem $n!$ vértices."
 
 #. tucoopy.geometry.polyhedron.PolyhedralSet.extreme_points
 msgid ""
-"Degenerate polytopes (many redundant/tied constraints) may require a larger tolerance for stable "
-"de-duplication."
+"For an unbounded polyhedron, only the vertices are returned, not the directions along which it is"
+" unbounded."
 msgstr ""
-"Politopos degenerados (com muitas restrições redundantes ou empatadas) podem exigir uma "
-"tolerância maior para eliminar as repetições com estabilidade."
+"Se o poliedro for ilimitado, a função devolve apenas os vértices, sem as direções em que ele é "
+"ilimitado."
 
 #. tucoopy.geometry.polyhedron.PolyhedralSet.extreme_points
 msgid "Triangle in 2D:"
@@ -5422,6 +5403,10 @@ msgid ""
 msgstr ""
 "Se o poliedro for ilimitado em uma direção sorteada (segmento infinito), o método lança "
 "ValueError, porque a amostragem \"uniforme\" não está definida."
+
+#. tucoopy.geometry.polyhedron.PolyhedralSet.sample_points_hit_and_run
+msgid "If the equalities leave a single point, that point is repeated."
+msgstr "Se as igualdades determinarem um único ponto, ele é repetido."
 
 #. tucoopy.geometry.projection
 msgid "Coordinate conversions and projections for visualization."
@@ -9157,15 +9142,6 @@ msgstr ""
 msgid "Restrict a 3-player game with a path graph 0--1--2:"
 msgstr "Restrição de um jogo de 3 jogadores pelo grafo caminho 0--1--2:"
 
-#. tucoopy.transforms.communication.myerson_restriction
-#, python-brace-format
-msgid ""
-"If players 0 and 2 cannot communicate directly (only through 1), then coalition {0,2} has two "
-"singleton components:"
-msgstr ""
-"Os jogadores 0 e 2 não se comunicam diretamente (só por meio de 1); portanto, a coalizão {0,2} "
-"tem duas componentes, com um jogador cada:"
-
 #. tucoopy.transforms.derived
 msgid "Derived games."
 msgstr "Jogos derivados."
@@ -9289,12 +9265,6 @@ msgstr ""
 #, python-brace-format
 msgid "Restrict a 4-player game to coalition T = {1, 3}:"
 msgstr "Restrição de um jogo de 4 jogadores à coalizão T = {1, 3}:"
-
-#. tucoopy.transforms.derived.subgame
-msgid ""
-"The new player 0 corresponds to original player 1, and new player 1 corresponds to original "
-"player 3, so:"
-msgstr "O novo jogador 0 corresponde ao jogador original 1, e o novo jogador 1, ao original 3. Portanto:"
 
 #. tucoopy.transforms.derived.restrict_to_players
 msgid "Restrict a TU game to an explicit list of player indices."

@@ -15,7 +15,7 @@ Examples
 --------
 >>> from tucoopy.base.config import DEFAULT_TOL
 >>> DEFAULT_TOL
-1e-9
+1e-09
 """
 
 from __future__ import annotations
@@ -29,8 +29,8 @@ DEFAULT_LP_TOL: float = DEFAULT_TOL
 # Default safety caps for exact geometry routines.
 # - max_players: enumeration that is exponential in n_players (e.g., vertices routines).
 # - max_dim: projection/extreme-points routines that are exponential in dimension.
-DEFAULT_GEOMETRY_MAX_PLAYERS: int = 6
-DEFAULT_GEOMETRY_MAX_DIM: int = 6
+DEFAULT_GEOMETRY_MAX_PLAYERS: int = 7
+DEFAULT_GEOMETRY_MAX_DIM: int = 7
 
 # Default safety cap for "build_analysis"/demos (overall), independent of geometry internals.
 DEFAULT_MAX_PLAYERS: int = 4

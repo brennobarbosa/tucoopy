@@ -37,7 +37,6 @@ A 2D triangle (simplex): x>=0, y>=0, x+y<=1.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from itertools import combinations
 from math import isfinite, sqrt
 import random
 from typing import Any, Sequence
@@ -52,6 +51,7 @@ from ..base.config import (
 from ..base.exceptions import BackendError, InvalidParameterError, NotSupportedError
 from ..backends.lp import linprog_solve
 from ._linalg import solve_linear_system
+from ._vertices import enumerate_vertices
 
 
 def _dot(a: Sequence[float], b: Sequence[float]) -> float:
@@ -627,7 +627,7 @@ class PolyhedralSet:
         >>> from tucoopy.geometry import PolyhedralSet
         >>> # Infeasible: x <= 0 and x >= 1.
         >>> P = PolyhedralSet.from_hrep(A_ub=[[1], [-1]], b_ub=[0, -1])
-        >>> P.is_empty()  # doctest: +SKIP
+        >>> P.is_empty()
         True
         """
         n = self.n_vars
@@ -739,7 +739,7 @@ class PolyhedralSet:
         --------
         >>> from tucoopy.geometry import PolyhedralSet
         >>> P = PolyhedralSet.from_hrep(bounds=[(0.0, 1.0), (0.0, 1.0)])
-        >>> P.is_bounded()  # doctest: +SKIP
+        >>> P.is_bounded()
         True
         """
         # Empty is considered bounded (no unbounded rays to witness).
@@ -827,8 +827,8 @@ class PolyhedralSet:
         --------
         >>> from tucoopy.geometry import PolyhedralSet
         >>> P = PolyhedralSet.from_hrep(A_ub=[[1.0], [-1.0]], b_ub=[0.0, -1.0])
-        >>> empty, res = P.is_empty_with_diag()  # doctest: +SKIP
-        >>> empty  # doctest: +SKIP
+        >>> empty, res = P.is_empty_with_diag()
+        >>> empty
         True
         """
         n = self.n_vars
@@ -867,8 +867,7 @@ class PolyhedralSet:
         --------
         >>> from tucoopy.geometry import PolyhedralSet
         >>> P = PolyhedralSet.from_hrep(bounds=[(0.0, 1.0), (0.0, 1.0)])
-        >>> x = P.sample_point()  # doctest: +SKIP
-        >>> x is None or P.contains(x)
+        >>> P.contains(P.sample_point())
         True
         """
         n = self.n_vars
@@ -906,8 +905,8 @@ class PolyhedralSet:
         --------
         >>> from tucoopy.geometry import PolyhedralSet
         >>> P = PolyhedralSet.from_hrep(bounds=[(0.0, 1.0)])
-        >>> x, res = P.sample_point_with_diag()  # doctest: +SKIP
-        >>> x is None or P.contains(x)  # doctest: +SKIP
+        >>> x, res = P.sample_point_with_diag()
+        >>> x is None or P.contains(x)
         True
         """
         n = self.n_vars
@@ -1022,8 +1021,8 @@ class PolyhedralSet:
         --------
         >>> from tucoopy.geometry import PolyhedralSet
         >>> P = PolyhedralSet.from_hrep(bounds=[(0.0, 1.0)])
-        >>> (cc, res) = P.chebyshev_center_with_diag()  # doctest: +SKIP
-        >>> cc is None or len(cc[0]) == 1  # doctest: +SKIP
+        >>> (cc, res) = P.chebyshev_center_with_diag()
+        >>> cc is None or len(cc[0]) == 1
         True
         """
         # Keep behavior consistent with chebyshev_center.
@@ -1074,22 +1073,18 @@ class PolyhedralSet:
 
         Method
         ------
-        A point is a vertex if it is the unique intersection of $n$ linearly
-        independent active constraints (equalities plus tight inequalities/bounds).
-
-        This brute-force enumerator proceeds as follows:
-
-        1. Convert variable bounds to additional inequalities.
-        2. Choose $n - m_{eq}$ inequalities to add to the $m_{eq}$ equalities,
-           yielding a square linear system $A x = b$.
-        3. Solve this system.
-        4. Keep the solution if it satisfies the original polyhedron constraints.
-        5. De-duplicate solutions by quantizing coordinates.
+        The equalities are used to eliminate variables, and the vertices of the
+        remaining full system of inequalities are built with the double description
+        method, which adds one inequality at a time and keeps the extreme points of
+        the intermediate polyhedra. Each vertex is then recomputed from the constraints
+        that are tight at it.
 
         Parameters
         ----------
         tol
-            Numerical tolerance used both in the linear solve and membership tests.
+            Numerical tolerance for deciding whether a constraint is tight. It is absolute
+            for data of order 1 or smaller, and relative to the largest right-hand side
+            otherwise.
         max_dim
             Safety limit: only dimensions `n <= max_dim` are supported.
 
@@ -1101,10 +1096,10 @@ class PolyhedralSet:
 
         Notes
         -----
-        - This routine is exponential in the number of inequalities and is intended
-          for visualization (e.g. $n=2,3,4$) rather than serious polyhedral computation.
-        - Degenerate polytopes (many redundant/tied constraints) may require a larger
-          tolerance for stable de-duplication.
+        - The number of vertices itself can grow very fast with the dimension: the core
+          of a strictly convex game with $n$ players has $n!$ vertices.
+        - For an unbounded polyhedron, only the vertices are returned, not the
+          directions along which it is unbounded.
 
         Examples
         --------
@@ -1121,42 +1116,64 @@ class PolyhedralSet:
         # Convert bounds to inequalities once (cached) so vertices on bounds are found.
         A_ub_all, b_ub_all = self._hrep_with_bounds_as_ub()
 
-        A_eq_all, b_eq_all, bad = _reduce_equalities(self.A_eq, self.b_eq, n_vars=n, tol=float(tol))
+        t = max(1e-12, float(tol))
+        A_eq, b_eq, bad = _reduce_equalities(self.A_eq, self.b_eq, n_vars=n, tol=t)
         if bad:
             return []
 
-        m_eq = len(A_eq_all)
-        if m_eq > n:
-            return []
-        choose = n - m_eq
-        if choose < 0:
-            return []
+        # The reduced equalities read x[p] + sum_f row[f] x[f] = rhs, with one pivot p per row.
+        pivots = [next(c for c, v in enumerate(row) if abs(v) > t) for row in A_eq]
+        free = [c for c in range(n) if c not in pivots]
+        dim = len(free)
+
+        rows: list[list[float]] = []
+        rhs: list[float] = []
+        for row, b in zip(A_ub_all, b_ub_all):
+            r = [
+                row[f] - sum(row[p] * eq[f] for p, eq in zip(pivots, A_eq)) for f in free
+            ]
+            size = max((abs(v) for v in r), default=0.0)
+            c = float(b) - sum(row[p] * e for p, e in zip(pivots, b_eq))
+            if size <= t:
+                if c < -t * max(1.0, abs(float(b))):
+                    return []
+                continue
+            rows.append([v / size for v in r])
+            rhs.append(c / size)
+
+        def lift(y: Sequence[float]) -> list[float]:
+            x = [0.0] * n
+            for f, v in zip(free, y):
+                x[f] = float(v)
+            for p, eq, e in zip(pivots, A_eq, b_eq):
+                x[p] = e - sum(eq[f] * v for f, v in zip(free, y))
+            return [v + 0.0 for v in x]  # turns -0.0 into 0.0
+
+        if dim == 0:
+            return [lift([])]
+
+        # Work with right-hand sides of order 1.
+        scale = max((abs(v) for v in rhs), default=0.0) or 1.0
+        rhs = [v / scale for v in rhs]
+        t_scaled = t * max(1.0, 1.0 / scale)
 
         verts: list[list[float]] = []
         seen: set[tuple[int, ...]] = set()
-
-        for idxs in combinations(range(len(A_ub_all)), choose):
-            A = [row[:] for row in A_eq_all]
-            b = [float(v) for v in b_eq_all]
-            for j in idxs:
-                A.append(A_ub_all[j][:])
-                b.append(float(b_ub_all[j]))
-
-            # Solve A x = b
-            x = solve_linear_system(A, b, eps=float(tol))
-            if x is None:
-                continue
-            if not self.contains(x, tol=float(tol)):
-                continue
-            key = _quantize_key(x, tol=float(tol))
-            if key is None:
-                continue
-            if key in seen:
+        for y, tight in enumerate_vertices(rows, rhs, dim=dim, tol=t_scaled):
+            idx = [k for k in range(len(rows)) if tight >> k & 1]
+            solved, y_exact, bad = _reduce_equalities(
+                [rows[k] for k in idx], [rhs[k] for k in idx], n_vars=dim, tol=t_scaled
+            )
+            if not bad and len(solved) == dim:
+                y = y_exact
+            key = _quantize_key(y, tol=t_scaled)
+            if key is None or key in seen:
                 continue
             seen.add(key)
-            verts.append([float(v) for v in x])
+            verts.append(lift([v * scale for v in y]))
 
-        verts.sort()
+        # Rounding keeps the order independent of errors in the last digits.
+        verts.sort(key=lambda v: [round(c / scale, 9) for c in v])
         return verts
 
     def project(
@@ -1359,14 +1376,17 @@ class PolyhedralSet:
           this method calls `sample_point`, which requires an LP backend.
         - If the polyhedron is unbounded in a sampled direction (infinite segment),
           this method raises ValueError because "uniform" sampling is not defined.
+        - If the equalities leave a single point, that point is repeated.
 
         Examples
         --------
         >>> from tucoopy.geometry import PolyhedralSet
         >>> P = PolyhedralSet.from_hrep(bounds=[(0.0, 1.0), (0.0, 1.0)])
-        >>> pts = P.sample_points_hit_and_run(3, seed=0)  # doctest: +SKIP
+        >>> pts = P.sample_points_hit_and_run(3, seed=0)
         >>> len(pts)
         3
+        >>> all(P.contains(p) for p in pts)
+        True
         """
         m = int(n_points)
         if m < 0:
@@ -1390,9 +1410,9 @@ class PolyhedralSet:
                 raise InvalidParameterError("start_point must have length n_vars")
 
         A_ub_all, b_ub_all = self._hrep_with_bounds_as_ub()
-        A_eq = self.A_eq
-        b_eq = self.b_eq
         t_tol = float(tol)
+        # Independent rows, so that the projection below is well defined.
+        A_eq, b_eq, _ = _reduce_equalities(self.A_eq, self.b_eq, n_vars=n, tol=max(1e-12, t_tol))
 
         def project_to_eq_nullspace(d: list[float]) -> list[float]:
             if not A_eq:
@@ -1424,6 +1444,9 @@ class PolyhedralSet:
 
         if not self.contains(x, tol=t_tol):
             raise InvalidParameterError("start_point is not feasible within tolerance")
+
+        if len(A_eq) == n:
+            return [x[:] for _ in range(m)]
 
         samples: list[list[float]] = []
         total_steps = int(burn_in) + m * int(thinning)

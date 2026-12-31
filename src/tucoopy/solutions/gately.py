@@ -90,9 +90,11 @@ def gately_point(game: GameProtocol, *, tol: float = 1e-12) -> GatelyResult:
 
     Examples
     --------
-    >>> x = gately_point(g)
-    >>> sum(x) == g.value(g.grand_coalition)
-    True
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.solutions import gately_point
+    >>> [round(v, 4) for v in gately_point(g).x]
+    [53.3333, 40.0, 26.6667]
     """
     n = game.n_players
     if n < 2:

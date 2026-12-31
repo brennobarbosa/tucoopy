@@ -67,10 +67,12 @@ def semivalue(
 
     Examples
     --------
-    >>> # Example: choose p_k proportional to 1/(n * C(n-1,k)) and normalize
-    >>> phi = semivalue(g, weights_by_k=[1.0]*g.n_players, normalize=True)
-    >>> len(phi) == g.n_players
-    True
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.solutions.shapley import semivalue
+    >>> # Equal weights by coalition size give the Shapley value.
+    >>> [round(v, 4) for v in semivalue(g, weights_by_k=[1.0] * 3, normalize=True)]
+    [55.0, 45.0, 35.0]
     """
     n = game.n_players
     if len(weights_by_k) != n:
@@ -138,9 +140,11 @@ def weighted_shapley_value(game: GameProtocol, *, weights: Sequence[float]) -> l
 
     Examples
     --------
-    >>> phi_w = weighted_shapley_value(g, weights=[2.0, 1.0, 1.0])
-    >>> len(phi_w) == g.n_players
-    True
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.solutions.shapley import weighted_shapley_value
+    >>> [round(v, 4) for v in weighted_shapley_value(g, weights=[2.0, 1.0, 1.0])]
+    [63.3333, 31.6667, 25.0]
     """
     n = game.n_players
     if len(weights) != n:
@@ -201,9 +205,11 @@ def shapley_value(game: GameProtocol) -> list[float]:
 
     Examples
     --------
-    >>> g = Game.from_value_function(n_players=3, value_fn=lambda S: float(len(S)))
-    >>> shapley_value(g)
-    [1.0, 1.0, 1.0]
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.solutions import shapley_value
+    >>> [round(v, 4) for v in shapley_value(g)]
+    [50.0, 40.0, 30.0]
     """
     n = game.n_players
     n_fact = factorial(n)
@@ -264,9 +270,11 @@ def shapley_value_fast(
 
     Examples
     --------
-    >>> phi = shapley_value_fast(g, backend="auto")
-    >>> len(phi) == g.n_players
-    True
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.solutions.shapley import shapley_value_fast
+    >>> [round(v, 4) for v in shapley_value_fast(g, backend="auto")]
+    [50.0, 40.0, 30.0]
     """
     n = game.n_players
 
@@ -323,7 +331,12 @@ def shapley_value_sample(
 
     Examples
     --------
-    >>> phi_hat, stderr = shapley_value_sample(g, n_samples=1000)
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.solutions.shapley import shapley_value_sample
+    >>> phi_hat, stderr = shapley_value_sample(g, n_samples=1000, seed=0)
+    >>> round(sum(phi_hat), 6)  # each sample is efficient
+    120.0
     """
     n = game.n_players
     if n_samples < 1:
@@ -414,9 +427,12 @@ def shapley_value_sample_stratified(
 
     Examples
     --------
-    >>> phi_hat, se = shapley_value_sample_stratified(g, samples_per_k=200, seed=0)
-    >>> len(phi_hat) == g.n_players
-    True
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.solutions.shapley import shapley_value_sample_stratified
+    >>> phi_hat, stderr = shapley_value_sample_stratified(g, samples_per_k=200, seed=0)
+    >>> len(phi_hat), len(stderr)
+    (3, 3)
     """
     n = game.n_players
     if samples_per_k < 1:

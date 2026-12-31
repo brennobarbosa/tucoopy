@@ -37,7 +37,11 @@ def egalitarian_value(game: GameProtocol) -> list[float]:
 
     Examples
     --------
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.solutions import egalitarian_value
     >>> egalitarian_value(g)
+    [40.0, 40.0, 40.0]
     """
     n = game.n_players
     vN = float(game.value(game.grand_coalition))

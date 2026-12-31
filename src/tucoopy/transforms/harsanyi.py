@@ -57,10 +57,11 @@ def harsanyi_dividends(game: GameProtocol) -> dict[int, float]:
 
     Examples
     --------
-    >>> d = harsanyi_dividends(g)
-    >>> # The dividend of the empty coalition is always zero
-    >>> d[0]
-    0.0
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.transforms import harsanyi_dividends
+    >>> harsanyi_dividends(g)
+    {0: 0.0, 1: 0.0, 2: 0.0, 3: 80.0, 4: 0.0, 5: 60.0, 6: 40.0, 7: -60.0}
     """
     values = to_dense_values(game)
     dividends = mobius_transform(values, n_players=game.n_players)

@@ -25,6 +25,7 @@ from __future__ import annotations
 
 from typing import Sequence
 
+from ..base.exceptions import InvalidParameterError
 from ..base.game import Game
 
 
@@ -54,6 +55,11 @@ def production_game(
     Game
         Production cooperative game.
 
+    Raises
+    ------
+    InvalidParameterError
+        If a player does not have exactly one amount per price.
+
     Notes
     -----
     - Coalition value is total market value of combined resources.
@@ -70,6 +76,8 @@ def production_game(
     """
     n = len(resources)
     m = len(prices)
+    if any(len(row) != m for row in resources):
+        raise InvalidParameterError("each row of resources must have one entry per price")
 
     def value_fn(ps: Sequence[int]) -> float:
         total = [0.0] * m

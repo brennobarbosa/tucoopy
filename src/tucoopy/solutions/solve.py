@@ -111,14 +111,15 @@ def solve(game: GameProtocol, *, method: Method = "shapley", **kwargs: Any) -> S
 
     Examples
     --------
-    >>> res = solve(g, method="shapley")
-    >>> res.x
-
-    >>> res = solve(g, method="nucleolus")
-    >>> res.meta["lp_rounds"]
-
-    >>> res = solve(g, method="myerson", edges=[(0,1), (1,2)])
-    >>> res.x
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.solutions import solve
+    >>> [round(v, 4) for v in solve(g, method="shapley").x]
+    [50.0, 40.0, 30.0]
+    >>> [round(v, 4) for v in solve(g, method="nucleolus").x]
+    [60.0, 40.0, 20.0]
+    >>> [round(v, 4) for v in solve(g, method="myerson", edges=[(0, 1), (1, 2)]).x]
+    [40.0, 60.0, 20.0]
     """
     m = str(method).strip().lower()
 

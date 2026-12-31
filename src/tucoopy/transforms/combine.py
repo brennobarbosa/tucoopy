@@ -65,9 +65,12 @@ def add_games(left: GameProtocol, right: GameProtocol) -> Game:
 
     Examples
     --------
-    >>> g_sum = add_games(g1, g2)
-    >>> g_sum.value(g_sum.grand_coalition) == g1.value(g1.grand_coalition) + g2.value(g2.grand_coalition)
-    True
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.games import additive_game
+    >>> from tucoopy.transforms import add_games
+    >>> add_games(g, additive_game([1, 2, 3])).value(0b011)
+    83.0
     """
     if left.n_players != right.n_players:
         raise InvalidParameterError("Both games must have the same n_players")
@@ -126,9 +129,12 @@ def sub_games(left: GameProtocol, right: GameProtocol) -> Game:
 
     Examples
     --------
-    >>> g_diff = sub_games(g1, g2)
-    >>> g_diff.value(0)  # empty coalition remains 0
-    0.0
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.games import additive_game
+    >>> from tucoopy.transforms import sub_games
+    >>> sub_games(g, additive_game([1, 2, 3])).value(0b011)
+    77.0
     """
     if left.n_players != right.n_players:
         raise InvalidParameterError("Both games must have the same n_players")

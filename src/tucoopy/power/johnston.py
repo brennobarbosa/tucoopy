@@ -63,9 +63,11 @@ def johnston_index(game: GameProtocol) -> list[float]:
 
     Examples
     --------
-    >>> ji = johnston_index(g)
-    >>> sum(ji)
-    1.0
+    >>> from tucoopy import weighted_voting_game
+    >>> g = weighted_voting_game([2, 1, 1], quota=3)
+    >>> from tucoopy.power.johnston import johnston_index
+    >>> [round(v, 4) for v in johnston_index(g)]
+    [0.6667, 0.1667, 0.1667]
     """
     require_complete_simple_game(game)
 

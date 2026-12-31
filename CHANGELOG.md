@@ -7,7 +7,31 @@ breaking changes may still occur. When possible, changes are documented here.
 
 ## Unreleased
 
+### Changed
+- `extreme_points` and the `vertices` methods use the double description method. The core of a 6-player
+  convex game (720 vertices) takes about 0.2 s; it did not finish in 12 s before. The default limit is
+  now 7 players instead of 6.
+- **Breaking**: `proportional_value` raises `InvalidGameError` when the singleton values add up to zero and
+  `v(N)` does not, instead of returning a vector of zeros.
+- **Breaking**: `mst_game` rejects asymmetric weights, and `production_game` rejects resources that do not
+  match the prices.
+- `BargainingSet` tries all coalitions by default (`max_objections_per_pair=None`).
+
+### Removed
+- `tucoopy.backends.fallback`, which nothing used.
+
+### Fixed
+- `ensc_value` did not distribute `v(N)`: the payoffs did not add up to it.
+- `extreme_points` lost vertices when the values of the game were large (from about 1e6), and could return
+  points that are not vertices.
+- `BargainingSet` could accept points outside the set in games with 6 players or more (above the default
+  `n_max`), because it tried only 8 coalitions per pair of players.
+- `sample_points_hit_and_run` returned no points with redundant equalities, and failed when the
+  polyhedron was a single point.
+- `plot_segment` did not draw sets with a single point.
+
 ### Documentation
+- All examples of the API reference now run and are tested. More than 60 did not run or showed wrong results.
 - The API reference of the Portuguese site is now in Portuguese. Translations live in `docs/locale/pt_BR.po`.
 - Portuguese guides and theory pages rewritten for readability.
 - Docstrings: formulas that were not rendered now are, and several wrong statements were corrected (for example,

@@ -86,7 +86,7 @@ def mst_game(
     Parameters
     ----------
     weights : Sequence[Sequence[float]]
-        Edge weights for the complete graph (n x n matrix).
+        Edge weights for the complete graph (symmetric n x n matrix).
     player_labels : list of str, optional
         Optional labels for players.
 
@@ -98,7 +98,7 @@ def mst_game(
     Raises
     ------
     InvalidParameterError
-        If weights is not a square n x n matrix or the graph is disconnected.
+        If weights is not a symmetric n x n matrix or the graph is disconnected.
 
     Examples
     --------
@@ -114,6 +114,8 @@ def mst_game(
     for row in w:
         if len(row) != n:
             raise InvalidParameterError("weights must be an n x n matrix")
+    if any(w[i][j] != w[j][i] for i in range(n) for j in range(i)):
+        raise InvalidParameterError("weights must be symmetric (the graph is undirected)")
 
     v: dict[int, float] = {0: 0.0}
     for S in all_coalitions(n):

@@ -92,8 +92,12 @@ def myerson_value(
 
     Examples
     --------
-    >>> res = myerson_value(g, edges=[(0,1), (1,2)])
-    >>> res.x
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.solutions import myerson_value
+    >>> res = myerson_value(g, edges=[(0, 1), (1, 2)])
+    >>> [round(v, 4) for v in res.x]
+    [40.0, 60.0, 20.0]
     """
     gG = myerson_restriction(game, edges=edges, require_complete=require_complete, max_players=max_players)
     x = shapley_value(gG)
