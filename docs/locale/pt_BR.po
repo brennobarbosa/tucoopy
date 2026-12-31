@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tucoopy VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 17:22-0300\n"
+"POT-Creation-Date: 2026-12-31 17:31-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -10808,24 +10808,20 @@ msgstr ""
 "30, a dúvida acaba:"
 
 #. tucoopy.viz.mpl2
-msgid "Matplotlib helpers for 2-player games (2D segment plots)."
-msgstr "Gráficos de Matplotlib para jogos de 2 jogadores (segmentos em 2D)."
+msgid "Matplotlib helpers for 2-player games."
+msgstr "Figuras em Matplotlib para jogos com 2 jogadores."
 
 #. tucoopy.viz.mpl2
-msgid ""
-"This module provides a small, static visualization for $n=2$ TU games in the allocation plane "
-"$(x_1, x_2)$:"
-msgstr ""
-"Este módulo oferece uma visualização simples e estática de jogos TU com $n=2$ no plano das "
-"alocações $(x_1, x_2)$:"
+msgid "This module draws a TU game with $n=2$ on a line, where each point is a split of $v(N)$:"
+msgstr "Este módulo desenha um jogo TU com $n=2$ em uma reta, em que cada ponto é uma divisão de $v(N)$:"
 
 #. tucoopy.viz.mpl2
 msgid "draws the imputation set and the core as line segments,"
 msgstr "desenha o conjunto de imputações e o núcleo como segmentos de reta,"
 
 #. tucoopy.viz.mpl2
-msgid "overlays point solutions (e.g. Shapley, Banzhaf, tau) and custom points,"
-msgstr "sobrepõe soluções pontuais (por exemplo, Shapley, Banzhaf e tau) e pontos próprios,"
+msgid "adds point solutions (e.g. Shapley, Banzhaf, tau) and custom points,"
+msgstr "acrescenta soluções pontuais (por exemplo Shapley, Banzhaf, tau) e pontos escolhidos por você,"
 
 #. tucoopy.viz.mpl2
 msgid ""
@@ -10854,10 +10850,22 @@ msgstr ""
 "`MissingOptionalDependencyError`."
 
 #. tucoopy.viz.mpl2.plot_segment
-msgid "Plot the 2-player ($n=2$) imputation set and core as line segments in $(x_1,x_2)$."
+msgid "Plot the sets and solutions of a game with 2 players, one in each row, on a common scale."
+msgstr "Desenha os conjuntos e as soluções de um jogo com 2 jogadores, um em cada linha, na mesma escala."
+
+#. tucoopy.viz.mpl2.plot_segment
+msgid ""
+"With 2 players, a split is a single number: what the first one gets. The second one gets the "
+"rest, and has the scale above, read from the right. In the shaded parts, one of the players would"
+" get more alone."
 msgstr ""
-"Desenha o conjunto de imputações e o núcleo de um jogo de 2 jogadores ($n=2$) como segmentos em "
-"$(x_1,x_2)$."
+"Com 2 jogadores, uma divisão é um só número: quanto o primeiro recebe. O segundo fica com o "
+"resto, e a escala dele está em cima, lida a partir da direita. Nas partes sombreadas, um dos "
+"jogadores ganharia mais sozinho."
+
+#. tucoopy.viz.mpl2.plot_segment
+msgid "An allocation that is not efficient is drawn at the closest efficient one."
+msgstr "Uma alocação que não é eficiente é desenhada na alocação eficiente mais próxima."
 
 #. tucoopy.viz.mpl2.plot_segment
 msgid "TU game with n_players=2."
@@ -10893,6 +10901,14 @@ msgstr "Se True, desenha o segmento do núcleo (se não for vazio)."
 #. tucoopy.viz.mpl2.plot_segment
 msgid "Optional Matplotlib Axes; if omitted, a new figure/axes is created."
 msgstr "Eixos opcionais do Matplotlib; se omitidos, cria uma nova figura com eixos."
+
+#. tucoopy.viz.mpl2.plot_segment
+msgid "The Matplotlib Figure and Axes used for the plot."
+msgstr "A figura e os eixos do Matplotlib usados no gráfico."
+
+#. tucoopy.viz.mpl2.plot_segment
+msgid "If game.n_players != 2."
+msgstr "Se game.n_players != 2."
 
 #. tucoopy.viz.mpl2.plot_segment
 msgid "This function requires Matplotlib at runtime (install with `pip install \"tucoopy[viz]\"`)."
@@ -10973,10 +10989,6 @@ msgid "Optional Matplotlib Axes."
 msgstr "Eixos opcionais do Matplotlib."
 
 #. tucoopy.viz.mpl2.plot_spec_segment
-msgid "The Matplotlib Figure and Axes used for the plot."
-msgstr "A figura e os eixos do Matplotlib usados no gráfico."
-
-#. tucoopy.viz.mpl2.plot_spec_segment
 msgid "If the game in ``spec`` does not have ``n_players=2``."
 msgstr "Se o jogo em ``spec`` não tiver ``n_players=2``."
 
@@ -11013,6 +11025,24 @@ msgstr ""
 "O conjunto de imputações é o triângulo de fundo (depois da normalização afim usual pelos valores "
 "individuais). Os outros conjuntos são desenhados como polígonos (>=3 vértices), segmentos (2 "
 "vértices) ou pontos."
+
+#. tucoopy.viz.mpl3.plot_ternary
+msgid ""
+"Each corner gives the player with that name everything above the individual values of the others."
+" The scale of each player is on one side of the triangle, and the short mark next to a number "
+"shows the direction of the grid line it belongs to."
+msgstr ""
+"Cada vértice dá ao jogador com aquele nome tudo o que passa dos valores individuais dos outros. A"
+" escala de cada jogador fica em um lado do triângulo, e o tracinho ao lado de cada número mostra "
+"a direção da linha da grade a que ele pertence."
+
+#. tucoopy.viz.mpl3.plot_ternary
+msgid ""
+"An allocation that is not efficient, such as the Banzhaf value, is drawn at the closest efficient"
+" one."
+msgstr ""
+"Uma alocação que não é eficiente, como o valor de Banzhaf, é desenhada na alocação eficiente mais"
+" próxima."
 
 #. tucoopy.viz.mpl3.plot_ternary
 msgid "TU game with n_players=3."

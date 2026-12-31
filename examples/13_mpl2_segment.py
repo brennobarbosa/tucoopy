@@ -60,7 +60,6 @@ def main() -> None:
         point_sets={"trajectory": [[0.1, 2.9], [0.4, 2.4]]},
     )
     fig.suptitle("2-player segment viz (mpl2)", fontsize=14)
-    fig.tight_layout()
 
     out_dir = _resolve_out_dir(str(args.out))
     out_dir.mkdir(parents=True, exist_ok=True)

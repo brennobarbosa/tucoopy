@@ -8,6 +8,9 @@ breaking changes may still occur. When possible, changes are documented here.
 ## Unreleased
 
 ### Changed
+- `plot_segment` draws games with 2 players on a ruler, with a scale for each player and a row for each set and
+  solution, instead of a diagonal in the plane. `plot_ternary` has the scale of each player on its own side of the
+  triangle. In both, allocations that are not efficient are drawn at the closest efficient one.
 - `extreme_points` and the `vertices` methods use the double description method. The core of a 6-player
   convex game (720 vertices) takes about 0.2 s; it did not finish in 12 s before. The default limit is
   now 7 players instead of 6.

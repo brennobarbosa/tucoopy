@@ -1,11 +1,10 @@
 """
-# Matplotlib helpers for 2-player games (2D segment plots).
+# Matplotlib helpers for 2-player games.
 
-This module provides a small, static visualization for $n=2$ TU games in the
-allocation plane $(x_1, x_2)$:
+This module draws a TU game with $n=2$ on a line, where each point is a split of $v(N)$:
 
 - draws the imputation set and the core as line segments,
-- overlays point solutions (e.g. Shapley, Banzhaf, tau) and custom points,
+- adds point solutions (e.g. Shapley, Banzhaf, tau) and custom points,
 - can read either a `tucoopy.base.game.Game` directly or a spec-like dict
   (compatible with the JSON contract used by the JS demo).
 
@@ -20,29 +19,24 @@ Warnings
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from typing import Any, cast
+from itertools import cycle
+from typing import Any
 
-from ..base.types import GameProtocol
 from ..base.exceptions import InvalidParameterError
+from ..base.types import GameProtocol
 from ..geometry.core_set import Core
-from ..geometry.core_cover_set import CoreCover
-from ..geometry.epsilon_core_set import EpsilonCore
 from ..geometry.imputation_set import ImputationSet
-from ..geometry.kernel_set import KernelSet, PreKernelSet
-from ..geometry.least_core_set import LeastCore
-from ..geometry.reasonable_set import ReasonableSet
-from ..solutions.banzhaf import banzhaf_value, normalized_banzhaf_value
-from ..solutions.shapley import shapley_value
-from ..solutions.tau import tau_value
-from ..io.game_spec import (
-    game_from_animation_spec,
-    analysis_sets,
-    analysis_solutions,
-    get_field,
-    select_frame_allocation,
+from ._spec import spec_layers
+from .utils import (
+    OTHER_STYLES,
+    POINT_STYLES,
+    SET_COLORS,
+    as_points,
+    display_name,
+    nearest_efficient,
+    player_names,
+    require_pyplot,
 )
-
-from .utils import as_points, require_pyplot
 
 
 def plot_segment(
@@ -57,7 +51,13 @@ def plot_segment(
     ax=None,
 ):
     """
-    Plot the 2-player ($n=2$) imputation set and core as line segments in $(x_1,x_2)$.
+    Plot the sets and solutions of a game with 2 players, one in each row, on a common scale.
+
+    With 2 players, a split is a single number: what the first one gets. The second one gets the
+    rest, and has the scale above, read from the right. In the shaded parts, one of the players
+    would get more alone.
+
+    An allocation that is not efficient is drawn at the closest efficient one.
 
     Parameters
     ----------
@@ -78,92 +78,93 @@ def plot_segment(
     ax
         Optional Matplotlib Axes; if omitted, a new figure/axes is created.
 
+    Returns
+    -------
+    (fig, ax)
+        The Matplotlib Figure and Axes used for the plot.
+
+    Raises
+    ------
+    InvalidParameterError
+        If game.n_players != 2.
+
     Warnings
     --------
     This function requires Matplotlib at runtime (install with
     `pip install "tucoopy[viz]"`).
     """
     _, plt = require_pyplot()
-
-    n = game.n_players
-    if n != 2:
+    if game.n_players != 2:
         raise InvalidParameterError("plot_segment expects n_players=2")
+    total = float(game.value(game.grand_coalition))
 
-    pts = as_points(points, n)
+    def first_amounts(allocations: Sequence[Sequence[float]]) -> list[float]:
+        return sorted(nearest_efficient(x, total)[0] for x in as_points(allocations, 2))
 
-    if ax is None:
-        fig, ax = plt.subplots(figsize=(5, 5))
-    else:
-        fig = ax.figure
-
-    ax.set_aspect("equal", adjustable="box")
-    ax.grid(True, alpha=0.25)
-
-    default_sets: dict[str, list[list[float]]] = {}
+    sets: dict[str, Sequence[Sequence[float]]] = {}
     if show_imputation:
-        default_sets["imputation"] = ImputationSet(game).vertices()
+        sets["imputation"] = ImputationSet(game).vertices()
     if show_core:
-        default_sets["core"] = Core(game).vertices()
+        sets["core"] = Core(game).vertices()
+    sets.update(sets_vertices or {})
+    # Sets with the same ends, such as the core and the imputation set, share a row.
+    names_by_ends: dict[tuple[float, float], list[str]] = {}
+    for key, vertices in sets.items():
+        if vertices:
+            amounts = first_amounts(vertices)
+            names_by_ends.setdefault((round(amounts[0], 9), round(amounts[-1], 9)), []).append(str(key))
+    clouds = {str(key): first_amounts(xs) for key, xs in (point_sets or {}).items() if xs}
+    if points:
+        clouds["points"] = first_amounts(points)
+    named = {str(key): first_amounts([x])[0] for key, x in (points_by_label or {}).items()}
 
-    all_sets: dict[str, list[list[float]]] = {
-        k: [list(map(float, v)) for v in vs] for k, vs in default_sets.items()
-    }
-    if sets_vertices:
-        for k, vs in sets_vertices.items():
-            all_sets[str(k)] = [list(map(float, v)) for v in vs]
+    rows = [", ".join(map(display_name, keys)) for keys in names_by_ends.values()]
+    rows += map(display_name, [*clouds, *named])
+    if ax is None:
+        _, ax = plt.subplots(figsize=(7, 1.6 + 0.42 * len(rows)), layout="constrained")
+    row = iter(range(len(rows)))
 
-    colors = {
-        "imputation": ("#666666", 3),
-        "core": ("#00aaff", 4),
-        "epsilon_core": ("#ffaa00", 3),
-        "core_cover": ("#66ccff", 2),
-        "reasonable": ("#cc66ff", 2),
-    }
+    alone = [float(game.value(1)), float(game.value(2))]
+    drawn = [a for ends in names_by_ends for a in ends] + [a for xs in clouds.values() for a in xs]
+    left = min([0.0, total, alone[0], total - alone[1], *drawn, *named.values()])
+    right = max([0.0, total, alone[0], total - alone[1], *drawn, *named.values()])
+    refusal = {"color": SET_COLORS["least_core"], "alpha": 0.10, "linewidth": 0, "zorder": 0}
+    ax.axvspan(left, alone[0], **refusal)
+    ax.axvspan(total - alone[1], right, **refusal)
+    if alone[0] > left or total - alone[1] < right:
+        ax.annotate("shaded: someone gets more alone", (1, 0), xycoords="axes fraction", xytext=(0, -34),
+                    textcoords="offset points", ha="right", fontsize=9, alpha=0.7)
 
-    for key, vs in all_sets.items():
-        if not vs:
-            continue
-        x0, x1 = vs[0], vs[-1]
-        if len(x0) != 2 or len(x1) != 2:
-            continue
-        color, lw = colors.get(key, ("#999999", 2))
-        if len(vs) == 1:
-            ax.scatter([x0[0]], [x0[1]], color=color, s=40, label=key)
-        else:
-            ax.plot([x0[0], x1[0]], [x0[1], x1[1]], color=color, linewidth=lw, label=key)
+    for (start, end), keys in names_by_ends.items():
+        y = next(row)
+        color = SET_COLORS.get(keys[-1], "#257de0")
+        # A set with a single point only shows with round caps, which would make the others look longer.
+        cap = "round" if start == end else "butt"
+        ax.plot([start, end], [y, y], color=color, linewidth=9, solid_capstyle=cap, zorder=2)
+    for amounts in clouds.values():
+        ax.scatter(amounts, [next(row)] * len(amounts), s=30, color="#555555", alpha=0.45, linewidths=0, zorder=3)
+    others = cycle(OTHER_STYLES)
+    for key, amount in named.items():
+        y = next(row)
+        color, marker = POINT_STYLES.get(key) or next(others)
+        ax.scatter([amount], [y], s=75, color=color, marker=marker, zorder=3)
+        ax.annotate(f"{amount:.4g} + {total - amount:.4g}", (amount, y), xytext=(9, 0), textcoords="offset points",
+                    va="center", fontsize=9)
 
-    if point_sets:
-        for label, ps in point_sets.items():
-            pts2 = as_points(ps, n)
-            if not pts2:
-                continue
-            ax.scatter(
-                [p[0] for p in pts2],
-                [p[1] for p in pts2],
-                s=12,
-                alpha=0.35,
-                label=str(label),
-            )
-
-    if pts:
-        ax.scatter(
-            [p[0] for p in pts],
-            [p[1] for p in pts],
-            color="#00ffaa",
-            s=35,
-            label="points",
-        )
-
-    if points_by_label:
-        for label, p in points_by_label.items():
-            if len(p) != 2:
-                continue
-            ax.scatter([float(p[0])], [float(p[1])], s=45, label=str(label))
-
-    ax.set_xlabel("x1")
-    ax.set_ylabel("x2")
-    ax.legend(loc="best")
-    return fig, ax
+    names = player_names(game)
+    margin = 0.02 * ((right - left) or 1.0)
+    ax.set_xlim(left - margin, right + margin)
+    ax.set_ylim(len(rows) - 0.4, -0.6)
+    ax.set_yticks(range(len(rows)), rows)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlabel(f"{names[0]} $\\rightarrow$")
+    # What one player gets, the other does not: the same position, read from the right.
+    other_scale = ax.secondary_xaxis("top", functions=(lambda x: total - x, lambda x: total - x))
+    other_scale.set_xlabel(f"$\\leftarrow$ {names[1]}")
+    ax.grid(True, axis="x", alpha=0.25)
+    ax.set_axisbelow(True)
+    ax.spines[["left", "right"]].set_visible(False)
+    return ax.figure, ax
 
 
 def plot_spec_segment(
@@ -185,10 +186,9 @@ def plot_spec_segment(
     Plot an AnimationSpec-like object for $n=2$ as a static segment plot.
 
     This is a convenience wrapper that:
-    
+
     1. builds a ``Game`` from ``spec.game``,
-    2. reads precomputed sets/solutions from ``spec.analysis`` (if enabled),
-    and 
+    2. reads precomputed sets/solutions from ``spec.analysis`` (if enabled), and
     3. optionally computes missing objects for small $n$.
 
     Parameters
@@ -233,105 +233,28 @@ def plot_spec_segment(
     This function requires Matplotlib at runtime (install with
     `pip install "tucoopy[viz]"`).
     """
-    game = game_from_animation_spec(spec)
-    if game.n_players != 2:
-        raise InvalidParameterError("plot_spec_segment expects n_players=2")
-
-    show_imputation = "imputation" in set(sets)
-
-    frame_alloc = select_frame_allocation(
-        spec, series_id=series_id, frame_index=frame_index, t=t
+    layers = spec_layers(
+        spec,
+        n_players=2,
+        context="plot_spec_segment",
+        sets=sets,
+        solutions=solutions,
+        series_id=series_id,
+        frame_index=frame_index,
+        t=t,
+        use_analysis=use_analysis,
+        compute_missing=compute_missing,
+        epsilon=epsilon,
+        n_samples=n_samples,
+        seed=seed,
     )
-    points_by_label: dict[str, list[float]] = {}
-    if frame_alloc is not None:
-        points_by_label["frame"] = frame_alloc
-
-    sets_vertices: dict[str, list[list[float]]] = {}
-    point_sets: dict[str, list[list[float]]] = {}
-    sets_obj = analysis_sets(spec) if use_analysis else None
-    for key in sets:
-        # If the spec provides points (e.g., sampling-based sets), prefer plotting them as a cloud.
-        if sets_obj is not None:
-            entry = get_field(sets_obj, key, None)
-            pts = get_field(entry, "points", None) if entry is not None else None
-            if pts is not None:
-                point_sets[str(key)] = [list(map(float, p)) for p in pts]
-                continue
-
-        verts = None
-        if sets_obj is not None:
-            entry = get_field(sets_obj, key, None)
-            verts = get_field(entry, "vertices", None) if entry is not None else None
-        if verts is not None:
-            sets_vertices[str(key)] = [list(map(float, v)) for v in verts]
-            continue
-        if not compute_missing:
-            continue
-        if key == "imputation":
-            sets_vertices[key] = ImputationSet(game).vertices()
-        elif key == "core":
-            sets_vertices[key] = Core(game).vertices()
-        elif key == "epsilon_core":
-            eps = epsilon
-            if eps is None and sets_obj is not None:
-                entry = get_field(sets_obj, "epsilon_core", None)
-                eps = get_field(entry, "epsilon", None) if entry is not None else None
-            if eps is not None:
-                sets_vertices[key] = EpsilonCore(game, float(eps)).vertices()
-        elif key == "core_cover":
-            sets_vertices[key] = CoreCover(game).vertices()
-        elif key == "reasonable":
-            sets_vertices[key] = ReasonableSet(game).vertices()
-        elif key == "least_core":
-            sets_vertices[key] = LeastCore(game).vertices()
-        elif key == "prekernel_set":
-            point_sets[key] = PreKernelSet(game).sample_points(
-                n_samples=int(n_samples), seed=seed
-            )
-        elif key == "kernel_set":
-            point_sets[key] = KernelSet(game).sample_points(
-                n_samples=int(n_samples), seed=seed
-            )
-        elif key == "bargaining":
-            from ..geometry.bargaining_set import BargainingSet
-
-            point_sets[key] = BargainingSet(game).sample_points(
-                n_samples=int(n_samples), seed=seed
-            )
-
-    sols_obj = analysis_solutions(spec) if use_analysis else None
-    for sid in solutions:
-        alloc = None
-        if sols_obj is not None:
-            entry = get_field(sols_obj, sid, None)
-            alloc = get_field(entry, "allocation", None) if entry is not None else None
-        if alloc is not None:
-            points_by_label[str(sid)] = [float(x) for x in alloc]
-            continue
-        if not compute_missing:
-            continue
-        if sid == "shapley":
-            points_by_label[sid] = shapley_value(game)
-        elif sid == "banzhaf":
-            points_by_label[sid] = banzhaf_value(game)
-        elif sid == "normalized_banzhaf":
-            points_by_label[sid] = normalized_banzhaf_value(game)
-        elif sid == "tau":
-            points_by_label[sid] = tau_value(game)
-        else:
-            from ..solutions.solve import solve as solve_dispatch
-
-            res = solve_dispatch(game, method=cast(Any, sid))
-            points_by_label[sid] = [float(v) for v in res.x]
-
     return plot_segment(
-        game,
-        show_imputation=show_imputation,
-        # We pass show_core=False here because "core" may already be included in sets_vertices.
-        show_core=False,
-        sets_vertices=sets_vertices,
-        point_sets=point_sets,
-        points_by_label=points_by_label,
+        layers.game,
+        points_by_label=layers.points_by_label,
+        point_sets=layers.point_sets,
+        sets_vertices=layers.sets_vertices,
+        show_imputation="imputation" in sets,
+        show_core=False,  # the core, when asked for, is already in the layers
         ax=ax,
     )
 
