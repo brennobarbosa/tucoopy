@@ -76,6 +76,11 @@ A função `nucleolus` precisa de um backend de programação linear (PL) quando
 - `scale_game`, `shift_game`, `affine_game`, `add_games`, `sub_games`
 - `dual_game`, `subgame`, `restrict_to_players`, `myerson_restriction`
 
+### `tucoopy.uncertainty`
+
+- Jogos com valores desconhecidos: `IncompleteGame`, `has_extension`, `value_bounds`, `shapley_bounds`, `check_stability`
+- Resultados: `ValueBounds`, `StabilityCheck`
+
 ### `tucoopy.io`
 
 - Especificação de animação: `AnimationSpec`, `GameSpec`, `SeriesSpec`, `FrameSpec`, `CharacteristicEntry`, `build_animation_spec`, `game_to_spec`, `series_from_allocations`, `spec_from_json`

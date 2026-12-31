@@ -13,6 +13,7 @@ import directly from subpackages:
 - `tucoopy.geometry` (set-valued objects: core, epsilon-core, least-core, ...)
 - `tucoopy.power` (power indices for simple/voting games)
 - `tucoopy.transforms` (game transforms: dual, sum/diff, Myerson restriction, ...)
+- `tucoopy.uncertainty` (games in which some values are unknown)
 - `tucoopy.properties` (recognizers / property checks)
 - `tucoopy.io` (JSON/spec I/O and schemas)
 - `tucoopy.diagnostics` (allocation + set diagnostics)

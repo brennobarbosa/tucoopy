@@ -46,6 +46,8 @@ breaking changes may still occur. When possible, changes are documented here.
 
 - `tucoopy.structured`: Shapley value and nucleolus of airport, bankruptcy and tree games (distribution networks) from
   their data, and Shapley value of games written as rules, without going through the coalitions. They work with hundreds of players.
+- `tucoopy.uncertainty`: games in which only some values are known (`IncompleteGame`). Limits for the missing values
+  and for the Shapley value, and stability of an allocation in all, some or none of the possible games.
 - `exact_nucleolus` and `exact_prenucleolus`: results in fractions, without SciPy.
 - `verify_nucleolus` and `verify_prenucleolus`: check an allocation by Kohlberg's criterion and, when it is not the
   solution, return a transfer that improves it.

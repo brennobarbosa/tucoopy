@@ -70,6 +70,7 @@ The first pages build **intuition**. The later ones read like a textbook: defini
 | Which agreements resist deviations? | [Stability and the core](stability.md), [Bondareva–Shapley](balancedness.md), [Domination](domination.md), [ε-core](set_solutions.md) |
 | What about threats and answers? | [Bargaining set and kernel](bargaining_set.md), [Nucleolus](nucleolus.md), [Modiclus](modiclus.md) |
 | What is a fair division? | [Solutions and axioms](axioms.md), [Shapley value](shapley_value.md), [Reduced games](reduced_games.md) |
+| What if some values are missing? | [Incomplete games](incomplete_games.md) |
 | Who is in charge in a vote? | [Simple games](simple_games.md), [Power indices](power.md) |
 
 To compare everything on one page, see the [overview of solutions](solution_concepts.md). To practice, try the [solved exercises](exercises.md).
