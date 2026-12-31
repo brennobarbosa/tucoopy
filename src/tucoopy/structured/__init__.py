@@ -7,6 +7,7 @@ handle games with hundreds of players.
 
 - Airport game: the cost of each player.
 - Bankruptcy game: the claims and the estate.
+- Tree game: the network that links the players to a source, and the cost of each section.
 - Any game written as a list of rules, such as "if A and B are in, and C is not, add 5".
 
 For weighted voting, see
@@ -19,6 +20,7 @@ from __future__ import annotations
 from .airport import airport_nucleolus, airport_shapley
 from .bankruptcy import bankruptcy_nucleolus, bankruptcy_shapley
 from .rules import Rule, rules_game, rules_shapley
+from .tree import tree_game, tree_nucleolus, tree_shapley
 
 __all__ = [
     "airport_shapley",
@@ -28,4 +30,7 @@ __all__ = [
     "Rule",
     "rules_game",
     "rules_shapley",
+    "tree_game",
+    "tree_nucleolus",
+    "tree_shapley",
 ]

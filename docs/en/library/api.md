@@ -66,8 +66,9 @@ from tucoopy import Core, Game, glove_game, mask_from_players, nucleolus, shaple
 
 ### `tucoopy.structured`
 
-- From the data, without going through the coalitions: `airport_shapley`, `airport_nucleolus`, `bankruptcy_shapley`, `bankruptcy_nucleolus`, `rules_shapley`
+- From the data, without going through the coalitions: `airport_shapley`, `airport_nucleolus`, `bankruptcy_shapley`, `bankruptcy_nucleolus`, `rules_shapley`, `tree_shapley`, `tree_nucleolus`
 - Games written as rules: `Rule`, `rules_game`
+- Networks with the shape of a tree: `tree_game`
 
 ### `tucoopy.transforms`
 

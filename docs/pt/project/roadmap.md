@@ -65,7 +65,8 @@ Uma tabela para 16 jogadores tem 65.535 valores, e ninguém a preenche à mão: 
 - [x] Jogo do aeroporto: valor de Shapley e nucleolus a partir dos custos
 - [x] Jogo de falência: valor de Shapley e nucleolus a partir das dívidas e do patrimônio
 - [x] Jogos descritos por regras, como as redes: valor de Shapley a partir das regras
-- [ ] Estudar outros jogos com estrutura: árvores, designação, nucleolus de votações ponderadas
+- [x] Redes de distribuição em forma de árvore: valor de Shapley e nucleolus a partir do custo de cada trecho
+- [ ] Estudar outros jogos com estrutura: designação, nucleolus de votações ponderadas
 - [ ] Acelerar o valor de Shapley com o NumPy
 - [ ] Calcular o nucleolus sem gerar todas as restrições de uma vez
 - [ ] (*) Integrar uma biblioteca de poliedros, como cddlib, caso o cálculo em Python não seja suficiente

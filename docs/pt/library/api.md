@@ -66,8 +66,9 @@ A função `nucleolus` precisa de um backend de programação linear (PL) quando
 
 ### `tucoopy.structured`
 
-- A partir dos dados, sem percorrer as coalizões: `airport_shapley`, `airport_nucleolus`, `bankruptcy_shapley`, `bankruptcy_nucleolus`, `rules_shapley`
+- A partir dos dados, sem percorrer as coalizões: `airport_shapley`, `airport_nucleolus`, `bankruptcy_shapley`, `bankruptcy_nucleolus`, `rules_shapley`, `tree_shapley`, `tree_nucleolus`
 - Jogos escritos como regras: `Rule`, `rules_game`
+- Redes em forma de árvore: `tree_game`
 
 ### `tucoopy.transforms`
 
