@@ -116,15 +116,16 @@ class CoreDiagnostics:
 
     Examples
     --------
-    >>> from tucoopy.base.game import Game
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
     >>> from tucoopy.diagnostics import core_diagnostics
-    >>> g = Game([0, 0, 0, 1, 1, 1, 2])
-    >>> x = [1, 1]
-    >>> cd = core_diagnostics(g, x)
+    >>> cd = core_diagnostics(g, [100, 10, 10])
     >>> cd.in_core
-    True
+    False
     >>> cd.max_excess
-    0.0
+    20.0
+    >>> cd.violations[0].players
+    [1, 2]
     """
 
     n_players: int
@@ -150,8 +151,12 @@ class CoreDiagnostics:
 
         Examples
         --------
-        >>> cd.to_dict()
-        {...}
+        >>> from tucoopy import Game
+        >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+        >>> from tucoopy.diagnostics import core_diagnostics
+        >>> d = core_diagnostics(g, [60, 40, 20]).to_dict()
+        >>> d["in_core"], d["max_excess"]
+        (True, -20.0)
         """
         return asdict(self)
 
@@ -178,12 +183,12 @@ def core_frame_highlight(game: GameProtocol, x: list[float], *, tol: float = DEF
 
     Examples
     --------
-    >>> from tucoopy.base.game import Game
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
     >>> from tucoopy.diagnostics import core_frame_highlight
-    >>> g = Game([0, 0, 0, 1, 1, 1, 2])
-    >>> x = [1, 1]
-    >>> core_frame_highlight(g, x)
-    {'in_core': True, 'efficient': True, ...}
+    >>> h = core_frame_highlight(g, [100, 10, 10])
+    >>> h["in_core"], h["blocking_players"]
+    (False, [1, 2])
     """
     d = core_diagnostics(game, x, tol=tol, top_k=0)
     blocking = int(d.blocking_coalitions[0]) if d.blocking_coalitions else None

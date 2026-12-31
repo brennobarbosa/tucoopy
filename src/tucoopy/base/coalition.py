@@ -30,7 +30,7 @@ Basic coalition encoding:
 >>> S = mask_from_players([0, 2])  # players {0,2}
 >>> S
 5
->>> players(S)
+>>> players(S, n_players=3)
 [0, 2]
 """
 from __future__ import annotations

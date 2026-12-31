@@ -37,7 +37,7 @@ Reference times for one random convex game on a desktop computer. Use them to co
 | `LeastCore(g).epsilon` | 0.2 s with 14 players, 0.9 s with 16 |
 | `modiclus` | 0.5 s with 8 players, 8 s with 10 |
 | `kernel` | 0.5 s with 14 players, 16 s with 16 |
-| `Core(g).vertices()` | 0.9 s with 5 players, over 40 s with 6 |
+| `Core(g).vertices()` | 0.2 s with 6 players, 5 s with 7 (a convex game, with 5,040 vertices) |
 
 ## Practical recommendations by family
 

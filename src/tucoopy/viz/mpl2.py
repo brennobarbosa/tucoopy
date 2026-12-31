@@ -121,13 +121,16 @@ def plot_segment(
     }
 
     for key, vs in all_sets.items():
-        if len(vs) < 2:
+        if not vs:
             continue
-        x0, x1 = vs[0], vs[1]
+        x0, x1 = vs[0], vs[-1]
         if len(x0) != 2 or len(x1) != 2:
             continue
         color, lw = colors.get(key, ("#999999", 2))
-        ax.plot([x0[0], x1[0]], [x0[1], x1[1]], color=color, linewidth=lw, label=key)
+        if len(vs) == 1:
+            ax.scatter([x0[0]], [x0[1]], color=color, s=40, label=key)
+        else:
+            ax.plot([x0[0], x1[0]], [x0[1], x1[1]], color=color, linewidth=lw, label=key)
 
     if point_sets:
         for label, ps in point_sets.items():

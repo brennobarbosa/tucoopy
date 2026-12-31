@@ -53,9 +53,11 @@ def deegan_packel_index(game: GameProtocol) -> list[float]:
 
     Examples
     --------
-    >>> dpi = deegan_packel_index(g)
-    >>> sum(dpi)
-    1.0
+    >>> from tucoopy import weighted_voting_game
+    >>> g = weighted_voting_game([2, 1, 1], quota=3)
+    >>> from tucoopy.power.deegan_packel import deegan_packel_index
+    >>> deegan_packel_index(g)
+    [0.5, 0.25, 0.25]
     """
     mw = minimal_winning_coalitions(game)
     n = game.n_players

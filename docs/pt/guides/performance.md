@@ -30,7 +30,7 @@ Os tempos abaixo foram medidos com um jogo convexo aleatório em um computador d
 | `LeastCore(g).epsilon` | 0,2 s com 14 jogadores, 0,9 s com 16 |
 | `modiclus` | 0,5 s com 8 jogadores, 8 s com 10 |
 | `kernel` | 0,5 s com 14 jogadores, 16 s com 16 |
-| `Core(g).vertices()` | 0,9 s com 5 jogadores, mais de 40 s com 6 |
+| `Core(g).vertices()` | 0,2 s com 6 jogadores, 5 s com 7 (em um jogo convexo, com 5.040 vértices) |
 
 ## Recomendações
 

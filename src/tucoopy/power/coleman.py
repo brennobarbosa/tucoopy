@@ -45,8 +45,11 @@ def coleman_collectivity_power_to_act(game: GameProtocol) -> float:
 
     Examples
     --------
+    >>> from tucoopy import weighted_voting_game
+    >>> g = weighted_voting_game([2, 1, 1], quota=3)
+    >>> from tucoopy.power.coleman import coleman_collectivity_power_to_act
     >>> coleman_collectivity_power_to_act(g)
-    0.5
+    0.375
     """
     require_complete_simple_game(game)
 
@@ -96,8 +99,11 @@ def coleman_prevent_index(game: GameProtocol) -> list[float]:
 
     Examples
     --------
-    >>> coleman_prevent_index(g)
-    [0.4, 0.3, 0.3]
+    >>> from tucoopy import weighted_voting_game
+    >>> g = weighted_voting_game([2, 1, 1], quota=3)
+    >>> from tucoopy.power.coleman import coleman_prevent_index
+    >>> [round(v, 4) for v in coleman_prevent_index(g)]
+    [1.0, 0.3333, 0.3333]
     """
     require_complete_simple_game(game)
 
@@ -157,6 +163,9 @@ def coleman_initiate_index(game: GameProtocol) -> list[float]:
 
     Examples
     --------
+    >>> from tucoopy import weighted_voting_game
+    >>> g = weighted_voting_game([2, 1, 1], quota=3)
+    >>> from tucoopy.power.coleman import coleman_initiate_index
     >>> coleman_initiate_index(g)
     [0.6, 0.2, 0.2]
     """

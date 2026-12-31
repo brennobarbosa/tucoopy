@@ -43,9 +43,10 @@ def utopia_payoff(game: GameProtocol) -> list[float]:
 
     Examples
     --------
-    >>> M = utopia_payoff(g)
-    >>> len(M) == g.n_players
-    True
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> utopia_payoff(g)
+    [80.0, 60.0, 40.0]
     """
     n = game.n_players
     N = game.grand_coalition
@@ -91,9 +92,10 @@ def minimal_rights(game: GameProtocol, M: list[float] | None = None) -> list[flo
 
     Examples
     --------
-    >>> m = minimal_rights(g)
-    >>> len(m) == g.n_players
-    True
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> minimal_rights(g)
+    [20.0, 0.0, 0.0]
     """
     n = game.n_players
     if M is None:
@@ -164,9 +166,10 @@ def tau_value(game: GameProtocol, *, tol: float = 1e-9) -> list[float]:
 
     Examples
     --------
-    >>> tau = tau_value(g)
-    >>> len(tau) == g.n_players
-    True
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> tau_value(g)
+    [57.5, 37.5, 25.0]
     """
     n = game.n_players
     vN = float(game.value(game.grand_coalition))

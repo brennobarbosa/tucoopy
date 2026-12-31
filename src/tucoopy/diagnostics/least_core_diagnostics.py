@@ -21,8 +21,8 @@ Examples
 >>> from tucoopy import Game
 >>> from tucoopy.diagnostics.least_core_diagnostics import least_core_diagnostics
 >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
->>> d = least_core_diagnostics(g, [0.5, 0.5])  # doctest: +SKIP
->>> d.available  # doctest: +SKIP
+>>> d = least_core_diagnostics(g, [0.5, 0.5])
+>>> d.available
 True
 """
 
@@ -124,8 +124,8 @@ def least_core_diagnostics(
     >>> from tucoopy import Game
     >>> from tucoopy.diagnostics.least_core_diagnostics import least_core_diagnostics
     >>> g = Game.from_coalitions(n_players=2, values={0:0, 1:0, 2:0, 3:1})
-    >>> d = least_core_diagnostics(g, [0.5, 0.5])  # doctest: +SKIP
-    >>> d.available  # doctest: +SKIP
+    >>> d = least_core_diagnostics(g, [0.5, 0.5])
+    >>> d.available
     True
     """
     try:

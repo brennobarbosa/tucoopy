@@ -33,7 +33,7 @@ def require_numpy(*, context: str | None = None) -> Any:
 
     Examples
     --------
-    >>> require_numpy()  # doctest: +SKIP
+    >>> require_numpy()
     <module 'numpy' ...>
     """
     ctx = context or "NumPy routines"

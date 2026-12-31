@@ -36,7 +36,11 @@ def cis_value(game: GameProtocol) -> list[float]:
 
     Examples
     --------
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=2, values={1: 1, 2: 3, 3: 8})
+    >>> from tucoopy.solutions import cis_value
     >>> cis_value(g)
+    [3.0, 5.0]
     """
     n = game.n_players
     vN = float(game.value(game.grand_coalition))

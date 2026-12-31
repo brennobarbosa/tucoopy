@@ -63,9 +63,11 @@ def scale_game(game: GameProtocol, factor: float) -> Game:
 
     Examples
     --------
-    >>> g2 = scale_game(g, 2.0)
-    >>> g2.value(g2.grand_coalition) == 2 * g.value(g.grand_coalition)
-    True
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.transforms import scale_game
+    >>> scale_game(g, 2.0).value(0b011)
+    160.0
     """
     a = float(factor)
     v = {mask: a * game.value(mask) for mask in all_coalitions(game.n_players)}
@@ -113,11 +115,14 @@ def shift_game(game: GameProtocol, constant: float) -> Game:
 
     Examples
     --------
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.transforms import shift_game
     >>> g2 = shift_game(g, 5.0)
-    >>> g2.value(0)  # empty coalition remains 0
+    >>> g2.value(0)  # the empty coalition stays at 0
     0.0
-    >>> g2.value(g2.grand_coalition) == g.value(g.grand_coalition) + 5
-    True
+    >>> g2.value(0b011)
+    85.0
     """
     c = float(constant)
     v: dict[int, float] = {}
@@ -165,9 +170,14 @@ def affine_game(game: GameProtocol, factor: float, constant: float) -> Game:
 
     Examples
     --------
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.transforms import affine_game
     >>> g2 = affine_game(g, 2.0, 3.0)
-    >>> g2.value(0)
+    >>> g2.value(0)  # the empty coalition stays at 0
     0.0
+    >>> g2.value(0b011)
+    163.0
     """
     a = float(factor)
     b = float(constant)
