@@ -20,6 +20,8 @@ breaking changes may still occur. When possible, changes are documented here.
   the set, so the radius of the core and of other sets in the hyperplane `x(N) = v(N)` is larger than before
   (for 2 players, by a factor of `sqrt(2)`) and the center may be different. It also handles sets with an even
   smaller dimension, a single point (radius 0) and unbounded sets (infinite radius).
+- **Breaking**: the base exception `tucoopyError` is now called `TucoopyError`. Replace the name in `except` clauses
+  and imports; the other exceptions keep their names.
 - **Breaking**: `Game` rejects values that are not finite (`nan` and `inf`).
 - **Breaking**: `contains`, `is_efficient` and `is_individually_rational` raise `InvalidParameterError` when the
   allocation has the wrong length. They returned `False`, and `is_efficient` could return `True`.

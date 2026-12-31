@@ -18,7 +18,7 @@ Examples
 from __future__ import annotations
 
 
-class tucoopyError(Exception):
+class TucoopyError(Exception):
     """
     Base error for tucoopy.
 
@@ -27,14 +27,14 @@ class tucoopyError(Exception):
     Examples
     --------
     >>> try:
-    ...     raise tucoopyError("Generic Error")
-    ... except tucoopyError as e:
+    ...     raise TucoopyError("Generic Error")
+    ... except TucoopyError as e:
     ...     print(type(e))
-    <class 'tucoopy.base.exceptions.tucoopyError'>
+    <class 'tucoopy.base.exceptions.TucoopyError'>
     """
 
 
-class InvalidGameError(tucoopyError, ValueError):
+class InvalidGameError(TucoopyError, ValueError):
     """
     Raised when a game object is invalid or inconsistent.
 
@@ -48,7 +48,7 @@ class InvalidGameError(tucoopyError, ValueError):
     """
 
 
-class InvalidCoalitionError(tucoopyError, ValueError):
+class InvalidCoalitionError(TucoopyError, ValueError):
     """
     Raised when coalition inputs (bitmasks, player indices) are invalid.
 
@@ -63,7 +63,7 @@ class InvalidCoalitionError(tucoopyError, ValueError):
     """
 
 
-class InvalidSpecError(tucoopyError, ValueError):
+class InvalidSpecError(TucoopyError, ValueError):
     """
     Raised when a JSON/spec-like object is invalid or inconsistent.
 
@@ -80,7 +80,7 @@ class InvalidSpecError(tucoopyError, ValueError):
     """
 
 
-class InvalidParameterError(tucoopyError, ValueError):
+class InvalidParameterError(TucoopyError, ValueError):
     """
     Raised when an API parameter is invalid (wrong value/range/shape).
 
@@ -95,7 +95,7 @@ class InvalidParameterError(tucoopyError, ValueError):
     """
 
 
-class NotSupportedError(tucoopyError, ValueError, NotImplementedError):
+class NotSupportedError(TucoopyError, ValueError, NotImplementedError):
     """
     Raised when a requested operation is not supported by the implementation.
 
@@ -110,7 +110,7 @@ class NotSupportedError(tucoopyError, ValueError, NotImplementedError):
     """
 
 
-class BackendError(tucoopyError, RuntimeError):
+class BackendError(TucoopyError, RuntimeError):
     """
     Raised when a backend fails or violates its contract.
 
@@ -128,7 +128,7 @@ class BackendError(tucoopyError, RuntimeError):
     """
 
 
-class ConvergenceError(tucoopyError, RuntimeError):
+class ConvergenceError(TucoopyError, RuntimeError):
     """
     Raised when an iterative algorithm fails to converge within limits.
 
@@ -143,7 +143,7 @@ class ConvergenceError(tucoopyError, RuntimeError):
     """
 
 
-class MissingOptionalDependencyError(tucoopyError, ImportError):
+class MissingOptionalDependencyError(TucoopyError, ImportError):
     """
     Raised when an optional dependency is required but not installed.
 
@@ -162,7 +162,7 @@ class MissingOptionalDependencyError(tucoopyError, ImportError):
 
 
 __all__ = [
-    "tucoopyError",
+    "TucoopyError",
     "BackendError",
     "ConvergenceError",
     "InvalidCoalitionError",
