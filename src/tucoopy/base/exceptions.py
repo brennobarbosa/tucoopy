@@ -67,7 +67,7 @@ class InvalidSpecError(tucoopyError, ValueError):
     """
     Raised when a JSON/spec-like object is invalid or inconsistent.
 
-    This is typically raised by :mod:`tucoopy.io`.
+    This is typically raised by `tucoopy.io`.
 
     Examples
     --------

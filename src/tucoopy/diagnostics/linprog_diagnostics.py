@@ -8,7 +8,7 @@ tucoopy to expose LP-based explanations in analysis outputs.
 The low-level extractor `linprog_diagnostics` is designed to work with:
 
 - SciPy/HiGHS ``scipy.optimize.linprog`` result objects, and
-- the fallback :class:`tucoopy.backends.lp.LinprogResult` wrapper used by the PuLP backend.
+- the fallback `tucoopy.backends.lp.LinprogResult` wrapper used by the PuLP backend.
 
 Notes
 -----

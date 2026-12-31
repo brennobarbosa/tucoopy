@@ -1,14 +1,14 @@
 # Mapa da API
 
-A API pública é pequena de propósito no nível superior; a maior parte da funcionalidade fica nos subpacotes abaixo. Os nomes listados em um subpacote podem ser importados diretamente dele.
+Esta página lista os nomes públicos da biblioteca. O pacote principal expõe apenas alguns deles, por conveniência, e os demais ficam nos subpacotes. Todo nome listado em um subpacote pode ser importado diretamente dele.
 
-## Nível superior (`tucoopy`)
+## Pacote principal (`tucoopy`)
 
 ```py
 from tucoopy import Core, Game, glove_game, mask_from_players, nucleolus, shapley_value, weighted_voting_game
 ```
 
-`nucleolus` precisa de um backend de LP quando é chamado. Veja [Backends de LP](../guides/lp_backends.md).
+A função `nucleolus` precisa de um backend de programação linear (PL) quando é chamada. O mesmo vale para os itens marcados com PL nesta página. Veja [Backends de programação linear](../guides/lp_backends.md).
 
 ## Subpacotes
 
@@ -26,10 +26,10 @@ from tucoopy import Core, Game, glove_game, mask_from_players, nucleolus, shaple
 ### `tucoopy.solutions`
 
 - Contribuições marginais: `shapley_value`, `shapley_value_sample`, `weighted_shapley_value`, `banzhaf_value`, `normalized_banzhaf_value`, `weighted_banzhaf_value`, `semivalue`, `owen_value`, `myerson_value`
-- Reclamações (LP): `nucleolus`, `prenucleolus`, `modiclus`
-- Compromissos: `tau_value`, `utopia_payoff`, `minimal_rights`, `gately_point`
+- Reclamações (PL): `nucleolus`, `prenucleolus`, `modiclus`
+- Soluções de compromisso: `tau_value`, `utopia_payoff`, `minimal_rights`, `gately_point`
 - Divisões simples: `egalitarian_value`, `cis_value`, `ensc_value`, `esd_value`, `proportional_value`
-- Pelo nome: `solve`
+- Escolha pelo nome: `solve`
 
 ### `tucoopy.geometry`
 
@@ -37,7 +37,7 @@ from tucoopy import Core, Game, glove_game, mask_from_players, nucleolus, shaple
 - Conjuntos de referência: `ImputationSet`, `PreImputationSet`, `CoreCover`, `ReasonableSet`, `WeberSet`
 - Ferramentas: `PolyhedralSet`, `sample_imputation_set`, `project_to_imputation`, `imputation_lower_bounds`, `project_allocation`, `allocation_to_barycentric_imputation`, `marginal_vector`, `mean_marginal_vector`, `weber_marginal_vectors`, `weber_sample`
 
-As funções que devolvem um único ponto ficam nos módulos: `tucoopy.geometry.least_core_set.least_core`, `tucoopy.geometry.kernel_set.kernel`, `tucoopy.geometry.kernel_set.prekernel`.
+As funções que calculam um único ponto desses conjuntos devem ser importadas dos respectivos módulos: `tucoopy.geometry.least_core_set.least_core`, `tucoopy.geometry.kernel_set.kernel`, `tucoopy.geometry.kernel_set.prekernel`.
 
 ### `tucoopy.diagnostics`
 
@@ -50,7 +50,7 @@ As funções que devolvem um único ponto ficam nos módulos: `tucoopy.geometry.
 - `is_monotone`, `is_superadditive`, `is_convex`, `is_concave`, `is_essential`, `is_normalized`
 - `is_simple_game`, `validate_simple_game`, `is_weighted_voting_game`, `find_integer_weighted_voting_representation`
 - `is_cost_game`, `validate_cost_game`
-- `balancedness_check` (LP)
+- `balancedness_check` (PL)
 
 ### `tucoopy.power`
 
@@ -68,7 +68,7 @@ As funções que devolvem um único ponto ficam nos módulos: `tucoopy.geometry.
 
 - Especificação de animação: `AnimationSpec`, `GameSpec`, `SeriesSpec`, `FrameSpec`, `build_animation_spec`, `game_to_spec`, `series_from_allocations`, `spec_from_json`
 - Jogos em JSON: `game_to_wire_dict`, `game_from_wire_dict`, `game_from_animation_spec`
-- Análise e schemas: `build_analysis`, `animation_spec_schema`, `game_schema`, `write_schema`
+- Análise e esquemas JSON: `build_analysis`, `animation_spec_schema`, `game_schema`, `write_schema`
 
 ### `tucoopy.viz`
 

@@ -7,6 +7,12 @@ breaking changes may still occur. When possible, changes are documented here.
 
 ## Unreleased
 
+### Documentation
+- The API reference of the Portuguese site is now in Portuguese. Translations live in `docs/locale/pt_BR.po`.
+- Portuguese guides and theory pages rewritten for readability.
+- Docstrings: formulas that were not rendered now are, and several wrong statements were corrected (for example,
+  `shift_game` and `affine_game` are not strategic equivalences).
+
 ## 0.2.0
 
 Several solution concepts returned wrong results in 0.1.0 (see *Fixed*), so upgrading is recommended.

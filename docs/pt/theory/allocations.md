@@ -1,59 +1,42 @@
 # Dividindo o valor: alocações e imputações
 
-Agora que entendemos que um jogo cooperativo é descrito por uma função $v(S)$, uma pergunta surge naturalmente:
-
-> Como dividir o valor gerado pela grande coalizão $N$?
-
-Sabemos quanto cada grupo consegue gerar.
-Mas ainda não falamos sobre **como esse valor é distribuído entre os jogadores**.
-
-É aqui que surge um novo objeto central da teoria.
+A função característica informa quanto cada grupo consegue gerar, mas não diz quanto cada jogador recebe. Nesta página definimos o que é uma divisão do valor e quais divisões vale a pena considerar.
 
 ---
 
 ## Alocações
 
-Uma forma de dividir o valor entre os jogadores é por meio de um vetor
+Uma divisão é representada por um vetor
 
 $$
 x = (x_1, x_2, \dots, x_n) \in \mathbb{R}^n,
 $$
 
-onde $x_i$ representa quanto o jogador $i$ recebe.
+chamado de **alocação**, em que $x_i$ é o pagamento do jogador $i$. A alocação descreve o resultado final da negociação: ela diz quanto cada um recebe, sem explicar como se chegou ao acordo.
 
-Esse vetor é chamado de **alocação**.
-
-Ele não depende mais de coalizões.
-Ele descreve apenas **o resultado final da cooperação**.
+Muitos vetores não fazem sentido como acordo. Duas exigências básicas ajudam a separar as divisões razoáveis das demais.
 
 ---
 
-## A primeira exigência natural: usar todo o valor disponível
+## Distribuir todo o valor
 
-Se os jogadores juntos conseguem gerar $v(N)$, parece razoável exigir que tudo isso seja distribuído:
+Se os jogadores juntos geram $v(N)$, é natural exigir que esse valor seja distribuído por inteiro:
 
 $$
 \sum_{i \in N} x_i = v(N).
 $$
 
-Se a soma for menor, estamos “jogando fora” valor.
-Se for maior, estamos distribuindo algo que não existe.
-
-Essa condição é chamada de **eficiência**.
+Essa condição é chamada de **eficiência**. Uma soma menor que $v(N)$ desperdiçaria parte do valor, e uma soma maior prometeria algo que não existe.
 
 ---
 
-## A segunda exigência natural: ninguém aceitar receber menos do que sozinho
+## Ninguém recebe menos do que conseguiria sozinho
 
-Cada jogador sabe quanto consegue gerar por conta própria: $v(\{i\})$.
-
-Portanto, uma divisão só faz sentido se
+Cada jogador consegue gerar $v(\{i\})$ por conta própria. Se o acordo lhe oferecesse menos do que isso, ele não teria motivo para participar. Por essa razão, exigimos também que
 
 $$
 x_i \ge v(\{i\}), \quad \text{para todo } i \in N.
 $$
-
-Caso contrário, o jogador preferiria abandonar a cooperação.
 
 Essa condição é chamada de **racionalidade individual**.
 
@@ -61,40 +44,22 @@ Essa condição é chamada de **racionalidade individual**.
 
 ## Imputações
 
-Quando uma alocação satisfaz essas duas propriedades — eficiência e racionalidade individual — ela recebe um nome especial.
+!!! note "Definição"
+    Uma **imputação** é uma alocação que é, ao mesmo tempo, eficiente e individualmente racional. O **conjunto das imputações** é
 
-Chamamos essa alocação de **imputação**.
+    $$
+    \left\{ x \in \mathbb{R}^n \,:\, \sum_{i \in N} x_i = v(N) \text{ e } x_i \ge v(\{i\}) \ \forall i \right\}.
+    $$
 
-Em termos matemáticos, o conjunto de todas as imputações é
+Dizer que uma alocação é uma imputação é dizer pouco sobre sua qualidade. Ela distribui todo o valor e não prejudica ninguém em comparação com agir sozinho, mas ainda pode ser injusta ou levar algum grupo a abandonar o acordo.
 
-$$
-\left\{ x \in \mathbb{R}^n \,:\, \sum_{i \in N} x_i = v(N) \text{ e } x_i \ge v(\{i\}) \ \forall i \right\}.
-$$
-
-Esse conjunto é chamado de **conjunto das imputações**.
-
----
-
-## O que isso representa intuitivamente?
-
-Uma imputação é simplesmente uma forma de dividir o valor total que:
-
-* usa exatamente tudo o que foi gerado, e
-* garante que ninguém sai prejudicado em relação a agir sozinho.
-
-Nada foi dito ainda sobre justiça.
-Nada foi dito ainda sobre estabilidade.
-Nada foi dito ainda sobre poder.
-
-Estamos apenas descrevendo **as divisões que fazem sentido considerar**.
+No [gasoduto](tu_games.md), por exemplo, as empresas sozinhas valem 0 e o total é 100. Tanto $(100, 0, 0)$ quanto uma divisão em partes iguais são imputações.
 
 ---
 
-## Visualizando isso
+## Visualizando as imputações
 
-Geometricamente, as imputações formam um subconjunto de um hiperplano em $\mathbb{R}^n$: todas as divisões possíveis do valor total, limitadas pelo fato de que cada jogador precisa receber pelo menos o que conseguiria sozinho.
-
-Esse é o “espaço” onde todas as soluções clássicas da teoria vão viver.
+Com três jogadores, as imputações formam um triângulo. Cada vértice corresponde à situação em que um jogador fica com todo o ganho da cooperação e os outros recebem apenas o que conseguiriam sozinhos. Quanto mais perto de um vértice, mais favorável ao jogador correspondente é a divisão.
 
 <div
   class="tucoopjs-figure"
@@ -128,16 +93,10 @@ Esse é o “espaço” onde todas as soluções clássicas da teoria vão viver
   Demo (tucoopjs): simplex das imputações + polígono do núcleo (quando não-vazio).
 </div>
 
+Com $n$ jogadores, a figura é um simplex de dimensão $n-1$. Com quatro jogadores, por exemplo, é um tetraedro.
+
 ---
 
-## Por que isso é um passo tão importante?
+## O próximo passo
 
-Porque agora podemos reformular todas as perguntas da teoria de forma muito clara:
-
-* Entre todas as imputações, quais são estáveis?
-* Entre todas as imputações, quais são justas?
-* Entre todas as imputações, quais refletem melhor o poder de cada jogador?
-
-Os conceitos que vêm a seguir — núcleo, valor de Shapley, núcleo mínimo, kernel, índices de poder — nada mais são do que diferentes maneiras de escolher pontos dentro desse conjunto.
-
-A teoria dos jogos cooperativos, a partir daqui, passa a ser a arte de selecionar boas imputações.
+Quase todos os conceitos que veremos a seguir são maneiras de escolher uma ou mais alocações entre as que acabamos de descrever. O [núcleo](stability.md) seleciona as divisões que nenhum grupo quer abandonar, o [valor de Shapley](shapley_value.md) procura uma divisão justa segundo as contribuições de cada um, e o [nucleolus](nucleolus.md) busca a divisão que reduz ao máximo as reclamações dos grupos.

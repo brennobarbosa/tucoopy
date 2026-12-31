@@ -61,7 +61,7 @@ def balancedness_check(game: GameProtocol, *, tol: float = DEFAULT_LP_TOL) -> Ba
     \\end{cases}
     $$
 
-    If $\\argmax > v(N) + \\text{tol}$, the core is empty and $\\lambda$ is a certificate.
+    If the optimal value exceeds $v(N) + \\text{tol}$, the core is empty and $\\lambda$ is a certificate.
 
     Warning
     ---

@@ -4,9 +4,9 @@
 The `tucoopy.base` package defines the fundamental building blocks used across
 the project:
 
-- Coalition bitmask utilities (:mod:`tucoopy.base.coalition`)
-- Core TU game representations (:class:`~tucoopy.base.game.Game`)
-- Shared defaults (:mod:`tucoopy.base.config`)
+- Coalition bitmask utilities (`tucoopy.base.coalition`)
+- Core TU game representations (`tucoopy.base.game.Game`)
+- Shared defaults (`tucoopy.base.config`)
 
 This module re-exports the most commonly used names for convenience.
 

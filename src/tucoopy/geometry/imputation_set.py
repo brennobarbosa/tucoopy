@@ -64,7 +64,7 @@ def imputation_lower_bounds(game: GameProtocol) -> list[float]:
 
     Examples
     --------
-    Minimal runnable example using a tiny dummy game (3 players)::
+    Minimal runnable example using a tiny dummy game (3 players):
 
         >>> class _G:
         ...     n_players = 3
@@ -121,7 +121,7 @@ def is_in_imputation_set(game: GameProtocol, x: list[float], *, tol: float = DEF
 
     Examples
     --------
-    A 2-player dummy game where $v(\\{0\\})=1$, $v(\\{1\\})=2$, $v(N)=5$::
+    A 2-player dummy game where $v(\\{0\\})=1$, $v(\\{1\\})=2$, $v(N)=5$:
 
         >>> class _G:
         ...     n_players = 2
@@ -172,7 +172,7 @@ def _project_to_simplex(y: list[float], r: float) -> list[float]:
     Parameters
     ----------
     y
-        Input vector in $\\mathbb{R}^n`.
+        Input vector in $\\mathbb{R}^n$.
     r
         Target sum (must be ``>= 0`` for a non-empty simplex). If ``r == 0``,
         the projection is the all-zeros vector.
@@ -184,7 +184,7 @@ def _project_to_simplex(y: list[float], r: float) -> list[float]:
 
     Examples
     --------
-    Project onto the standard simplex (sum = 1)::
+    Project onto the standard simplex (sum = 1):
 
         >>> z = _project_to_simplex([0.2, -0.3, 1.7], 1.0)
         >>> round(sum(z), 10)
@@ -192,7 +192,7 @@ def _project_to_simplex(y: list[float], r: float) -> list[float]:
         >>> all(v >= -1e-12 for v in z)
         True
 
-    If ``r = 0``, the only feasible point is zero::
+    If ``r = 0``, the only feasible point is zero:
 
         >>> _project_to_simplex([1.0, 2.0, 3.0], 0.0)
         [0.0, 0.0, 0.0]
@@ -238,8 +238,8 @@ class ImputationProjection:
         ``False`` if the imputation set is empty, i.e.
 
         $$
-            \\sum_{i=1}^n v(\\{i\\}) > v(N).
-    $$
+        \\sum_{i=1}^n v(\\{i\\}) > v(N).
+        $$
 
         In this case, ``x`` is returned unchanged (a copy of the input).
 
@@ -278,7 +278,7 @@ def preimputation_polyhedron(game: GameProtocol) -> PolyhedralSet:
 
     Examples
     --------
-    For a 3-player game with ``v(N)=10`` , the set is the plane ``x0+x1+x_2=10``::
+    For a 3-player game with ``v(N)=10`` , the set is the plane ``x0+x1+x_2=10``:
 
         >>> class _G:
         ...     n_players = 3
@@ -321,7 +321,7 @@ def imputation_polyhedron(game: GameProtocol) -> PolyhedralSet:
 
     Examples
     --------
-    A 2-player game with ``v(N)=5`` and singleton values ``(1,2)``::
+    A 2-player game with ``v(N)=5`` and singleton values ``(1,2)``:
 
         >>> class _G:
         ...     n_players = 2
@@ -356,8 +356,6 @@ class PreImputationSet:
 
     Examples
     --------
-    ::
-
         >>> class _G:
         ...     n_players = 3
         ...     grand_coalition = 7
@@ -417,7 +415,7 @@ class PreImputationSet:
         Run allocation diagnostics for $x$.
 
         This is a convenience hook that delegates to
-        `tucoopy.diagnostics.checks.check_allocation`.
+        `tucoopy.diagnostics.allocation_diagnostics.check_allocation`.
 
         Parameters
         ----------
@@ -449,7 +447,7 @@ class PreImputationSet:
 
         Notes
         -----
-        For standard TU games, $\\sum_{i=1}^n x_i = v(N)$$ with free bounds is non-empty.
+        For standard TU games, $\\sum_{i=1}^n x_i = v(N)$ with free bounds is non-empty.
         Emptiness can occur only if the underlying polyhedral machinery
         considers the constraint system infeasible (e.g. NaNs).
 
@@ -578,8 +576,6 @@ class ImputationSet:
 
     Examples
     --------
-    ::
-
         >>> class _G:
         ...     n_players = 2
         ...     grand_coalition = 3
@@ -686,8 +682,6 @@ class ImputationSet:
 
         Examples
         --------
-        ::
-
             >>> class _G:
             ...     n_players = 2
             ...     grand_coalition = 3
@@ -838,7 +832,7 @@ class ImputationSet:
 
         Examples
         --------
-        3 players, singleton values (1,2,0) and v(N)=10 => r=7, vertices are l+7e_i::
+        3 players, singleton values (1,2,0) and v(N)=10 => r=7, vertices are l+7e_i:
 
             >>> class _G:
             ...     n_players = 3
@@ -885,7 +879,7 @@ def project_to_imputation(
     $$
 
     This routine returns the closest point (in Euclidean norm) in
-    $\\mathcal{I}(v)` to a given vector $\\hat{x} \\in \\mathbb{R}^n`.
+    $\\mathcal{I}(v)$ to a given vector $\\hat{x} \\in \\mathbb{R}^n$.
 
     Algorithm
     ---------
@@ -900,7 +894,7 @@ def project_to_imputation(
     game
         TU game.
     x_hat
-        Arbitrary vector in $\\mathbb{R}^n` (must have length ``n_players``).
+        Arbitrary vector in $\\mathbb{R}^n$ (must have length ``n_players``).
     tol
         Numerical tolerance used to decide emptiness / degeneracy of the imputation set.
 
@@ -913,7 +907,7 @@ def project_to_imputation(
     Examples
     --------
     2 players, singleton bounds ``(1,2)`` and ``v(N)=5`` => imputation is segment between
-    ``(3,2)`` and ``(1,4)``. Projecting ``[10, -10]`` lands at the nearest endpoint::
+    ``(3,2)`` and ``(1,4)``. Projecting ``[10, -10]`` lands at the nearest endpoint:
 
         >>> class _G:
         ...     n_players = 2
@@ -929,7 +923,7 @@ def project_to_imputation(
         >>> proj.x[0] >= 1.0 and proj.x[1] >= 2.0
         True
 
-    Empty imputation set example (``sum singletons > v(N)``)::
+    Empty imputation set example (``sum singletons > v(N)``):
 
         >>> class _Bad:
         ...     n_players = 2

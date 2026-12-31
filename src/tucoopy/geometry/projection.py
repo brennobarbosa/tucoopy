@@ -60,9 +60,9 @@ def allocation_to_barycentric_imputation(
     - $r = v(N) - \\sum_i l_i$ is the remaining distributable surplus,
     - $b \\in \\mathbb{R}^n$ satisfies
 
-      $$
-      \\sum_i b_i = 1, \\qquad b_i \\ge 0.
-      $$
+        $$
+        \\sum_i b_i = 1, \\qquad b_i \\ge 0.
+        $$
 
     The vector $b$ is a set of **barycentric coordinates** inside the standard
     simplex, representing the position of $x$ relative to the imputation simplex.

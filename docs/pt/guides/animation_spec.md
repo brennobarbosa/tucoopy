@@ -1,24 +1,11 @@
-# Especificação de animação (contrato Python -> JS)
+# Especificação de animação
 
-O `tucoopy` consegue emitir uma “animation spec” em JSON que o renderizador JS pode consumir para desenhar alocações ao longo do tempo.
+O `tucoopy` faz os cálculos em Python, e o `tucoopjs` desenha os resultados no navegador. Os dois se comunicam por meio de um arquivo JSON, chamado de **especificação de animação**, que descreve o jogo, os resultados da análise e uma sequência de alocações ao longo do tempo.
 
-Arquivo de schema (neste monorepo):
+O formato é definido por dois esquemas JSON, que ficam no repositório do `tucoopy`:
+
 - `src/tucoopy/io/schemas/tucoop-animation.schema.json`
 - `src/tucoopy/io/schemas/tucoop-game.schema.json`
-
-## Dataclasses
-
-O modelo de dados do lado Python vive em `tucoopy.io.animation_spec`:
-
-- `AnimationSpec`
-- `GameSpec` / `CharacteristicEntry`
-- `SeriesSpec` / `FrameSpec`
-
-Funções auxiliares:
-
-- `game_to_spec(game)` converte um `Game` no `GameSpec` (amigável para JSON).
-- `series_from_allocations(...)` constrói um `SeriesSpec` a partir de uma sequência de alocações.
-- `build_animation_spec(...)` constrói um `AnimationSpec` “completo” (game + analysis + series), com highlights opcionais.
 
 ## Exemplo mínimo
 
@@ -51,46 +38,39 @@ spec = build_animation_spec(
 print(spec.to_json())
 ```
 
-Notas:
-- `analysis` é intencionalmente flexível, mas vale manter alinhado com o schema JSON.
-- Para visualização, o pacote JS pode renderizar apenas até 4 jogadores (simplex até 3-simplex).
+O exemplo repete a mesma alocação em 60 quadros, o que produz uma imagem parada de dois segundos. Para obter movimento, passe em `allocations` uma alocação diferente para cada quadro.
 
-## `series` é opcional
+O renderizador consegue desenhar jogos com até quatro jogadores.
 
-Para specs manuais (especialmente em docs), `series` pode ser omitido (ou ser um array vazio).
+## Classes e funções
 
-Quando `series` não está presente, o consumidor pode **sintetizar uma série estática** com um único frame.
-No `tucoopcore` (JS), a regra usada é:
+As classes que representam a especificação estão no módulo `tucoopy.io.animation_spec`:
 
-- pegue `v(N)` e os singletons `v({i})` (se ausentes, tratam como 0);
-- se `v(N) >= sum_i v({i})`, use `x_i = v({i}) + (v(N) - sum_j v({j})) / n`;
-- caso contrário, use `x_i = v(N) / n` (fallback).
+- `AnimationSpec` é a especificação completa;
+- `GameSpec` e `CharacteristicEntry` descrevem o jogo;
+- `SeriesSpec` e `FrameSpec` descrevem a sequência de alocações.
 
-## Highlights por frame (`series[].frames[].highlights`)
+Em geral, não é necessário construí-las manualmente, pois há três funções auxiliares:
 
-Cada frame pode carregar um objeto `highlights` com informação extra para a UI (ex.: tooltip seguindo o mouse).
+- `game_to_spec(game)` converte um `Game` em `GameSpec`;
+- `series_from_allocations(...)` cria uma `SeriesSpec` a partir de uma sequência de alocações;
+- `build_animation_spec(...)` cria a especificação completa, com o jogo, a análise e a série, e pode acrescentar destaques a cada quadro.
 
-Convenção atual (opcional) usada pelos exemplos:
+## Quando `series` é omitido
 
-- `frame.highlights.diagnostics.core`: contém um payload pequeno com `max_excess` e `blocking_coalition_mask`.
+Em especificações escritas à mão, como as usadas nesta documentação, o campo `series` pode ser omitido ou ficar vazio. Nesse caso, o programa que lê o arquivo pode criar uma série estática, com um único quadro.
 
-## Proveniência (`analysis.meta`)
+O `@tucoopjs/core` faz isso da seguinte forma. Ele toma $v(N)$ e os valores dos jogadores sozinhos, considerando 0 os que não foram informados, e então:
 
-O `tucoopy.io.build_analysis(...)` preenche um bloco `analysis.meta` para registrar:
+- se $v(N) \ge \sum_i v(\{i\})$, cada jogador recebe o que vale sozinho mais uma parte igual do ganho da cooperação: `x_i = v({i}) + (v(N) - sum_j v({j})) / n`;
+- caso contrário, o total é dividido igualmente: `x_i = v(N) / n`.
 
-- `analysis.meta.computed_by`: quem gerou (ex.: `tucoopy-py`)
-- `analysis.meta.build_analysis`: flags e parâmetros (ex.: `max_players`, `tol`, `diagnostics_top_k`)
-- `analysis.meta.computed`: quais seções realmente foram incluídas (`solutions`, `sets`, `diagnostics`, `blocking_regions`)
+## Destaques em cada quadro
 
-## Diagnósticos (`analysis.diagnostics`)
+Um quadro pode ter um objeto `highlights`, em `series[].frames[].highlights`, com informações adicionais para a interface. Os exemplos do projeto usam o campo opcional `frame.highlights.diagnostics.core`, que contém o maior excesso (`max_excess`) e a coalizão que bloqueia a alocação (`blocking_coalition_mask`).
 
-Para apoiar a UI (tooltips/tabelas) sem precisar de backend, o Python pode anexar diagnósticos compactos em `analysis.diagnostics`.
+## A análise
 
-Exemplo: para cada ponto em `analysis.solutions`, o `tucoopy.io.build_analysis(...)` pode incluir um resumo de pertinência ao núcleo:
+O campo `analysis` guarda resultados já calculados, como soluções, conjuntos e diagnósticos, para que a interface não precise calculá-los de novo. Ele é preenchido por `tucoopy.io.build_analysis(...)`, e seu conteúdo está descrito em [Conteúdo de `analysis`](analysis_contract.md).
 
-- `analysis.diagnostics.solutions.<id>.core.in_core`
-- `analysis.diagnostics.solutions.<id>.core.max_excess`
-- `analysis.diagnostics.solutions.<id>.core.tight_coalitions` (coalizões que atingem o `max_excess`)
-- `analysis.diagnostics.solutions.<id>.core.violations` (top-k coalizões que bloqueiam)
-
-Também existe `analysis.diagnostics.input` para checks do próprio jogo (ex.: `vN`, `sum_singletons`, `essential`, e se o `characteristic_function` está completo para n pequeno).
+O esquema é flexível nessa parte e aceita campos adicionais, mas convém manter os nomes já usados para que o renderizador os reconheça.

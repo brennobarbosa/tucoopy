@@ -1,7 +1,7 @@
 ﻿"""
 # Reasonable set (polyhedral superset of the core).
 
-This module provides :class:`ReasonableSet`, which is the efficient box defined
+This module provides `ReasonableSet`, which is the efficient box defined
 by per-player lower bounds (individual rationality) and upper bounds (utopia
 payoffs).
 
@@ -74,7 +74,7 @@ class ReasonableSet:
     Notes
     -----
     - The reasonable set always contains the **tau-value** (when defined).
-    - It is typically a superset of the core when the core is non-empty.
+    - It contains the core.
     - For small n, `vertices()` can be used for visualization.
 
     Examples
@@ -132,7 +132,7 @@ class ReasonableSet:
 
         Notes
         -----
-        This delegates to :func:`tucoopy.diagnostics.reasonable_diagnostics.reasonable_set_diagnostics`.
+        This delegates to `tucoopy.diagnostics.reasonable_diagnostics.reasonable_set_diagnostics`.
 
         Examples
         --------

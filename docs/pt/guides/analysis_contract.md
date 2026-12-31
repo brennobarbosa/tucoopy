@@ -1,91 +1,87 @@
-# Contrato de `analysis` (Python -> JSON)
+# Conteúdo de `analysis`
 
-Esta página documenta o significado dos campos em `AnimationSpec.analysis` e os limites/garantias de cada um.
+O campo `analysis` de uma [especificação de animação](animation_spec.md) guarda resultados calculados em Python para que a interface possa apenas exibi-los. Esta página explica o significado de cada parte e os limites que se aplicam a ela.
 
-## Princípios
+O campo é **opcional**. Quando está presente, seu conteúdo depende do tamanho do jogo:
 
-- `analysis` é **opcional** e pensado para cache/explicabilidade no front.
-- Para **n<=4**, o Python pode exportar geometrias (vértices) para desenhar.
-- Para **n>4**, preferimos exportar **tabelas/listas** (bundle) em vez de objetos geométricos.
+- com até quatro jogadores, ele pode conter os vértices dos conjuntos de alocações, prontos para serem desenhados;
+- com mais jogadores, ele traz tabelas e listas no lugar da geometria.
 
-## `analysis.meta`
+Esse limite de quatro jogadores é o valor padrão de `max_players`, na função `build_analysis`.
 
-Proveniência e parâmetros usados para gerar o `analysis`:
+## `analysis.meta`: como a análise foi feita
 
-- `analysis.meta.computed_by`
-- `analysis.meta.build_analysis` (flags + `max_players`, `tol`, `diagnostics_top_k`)
-- `analysis.meta.computed` (quais seções foram incluídas)
-- `analysis.meta.skipped` (razões para pular seções)
-- `analysis.meta.limits` (limites/truncamentos aplicados, ex.: `diagnostics_max_list`)
-- `analysis.meta.contract_version` (versão do contrato do `analysis`)
+- `analysis.meta.computed_by`: programa que gerou a análise, por exemplo `tucoopy-py`;
+- `analysis.meta.contract_version`: versão do formato descrito nesta página;
+- `analysis.meta.build_analysis`: opções usadas, como `max_players`, `tol` e `diagnostics_top_k`;
+- `analysis.meta.computed`: seções que foram incluídas, como `solutions`, `sets`, `diagnostics` e `blocking_regions`;
+- `analysis.meta.skipped`: seções que foram omitidas e o motivo de cada omissão;
+- `analysis.meta.limits`: limites aplicados ao tamanho das listas, como `diagnostics_max_list`.
 
-## `analysis.solutions`
+## `analysis.solutions`: soluções pontuais
 
-Pontos (alocações) nomeados:
+Cada solução é identificada por um nome, como `shapley` ou `normalized_banzhaf`, e contém uma alocação no formato `{ "allocation": [x1, ..., xn] }`. O campo `analysis.solutions.*.meta` registra o programa que fez o cálculo (`computed_by`) e o método usado (`method`).
 
-- Ex.: `shapley`, `normalized_banzhaf`
-- Cada entrada tem `{ "allocation": [x1, ..., xn] }`
+Como o custo desses cálculos é exponencial em `n`, por padrão eles só são feitos quando `n<=max_players`.
 
-Limites:
-- Pode ser **exponencial** em `n`. Por padrão, `build_analysis` só calcula para `n<=max_players`.
-- `analysis.solutions.*.meta` registra `computed_by` e o `method`.
+## `analysis.sets`: conjuntos de alocações
 
-## `analysis.sets`
+Estes conjuntos só são exportados quando `n<=max_players`:
 
-Representações para visualização (n pequeno):
+- `imputation.vertices`: vértices do conjunto de imputações;
+- `core.vertices`: vértices do núcleo;
+- `reasonable.vertices`: vértices do conjunto razoável, formado pelas imputações em que ninguém recebe mais que sua maior contribuição;
+- `core_cover.vertices`: vértices do *core cover*, em que cada pagamento fica entre os direitos mínimos e o pagamento de utopia;
+- `weber.points`: vetores marginais que geram o conjunto de Weber (opcional).
 
-- `imputation.vertices`: vértices do conjunto de imputações
-- `core.vertices`: vértices do núcleo
-- `reasonable.vertices`: vértices do conjunto razoável (imputation + limites superiores M)
-- `core_cover.vertices`: vértices do core cover (m <= x <= M)
-- `weber.points` (opcional)
+Cada conjunto pode ter um campo `meta` que informa como foi calculado. Se a lista de `vertices` ou `points` for maior que `max_points`, ela é cortada, e o campo `meta.truncated` indica que isso aconteceu.
 
-Limites:
-- Produzido apenas para `n<=max_players`.
-- Cada entrada pode incluir `meta` com proveniência.
-- Listas grandes (`vertices`/`points`) podem ser truncadas por `max_points` e sinalizadas em `meta.truncated`.
+## `analysis.blocking_regions`: regiões de bloqueio
 
-## `analysis.blocking_regions`
+Para jogos com três jogadores, este campo guarda as regiões do triângulo em que alguma coalizão bloqueia a alocação:
 
-Cache de regiões de bloqueio (atualmente para `n=3`):
+- `coordinate_system`: sistema de coordenadas usado;
+- `regions[]`: polígonos, cada um associado a uma coalizão pelo campo `coalition_mask`.
 
-- `coordinate_system`
-- `regions[]`: polígonos com `coalition_mask` associado
+## `analysis.diagnostics`: diagnósticos
 
-## `analysis.diagnostics`
+Os diagnósticos permitem que a interface explique os resultados em dicas e tabelas.
 
-Diagnósticos para UI (tooltips/tabelas):
+O campo `analysis.diagnostics.input` descreve o próprio jogo, com informações como `vN`, `sum_singletons` e `essential`. Para jogos pequenos, pode conter também:
 
-- `analysis.diagnostics.input`: checks do jogo (ex.: `vN`, `sum_singletons`, `essential`)
-- `analysis.diagnostics.solutions.<id>.core`: por que um ponto está/não está no núcleo
+- `simple_game`: indica se todos os valores estão em `{0,1}`;
+- `monotone_simple_game`: indica se o jogo simples é monótono;
+- `monotone_counterexample`: um contraexemplo, quando `monotone_simple_game=false`.
 
-Truncamentos:
-- Listas potencialmente grandes em `analysis.diagnostics.input` podem ser truncadas (ex.: `missing_coalition_masks`).
-  O campo `missing_coalition_masks_truncated` indica se houve truncamento e `missing_coalition_mask_count` informa o total.
+Se faltarem valores de coalizões, elas são listadas em `missing_coalition_masks`. Essa lista pode ser cortada, o que é indicado por `missing_coalition_masks_truncated`, e o total está sempre em `missing_coalition_mask_count`.
 
-Consistência (quando aplicável, n pequeno):
-- `simple_game`: se todos os valores estão em `{0,1}`
-- `monotone_simple_game`: se o jogo simples é monotone (v(S) <= v(S∪{i}))
-- `monotone_counterexample`: um contraexemplo quando `monotone_simple_game=false`
+O campo `analysis.diagnostics.solutions.<id>.core` explica, para cada solução, por que ela pertence ou não ao núcleo:
 
-## Explicações baseadas em LP (opcional)
+- `in_core`: indica se a alocação está no núcleo;
+- `max_excess`: o maior excesso entre as coalizões;
+- `tight_coalitions`: as coalizões que atingem esse excesso;
+- `violations`: as coalizões que mais violam as condições do núcleo.
 
-Quando `include_lp_explanations=true` e `n<=lp_explanations_max_players`, `build_analysis` pode incluir:
+O guia [Diagnosticando resultados](diagnostics.md) mostra como interpretar esses campos.
 
-- `analysis.diagnostics.lp.balancedness_check` (Bondareva–Shapley: certificado de core vazio)
-- `analysis.diagnostics.lp.least_core` (ε do least-core, coalizões tight e diagnósticos do solver)
+### Explicações com programação linear
 
-## `analysis.bundle` (n>4)
+Quando `include_lp_explanations=true` e `n<=lp_explanations_max_players`, são acrescentados dois diagnósticos:
 
-Para `n>max_players`, `build_analysis` inclui um “bundle” leve com resumos:
+- `analysis.diagnostics.lp.balancedness_check`: o teste de Bondareva–Shapley, com o certificado de que o núcleo é vazio, se for o caso;
+- `analysis.diagnostics.lp.least_core`: o valor de ε do least-core, as coalizões que o determinam e informações do solver.
 
-- `analysis.bundle.game_summary` (ex.: `n_players`, `vN`, `essential`, `provided_coalitions`)
-- `analysis.bundle.notes` (como interpretar limites)
-- `analysis.bundle.meta` registra proveniência.
+## `analysis.bundle`: resumo para jogos grandes
 
-Quando `n<=bundle_max_players` e o jogo é **completo** (tem todos os `v(S)`), o bundle também pode incluir tabelas:
+Quando `n>max_players`, `build_analysis` inclui um resumo do jogo no lugar da geometria:
 
-- `analysis.bundle.tables.players` (scalars por jogador)
-- `analysis.bundle.tables.power_indices` (somente para jogos simples completos)
-- `analysis.bundle.tables.tau_vectors` (utopia payoff e minimal rights; requer jogo completo)
-- `analysis.bundle.tables.approx_solutions.shapley` (Shapley aproximado via amostragem; inclui `stderr`)
+- `analysis.bundle.game_summary`: dados gerais, como `n_players`, `vN`, `essential` e `provided_coalitions`;
+- `analysis.bundle.notes`: observações sobre como interpretar os limites;
+- `analysis.bundle.meta`: como o resumo foi gerado.
+
+Se, além disso, `n<=bundle_max_players` e todos os valores `v(S)` forem conhecidos, o resumo pode conter tabelas:
+
+- `analysis.bundle.tables.players`: números que descrevem cada jogador;
+- `analysis.bundle.tables.power_indices`: índices de poder, apenas para jogos simples;
+- `analysis.bundle.tables.tau_vectors`: pagamentos de utopia e direitos mínimos;
+- `analysis.bundle.tables.approx_solutions.shapley`: estimativa do valor de Shapley por amostragem, com o erro padrão em `stderr`.
