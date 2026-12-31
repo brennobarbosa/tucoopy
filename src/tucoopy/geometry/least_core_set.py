@@ -26,6 +26,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Literal, TypeAlias
 
+from ..base.tolerance import game_margin
 from ..base.config import DEFAULT_GEOMETRY_MAX_DIM, DEFAULT_GEOMETRY_MAX_PLAYERS, DEFAULT_GEOMETRY_TOL
 from ..base.coalition import all_coalitions
 from ..base.exceptions import InvalidGameError, InvalidParameterError
@@ -413,7 +414,8 @@ def least_core(game: GameProtocol, *, tol: float = 1e-9) -> LeastCoreResult:
     z = res.x.tolist()
     x = [float(v) for v in z[:n]]
     eps = float(z[n])
-    if abs(eps) <= float(tol):
+    t = game_margin(game, tol)
+    if abs(eps) <= t:
         eps = 0.0
 
     tight: list[int] = []
@@ -424,7 +426,7 @@ def least_core(game: GameProtocol, *, tol: float = 1e-9) -> LeastCoreResult:
         for idx, S in enumerate([S for S in all_coalitions(n) if S not in (0, grand)]):
             if idx >= slack.shape[0]:
                 break
-            if float(slack[idx]) <= float(tol):
+            if float(slack[idx]) <= t:
                 tight.append(S)
         tight.sort()
 

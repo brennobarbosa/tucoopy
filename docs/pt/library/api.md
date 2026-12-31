@@ -16,6 +16,7 @@ A função `nucleolus` precisa de um backend de programação linear (PL) quando
 
 - Jogos: `Game`, `TabularGame`, `ValueFunctionGame`
 - Coalizões (máscaras de bits): `Coalition`, `all_coalitions`, `subcoalitions`, `players`, `size`, `grand_coalition`, `mask_from_players`, `coalition_sum`, `coalition_sums`
+- Importados dos próprios módulos: exceções (`tucoopy.base.exceptions`), valores padrão (`tucoopy.base.config`), tipos (`tucoopy.base.types`) e [tolerâncias](../guides/tolerances.md) (`tucoopy.base.tolerance`)
 
 ### `tucoopy.games`
 
@@ -30,20 +31,23 @@ A função `nucleolus` precisa de um backend de programação linear (PL) quando
 - Soluções de compromisso: `tau_value`, `utopia_payoff`, `minimal_rights`, `gately_point`
 - Divisões simples: `egalitarian_value`, `cis_value`, `ensc_value`, `esd_value`, `proportional_value`
 - Escolha pelo nome: `solve`
+- Objetos de resultado: `NucleolusResult`, `ModiclusResult`, `GatelyResult`, `OwenResult`, `MyersonResult`, `SolveResult`
 
 ### `tucoopy.geometry`
 
 - Estabilidade: `Core`, `EpsilonCore`, `LeastCore`, `KernelSet`, `PreKernelSet`, `BargainingSet`
 - Conjuntos de referência: `ImputationSet`, `PreImputationSet`, `CoreCover`, `ReasonableSet`, `WeberSet`
-- Ferramentas: `PolyhedralSet`, `sample_imputation_set`, `project_to_imputation`, `imputation_lower_bounds`, `project_allocation`, `allocation_to_barycentric_imputation`, `marginal_vector`, `mean_marginal_vector`, `weber_marginal_vectors`, `weber_sample`
-
-As funções que calculam um único ponto desses conjuntos devem ser importadas dos respectivos módulos: `tucoopy.geometry.least_core_set.least_core`, `tucoopy.geometry.kernel_set.kernel`, `tucoopy.geometry.kernel_set.prekernel`.
+- Ferramentas: `PolyhedralSet`, `core_polyhedron`, `sample_imputation_set`, `project_to_imputation`, `imputation_lower_bounds`, `project_allocation`, `allocation_to_barycentric_imputation`, `marginal_vector`, `mean_marginal_vector`, `weber_marginal_vectors`, `weber_sample`
+- Cálculo de um elemento: `least_core`, `least_core_point`, `least_core_epsilon_star`, `kernel`, `prekernel`
+- Objetos de resultado: `LeastCoreResult`, `LeastCorePointResult`, `KernelResult`, `PreKernelResult`, `KernelCheckResult`, `PreKernelCheckResult`, `PairSurplusDiagnostics`, `BargainingCheckResult`, `Objection`, `ImputationProjection`
 
 ### `tucoopy.diagnostics`
 
 - Excessos: `excesses`, `max_excess`, `tight_coalitions`
 - Pertinência: `is_efficient`, `is_individually_rational`, `is_imputation`, `is_in_core`, `is_in_epsilon_core`, `check_allocation`
 - Explicações: `core_diagnostics`, `core_violations`, `explain_core_membership`, `epsilon_core_diagnostics`, `least_core_diagnostics`, `imputation_diagnostics`, `core_cover_diagnostics`, `reasonable_set_diagnostics`, `linprog_diagnostics`, `blocking_regions`
+- PL e destaques para o renderizador: `explain_linprog`, `build_lp_explanations`, `core_frame_highlight`
+- Objetos de resultado: `AllocationChecks`, `TightCoalitions`, `CoreDiagnostics`, `CoreViolation`, `EpsilonCoreDiagnostics`, `EpsilonCoreViolation`, `LeastCoreDiagnostics`, `ImputationDiagnostics`, `BoxBoundSetDiagnostics`, `BoundViolation`, `LinprogDiagnostics`, `BlockingRegions`, `BlockingRegion`
 
 ### `tucoopy.properties`
 
@@ -66,9 +70,10 @@ As funções que calculam um único ponto desses conjuntos devem ser importadas 
 
 ### `tucoopy.io`
 
-- Especificação de animação: `AnimationSpec`, `GameSpec`, `SeriesSpec`, `FrameSpec`, `build_animation_spec`, `game_to_spec`, `series_from_allocations`, `spec_from_json`
+- Especificação de animação: `AnimationSpec`, `GameSpec`, `SeriesSpec`, `FrameSpec`, `CharacteristicEntry`, `build_animation_spec`, `game_to_spec`, `series_from_allocations`, `spec_from_json`
 - Jogos em JSON: `game_to_wire_dict`, `game_from_wire_dict`, `game_from_animation_spec`
 - Análise e esquemas JSON: `build_analysis`, `animation_spec_schema`, `game_schema`, `write_schema`
+- Leitura de uma especificação: `get_field`, `analysis_sets`, `analysis_solutions`, `select_frame_allocation`
 
 ### `tucoopy.viz`
 

@@ -25,6 +25,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from math import atan2
 
+from ..base.tolerance import game_margin
 from ..base.config import DEFAULT_GEOMETRY_TOL
 from ..base.coalition import coalition_sums
 from ..base.types import GameProtocol
@@ -348,7 +349,7 @@ def blocking_regions(game: GameProtocol, *, tol: float = DEFAULT_GEOMETRY_TOL) -
     vN = float(game.value(grand))
     l = imputation_lower_bounds(game)
     r = vN - sum(l)
-    if r <= tol:
+    if r <= game_margin(game, tol):
         # Empty or singleton imputation simplex => no meaningful 2D regions.
         return BlockingRegions(coordinate_system="barycentric_imputation", regions=[])
 

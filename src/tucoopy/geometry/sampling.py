@@ -29,6 +29,7 @@ from __future__ import annotations
 
 from random import Random
 
+from ..base.tolerance import game_margin
 from ..base.config import DEFAULT_IMPUTATION_SAMPLE_TOL
 from ..base.types import GameProtocol
 from ..base.exceptions import InvalidParameterError
@@ -122,9 +123,10 @@ def sample_imputation_set(
     vN = float(game.value(game.grand_coalition))
     l = imputation_lower_bounds(game)
     r = vN - sum(l)
-    if r < -tol:
+    t = game_margin(game, tol)
+    if r < -t:
         return []
-    if abs(r) <= tol:
+    if abs(r) <= t:
         return [[float(v) for v in l]]
 
     rng = Random(seed)

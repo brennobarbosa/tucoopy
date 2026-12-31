@@ -24,9 +24,10 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 
+from ..base.tolerance import game_margin
+from ..base._checks import check_length
 from ..base.config import DEFAULT_GEOMETRY_TOL
 from ..base.types import GameProtocol
-from ..base.exceptions import InvalidParameterError
 from ..base.coalition import all_coalitions, coalition_sums, players
 from ._excess_scan import scan_excesses
 
@@ -35,7 +36,8 @@ def _scan_core_constraints(
     game: GameProtocol, x: list[float], *, tol: float
 ) -> tuple[float, list[int], list[CoreViolation]]:
     rows: list[CoreViolation] = []
-    mx, tight, raw = scan_excesses(game, x, tie_tol=float(tol), violation_threshold=float(tol))
+    t = game_margin(game, tol)
+    mx, tight, raw = scan_excesses(game, x, tie_tol=t, violation_threshold=t)
     n = game.n_players
     for r in raw:
         rows.append(
@@ -235,17 +237,17 @@ def core_diagnostics(
     -0.5
     """
     n = game.n_players
-    if len(x) != n:
-        raise InvalidParameterError("x must have length n_players")
+    check_length(x, n)
 
     grand = game.grand_coalition
     vN = float(game.value(grand))
     sum_x = float(sum(x))
-    efficient = abs(sum_x - vN) <= tol
+    t = game_margin(game, tol)
+    efficient = abs(sum_x - vN) <= t
 
     mx, tight, rows = _scan_core_constraints(game, x, tol=tol)
     violations = rows[: max(0, int(top_k))]
-    in_core = efficient and mx <= tol
+    in_core = efficient and mx <= t
     return CoreDiagnostics(
         n_players=n,
         vN=vN,
@@ -303,7 +305,7 @@ def explain_core_membership(
         if d.blocking_coalitions:
             lines.append(f"Max-excess coalition(s) (mask): {d.blocking_coalitions}.")
         return lines
-    if d.max_excess > tol:
+    if d.max_excess > game_margin(game, tol):
         lines.append(f"Not in the core (max excess={d.max_excess:.6g} > tol={tol:.6g}).")
     else:
         lines.append(f"Not in the core: no coalition blocks (max excess={d.max_excess:.6g}), but x is not efficient.")
@@ -364,8 +366,7 @@ def excesses(
     -0.5
     """
     n = int(game.n_players)
-    if len(x) != n:
-        raise InvalidParameterError("x must have length n_players")
+    check_length(x, n)
 
     x_sum = coalition_sums(x, n_players=n)
     out: dict[int, float] = {}
@@ -425,7 +426,7 @@ def is_in_epsilon_core(
     d = core_diagnostics(game, x, tol=tol, top_k=0)
     if not d.efficient:
         return False
-    return float(d.max_excess) <= float(epsilon) + float(tol)
+    return float(d.max_excess) <= float(epsilon) + game_margin(game, tol)
 
 
 @dataclass(frozen=True)

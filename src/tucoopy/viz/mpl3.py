@@ -17,7 +17,7 @@ Warnings
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from typing import Any, cast
 from ..base.types import GameProtocol
 from ..base.exceptions import InvalidParameterError

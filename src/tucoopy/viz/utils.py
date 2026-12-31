@@ -15,8 +15,7 @@ installation extra ``tucoopy[viz]``.
 from __future__ import annotations
 
 from math import atan2
-from collections.abc import Callable, Mapping, Sequence
-from typing import Any, Iterable
+from collections.abc import Callable, Sequence
 
 from ..backends.optional_deps import require_module
 from ..base.exceptions import InvalidParameterError

@@ -10,10 +10,11 @@ from __future__ import annotations
 
 from typing import Iterable
 
+from ..base._checks import check_complete, check_max_players
 from ..base.coalition import all_coalitions
 from ..base.game import Game
-from ..base.exceptions import InvalidGameError, InvalidParameterError, NotSupportedError
-from ..base.types import GameProtocol, require_tabular_game
+from ..base.exceptions import InvalidParameterError
+from ..base.types import GameProtocol
 
 
 def _validate_edges(n: int, edges: Iterable[tuple[int, int]]) -> list[int]:
@@ -129,12 +130,9 @@ def myerson_restriction(
     120.0
     """
     n = game.n_players
-    if n > int(max_players):
-        raise NotSupportedError(f"myerson_restriction is exponential; requires n<={max_players} (got n={n})")
+    check_max_players(n, max_players, context="myerson_restriction")
     if require_complete:
-        tabular = require_tabular_game(game, context="myerson_restriction")
-        if len(tabular.v) < (1 << n):
-            raise InvalidGameError("myerson_restriction requires a complete characteristic function (2^n coalition values)")
+        check_complete(game, context="myerson_restriction")
 
     adj = _validate_edges(n, edges)
 

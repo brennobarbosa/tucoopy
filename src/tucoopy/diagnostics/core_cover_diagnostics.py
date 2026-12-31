@@ -16,9 +16,10 @@ True
 
 from __future__ import annotations
 
+from ..base.tolerance import game_margin
+from ..base._checks import check_length
 from ..base.config import DEFAULT_GEOMETRY_TOL
 from ..base.types import GameProtocol
-from ..base.exceptions import InvalidParameterError
 from ..solutions.tau import minimal_rights, utopia_payoff
 from .bounds import BoundViolation, BoxBoundSetDiagnostics
 
@@ -77,12 +78,12 @@ def core_cover_diagnostics(
     True
     """
     n = game.n_players
-    if len(x) != n:
-        raise InvalidParameterError("x must have length n_players")
+    check_length(x, n)
 
     vN = float(game.value(game.grand_coalition))
     sum_x = float(sum(x))
-    efficient = abs(sum_x - vN) <= tol
+    t = game_margin(game, tol)
+    efficient = abs(sum_x - vN) <= t
 
     upper = [float(v) for v in utopia_payoff(game)]
     lower = [float(v) for v in minimal_rights(game, M=upper)]
@@ -90,9 +91,9 @@ def core_cover_diagnostics(
     violations: list[BoundViolation] = []
     for i in range(n):
         xi = float(x[i])
-        if xi + tol < float(lower[i]):
+        if xi + t < float(lower[i]):
             violations.append(BoundViolation(player=i, kind="lower", bound=float(lower[i]), value=xi))
-        if xi - tol > float(upper[i]):
+        if xi - t > float(upper[i]):
             violations.append(BoundViolation(player=i, kind="upper", bound=float(upper[i]), value=xi))
 
     in_set = efficient and not violations

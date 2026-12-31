@@ -9,8 +9,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from ..base.types import GameProtocol, require_tabular_game
-from ..base.exceptions import InvalidGameError, NotSupportedError
+from ..base._checks import check_complete, check_max_players
+from ..base.types import GameProtocol
 from ._lexmin import AffineExcess, lexicographic_minimize
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -132,14 +132,10 @@ def modiclus(
     axiomatizations. International Journal of Game Theory, 26(2), 147-182.
     """
     n = game.n_players
-    if n > int(max_players):
-        raise NotSupportedError(f"modiclus is exponential; requires n<={max_players} (got n={n})")
+    check_max_players(n, max_players, context="modiclus")
 
     if require_complete:
-        expected = 1 << n
-        tabular = require_tabular_game(game, context="modiclus")
-        if len(tabular.v) < expected or any(int(m) not in tabular.v for m in range(expected)):
-            raise InvalidGameError("modiclus requires a complete characteristic function (2^n coalition values)")
+        check_complete(game, context="modiclus")
 
     v = [float(game.value(S)) for S in range(1 << n)]
     excesses: list[AffineExcess[tuple[int, int]]] = []

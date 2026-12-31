@@ -12,7 +12,7 @@ from _bootstrap import add_src_to_path
 add_src_to_path()
 
 from tucoopy.base.game import Game
-from tucoopy.geometry.core_set import Core
+from tucoopy.geometry import Core
 from tucoopy.solutions.shapley import shapley_value
 
 

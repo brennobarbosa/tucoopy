@@ -27,7 +27,7 @@ Compute the core of a small 3-player game and check membership:
 True
 """
 
-from .core_set import Core
+from .core_set import Core, core_polyhedron
 from .imputation_set import (
     ImputationProjection,
     ImputationSet,
@@ -41,13 +41,31 @@ from .core_cover_set import CoreCover
 from .reasonable_set import ReasonableSet
 from .bargaining_set import BargainingCheckResult, BargainingSet, Objection
 from .polyhedron import PolyhedralSet
-from .least_core_set import LeastCore
-from .kernel_set import KernelSet, PreKernelSet
+from .least_core_set import (
+    LeastCore,
+    LeastCorePointResult,
+    LeastCoreResult,
+    least_core,
+    least_core_epsilon_star,
+    least_core_point,
+)
+from .kernel_set import (
+    KernelCheckResult,
+    KernelResult,
+    KernelSet,
+    PairSurplusDiagnostics,
+    PreKernelCheckResult,
+    PreKernelResult,
+    PreKernelSet,
+    kernel,
+    prekernel,
+)
 from .projection import allocation_to_barycentric_imputation, project_allocation
 from .sampling import sample_imputation_set
 
 __all__ = [
     "Core",
+    "core_polyhedron",
     "PolyhedralSet",
     "imputation_lower_bounds",
     "project_to_imputation",
@@ -63,8 +81,20 @@ __all__ = [
     "ReasonableSet",
     "CoreCover",
     "LeastCore",
+    "LeastCoreResult",
+    "LeastCorePointResult",
+    "least_core",
+    "least_core_point",
+    "least_core_epsilon_star",
     "PreKernelSet",
+    "PreKernelResult",
+    "PreKernelCheckResult",
+    "prekernel",
     "KernelSet",
+    "KernelResult",
+    "KernelCheckResult",
+    "PairSurplusDiagnostics",
+    "kernel",
     "allocation_to_barycentric_imputation",
     "project_allocation",
     "sample_imputation_set",

@@ -44,9 +44,20 @@ def test_api_map_lists_only_existing_names(lang: str) -> None:
         for name in re.findall(r"`([\w.]+)`", body):
             if name.startswith("tucoopy."):
                 owner, _, attr = name.rpartition(".")
-                assert hasattr(importlib.import_module(owner), attr), name
+                assert hasattr(importlib.import_module(owner), attr) or importlib.import_module(name), name
             else:
                 assert hasattr(module, name), f"{module_name}.{name}"
+
+
+@pytest.mark.parametrize("lang", ["en", "pt"])
+def test_api_map_lists_every_public_name(lang: str) -> None:
+    text = _read(DOCS / lang / "library" / "api.md")
+    sections = re.split(r"^### `(tucoopy\.\w+)`$", text, flags=re.M)[1:]
+    for module_name, body in zip(sections[::2], sections[1::2]):
+        if module_name == "tucoopy.viz":
+            pytest.importorskip("matplotlib")
+        listed = set(re.findall(r"`(\w+)`", body))
+        assert set(importlib.import_module(module_name).__all__) <= listed, module_name
 
 
 @pytest.mark.parametrize("page", PAGES, ids=_id)

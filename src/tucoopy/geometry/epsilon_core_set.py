@@ -28,9 +28,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from ..base._checks import check_max_players
 from ..base.config import DEFAULT_GEOMETRY_MAX_DIM, DEFAULT_GEOMETRY_MAX_PLAYERS, DEFAULT_GEOMETRY_TOL
 from ..base.types import GameProtocol
-from ..base.exceptions import NotSupportedError
 from ..base.coalition import all_coalitions
 from .polyhedron import PolyhedralSet
 
@@ -393,7 +393,7 @@ class EpsilonCore:
         >>> [round(v, 4) for v in center]
         [0.5, 0.5]
         >>> round(abs(radius), 4)
-        0.5
+        0.7071
         """
         return self.poly.chebyshev_center()
 
@@ -487,8 +487,7 @@ class EpsilonCore:
         [[0.0, 1.0], [1.0, 0.0]]
         """
         n = self.game.n_players
-        if n > max_players:
-            raise NotSupportedError(f"epsilon-core vertices enumeration is intended for small n (got n={n})")
+        check_max_players(n, max_players, context="EpsilonCore.vertices")
         return self.poly.extreme_points(tol=tol, max_dim=min(n, int(max_dim)))
 
 

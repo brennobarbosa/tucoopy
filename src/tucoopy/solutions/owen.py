@@ -10,9 +10,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Iterable, Sequence
 
+from ..base._checks import check_complete, check_max_players
 from ..base.coalition import mask_from_players
-from ..base.types import GameProtocol, require_tabular_game
-from ..base.exceptions import InvalidGameError, InvalidParameterError, NotSupportedError
+from ..base.types import GameProtocol
+from ..base.exceptions import InvalidParameterError
 
 
 def _factorials(n: int) -> list[int]:
@@ -128,13 +129,9 @@ def owen_value(
     [55.0, 45.0, 20.0]
     """
     n = game.n_players
-    if n > int(max_players):
-        raise NotSupportedError(f"owen_value is exponential; requires n<={max_players} (got n={n})")
+    check_max_players(n, max_players, context="owen_value")
     if require_complete:
-        expected = 1 << n
-        tabular = require_tabular_game(game, context="owen_value")
-        if len(tabular.v) < expected or any(int(m) not in tabular.v for m in range(expected)):
-            raise InvalidGameError("owen_value requires a complete characteristic function (2^n coalition values)")
+        check_complete(game, context="owen_value")
 
     union_masks = _validate_partition(n, unions)
     m = len(union_masks)
@@ -147,9 +144,8 @@ def owen_value(
     fact_n = _factorials(n)
     fact_m = _factorials(m)
 
-    # Precompute union sizes and per-union factorial denominators.
+    # Precompute union sizes.
     union_sizes = [int(u).bit_count() for u in union_masks]
-    union_fact = [float(fact_nu) for fact_nu in (fact_n[s] for s in union_sizes)]
 
     # Helper: union coalition mask from subset of unions.
     def union_of(Tmask: int) -> int:
@@ -182,8 +178,6 @@ def owen_value(
     w_within_by_union: list[list[float]] = []
     for sz in union_sizes:
         denom = float(fact_n[sz])
-        w = [0.0] * (1 << sz)  # indexed by submask over positions 0..sz-1
-        # We'll compute by size only; later we iterate subsets explicitly.
         w_by_k = [0.0] * (sz + 1)
         for k in range(sz):
             w_by_k[k] = float(fact_n[k] * fact_n[sz - k - 1]) / denom
@@ -199,7 +193,6 @@ def owen_value(
     for i in range(n):
         ui = player_union[i]
         ps = union_players[ui]
-        local_index = ps.index(i)
         sz = len(ps)
         w_by_k = w_within_by_union[ui]
 
