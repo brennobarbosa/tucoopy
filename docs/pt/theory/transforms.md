@@ -87,7 +87,7 @@ Enquanto $v(S)$ é o que $S$ garante sozinha, $v^*(S)$ é o que sobra para $S$ d
 
     Para Shapley, a contribuição de $i$ no dual ao entrar em $S$ é $v(N \setminus S) - v(N \setminus (S \cup \{i\}))$, isto é, sua contribuição em $v$ ao entrar em $N \setminus (S \cup \{i\})$. Inverter a ordem de chegada leva uma na outra, e a média sobre todas as ordens não muda. $\blacksquare$
 
-O [modiclus](nucleolus.md#variantes) usa $v$ e $v^*$ ao mesmo tempo.
+O [modiclus](modiclus.md) usa $v$ e $v^*$ ao mesmo tempo.
 
 ---
 

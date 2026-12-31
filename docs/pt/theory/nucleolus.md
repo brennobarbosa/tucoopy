@@ -116,4 +116,4 @@ A explicação está em outra passagem do Talmude, sobre duas pessoas que disput
 ### Variantes
 
 - **Prenucleolus** (`prenucleolus`): sem a exigência de racionalidade individual. É a versão caracterizada por axiomas.
-- **Modiclus** (`modiclus`): minimiza lexicograficamente as diferenças $e(S,x) - e(T,x)$ entre pares de coalizões. Considera assim tanto o que uma coalizão consegue quanto o que pode impedir (Sudhölter, 1997).
+- **[Modiclus](modiclus.md)** (`modiclus`): minimiza lexicograficamente as diferenças $e(S,x) - e(T,x)$ entre pares de coalizões. Considera assim tanto o que uma coalizão consegue quanto o que pode impedir (Sudhölter, 1997).

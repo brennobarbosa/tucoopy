@@ -31,7 +31,7 @@ The excess $e(S,x) = v(S) - x(S)$ measures the complaint of coalition $S$. The n
 
 The **prenucleolus** drops individual rationality. The **modiclus** also considers what each coalition can block, by comparing the complaints of all pairs of coalitions.
 
-Proofs, a step-by-step computation, and the Talmud problem: [The nucleolus](nucleolus.md).
+Proofs, a step-by-step computation, and the Talmud problem: [The nucleolus](nucleolus.md). The modiclus has [its own page](modiclus.md).
 
 ## Kernel and bargaining set
 

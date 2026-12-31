@@ -116,4 +116,4 @@ The explanation lies in another passage of the Talmud, about two people disputin
 ### Variants
 
 - **Prenucleolus** (`prenucleolus`): without the individual rationality requirement. It is the version characterized by axioms.
-- **Modiclus** (`modiclus`): lexicographically minimizes the differences $e(S,x) - e(T,x)$ between pairs of coalitions. It thus considers both what a coalition can achieve and what it can prevent (Sudhölter, 1997).
+- **[Modiclus](modiclus.md)** (`modiclus`): lexicographically minimizes the differences $e(S,x) - e(T,x)$ between pairs of coalitions. It thus considers both what a coalition can achieve and what it can prevent (Sudhölter, 1997).

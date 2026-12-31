@@ -64,6 +64,7 @@ nav:
           - Bargaining Set and Kernel: theory/bargaining_set.md
       - Single-valued Solutions:
           - Nucleolus: theory/nucleolus.md
+          - Modiclus: theory/modiclus.md
           - Shapley Value: theory/shapley_value.md
           - Reduced Games and Consistency: theory/reduced_games.md
           - Comparing Solutions: theory/solution_concepts.md

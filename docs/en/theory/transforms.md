@@ -87,7 +87,7 @@ While $v(S)$ is what $S$ secures on its own, $v^*(S)$ is what is left for $S$ af
 
     For Shapley, the contribution of $i$ in the dual when joining $S$ is $v(N \setminus S) - v(N \setminus (S \cup \{i\}))$, which is its contribution in $v$ when joining $N \setminus (S \cup \{i\})$. Reversing the order of arrival maps one to the other, and the average over all orders does not change. $\blacksquare$
 
-The [modiclus](nucleolus.md#variants) uses $v$ and $v^*$ at the same time.
+The [modiclus](modiclus.md) uses $v$ and $v^*$ at the same time.
 
 ---
 

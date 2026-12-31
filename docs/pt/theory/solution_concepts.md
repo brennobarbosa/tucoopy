@@ -31,7 +31,7 @@ O excesso $e(S,x) = v(S) - x(S)$ mede a reclamação da coalizão $S$. O nucleol
 
 O **prenucleolus** dispensa a racionalidade individual. O **modiclus** também considera o que cada coalizão pode bloquear, comparando as reclamações de todos os pares de coalizões.
 
-Demonstrações, cálculo passo a passo e o problema do Talmude: [O nucleolus](nucleolus.md).
+Demonstrações, cálculo passo a passo e o problema do Talmude: [O nucleolus](nucleolus.md). O modiclus tem [página própria](modiclus.md).
 
 ## Kernel e conjunto de barganha
 
