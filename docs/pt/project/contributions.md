@@ -4,7 +4,7 @@ Este guia é curto por design. A documentação de teoria/API vive em outras pá
 
 # Contribuições
 
-Este documento descreve um fluxo simples para contribuir com o `tucoopy` (foco: `tucoopy-py`).
+Este documento descreve um fluxo simples para contribuir com o `tucoopy`.
 
 ## Setup (dev)
 
@@ -49,6 +49,12 @@ Build da documentação em português:
 mkdocs build -f mkdocs.pt.yml --dirty
 ```
 
+Build da documentação em inglês:
+
+```bash
+mkdocs build -f mkdocs.yml --dirty
+```
+
 ## Regras de qualidade (projeto)
 
 - Evitar duplicação: manter um “source of truth” por conceito/módulo.
@@ -57,14 +63,12 @@ mkdocs build -f mkdocs.pt.yml --dirty
 
 ## Windows/OneDrive
 
-Se estiver desenvolvendo dentro do OneDrive, veja:
-
-- `guides/dev_windows_onedrive.md`
+O OneDrive pode bloquear a escrita em `__pycache__` durante a sincronização. Prefira clonar fora da pasta sincronizada. Se não for possível, defina `PYTHONDONTWRITEBYTECODE=1` no ambiente.
 
 ## Pull requests
 
 Antes de abrir PR:
 
 - rode `pytest` e `mypy`;
-- valide `mkdocs build` (PT) se mexer em docs/docstrings;
+- valide `mkdocs build` (EN/PT) se mexer em docs/docstrings;
 - descreva impacto de API e mudanças em extras/dependências opcionais quando aplicável.

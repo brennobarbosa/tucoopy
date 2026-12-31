@@ -98,3 +98,19 @@ O valor $v(S)$ representa o valor total que a coalizão $S$ consegue gerar por c
     - Se $e(S, x) < 0$, a coalizão recebe mais do que seu valor “sozinha”.
 
 O conceito de excesso é central em muitos conceitos de solução, especialmente os relacionados a **estabilidade**, como o núcleo, o ε-núcleo e o nucleolus.
+
+## Outros símbolos
+
+| Símbolo | Significado | Página |
+|---|---|---|
+| $C(v)$ | núcleo | [Estabilidade](stability.md) |
+| $\varepsilon^*$ | menor tolerância com $\varepsilon$-núcleo não vazio | [ε-núcleo e least-core](set_solutions.md) |
+| $\lambda_S$ | peso de $S$ em uma coleção balanceada | [Bondareva–Shapley](balancedness.md) |
+| $x^\pi$ | vetor marginal da ordem $\pi$ | [Jogos convexos](convex_games.md) |
+| $u_T,\ d(T)$ | jogo de unanimidade e dividendo de Harsanyi | [Transformações](transforms.md) |
+| $v^*$ | jogo dual | [Transformações](transforms.md) |
+| $\varphi(v)$ | valor de Shapley | [Valor de Shapley](shapley_value.md) |
+| $s_{kl}(x)$ | excedente de $k$ contra $l$ | [Conjunto de barganha e kernel](bargaining_set.md) |
+| $\mathcal{K},\ \mathcal{M}$ | kernel e conjunto de barganha | [Conjunto de barganha e kernel](bargaining_set.md) |
+| $\theta(x)$ | excessos em ordem decrescente | [Nucleolus](nucleolus.md) |
+| $v_{S,x}$ | jogo reduzido de Davis–Maschler | [Jogos reduzidos](reduced_games.md) |

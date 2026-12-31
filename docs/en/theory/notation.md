@@ -1,4 +1,4 @@
-﻿# Notation and conventions
+# Notation and conventions
 
 This section summarizes the notation used in the theory pages and in the library.
 We follow standard notation for **transferable-utility (TU) cooperative game theory**, with a few small conventions chosen for clarity and ease of implementation.
@@ -97,3 +97,18 @@ The value $v(S)$ represents the total value that coalition $S$ can generate on i
 
 The concept of excess is central in many solution concepts, especially those related to **stability**, such as the core, the $\epsilon$-core, and the nucleolus.
 
+## Other symbols
+
+| Symbol | Meaning | Page |
+|---|---|---|
+| $C(v)$ | core | [Stability](stability.md) |
+| $\varepsilon^*$ | smallest tolerance with a non-empty $\varepsilon$-core | [ε-core and least-core](set_solutions.md) |
+| $\lambda_S$ | weight of $S$ in a balanced collection | [Bondareva–Shapley](balancedness.md) |
+| $x^\pi$ | marginal vector of the order $\pi$ | [Convex games](convex_games.md) |
+| $u_T,\ d(T)$ | unanimity game and Harsanyi dividend | [Transforms](transforms.md) |
+| $v^*$ | dual game | [Transforms](transforms.md) |
+| $\varphi(v)$ | Shapley value | [Shapley value](shapley_value.md) |
+| $s_{kl}(x)$ | surplus of $k$ against $l$ | [Bargaining set and kernel](bargaining_set.md) |
+| $\mathcal{K},\ \mathcal{M}$ | kernel and bargaining set | [Bargaining set and kernel](bargaining_set.md) |
+| $\theta(x)$ | excesses in decreasing order | [Nucleolus](nucleolus.md) |
+| $v_{S,x}$ | Davis–Maschler reduced game | [Reduced games](reduced_games.md) |

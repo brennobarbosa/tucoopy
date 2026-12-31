@@ -1,107 +1,79 @@
 # API map
 
-The public API is intentionally restricted:
+The public API is intentionally small at the top level; most functionality lives in the subpackages below. Names listed under a subpackage can be imported directly from it.
 
-- `import tucoopy` is a small, stable convenience surface.
-- Most functionality lives in the canonical subpackages:
-  - `tucoopy.base`
-  - `tucoopy.games`
-  - `tucoopy.solutions`
-  - `tucoopy.geometry`
-  - `tucoopy.transforms`
-  - `tucoopy.properties`
-  - `tucoopy.power`
-  - `tucoopy.io`
-  - `tucoopy.backends`
-  - `tucoopy.viz`
-
-## Stable top-level (`tucoopy`)
+## Top level (`tucoopy`)
 
 ```py
-from tucoopy import Game, glove_game, mask_from_players, nucleolus, shapley_value, weighted_voting_game
+from tucoopy import Core, Game, glove_game, mask_from_players, nucleolus, shapley_value, weighted_voting_game
 ```
 
-Notes:
+`nucleolus` needs an LP backend when called. See [LP backends](../guides/lp_backends.md).
 
-- `nucleolus()` is optional (it requires SciPy at runtime when called).
-- Core vertices are intended for small `n` (for visualization use).
-
-## Canonical subpackages
+## Subpackages
 
 ### `tucoopy.base`
 
-Game representations + IO-friendly helpers:
-
-- Coalition helpers: `all_coalitions`, `subcoalitions`, `players`, `size`, `grand_coalition`, `mask_from_players`
 - Games: `Game`, `TabularGame`, `ValueFunctionGame`
-
-### `tucoopy.properties`
-
-Properties / recognizers:
-
-- `is_convex`, `is_concave`
-- `is_essential`, `is_monotone`, `is_normalized`, `is_superadditive`
-- `is_simple_game`, `validate_simple_game`, `is_weighted_voting_game`
-- `balancedness_check` (LP)
-
-### `tucoopy.io`
-
-JSON helpers + animation spec:
-
-- Dataclasses: `AnimationSpec`, `GameSpec`, `SeriesSpec`, `FrameSpec`
-- Helpers: `game_to_spec`, `series_from_allocations`, `build_animation_spec`
-- JSON (games): `game_to_dict`, `game_from_dict`
-
-### `tucoopy.backends`
-
-Adapters for optional dependencies:
-
-- LP adapter: `tucoopy.backends.lp.linprog_solve`
-- NumPy helper: `tucoopy.backends.numpy_fast.require_numpy`
+- Coalitions (bitmasks): `Coalition`, `all_coalitions`, `subcoalitions`, `players`, `size`, `grand_coalition`, `mask_from_players`, `coalition_sum`, `coalition_sums`
 
 ### `tucoopy.games`
 
-Classic games / generators:
-
-- `glove_game`
-- `weighted_voting_game`
-- `airport_game`
-- `bankruptcy_game`
-- `savings_game`
-- `unanimity_game`
-- `apex_game`
+- Voting and markets: `glove_game`, `weighted_voting_game`, `apex_game`, `market_game`, `assignment_game`
+- Costs and resources: `airport_game`, `bankruptcy_game`, `cost_sharing_game`, `savings_game`, `mst_game`, `flow_game` (with `OwnedEdge`), `production_game`
+- Building blocks: `additive_game`, `unanimity_game`
 
 ### `tucoopy.solutions`
 
-Solution concepts:
-
-- Values: `shapley_value`, `banzhaf_value`, `normalized_banzhaf_value`
-- Nucleolus family (SciPy): `least_core`, `nucleolus`, `prenucleolus` (+ result dataclasses)
-- Kernel family (NumPy): `kernel`, `prekernel` (+ result dataclasses)
-- $\tau$ value helpers: `tau_value`, `utopia_payoff`, `minimal_rights`
+- Marginal contributions: `shapley_value`, `shapley_value_sample`, `weighted_shapley_value`, `banzhaf_value`, `normalized_banzhaf_value`, `weighted_banzhaf_value`, `semivalue`, `owen_value`, `myerson_value`
+- Complaints (LP): `nucleolus`, `prenucleolus`, `modiclus`
+- Compromises: `tau_value`, `utopia_payoff`, `minimal_rights`, `gately_point`
+- Simple divisions: `egalitarian_value`, `cis_value`, `ensc_value`, `esd_value`, `proportional_value`
+- By name: `solve`
 
 ### `tucoopy.geometry`
 
-Geometry for visualization:
+- Stability: `Core`, `EpsilonCore`, `LeastCore`, `KernelSet`, `PreKernelSet`, `BargainingSet`
+- Reference sets: `ImputationSet`, `PreImputationSet`, `CoreCover`, `ReasonableSet`, `WeberSet`
+- Tools: `PolyhedralSet`, `sample_imputation_set`, `project_to_imputation`, `imputation_lower_bounds`, `project_allocation`, `allocation_to_barycentric_imputation`, `marginal_vector`, `mean_marginal_vector`, `weber_marginal_vectors`, `weber_sample`
 
-- Core: `Core(game).vertices()` (small `n`)
-- Excess / checks: `excesses`, `max_excess`, `tight_coalitions`, `is_in_core`, `is_in_epsilon_core`, `is_imputation`, `is_efficient`
-- Imputation set: `imputation_lower_bounds`, `is_in_imputation_set`, `project_to_imputation`, `ImputationSet(game).vertices()`
-- $\epsilon$-core: `EpsilonCore(game, eps).poly`, `EpsilonCore(game, eps).vertices()`, `least_core_polytope`
-- Weber set: `marginal_vector`, `weber_marginal_vectors`, `weber_sample`
-- Bargaining set (SciPy): `bargaining_set_check`, `bargaining_set_sample`, `is_in_bargaining_set`
-- Balancedness (SciPy): `balancedness_check` (+ result dataclass)
+Functions that return a single point live in the modules: `tucoopy.geometry.least_core_set.least_core`, `tucoopy.geometry.kernel_set.kernel`, `tucoopy.geometry.kernel_set.prekernel`.
+
+### `tucoopy.diagnostics`
+
+- Excesses: `excesses`, `max_excess`, `tight_coalitions`
+- Membership: `is_efficient`, `is_individually_rational`, `is_imputation`, `is_in_core`, `is_in_epsilon_core`, `check_allocation`
+- Explanations: `core_diagnostics`, `core_violations`, `explain_core_membership`, `epsilon_core_diagnostics`, `least_core_diagnostics`, `imputation_diagnostics`, `core_cover_diagnostics`, `reasonable_set_diagnostics`, `linprog_diagnostics`, `blocking_regions`
+
+### `tucoopy.properties`
+
+- `is_monotone`, `is_superadditive`, `is_convex`, `is_concave`, `is_essential`, `is_normalized`
+- `is_simple_game`, `validate_simple_game`, `is_weighted_voting_game`, `find_integer_weighted_voting_representation`
+- `is_cost_game`, `validate_cost_game`
+- `balancedness_check` (LP)
 
 ### `tucoopy.power`
 
-- Voting indices: `shapley_shubik_index`, `banzhaf_index`
-- DP-based indices (integer weights): `shapley_shubik_index_weighted_voting`, `banzhaf_index_weighted_voting`
+- Indices: `shapley_shubik_index`, `banzhaf_index`, `coleman_collectivity_power_to_act`, `coleman_prevent_index`, `coleman_initiate_index`, `rae_index`, `johnston_index`, `deegan_packel_index`, `holler_index`, `koenig_brauninger_index`
+- Fast versions for integer weights: `shapley_shubik_index_weighted_voting`, `banzhaf_index_weighted_voting`
+- Values for general games: `solidarity_value`, `egalitarian_shapley_value`
 
 ### `tucoopy.transforms`
 
-Transforms / representations:
+- `mobius_transform`, `inverse_mobius_transform`, `harsanyi_dividends`, `to_dense_values`
+- `scale_game`, `shift_game`, `affine_game`, `add_games`, `sub_games`
+- `dual_game`, `subgame`, `restrict_to_players`, `myerson_restriction`
 
-- `to_dense_values`
-- `mobius_transform`, `inverse_mobius_transform`
-- `harsanyi_dividends`
+### `tucoopy.io`
 
+- Animation spec: `AnimationSpec`, `GameSpec`, `SeriesSpec`, `FrameSpec`, `build_animation_spec`, `game_to_spec`, `series_from_allocations`, `spec_from_json`
+- Games as JSON: `game_to_wire_dict`, `game_from_wire_dict`, `game_from_animation_spec`
+- Analysis and schemas: `build_analysis`, `animation_spec_schema`, `game_schema`, `write_schema`
+
+### `tucoopy.viz`
+
+- `plot_segment`, `plot_ternary`, `plot_spec_segment`, `plot_spec_ternary`
+
+### `tucoopy.backends`
+
+- `linprog_solve`, `LinprogResult`, `LinprogFailure`

@@ -57,16 +57,32 @@ Surge então a pergunta natural:
 
 A teoria dos jogos cooperativos fornece as ferramentas para descrever situações como essa e comparar diferentes formas de repartir o valor criado quando agentes decidem cooperar.
 
-As próximas seções não têm como objetivo sobrecarregar você com definições formais ou provas técnicas.
+---
 
-O objetivo aqui é outro.
+## Como ler esta parte
 
-É construir **intuição**.
+As primeiras páginas constroem **intuição**. As seguintes têm o tom de um livro-texto: definição, teorema, demonstração e exemplo numérico. As demonstrações ficam recolhidas, e é possível seguir o texto sem abri-las.
 
-Entender o que cada conceito procura capturar, por que ele funciona daquela maneira e como interpretar seus resultados na prática.
+| Pergunta | Páginas |
+|---|---|
+| Como descrever a cooperação? | [Jogos TU](tu_games.md), [Alocações](allocations.md), [Notação](notation.md) |
+| Que tipos de jogo existem? | [Classes de jogos](game_classes.md), [Jogos convexos](convex_games.md), [Transformações](transforms.md) |
+| Que acordos resistem a desvios? | [Estabilidade e núcleo](stability.md), [Bondareva–Shapley](balancedness.md), [Dominação](domination.md), [ε-núcleo](set_solutions.md) |
+| E quando há ameaças e respostas? | [Conjunto de barganha e kernel](bargaining_set.md), [Nucleolus](nucleolus.md), [Modiclus](modiclus.md) |
+| O que é uma divisão justa? | [Soluções e axiomas](axioms.md), [Valor de Shapley](shapley_value.md), [Jogos reduzidos](reduced_games.md) |
+| Quem manda em uma votação? | [Jogos simples](simple_games.md), [Índices de poder](power.md) |
 
-Se, ao final, você conseguir olhar para uma alocação e pensar:
+Para comparar tudo em uma página, veja a [visão geral das soluções](solution_concepts.md). Para praticar, os [exercícios resolvidos](exercises.md).
 
-> *“Isso faz sentido, dado o que valorizamos aqui: justiça, estabilidade ou poder.”*
+Vários exemplos usam o mesmo gasoduto com três empresas, para que você veja como cada conceito responde à mesma situação:
 
-então você já terá entendido a essência da teoria dos jogos cooperativos.
+| Solução | Empresa 1 | Empresa 2 | Empresa 3 |
+|---|---|---|---|
+| Valor de Shapley | 33,33 | 38,33 | 28,33 |
+| Nucleolus | 33,33 | 43,33 | 23,33 |
+| Modiclus | 36,67 | 36,67 | 26,67 |
+| Myerson, sem a ligação 1–3 | 23,33 | 58,33 | 18,33 |
+
+Se, ao final, você conseguir olhar para uma alocação e dizer quais princípios ela respeita e quais sacrifica, então já terá entendido a essência da teoria dos jogos cooperativos.
+
+O desenvolvimento segue de perto a organização de Peleg e Sudhölter, *Introduction to the Theory of Cooperative Games*. Veja as [referências](../project/references.md).

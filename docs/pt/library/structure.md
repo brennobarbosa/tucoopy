@@ -1,4 +1,4 @@
-﻿# Estrutura do tucoopy-py
+# Estrutura do tucoopy
 
 Este pacote é organizado para manter a API pública explícita, pequena e fácil de navegar.
 
