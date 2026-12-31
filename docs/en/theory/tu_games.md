@@ -1,4 +1,4 @@
-﻿# The cooperative game as a coalition value function
+# The cooperative game as a coalition value function
 
 After the initial intuition about cooperation, we now need to take an important step: describe the situation precisely.
 
@@ -19,15 +19,15 @@ We model only this:
 Consider a finite set of players
 
 $$
-N = \\{1,2,\\dots,n\\}.
+N = \{1,2,\dots,n\}.
 $$
 
-Any subset $S \\subseteq N$ is called a **coalition**.
+Any subset $S \subseteq N$ is called a **coalition**.
 
 This includes:
 
-- players alone, like $\\{i\\}$,
-- intermediate groups, like $\\{1,3,4\\}$,
+- players alone, like $\{i\}$,
+- intermediate groups, like $\{1,3,4\}$,
 - and the grand coalition $N$, containing everyone.
 
 The central question becomes:
@@ -41,19 +41,19 @@ The central question becomes:
 That question is answered by a function
 
 $$
-v : 2^N \\longrightarrow \\mathbb{R},
+v : 2^N \longrightarrow \mathbb{R},
 $$
 
 where $2^N$ is the set of all possible coalitions.
 
-For each $S \\subseteq N$, the number $v(S)$ represents the total value the players in $S$ can generate by cooperating.
+For each $S \subseteq N$, the number $v(S)$ represents the total value the players in $S$ can generate by cooperating.
 
 We can now write this precisely.
 
 A (transferable-utility) cooperative game is described by a pair $(N,v)$, where
 
 $$
-v:2^N \\to \\mathbb{R}, \\qquad v(\\emptyset)=0.
+v:2^N \to \mathbb{R}, \qquad v(\emptyset)=0.
 $$
 
 This function is called the **characteristic function** (or **coalition function**) of the game.
@@ -81,27 +81,27 @@ Think of $v(S)$ as the *size of the pie* available to coalition $S$. How that pi
 Consider three companies interested in building a gas pipeline:
 
 $$
-N = \\{1,2,3\\}.
+N = \{1,2,3\}.
 $$
 
 Alone, none of them can make the project viable:
 
 $$
-v(\\{1\\}) = v(\\{2\\}) = v(\\{3\\}) = 0.
+v(\{1\}) = v(\{2\}) = v(\{3\}) = 0.
 $$
 
 But in pairs, they can already extract some value:
 
 $$
-v(\\{1,2\\}) = 80, \\quad
-v(\\{1,3\\}) = 60, \\quad
-v(\\{2,3\\}) = 70.
+v(\{1,2\}) = 80, \quad
+v(\{1,3\}) = 60, \quad
+v(\{2,3\}) = 70.
 $$
 
 And all three together achieve an even better outcome:
 
 $$
-v(\\{1,2,3\\}) = 100.
+v(\{1,2,3\}) = 100.
 $$
 
 That table **is the entire game**. Nothing else is needed.
