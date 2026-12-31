@@ -29,6 +29,7 @@ Optional visualization:
 - `tucoopy.geometry`: geometry for visualization (core vertices, ...)
 - `tucoopy.solutions`: solution concepts (Shapley, Banzhaf, ...)
 - `tucoopy.structured`: airport, bankruptcy, tree and rule-based games with hundreds of players
+- `tucoopy.uncertainty`: what can be concluded when some coalition values are unknown
 - `tucoopy.power`: voting/simple-game power indices
 - `tucoopy.transforms`: transforms/representations (Harsanyi dividends, ...)
 - `tucoopy.viz`: optional visualization with Matplotlib (games with 2 or 3 players only)

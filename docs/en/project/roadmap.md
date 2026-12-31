@@ -46,6 +46,8 @@ tucoopy does not aim to be the fastest library: [Other libraries](other_librarie
 ## 6. More solutions
 
 - [x] Per-capita, proportional and disruption nucleolus
+- [x] Games with unknown values: limits, Shapley value and stability
+- [ ] Games with several scenarios, with or without probabilities
 - [ ] Core-centre
 - [ ] Games with coalition structures (Aumann-Drèze value)
 - [ ] Test for totally balanced games
@@ -55,6 +57,7 @@ tucoopy does not aim to be the fastest library: [Other libraries](other_librarie
 
 - [ ] Show the nucleolus step by step in the theory pages, with [tucoopjs](https://github.com/brennobarbosa/tucoopjs)
 - [ ] Show the Shapley value as the arrival of the players, one by one
+- [ ] Show the core of a game with unknown values, and how it changes as they are revealed
 - [ ] Draw games with 4 players in 3D
 - [ ] Add case studies solved from start to finish, with real data
 

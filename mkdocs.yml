@@ -71,6 +71,8 @@ nav:
       - Voting and Power:
           - Simple Games: theory/simple_games.md
           - Power Indices: theory/power.md
+      - Uncertainty:
+          - Incomplete Games: theory/incomplete_games.md
       - Solved Exercises: theory/exercises.md
 
   - Guides:
@@ -214,6 +216,9 @@ nav:
           - reference/transforms/combine.md
           - reference/transforms/communication.md
           - reference/transforms/derived.md
+
+      - uncertainty:
+          - reference/uncertainty/incomplete.md
 
       - viz:
           - reference/viz/mpl2.md
