@@ -22,7 +22,7 @@ Todo o resto é interno e pode mudar sem aviso. Isso inclui os nomes que começa
 
 ## O que é estável
 
-São estáveis os subpacotes `tucoopy.base`, `tucoopy.games`, `tucoopy.solutions`, `tucoopy.geometry`, `tucoopy.properties`, `tucoopy.power` e `tucoopy.transforms`. Para os nomes públicos desses subpacotes, valem as seguintes regras:
+São estáveis os subpacotes `tucoopy.base`, `tucoopy.games`, `tucoopy.solutions`, `tucoopy.geometry`, `tucoopy.properties`, `tucoopy.power`, `tucoopy.structured` e `tucoopy.transforms`. Para os nomes públicos desses subpacotes, valem as seguintes regras:
 
 - nomes, parâmetros e atributos dos objetos de resultado não mudam em uma versão de correção (de `0.3.0` para `0.3.1`, por exemplo);
 - enquanto o projeto estiver na série `0.x`, mudanças que quebram código existente só acontecem em uma versão menor (de `0.3` para `0.4`), e o changelog explica como atualizar;

@@ -5,6 +5,10 @@ For $n>4$, the UI does not draw a full simplex; the recommended strategy is:
 - Python exports an `analysis.bundle` with tables/lists/summaries.
 - The frontend only presents the data (tables, lists, tooltips), without needing a backend to "draw".
 
+## First: does the game have structure?
+
+If the game comes from costs, claims, weights or links between players, there may be no need to go through the coalitions. [Games with structure](../library/structured.md) shows the cases that can be solved with hundreds of players.
+
 ## Example (Python)
 
 ```py

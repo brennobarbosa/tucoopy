@@ -91,6 +91,7 @@ nav:
       - Geometry: library/geometry.md
       - Game Generators: library/games.md
       - Power Index: library/power.md
+      - Games with Structure: library/structured.md
       - Transformations: library/transforms.md
       - Visualization: library/viz.md
       - API (how to read): library/api.md
@@ -199,6 +200,11 @@ nav:
           - reference/solutions/shapley.md
           - reference/solutions/solve.md
           - reference/solutions/tau.md
+
+      - structured:
+          - reference/structured/airport.md
+          - reference/structured/bankruptcy.md
+          - reference/structured/rules.md
 
       - transforms:
           - reference/transforms/algebra.md
