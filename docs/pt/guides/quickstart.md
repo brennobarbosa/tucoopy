@@ -2,34 +2,34 @@
 
 ## Instalação
 
-Instalação básica (sem dependências pesadas opcionais):
+A instalação básica não traz nenhuma dependência pesada e já permite construir jogos e calcular boa parte das soluções:
 
 ```bash
 pip install tucoopy
 ```
 
-Extras opcionais:
+Alguns recursos dependem de outras bibliotecas, que podem ser instaladas como extras:
 
-- Métodos baseados em LP (least-core / nucleolus / balancedness / conjunto de barganha):
+- Métodos baseados em programação linear, como o least-core, o nucleolus, o teste de balanceamento e o conjunto de barganha:
   ```bash
   pip install "tucoopy[lp]"
   ```
-- Backend alternativo de LP (PuLP):
+- Uma alternativa ao SciPy para programação linear (PuLP):
   ```bash
   pip install "tucoopy[lp_alt]"
   ```
-- Acelerações baseadas em NumPy (kernel / prekernel e alguns utilitários):
+- Rotinas que usam NumPy, como o kernel e o prekernel:
   ```bash
   pip install "tucoopy[fast]"
   ```
-- Visualizações simples para 2 ou 3 jogadores em Matplotlib:
+- Gráficos simples em Matplotlib para jogos com 2 ou 3 jogadores:
   ```bash
   pip install "tucoopy[viz]"
   ```
 
-## Construir um jogo TU
+## Construir um jogo
 
-Coalizões são armazenadas internamente como máscaras de bits, mas você pode definir jogos com chaves de coalizão “pythonicas”:
+Para definir um jogo, informe o número de jogadores e o valor de cada coalizão. As coalizões são escritas como tuplas com os índices dos jogadores, que começam em 0:
 
 ```py
 from tucoopy import Game
@@ -49,7 +49,11 @@ g = Game.from_coalitions(
 )
 ```
 
+Internamente, a biblioteca guarda cada coalizão como uma máscara de bits, mas você não precisa se preocupar com isso para usar as funções principais.
+
 ## Calcular uma solução
+
+Com o jogo pronto, basta chamar o método desejado:
 
 ```py
 from tucoopy.solutions import shapley_value
@@ -58,7 +62,11 @@ phi = shapley_value(g)
 print(phi)
 ```
 
-## Gerar uma especificação de animação (contrato Python -> JS)
+O resultado traz o pagamento de cada jogador, na ordem dos índices. Para conhecer os outros métodos, veja [Escolhendo uma solução](choose_solution.md).
+
+## Gerar uma especificação de animação
+
+O `tucoopy` também pode exportar o jogo e suas soluções para um arquivo JSON, que o renderizador `tucoopjs` usa para desenhar o resultado no navegador:
 
 ```py
 from tucoopy.io.animation_spec import build_animation_spec
@@ -74,4 +82,4 @@ spec = build_animation_spec(
 print(spec.to_json())
 ```
 
-Mais scripts executáveis ficam em `examples/`.
+Os detalhes do formato estão em [Especificação de animação](animation_spec.md), e a pasta `examples/` do repositório contém outros programas prontos para executar.

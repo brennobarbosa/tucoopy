@@ -1,6 +1,6 @@
 # Decomposição e transformações
 
-Os jogos com jogadores $N$ formam um espaço vetorial de dimensão $2^n - 1$, com uma coordenada por coalizão não vazia. Escolher bem a base desse espaço simplifica várias demonstrações, inclusive a da unicidade do [valor de Shapley](shapley_value.md).
+Os jogos com um mesmo conjunto de jogadores $N$ formam um espaço vetorial de dimensão $2^n - 1$, com uma coordenada para cada coalizão não vazia. Assim como em outros problemas de álgebra linear, uma boa escolha de base simplifica muitas contas. Ela é a peça central, por exemplo, da demonstração de que o [valor de Shapley](shapley_value.md) é único.
 
 ---
 
@@ -13,7 +13,7 @@ Os jogos com jogadores $N$ formam um espaço vetorial de dimensão $2^n - 1$, co
     u_T(S) = \begin{cases} 1 & \text{se } T \subseteq S, \\ 0 & \text{caso contrário.} \end{cases}
     $$
 
-O valor só aparece quando **todos** os membros de $T$ estão presentes.
+Nesse jogo, o valor só aparece quando **todos** os membros de $T$ estão presentes, e a participação dos demais jogadores é irrelevante.
 
 !!! abstract "Teorema"
     Os jogos de unanimidade formam uma base. Todo jogo se escreve de modo único como
@@ -33,20 +33,20 @@ O valor só aparece quando **todos** os membros de $T$ estão presentes.
 
 ## Dividendos de Harsanyi
 
-Os coeficientes $d(T)$ são os **dividendos de Harsanyi**. Eles medem o valor que surge em $T$ e que nenhum subgrupo de $T$ explica:
+Os coeficientes $d(T)$ são chamados de **dividendos de Harsanyi**. Cada um mede a parte do valor de $T$ que não pode ser explicada por nenhum de seus subgrupos:
 
 $$
 d(T) = v(T) - \sum_{\emptyset \ne S \subsetneq T} d(S).
 $$
 
-No [exemplo do gasoduto](tu_games.md), os jogadores sozinhos valem 0. Então
+No [exemplo do gasoduto](tu_games.md), os jogadores sozinhos valem 0, e obtemos
 
 $$
 d(\{1,2\}) = 80, \quad d(\{1,3\}) = 60, \quad d(\{2,3\}) = 70, \quad
 d(N) = 100 - (80+60+70) = -110.
 $$
 
-O dividendo negativo da grande coalizão diz que os pares, somados, prometem mais do que existe. O valor de Shapley divide cada dividendo igualmente entre os membros:
+O dividendo negativo da grande coalizão indica que os pares, somados, prometem mais do que existe para dividir. O valor de Shapley divide cada dividendo igualmente entre os membros da coalizão correspondente. Para a empresa 1, por exemplo,
 
 $$
 \varphi_i(v) = \sum_{T \ni i} \frac{d(T)}{\lvert T\rvert},
@@ -76,10 +76,12 @@ print([round(xi, 2) for xi in shapley_value(pipeline)])  # [33.33, 38.33, 28.33]
 !!! note "Definição"
     O **dual** de $v$ é $v^*(S) = v(N) - v(N \setminus S)$.
 
-Enquanto $v(S)$ é o que $S$ garante sozinha, $v^*(S)$ é o que sobra para $S$ depois que os demais recebem o que garantem. É o quanto $S$ pode **impedir** que os outros obtenham.
+Enquanto $v(S)$ é o que a coalizão $S$ garante sozinha, $v^*(S)$ é o que sobra para ela depois que os demais jogadores recebem o que garantem. Também podemos interpretá-lo como o valor que $S$ consegue **impedir** que os outros obtenham sem ela.
 
-- O dual do dual é o jogo original: $v^{**} = v$.
-- Uma alocação eficiente está no núcleo de $v$ se, e somente se, $x(S) \le v^*(S)$ para toda $S$. O núcleo tem, portanto, um piso ($v$) e um teto ($v^*$).
+O jogo dual tem três propriedades úteis:
+
+- O dual do dual é o jogo original, ou seja, $v^{**} = v$.
+- Uma alocação eficiente está no núcleo de $v$ se, e somente se, $x(S) \le v^*(S)$ para toda $S$. Assim, o que cada coalizão recebe no núcleo tem um piso, dado por $v$, e um teto, dado por $v^*$.
 - O valor de Shapley é o mesmo nos dois jogos.
 
 ??? note "Demonstração dos dois últimos itens"
@@ -87,25 +89,25 @@ Enquanto $v(S)$ é o que $S$ garante sozinha, $v^*(S)$ é o que sobra para $S$ d
 
     Para Shapley, a contribuição de $i$ no dual ao entrar em $S$ é $v(N \setminus S) - v(N \setminus (S \cup \{i\}))$, isto é, sua contribuição em $v$ ao entrar em $N \setminus (S \cup \{i\})$. Inverter a ordem de chegada leva uma na outra, e a média sobre todas as ordens não muda. $\blacksquare$
 
-O [modiclus](modiclus.md) usa $v$ e $v^*$ ao mesmo tempo.
+O [modiclus](modiclus.md) é um exemplo de solução que usa $v$ e $v^*$ ao mesmo tempo.
 
 ---
 
 ## Subjogos
 
-O **subjogo** em $S$ mantém apenas as coalizões contidas em $S$. Ele descreve a situação em que os demais jogadores nunca existiram. Compare com o [jogo reduzido](reduced_games.md), em que os demais saem **depois** de receber sua parte.
+O **subjogo** em $S$ mantém apenas as coalizões contidas em $S$ e descreve a situação em que os demais jogadores nunca existiram. Ele não deve ser confundido com o [jogo reduzido](reduced_games.md), em que os demais saem **depois** de receber sua parte.
 
 ---
 
-## Cooperação restrita: Myerson
+## Cooperação restrita: o valor de Myerson
 
-Nem todos conseguem conversar com todos. Dado um grafo de comunicação $g$ entre os jogadores, a **restrição de Myerson** atribui a uma coalizão a soma dos valores de suas componentes conexas:
+Em muitas situações, nem todos conseguem negociar diretamente com todos. Podemos representar as ligações existentes por um grafo de comunicação $g$ entre os jogadores. A **restrição de Myerson** atribui a cada coalizão a soma dos valores de suas componentes conexas, isto é, dos grupos cujos membros conseguem se comunicar dentro dela:
 
 $$
 v^g(S) = \sum_{C \in S/g} v(C).
 $$
 
-O **valor de Myerson** é o valor de Shapley de $v^g$. No gasoduto, suponha que as empresas 1 e 3 só se comuniquem por meio da empresa 2:
+O **valor de Myerson** é o valor de Shapley do jogo $v^g$. No gasoduto, suponha que as empresas 1 e 3 só possam se comunicar por meio da empresa 2:
 
 ```python
 from tucoopy.solutions import myerson_value
@@ -114,6 +116,6 @@ x = myerson_value(pipeline, edges=[(0, 1), (1, 2)]).x
 print([round(xi, 2) for xi in x])  # [23.33, 58.33, 18.33]
 ```
 
-A empresa 2 passa de 38,33 para 58,33. Nada mudou no que ela produz: o que subiu foi o valor de sua posição como intermediária.
+O pagamento da empresa 2 sobe de 38,33 para 58,33, embora nada tenha mudado no que ela é capaz de produzir. O aumento vem de sua posição como intermediária, sem a qual as outras duas não conseguem cooperar.
 
-Veja [a página da biblioteca](../library/transforms.md) para os módulos.
+Os módulos correspondentes estão descritos na [página da biblioteca](../library/transforms.md).

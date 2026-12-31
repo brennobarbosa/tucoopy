@@ -1,11 +1,14 @@
-# How-to: n>4 (bundle em vez de geometria)
+# Trabalhando com jogos grandes
 
-Para $n>4$, a UI não desenha um simplex completo; a estratégia recomendada é:
+O número de coalizões dobra a cada novo jogador, e a figura do simplex só pode ser desenhada com até quatro. Para jogos maiores, convém trocar os cálculos exatos por estimativas e as figuras por tabelas.
 
-- Python exporta um `analysis.bundle` com tabelas/listas/resumos.
-- O front apenas apresenta (tabelas, listas, tooltips), sem exigir backend para “desenhar”.
+## Estimar em vez de calcular
 
-## Exemplo (Python)
+A função `shapley_value_sample` estima o valor de Shapley sorteando ordens de chegada dos jogadores e devolve também o erro padrão, com o qual você pode avaliar a precisão do resultado. Quando um cálculo exato for indispensável, consulte os tempos medidos em [Desempenho e limites](performance.md).
+
+## Exportar tabelas em vez de geometria
+
+Quando o jogo tem mais jogadores do que `max_players`, a função `build_analysis` deixa de exportar os conjuntos geométricos e inclui um resumo no campo `analysis.bundle`. A interface pode então apresentar tabelas e listas sem precisar fazer cálculos adicionais.
 
 ```py
 from tucoopy import Game
@@ -23,13 +26,13 @@ print(analysis["bundle"]["game_summary"])
 
 ## O que esperar no JSON
 
-- `analysis.sets`/`analysis.solutions` podem ser omitidos quando `n>max_players`.
-- `analysis.meta.skipped` explica o motivo (ex.: `n=6 > max_players=4`).
-- `analysis.bundle` contém um resumo leve e notas para guiar a UI.
+- Os campos `analysis.sets` e `analysis.solutions` podem ser omitidos quando $n$ é maior que `max_players`.
+- O campo `analysis.meta.skipped` informa o motivo da omissão, por exemplo `n=6 > max_players=4`.
+- O campo `analysis.bundle` contém o resumo do jogo e observações sobre como interpretar os limites.
 
-Quando `n<=bundle_max_players` e o jogo é completo, o bundle pode incluir tabelas extras:
+Se o jogo tiver no máximo `bundle_max_players` jogadores e o valor de todas as coalizões for conhecido, o resumo pode incluir ainda as seguintes tabelas:
 
-- `analysis.bundle.tables.players` (scalars por jogador)
-- `analysis.bundle.tables.power_indices` (se for um jogo simples completo)
-- `analysis.bundle.tables.tau_vectors` (vetores auxiliares do τ-valor)
-- `analysis.bundle.tables.approx_solutions.shapley` (Shapley aproximado via amostragem, com `stderr`)
+- `analysis.bundle.tables.players`: números que descrevem cada jogador;
+- `analysis.bundle.tables.power_indices`: índices de poder, apenas para jogos simples;
+- `analysis.bundle.tables.tau_vectors`: os vetores usados no cálculo do valor tau;
+- `analysis.bundle.tables.approx_solutions.shapley`: uma estimativa do valor de Shapley por amostragem, com o erro padrão em `stderr`.

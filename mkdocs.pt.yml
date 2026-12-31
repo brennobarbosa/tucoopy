@@ -26,13 +26,13 @@ theme:
     - scheme: default
       toggle:
         icon: material/brightness-7 
-        name: Dark mode
+        name: Modo escuro
 
     # Palette toggle for dark mode
     - scheme: slate
       toggle:
         icon: material/brightness-4
-        name: Light mode
+        name: Modo claro
 
 extra:
   alternate:
@@ -50,13 +50,13 @@ nav:
       - Visão geral: theory/index.md
       - Notação e convenções: theory/notation.md
       - Fundamentos:
-          - Jogos cooperativos TU: theory/tu_games.md
+          - O que é um jogo cooperativo: theory/tu_games.md
           - Alocações e imputações: theory/allocations.md
           - Classes de jogos e propriedades: theory/game_classes.md
           - Decomposição e transformações: theory/transforms.md
           - Soluções e axiomas: theory/axioms.md
       - Estabilidade:
-          - Bloqueio e núcleo: theory/stability.md
+          - Estabilidade e núcleo: theory/stability.md
           - Teorema de Bondareva–Shapley: theory/balancedness.md
           - Jogos convexos: theory/convex_games.md
           - Dominação e conjuntos estáveis: theory/domination.md
@@ -78,21 +78,21 @@ nav:
       - Escolhendo uma solução: guides/choose_solution.md
       - Diagnosticando resultados: guides/diagnostics.md
       - Trabalhando com jogos grandes: guides/large_games.md
-      - Otimizando a performance: guides/performance.md
-      - Como escolher/entender backends: guides/lp_backends.md
-      - Visualização (Matplotlib): guides/vizualization.md
+      - Desempenho e limites: guides/performance.md
+      - Backends de programação linear: guides/lp_backends.md
+      - Visualização com Matplotlib: guides/vizualization.md
       - Especificação de animação: guides/animation_spec.md
-      - Contrato de analysis: guides/analysis_contract.md
+      - Conteúdo de analysis: guides/analysis_contract.md
       - Exemplos: guides/examples.md
 
   - Biblioteca:
-      - Soluções: library/solutions.md
+      - Soluções pontuais: library/solutions.md
       - Geometria: library/geometry.md
-      - Jogos geradores: library/games.md
+      - Geradores de jogos: library/games.md
       - Índices de poder: library/power.md
       - Transformações: library/transforms.md
       - Visualização: library/viz.md
-      - API (como ler): library/api.md
+      - Mapa da API: library/api.md
       - Estrutura do pacote: library/structure.md
 
   - Projeto:
@@ -100,8 +100,8 @@ nav:
       - Roadmap: project/roadmap.md
       - API pública: project/public_api.md
       - Depreciação: project/deprecation.md
-      - JS vs Python: project/js_vs_python.md
-      - Contribuições: project/contributions.md
+      - Python e JavaScript: project/js_vs_python.md
+      - Como contribuir: project/contributions.md
 
   - Referência (API):
       - Índice: reference/index.md
@@ -228,11 +228,16 @@ plugins:
   - minify:
       minify_html: true
   - mkdocstrings:
+      locale: pt-BR
+      custom_templates: docs/_templates
       handlers:
         python:
           paths:
             - src
           options:
+            # Translates the docstrings with docs/locale/pt_BR.po.
+            extensions:
+              - docs/_ext/docstring_i18n.py
             docstring_style: numpy
             show_signature_annotations: false
             separate_signature: true

@@ -29,7 +29,7 @@ def core_cover_diagnostics(
     """
     Membership diagnostics for the core cover.
 
-    $$\\text{CoreCover}(v) = \\{ x : \\sum_{i=1}^n x_i = v(N), m_i \\leq x_i \\leq M_i \\}$$.
+    $$\\text{CoreCover}(v) = \\{ x : \\sum_{i=1}^n x_i = v(N), m_i \\leq x_i \\leq M_i \\}.$$
 
     Parameters
     ----------

@@ -55,11 +55,11 @@ def add_games(left: GameProtocol, right: GameProtocol) -> Game:
     - Many solution concepts are **additive** (linearity). For example, the
       Shapley value satisfies:
 
-      $$
-      \\phi(v+w) = \\phi(v) + \\phi(w).
-      $$
+        $$
+        \\phi(v+w) = \\phi(v) + \\phi(w).
+        $$
 
-      Additivity is one of the classic axioms characterizing the Shapley value.
+        Additivity is one of the classic axioms characterizing the Shapley value.
     - Player labels: if `left.player_labels` is available it is used;
       otherwise `right.player_labels` is used.
 

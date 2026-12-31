@@ -1,6 +1,6 @@
 # Conjunto de barganha e kernel
 
-O núcleo elimina um acordo assim que alguma coalizão pode melhorar. Mas uma ameaça só é séria se resistir a uma resposta. O **conjunto de barganha** formaliza essa conversa de objeções e contraobjeções.
+O núcleo descarta um acordo assim que alguma coalizão consegue mais por conta própria. Na prática, porém, uma ameaça só é convincente se os jogadores ameaçados não tiverem como responder a ela. O **conjunto de barganha** leva isso em conta, analisando objeções e as respostas possíveis.
 
 Nesta página, $x$ é sempre uma imputação, e $e(S,x) = v(S) - x(S)$ é o [excesso](notation.md) de $S$.
 
@@ -16,25 +16,22 @@ Nesta página, $x$ é sempre uma imputação, e $e(S,x) = v(S) - x(S)$ é o [exc
 
     Uma objeção sem contraobjeção é **justificada**. O **conjunto de barganha** $\mathcal{M}$ reúne as imputações em que ninguém tem objeção justificada.
 
-Em palavras:
+Podemos imaginar a definição como um diálogo. O jogador $k$ diz a $l$: "Posso formar a coalizão $P$ sem você, e todos nela ganharão mais do que agora." Para neutralizar a ameaça, $l$ precisa responder: "Eu também posso formar uma coalizão $Q$ sem você. Nela, ninguém recebe menos do que recebe hoje, e cubro a oferta que você fez aos jogadores que estão nas duas."
 
-- **$k$:** "Posso formar $P$ sem você, e todos lá ganham mais."
-- **$l$:** "E eu posso formar $Q$ sem você, mantendo o que meus parceiros têm e igualando o que você ofereceu a eles."
-
-Se o núcleo existe, está contido em $\mathcal{M}$: sem excesso positivo não há sequer objeção.
+Toda alocação do núcleo pertence a $\mathcal{M}$, pois, quando nenhuma coalizão tem excesso positivo, nem sequer é possível fazer uma objeção.
 
 !!! example "Divisão igual no gasoduto"
-    O núcleo do [gasoduto](tu_games.md) é vazio. Tome $x = (33{,}3;\; 33{,}3;\; 33{,}3)$.
+    O núcleo do [gasoduto](tu_games.md) é vazio. Considere a divisão igual, $x = (33{,}3;\; 33{,}3;\; 33{,}3)$.
 
-    A empresa 1 objeta contra a 3: forma $\{1,2\}$, que vale 80, e propõe $y = (38, 42)$. Para responder, a empresa 3 precisa de $\{2,3\}$, dando pelo menos 42 à empresa 2 e guardando 33,3 para si. São 75,3, mas $v(\{2,3\}) = 70$. Sozinha, vale 0.
+    A empresa 1 pode fazer uma objeção contra a 3: ela forma a coalizão $\{1,2\}$, que vale 80, e propõe $y = (38, 42)$. Para responder, a empresa 3 teria de formar $\{2,3\}$, pagando pelo menos 42 à empresa 2 e ficando com pelo menos 33,3. Isso exigiria 75,3, mas $v(\{2,3\}) = 70$. Sozinha, a empresa 3 também não consegue manter o que recebe, pois vale 0.
 
-    A objeção é justificada, e a divisão igual não pertence ao conjunto de barganha.
+    A objeção é, portanto, justificada, e a divisão igual não pertence ao conjunto de barganha.
 
 ---
 
 ## O kernel
 
-O kernel resume essa disputa em um número por par de jogadores.
+O kernel resume a disputa entre dois jogadores comparando a maior ameaça que cada um pode fazer ao outro.
 
 !!! note "Definição"
     O **excedente** de $k$ contra $l$ em $x$ é
@@ -51,10 +48,10 @@ O kernel resume essa disputa em um número por par de jogadores.
 
     O **prekernel** exige $s_{kl}(x) = s_{lk}(x)$ para todo par e dispensa a racionalidade individual.
 
-$s_{kl}$ é o máximo que $k$ pode ganhar, ou o mínimo que perde, ao agir sem $l$. No kernel essas forças se equilibram. A única exceção é o jogador que já recebe só o que garante sozinho: dele não há o que tirar.
+O número $s_{kl}(x)$ é o máximo que $k$ pode esperar ganhar, ou o mínimo que terá de perder, ao cooperar com outros jogadores sem a participação de $l$. No kernel, essas forças se equilibram para todos os pares. A única exceção ocorre quando $l$ já recebe apenas o que garante sozinho, porque nesse caso não há mais nada que $k$ possa exigir.
 
 !!! example "Equilíbrio no gasoduto"
-    Em $x = (33{,}3;\; 43{,}3;\; 23{,}3)$, os três pares têm o mesmo excesso, $10/3$. Entre quaisquer dois jogadores, cada um ameaça o outro por meio do terceiro com a mesma força. Esse ponto está no kernel.
+    Na alocação $x = (33{,}3;\; 43{,}3;\; 23{,}3)$, os três pares de empresas têm o mesmo excesso, $10/3$. Assim, em qualquer disputa entre duas empresas, cada uma pode ameaçar a outra aliando-se à terceira, e as duas ameaças têm a mesma força. Essa alocação está no kernel.
 
 ---
 
@@ -88,7 +85,7 @@ $s_{kl}$ é o máximo que $k$ pode ganhar, ou o mínimo que perde, ao agir sem $
 
     Os excessos das coalizões que contêm ambos, ou nenhum, não mudam. Os das que contêm $k$ mas não $l$ diminuem. Os das que contêm $l$ mas não $k$ aumentam, mas para $\delta$ pequeno continuam abaixo de $s_{kl}(x) - \delta$. Assim, entre as coalizões com excesso pelo menos $s_{kl}(x)$, nenhuma piora, ao menos uma melhora, e nenhuma outra alcança esse nível. A lista ordenada de excessos diminui lexicograficamente, o que contradiz a escolha de $x$. $\blacksquare$
 
-Resumindo:
+Em resumo, temos as relações
 
 $$
 \text{nucleolus} \in \mathcal{K} \subseteq \mathcal{M},
@@ -96,7 +93,7 @@ $$
 C(v) \subseteq \mathcal{M}.
 $$
 
-O conjunto de barganha existe mesmo quando o núcleo é vazio, e essa foi a motivação de Aumann e Maschler (1964). Em [jogos convexos](convex_games.md), $\mathcal{M}$ coincide com o núcleo.
+A segunda delas mostra a vantagem que motivou Aumann e Maschler (1964) a propor o conjunto de barganha: ele contém o núcleo e continua não vazio mesmo quando o núcleo não existe. Nos [jogos convexos](convex_games.md), $\mathcal{M}$ coincide com o núcleo.
 
 ---
 
@@ -121,7 +118,7 @@ w = BargainingSet(pipeline).check(equal).witness
 print(w.i, w.j)  # 0 2: o jogador 0 tem uma objeção justificada contra o 2
 ```
 
-A verificação do conjunto de barganha é uma busca limitada, pensada para poucos jogadores. Encontrar uma objeção justificada prova que o ponto está fora. Não encontrar nenhuma é indício forte, não demonstração.
+A verificação do conjunto de barganha é feita por uma busca limitada, pensada para poucos jogadores. Quando a busca encontra uma objeção justificada, está provado que o ponto fica fora do conjunto. Quando não encontra nenhuma, há um forte indício de que o ponto pertence a ele, mas não uma demonstração.
 
 !!! info "Estruturas de coalizão"
     Na literatura, esses conceitos costumam ser definidos para qualquer partição dos jogadores em coalizões. Aqui supomos que a grande coalizão se formou, como faz a biblioteca.

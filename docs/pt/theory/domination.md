@@ -1,13 +1,13 @@
 # Dominação e conjuntos estáveis
 
-O [núcleo](stability.md) pergunta se uma coalizão consegue mais do que recebe. Von Neumann e Morgenstern começaram por outra pergunta: entre duas divisões concretas, qual derruba qual?
+O [núcleo](stability.md) verifica se alguma coalizão conseguiria mais do que recebe. Von Neumann e Morgenstern, que fundaram a teoria, partiram de uma comparação diferente: dadas duas divisões concretas, há um grupo capaz de trocar uma pela outra?
 
 ---
 
 ## Dominação
 
 !!! note "Definição"
-    Sejam $x$ e $y$ imputações. $y$ **domina** $x$ por meio de $S \ne \emptyset$ se
+    Sejam $x$ e $y$ imputações. Dizemos que $y$ **domina** $x$ por meio de uma coalizão $S \ne \emptyset$ se
 
     $$
     y_i > x_i \ \text{ para todo } i \in S
@@ -15,9 +15,9 @@ O [núcleo](stability.md) pergunta se uma coalizão consegue mais do que recebe.
     y(S) \le v(S).
     $$
 
-    Dizemos que $y$ domina $x$ se isso ocorre para alguma coalizão $S$.
+    Dizemos simplesmente que $y$ domina $x$ se isso ocorre para alguma coalizão $S$.
 
-Todos em $S$ preferem $y$, e $S$ tem força para realizar sua parte de $y$. As duas exigências são necessárias: querer sem poder não ameaça ninguém.
+A primeira condição diz que todos os membros de $S$ preferem $y$. A segunda, que eles têm força para obter por conta própria o que $y$ lhes promete. Ambas são necessárias, porque um grupo que deseja a mudança, mas não consegue realizá-la, não representa uma ameaça.
 
 !!! abstract "Teorema"
     Toda imputação do núcleo é não dominada. Se, além disso, $v(N) \ge v(S) + \sum_{i \notin S} v(\{i\})$ para toda $S$, como ocorre em jogos superaditivos, então o núcleo é **exatamente** o conjunto das imputações não dominadas.
@@ -40,7 +40,7 @@ Todos em $S$ preferem $y$, e $S$ tem força para realizar sua parte de $y$. As d
 
 ## Conjuntos estáveis
 
-A dominação não é transitiva e pode formar ciclos. Von Neumann e Morgenstern propuseram procurar não uma divisão, mas um **conjunto** de divisões que se sustente como um todo.
+A dominação não é transitiva e pode até formar ciclos, de modo que nem sempre existe uma divisão "melhor" do que todas as outras. Diante disso, von Neumann e Morgenstern propuseram procurar um **conjunto** de divisões que se sustente como um todo.
 
 !!! note "Definição"
     Um conjunto $V$ de imputações é **estável** se satisfaz:
@@ -48,31 +48,29 @@ A dominação não é transitiva e pode formar ciclos. Von Neumann e Morgenstern
     - **Estabilidade interna:** nenhum elemento de $V$ domina outro elemento de $V$.
     - **Estabilidade externa:** toda imputação fora de $V$ é dominada por algum elemento de $V$.
 
-Pense em $V$ como uma norma social: acordos dentro da norma não se atacam, e qualquer acordo fora dela é derrubado por um que a respeita.
+Uma boa interpretação é ver $V$ como uma norma social. Os acordos que respeitam a norma não se contestam entre si, e qualquer acordo que a viole pode ser derrubado por um que a respeita.
 
-### Exemplo: três jogadores, decisão por maioria
+### Exemplo: três jogadores decidem por maioria
 
-Cada par e a grande coalizão valem 1, e cada jogador sozinho vale 0. O núcleo é vazio, mas
+Suponha que cada par e a grande coalizão valham 1 e que cada jogador sozinho valha 0. O núcleo desse jogo é vazio, mas o conjunto
 
 $$
 V = \left\{ \left(\tfrac12, \tfrac12, 0\right),\ \left(\tfrac12, 0, \tfrac12\right),\ \left(0, \tfrac12, \tfrac12\right) \right\}
 $$
 
-é estável.
+é estável. Ele descreve a norma segundo a qual dois jogadores se juntam e dividem o ganho ao meio.
 
 ??? note "Verificação"
     *Interna.* Para dominar, dois jogadores precisam melhorar ao mesmo tempo. Entre dois elementos de $V$, apenas um jogador melhora.
 
     *Externa.* Seja $x$ uma imputação fora de $V$. Se dois jogadores recebem menos de $1/2$, o elemento de $V$ que dá $1/2$ a ambos domina $x$. Caso contrário, dois jogadores recebem pelo menos $1/2$; como a soma é 1, recebem exatamente $1/2$ cada, e $x \in V$. $\blacksquare$
 
-O mesmo jogo tem infinitos outros conjuntos estáveis, por exemplo $\{x : x_3 = c\}$ com $0 \le c < 1/2$. Neles o jogador 3 recebe uma quantia fixa e os outros dois disputam o resto.
+Esse mesmo jogo tem infinitos outros conjuntos estáveis, como $\{x : x_3 = c\}$ com $0 \le c < 1/2$. Neles, o jogador 3 recebe uma quantia fixa e os outros dois disputam o restante.
 
 ---
 
 ## Relação com o núcleo
 
-- Todo conjunto estável **contém o núcleo**, pois um ponto não dominado não pode ficar de fora.
-- Se o núcleo já é estável, ele é o **único** conjunto estável. É o que ocorre em [jogos convexos](convex_games.md) (Shapley, 1971).
-- Pode haver muitos conjuntos estáveis, e pode não haver nenhum: Lucas (1968) construiu um jogo de dez jogadores sem conjunto estável.
+Todo conjunto estável **contém o núcleo**. De fato, um ponto do núcleo não é dominado por nenhum outro e, pela estabilidade externa, não pode ficar de fora. Segue-se que, se o próprio núcleo for estável, ele será o **único** conjunto estável, como ocorre nos [jogos convexos](convex_games.md) (Shapley, 1971).
 
-Essa multiplicidade torna a noção rica para interpretar e difícil de calcular. A biblioteca não a implementa.
+Em geral, porém, pode haver muitos conjuntos estáveis, e também pode não haver nenhum: Lucas (1968) construiu um jogo de dez jogadores sem conjunto estável. Essa multiplicidade torna o conceito rico para a interpretação, mas difícil de calcular, e por isso a biblioteca não o implementa.

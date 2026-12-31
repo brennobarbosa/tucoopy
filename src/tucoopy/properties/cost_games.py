@@ -70,7 +70,7 @@ def validate_cost_game(game: GameProtocol, *, eps: float = 1e-12, max_players: i
     Raises
     ------
     InvalidGameError
-        If the game fails :func:`is_cost_game`.
+        If the game fails `is_cost_game`.
     """
     if not is_cost_game(game, eps=eps, max_players=max_players):
         raise InvalidGameError("expected a cost-style game (non-positive, monotone non-increasing)")

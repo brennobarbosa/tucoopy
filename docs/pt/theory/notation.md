@@ -1,24 +1,16 @@
 # Notação e convenções
 
-Esta seção resume a notação usada nas páginas de teoria e na biblioteca.  
-Seguimos a notação padrão da **teoria de jogos cooperativos com utilidade transferível (TU)**, com pequenas convenções escolhidas por clareza e facilidade de implementação.
-
-O objetivo não é introduzir novos conceitos, e sim fixar uma linguagem comum para que definições, algoritmos e saídas sejam interpretados de forma consistente.
+Esta página reúne a notação usada nas páginas de teoria e na biblioteca. Ela segue o uso habitual da literatura sobre **jogos cooperativos com utilidade transferível (TU)**, com algumas poucas convenções adotadas por clareza. Você pode lê-la de uma vez ou consultá-la quando encontrar um símbolo desconhecido.
 
 ## Jogadores e coalizões
 
-- **Jogadores** são indexados pelo conjunto finito $N = \{1, \ldots, n\}.$
+- Os **jogadores** formam o conjunto finito $N = \{1, \ldots, n\}$.
+- Uma **coalizão** é qualquer subconjunto $S \subseteq N$, ou seja, um grupo de jogadores que age em conjunto.
+- A **grande coalizão** é o próprio conjunto $N$, que representa a cooperação entre todos.
 
-- Uma **coalizão** é qualquer subconjunto $S \subseteq N$.
+No código, os jogadores são numerados de `0` a `n-1`, como é habitual em Python. O jogador 1 da teoria é, portanto, o jogador `0` da biblioteca.
 
-- A **grande coalizão** é o conjunto de todos os jogadores, denotado pelo próprio $N$.
-
-No código, os jogadores são indexados de `0` a `n-1`, seguindo a convenção padrão do Python.  
-Coalizões são representadas internamente como **máscaras de bits**, mas a maioria das funções voltadas ao usuário aceita iteráveis do Python (listas, tuplas ou conjuntos de índices de jogadores).
-
-!!! tip "Intuição"
-    Uma coalizão é simplesmente um grupo de jogadores agindo em conjunto.  
-    A grande coalizão representa cooperação total entre todos os jogadores.
+Internamente, cada coalizão é representada por uma **máscara de bits**, mas a maioria das funções também aceita listas, tuplas ou conjuntos com os índices dos jogadores.
 
 ## Função característica
 
@@ -28,16 +20,13 @@ $$
 v : 2^N \to \mathbb{R},
 $$
 
-que atribui um valor real a cada coalizão, com a normalização
+que atribui um número real a cada coalizão, com a convenção de que a coalizão vazia não gera nada:
 
 $$
 v(\emptyset) = 0.
 $$
 
-O valor $v(S)$ representa o valor total que a coalizão $S$ consegue gerar por conta própria, assumindo que seus membros cooperam plenamente e podem transferir utilidade livremente entre si.
-
-!!! tip "Intuição"
-    Pense em $v(S)$ como o “*tamanho da torta*” disponível para a coalizão $S$. Como essa torta é dividida vem depois.
+O número $v(S)$ é o valor total que os membros de $S$ conseguem gerar por conta própria, supondo que cooperem plenamente e possam transferir utilidade livremente entre si. Ele diz quanto há para dividir em $S$, mas não como a divisão será feita.
 
 ## Alocações e eficiência
 
@@ -48,7 +37,7 @@ O valor $v(S)$ representa o valor total que a coalizão $S$ consegue gerar por c
     x = (x_1, \dots, x_n) \in \mathbb{R}^n,
     $$
 
-    onde $x_i$ denota o payoff atribuído ao jogador $i$.
+    em que $x_i$ é o pagamento do jogador $i$.
 
     Uma alocação é **eficiente** se
 
@@ -56,48 +45,45 @@ O valor $v(S)$ representa o valor total que a coalizão $S$ consegue gerar por c
     \sum_{i \in N} x_i = v(N).
     $$
 
-!!! tip "Intuição"
-    Eficiência significa que todo o valor criado pela cooperação total é distribuído entre os jogadores.  
-    Nada é perdido e nada fica sem ser distribuído.
+A eficiência significa que todo o valor criado pela cooperação é distribuído entre os jogadores, sem sobras e sem promessas que não podem ser cumpridas.
 
 ??? example "Exemplo"
-    Para um jogo aditivo definido por $v(S) = |S|$ com $n=3$, a grande coalizão tem valor
-    
+    No jogo definido por $v(S) = |S|$ com $n=3$, a grande coalizão vale
+
     $$
     v(N) = 3.
     $$
 
-    Uma alocação eficiente natural é
-    
+    A alocação
+
     $$
     x = (1, 1, 1),
     $$
 
-    onde cada jogador recebe exatamente sua contribuição isolada.
+    é eficiente e dá a cada jogador exatamente o que ele geraria sozinho.
 
-## Somas coalizionais e excesso
+## Soma de uma coalizão e excesso
 
 !!! note "Definição"
-    Dada uma alocação $x$ e uma coalizão $S \subseteq N$, a **soma coalizional** é
-    
+    Dadas uma alocação $x$ e uma coalizão $S \subseteq N$, escrevemos $x(S)$ para o total que os membros de $S$ recebem:
+
     $$
     x(S) = \sum_{i \in S} x_i.
     $$
 
-    O **excesso** da coalizão $S$ na alocação $x$ é definido como
-    
+    O **excesso** da coalizão $S$ na alocação $x$ é
+
     $$
     e(S, x) = v(S) - x(S).
     $$
 
-!!! tip "Intuição"
-    O excesso mede o quanto uma coalizão está insatisfeita.
-    
-    - Se $e(S, x) > 0$, a coalizão $S$ consegue fazer melhor sozinha do que sob a alocação $x$.
-    - Se $e(S, x) = 0$, a coalizão está exatamente satisfeita.
-    - Se $e(S, x) < 0$, a coalizão recebe mais do que seu valor “sozinha”.
+O excesso mede a insatisfação de uma coalizão com a alocação proposta:
 
-O conceito de excesso é central em muitos conceitos de solução, especialmente os relacionados a **estabilidade**, como o núcleo, o ε-núcleo e o nucleolus.
+- se $e(S, x) > 0$, os membros de $S$ conseguiriam mais por conta própria do que recebem em $x$;
+- se $e(S, x) = 0$, recebem exatamente o que conseguiriam;
+- se $e(S, x) < 0$, recebem mais do que conseguiriam.
+
+Essa medida está na base dos conceitos ligados à **estabilidade**, como o núcleo, o ε-núcleo e o nucleolus.
 
 ## Outros símbolos
 

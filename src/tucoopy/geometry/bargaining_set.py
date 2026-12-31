@@ -9,7 +9,7 @@ computationally expensive in general. The implementation here focuses on:
 
 - clear data structures (`Objection`, `CounterObjection`),
 - a test function suitable for diagnostics/visualization workflows, and
-- a sampling-based approach (via :func:`tucoopy.geometry.sampling.sample_imputation_set`)
+- a sampling-based approach (via `tucoopy.geometry.sampling.sample_imputation_set`)
   for exploring candidate points when exhaustive checks are infeasible.
 
 Notes
@@ -63,7 +63,7 @@ class Objection:
 
     In this implementation we follow the common *imputation-based* notion:
 
-    - $y$ is feasible for $S$:  $$\\sum_{k in S} y_k = v(S)$$
+    - $y$ is feasible for $S$:  $$\\sum_{k \\in S} y_k = v(S)$$
     - each $k \\in S$ is at least as well off as in $x: y_k \\geq x_k$
     - player $i$ strictly improves: $y_i > x_i$
 

@@ -1,7 +1,7 @@
 """
 Optional dependency importer.
 
-This module provides :func:`require_module`, a small helper that imports an
+This module provides `require_module`, a small helper that imports an
 optional dependency and raises a user-friendly error message indicating the
 corresponding ``pip`` extra to install.
 """

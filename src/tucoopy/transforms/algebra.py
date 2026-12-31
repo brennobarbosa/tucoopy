@@ -56,7 +56,7 @@ def scale_game(game: GameProtocol, factor: float) -> Game:
     - Kernel
     - Core
 
-    all scale proportionally when the game is scaled.
+    all scale proportionally when the factor is positive.
 
     This operation is useful for normalization and for comparing games
     under different units (e.g., cost vs revenue).
@@ -104,18 +104,12 @@ def shift_game(game: GameProtocol, constant: float) -> Game:
 
     Notes
     -----
-    This is an **affine translation** of the game.
+    This is **not** strategic equivalence, which adds an amount $a_i$ per player,
+    i.e. $v(S) + \\sum_{i \\in S} a_i$, and translates the usual solutions by $a$.
 
-    Many solution concepts are *translation-invariant*, meaning their
-    payoff allocations do not change under this transformation. This includes:
-
-    - Shapley value
-    - Nucleolus
-    - Kernel
-    - Core membership
-
-    This transformation is central when studying **equivalent games**
-    and normalizations such as zero-normalized games.
+    Here every coalition gains the same amount, whatever its size. The Shapley value
+    increases by $c/n$ for each player, but the core, the kernel and the nucleolus may
+    change in other ways.
 
     Examples
     --------
@@ -166,16 +160,8 @@ def affine_game(game: GameProtocol, factor: float, constant: float) -> Game:
 
     Notes
     -----
-    Affine transformations define an **equivalence class** of TU games
-    that share the same strategic structure.
-
-    Most central solution concepts are invariant (up to scaling) under
-    affine transformations. Studying games up to affine equivalence is
-    standard in cooperative game theory, particularly in:
-
-    - normalization procedures,
-    - theoretical characterizations of values,
-    - geometric analysis of the core and related sets.
+    The constant is added to every non-empty coalition, whatever its size, so for
+    $b \\ne 0$ this is **not** strategic equivalence. See `shift_game`.
 
     Examples
     --------

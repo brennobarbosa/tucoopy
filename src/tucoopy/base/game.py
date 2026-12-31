@@ -53,7 +53,7 @@ class Game:
         Number of players `n`.
     v
         Mapping from coalition masks (ints) or iterables of player indices to coalition values.
-        Missing coalitions are treated as value 0.0 by :meth:`value`.
+        Missing coalitions are treated as value 0.0 by `value`.
     player_labels
         Optional display labels for players (length must match `n_players`).
 
@@ -137,7 +137,7 @@ class Game:
         """
         Check whether the game is superadditive.
 
-        This is a convenience wrapper around :func:`tucoopy.properties.is_superadditive`.
+        This is a convenience wrapper around `tucoopy.properties.is_superadditive`.
 
         Parameters
         ----------
@@ -167,7 +167,7 @@ class Game:
         """
         Check whether the game is convex (supermodular).
 
-        This is a convenience wrapper around :func:`tucoopy.properties.is_convex`.
+        This is a convenience wrapper around `tucoopy.properties.is_convex`.
 
         Parameters
         ----------
@@ -199,7 +199,7 @@ class Game:
 
         A game is essential if ``v(N) > sum_i v({i})`` (up to tolerance).
 
-        This is a convenience wrapper around :func:`tucoopy.properties.is_essential`.
+        This is a convenience wrapper around `tucoopy.properties.is_essential`.
 
         Parameters
         ----------
@@ -226,7 +226,7 @@ class Game:
         """
         Check whether the game is a simple (0/1-valued) game.
 
-        This is a convenience wrapper around :func:`tucoopy.properties.is_simple_game`.
+        This is a convenience wrapper around `tucoopy.properties.is_simple_game`.
 
         Parameters
         ----------
@@ -256,7 +256,7 @@ class Game:
         """
         Validate that the game is a well-formed simple game.
 
-        This is a convenience wrapper around :func:`tucoopy.properties.validate_simple_game`.
+        This is a convenience wrapper around `tucoopy.properties.validate_simple_game`.
 
         Parameters
         ----------
@@ -438,7 +438,7 @@ class Game:
 
         Notes
         -----
-        This is an ``O(2^n)`` constructor. Prefer :class:`ValueFunctionGame` when
+        This is an ``O(2^n)`` constructor. Prefer `ValueFunctionGame` when
         you do not want to materialize all coalitions.
 
         Examples

@@ -4,36 +4,25 @@
   <img src="assets/logo.png" width="320" alt="tucoopy">
 </p>
 
-`tucoopy` é uma biblioteca Python para **Teoria de Jogos Cooperativos com Utilidade Transferível (TU)**.
-Ela oferece:
+`tucoopy` é uma biblioteca Python para a **teoria dos jogos cooperativos com utilidade transferível (TU)**. Com ela você descreve quanto cada grupo de participantes consegue gerar ao cooperar e calcula diferentes formas de dividir esse valor.
 
-- Geradores clássicos de jogos (luvas, votação ponderada, aeroporto, falência, unanimidade, ...)
-- Conceitos clássicos de solução (Shapley, Banzhaf, least-core / nucleolus, kernel / prekernel, valor τ, ...)
-- Utilitários geométricos voltados para **visualização** (core, ε-core, conjunto de imputações, conjunto de Weber, conjunto de barganha)
-- Um gerador de **especificações de animação em JSON**, compatível com o pacote `tucoopyjs`.
+A biblioteca oferece:
 
-## Escopo e objetivos de design
+- geradores de jogos clássicos, como luvas, votação ponderada, aeroporto, falência e unanimidade;
+- conceitos de solução, como o valor de Shapley, o valor de Banzhaf, o nucleolus, o valor tau e o ponto de Gately;
+- conjuntos de alocações que podem ser calculados e desenhados, como o núcleo, o ε-núcleo, o least-core, o kernel, o conjunto de barganha e o conjunto de Weber;
+- índices de poder para votações;
+- exportação de **especificações de animação em JSON**, lidas pelo renderizador `tucoopjs`.
 
-- Foco em jogos cooperativos TU (jogos em função característica).
-- Manter uma API limpa e bem estruturada: uma superfície pequena no nível superior, com a maior parte da funcionalidade organizada em subpacotes.
-- Priorizar correção e diagnósticos claros em vez de desempenho máximo; muitas rotinas são exponenciais e pensadas para valores pequenos de `n`.
-- Dependências pesadas opcionais:
-  - `tucoopy[lp]` habilita métodos baseados em programação linear via `SciPy` (least-core, nucleolus, balanceamento, conjunto de barganha, ...)
-  - `tucoopy[lp_alt]` motor alternativo para programação linear via `PuLP`
-  - `tucoopy[fast]` habilita utilitários baseados em `NumPy` (kernel / prekernel)
-  - `tucoopy[viz]` habilita visualização simples para jogos com 2 ou 3 jogadores baseada em `Matplotlib`
+## Por onde começar
 
-## Links rápidos
-
-Se você é novo no pacote, comece por aqui:
-
-- [Início Rápido](guides/quickstart.md): instalação + exemplos mínimos.
-- [API](reference/index.md): mapa da API pública (nível superior estável vs. subpacotes)
-- [Um pouco de teoria](theory/index.md): conceitos de solução (Shapley, Banzhaf, nucleolus, kernel, ...)
-- [Geometria](library/geometry.md): objetos geométricos para visualização (core, ε-core, imputações, Weber, barganha, ...)
-- [Especificação de animação](guides/animation_spec.md): geração de especificações JSON consumidas pelo renderizador JS
-- [Roadmap](project/roadmap.md): checklist de implementação / próximos passos
-- [Como contribuir](project/contributions.md): como participar do projeto
+- [Começando](guides/quickstart.md) mostra a instalação e os primeiros cálculos.
+- [Escolhendo uma solução](guides/choose_solution.md) ajuda a encontrar o método adequado à sua pergunta.
+- [Teoria](theory/index.md) explica os conceitos desde o início, com exemplos, demonstrações e exercícios.
+- [Geometria](library/geometry.md) apresenta os conjuntos de alocações disponíveis.
+- [Especificação de animação](guides/animation_spec.md) descreve o JSON consumido pelo renderizador em JavaScript.
+- [Referência da API](reference/index.md) documenta cada função e cada classe.
+- [Roadmap](project/roadmap.md) e [Como contribuir](project/contributions.md) tratam do desenvolvimento do projeto.
 
 ## Exemplo mínimo
 
@@ -44,3 +33,16 @@ from tucoopy.solutions import shapley_value
 g = Game.from_value_function(n_players=3, value_fn=lambda S: float(len(S)))
 print(shapley_value(g))  # [1.0, 1.0, 1.0]
 ```
+
+## Princípios do projeto
+
+O `tucoopy` dá prioridade à correção dos resultados e à clareza dos diagnósticos, e não ao desempenho máximo. Como o número de coalizões cresce exponencialmente, muitas rotinas foram pensadas para jogos com poucos jogadores.
+
+A API também é pequena de propósito: o pacote principal expõe apenas o essencial, e o restante está organizado em subpacotes. Da mesma forma, as dependências mais pesadas são opcionais e só precisam ser instaladas por quem usa os recursos correspondentes:
+
+| Extra | Biblioteca | O que habilita |
+|---|---|---|
+| `tucoopy[lp]` | `SciPy` | métodos de programação linear: least-core, nucleolus, balanceamento, conjunto de barganha |
+| `tucoopy[lp_alt]` | `PuLP` | uma alternativa ao SciPy para programação linear |
+| `tucoopy[fast]` | `NumPy` | kernel e prekernel |
+| `tucoopy[viz]` | `Matplotlib` | gráficos simples para jogos com 2 ou 3 jogadores |

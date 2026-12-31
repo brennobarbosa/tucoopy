@@ -1,10 +1,6 @@
 # Soluções e axiomas
 
-Há muitas maneiras de dividir $v(N)$. Em vez de defender uma fórmula, podemos inverter a pergunta:
-
-> Que propriedades uma boa divisão deveria ter, e quais regras as satisfazem?
-
-Esse é o **método axiomático**. Ele transforma a discussão sobre fórmulas em uma discussão sobre princípios.
+Há muitas maneiras de dividir $v(N)$, e cada fórmula tem seus defensores. O **método axiomático** oferece um caminho mais produtivo do que comparar fórmulas diretamente: primeiro se escolhem as propriedades que uma boa divisão deveria ter e depois se verifica quais regras as satisfazem. A discussão passa a ser sobre princípios, que são mais fáceis de avaliar do que uma expressão matemática.
 
 ---
 
@@ -17,15 +13,15 @@ Esse é o **método axiomático**. Ele transforma a discussão sobre fórmulas e
     \sigma(N,v) \subseteq \{x \in \mathbb{R}^n : x(N) \le v(N)\}.
     $$
 
-    Se o conjunto tem sempre um único elemento, a solução é **pontual**, e tratamos $\sigma(N,v)$ como um vetor.
+    Quando esse conjunto tem sempre um único elemento, a solução é chamada de **pontual**, e tratamos $\sigma(N,v)$ como um vetor.
 
-O núcleo é uma solução que pode ser vazia. O valor de Shapley e o prenucleolus são soluções pontuais. O valor de Banzhaf fica fora dessa definição, pois pode distribuir mais do que $v(N)$, mas os axiomas abaixo ainda se aplicam a ele.
+O núcleo é uma solução que associa a cada jogo um conjunto, possivelmente vazio. O valor de Shapley e o prenucleolus, por sua vez, são soluções pontuais. O valor de Banzhaf não se encaixa exatamente nessa definição, porque pode distribuir mais do que $v(N)$, mas ainda faz sentido perguntar quais dos axiomas abaixo ele satisfaz.
 
 ---
 
-## Axiomas
+## Os principais axiomas
 
-Dois jogadores $i$ e $j$ são **simétricos** se $v(S \cup \{i\}) = v(S \cup \{j\})$ para toda $S$ que não contém nenhum dos dois. O jogador $i$ é **nulo** se $v(S \cup \{i\}) = v(S)$ para toda $S$.
+Alguns axiomas dependem de duas noções auxiliares. Os jogadores $i$ e $j$ são **simétricos** se $v(S \cup \{i\}) = v(S \cup \{j\})$ para toda coalizão $S$ que não contém nenhum dos dois, ou seja, se um pode substituir o outro sem alterar o resultado. O jogador $i$ é **nulo** se $v(S \cup \{i\}) = v(S)$ para toda $S$, isto é, se sua presença nunca acrescenta nada.
 
 | Axioma | Exigência |
 |---|---|
@@ -37,13 +33,9 @@ Dois jogadores $i$ e $j$ são **simétricos** se $v(S \cup \{i\}) = v(S \cup \{j
 | **Aditividade** (AD) | $\sigma(v + w) = \sigma(v) + \sigma(w)$ |
 | **Jogo reduzido** (JR) | se parte dos jogadores sai com o que recebeu, os que ficam não querem refazer a conta |
 
-Nem todos têm a mesma natureza:
+Esses axiomas têm naturezas diferentes. A eficiência e a racionalidade individual garantem que o acordo seja viável e voluntário. A simetria e o axioma do jogador nulo são princípios de justiça: tratar igualmente quem contribui da mesma forma e não pagar a quem nada acrescenta. A covariância estabelece que a solução não deve depender da moeda nem do ponto de partida usados para medir os valores.
 
-- **EF** e **RI** dizem que o acordo é viável e voluntário.
-- **SIM** e **JN** são princípios de justiça: tratar iguais igualmente e não pagar a quem nada acrescenta.
-- **COV** diz que a solução não depende da moeda nem do ponto zero usados para medir.
-- **AD** é a mais técnica e a mais discutível. Dividir dois projetos juntos ou separados dá o mesmo resultado, o que exclui qualquer interação entre eles na negociação.
-- **JR** é um princípio de consistência, explicado em [Jogos reduzidos](reduced_games.md).
+A aditividade é o axioma mais técnico e também o mais discutível. Ela exige que dividir dois projetos em conjunto dê o mesmo resultado que dividir cada um separadamente, o que exclui qualquer interação entre os dois na negociação. Por fim, a propriedade do jogo reduzido expressa uma ideia de consistência, explicada em [Jogos reduzidos](reduced_games.md).
 
 ---
 
@@ -58,15 +50,15 @@ Nem todos têm a mesma natureza:
 | Modiclus | sempre | ✓ | superaditivos | ✓ | ✓ | ✓ | – | – |
 | Valor tau | quase-balanceados | ✓ | ✓ | ✓ | ✓ | ✓ | – | – |
 
-"Superaditivos" significa que a propriedade vale nessa classe, mas pode falhar fora dela. JR refere-se ao jogo reduzido de Davis e Maschler.
+Na tabela, "superaditivos" significa que a propriedade vale para os jogos superaditivos, mas pode falhar em outros. A coluna JR refere-se ao jogo reduzido de Davis e Maschler.
 
-O **núcleo**, que é um conjunto, satisfaz EF, RI, JN, COV e JR, e trata os jogadores de forma anônima. Em vez de aditivo, é **superaditivo**: $C(v) + C(w) \subseteq C(v+w)$.
+O **núcleo** não aparece na tabela porque é um conjunto, e não uma única alocação. Ele satisfaz EF, RI, JN, COV e JR, e trata os jogadores de forma anônima, sem distinguir seus nomes. No lugar da aditividade, vale para ele uma propriedade mais fraca, a **superaditividade**: $C(v) + C(w) \subseteq C(v+w)$.
 
 ---
 
 ## Caracterizações
 
-Uma lista de axiomas **caracteriza** uma solução quando ela é a única a satisfazer todos. Compare estas três:
+Dizemos que uma lista de axiomas **caracteriza** uma solução quando ela é a única que satisfaz todos eles. Um resultado desse tipo é valioso porque quem aceita os axiomas é obrigado a aceitar também a solução. Três exemplos clássicos:
 
 !!! abstract "Shapley (1953)"
     O valor de Shapley é a única solução pontual com EF, SIM, JN e AD. [Demonstração](shapley_value.md#a-caracterizacao-de-shapley).
@@ -77,4 +69,4 @@ Uma lista de axiomas **caracteriza** uma solução quando ela é a única a sati
 !!! abstract "Peleg (1986)"
     Nos jogos com núcleo não vazio, e havendo pelo menos três jogadores possíveis, o núcleo é a única solução não vazia com RI, superaditividade e JR.
 
-Os teoremas revelam a escolha de fundo. Shapley e prenucleolus são ambos eficientes, simétricos e covariantes. O que os separa é **aditividade** de um lado e **consistência** do outro. Escolher uma solução é, no fim, escolher entre princípios.
+Esses teoremas ajudam a entender em que as soluções realmente divergem. O valor de Shapley e o prenucleolus, por exemplo, são ambos eficientes, simétricos e covariantes. O que os separa é que o primeiro é **aditivo** e o segundo é **consistente** com o jogo reduzido de Davis e Maschler. Escolher entre os dois significa, no fundo, decidir qual desses princípios é mais importante na situação estudada.

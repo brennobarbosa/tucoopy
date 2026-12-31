@@ -45,9 +45,9 @@ def harsanyi_dividends(game: GameProtocol) -> dict[int, float]:
     - The Harsanyi dividends express the game as a linear combination of
       **unanimity games** $u_T$, i.e.
 
-      $$
-      v = \\sum_{T \\subseteq N} d(T) \\, u_T.
-      $$
+        $$
+        v = \\sum_{T \\subseteq N} d(T) \\, u_T.
+        $$
 
     - Many solution concepts admit elegant expressions in terms of these dividends.
       For example, the Shapley value can be written directly as a weighted sum of

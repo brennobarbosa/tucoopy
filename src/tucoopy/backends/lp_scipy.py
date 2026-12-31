@@ -1,7 +1,7 @@
 """
 SciPy backend for linear programming (``scipy.optimize.linprog``).
 
-This module provides :class:`SciPyLPBackend`, an implementation of the internal
+This module provides `SciPyLPBackend`, an implementation of the internal
 LP adapter using SciPy's ``linprog``.
 
 The dependency on SciPy is optional and is typically enabled via

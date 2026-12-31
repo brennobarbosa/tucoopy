@@ -1080,7 +1080,7 @@ class PolyhedralSet:
         This brute-force enumerator proceeds as follows:
 
         1. Convert variable bounds to additional inequalities.
-        2. Choose $n - m_{eq}$ inequalities to add to the $m_eq$ equalities,
+        2. Choose $n - m_{eq}$ inequalities to add to the $m_{eq}$ equalities,
            yielding a square linear system $A x = b$.
         3. Solve this system.
         4. Keep the solution if it satisfies the original polyhedron constraints.

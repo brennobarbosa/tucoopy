@@ -1,7 +1,7 @@
 ﻿"""
 # Epsilon-core diagnostics.
 
-This module provides :func:`epsilon_core_diagnostics`, which evaluates whether a
+This module provides `epsilon_core_diagnostics`, which evaluates whether a
 payoff vector $x$ belongs to the epsilon-core of a transferable-utility (TU)
 game.
 
@@ -9,12 +9,12 @@ Definitions
 -----------
 For a TU game with characteristic function $v$ and an allocation $x$:
 
-- Coalition sum: $x(S) = \\sum_{i in S} x_i$
+- Coalition sum: $x(S) = \\sum_{i \\in S} x_i$
 - Excess: $e(S, x) = v(S) - x(S)$
 
 The **epsilon-core** consists of efficient allocations such that:
 
-$$\\max_{\\{S \\subset N, S \\neq \\varnothing\\}} e(S, x) \\leq \\epsilon$$.
+$$\\max_{\\{S \\subset N, S \\neq \\varnothing\\}} e(S, x) \\leq \\epsilon.$$
 
 Notes
 -----
@@ -85,7 +85,7 @@ class EpsilonCoreDiagnostics:
 
     In addition to efficiency, the epsilon-core membership test is:
 
-    $$ \\text{max excess} \\leq \\epsilon $$.
+    $$\\text{max excess} \\leq \\epsilon.$$
 
     Attributes
     ----------

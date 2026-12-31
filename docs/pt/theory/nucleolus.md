@@ -1,17 +1,17 @@
 # O nucleolus
 
-O [least-core](set_solutions.md) minimiza a pior reclamação. O nucleolus não para aí: minimiza a pior, depois a segunda pior, e assim por diante, até não restar escolha.
+O [least-core](set_solutions.md) torna a pior reclamação tão pequena quanto possível, mas ainda pode deixar várias alocações empatadas. O nucleolus continua do ponto em que ele parou: entre as alocações restantes, reduz a segunda pior reclamação, depois a terceira, e assim por diante, até que reste uma única alocação.
 
 ---
 
 ## Definição
 
-Para uma imputação $x$, seja $\theta(x)$ a lista dos excessos $e(S,x) = v(S) - x(S)$ de todas as coalizões, em ordem **decrescente**. Compare listas como em um dicionário: na primeira posição em que diferem, a menor vence.
+Para uma imputação $x$, seja $\theta(x)$ a lista dos excessos $e(S,x) = v(S) - x(S)$ de todas as coalizões, em ordem **decrescente**. Comparamos duas dessas listas como palavras em um dicionário: na primeira posição em que elas diferem, é menor a que tem o menor número.
 
 !!! note "Definição"
     O **nucleolus** é a imputação $x$ tal que $\theta(x)$ é lexicograficamente mínima. O **prenucleolus** faz o mesmo entre todas as alocações eficientes, sem exigir $x_i \ge v(\{i\})$.
 
-É uma ideia igualitária aplicada a coalizões: melhorar primeiro a situação da mais insatisfeita.
+Trata-se de uma ideia igualitária aplicada a grupos, pois a prioridade é sempre melhorar a situação da coalizão mais insatisfeita.
 
 !!! abstract "Teorema (Schmeidler, 1969)"
     Se o conjunto de imputações é não vazio, o nucleolus existe e é único. Se o núcleo é não vazio, o nucleolus pertence a ele.
@@ -29,11 +29,11 @@ Para uma imputação $x$, seja $\theta(x)$ a lista dos excessos $e(S,x) = v(S) -
 
 ## Fazendo à mão
 
-Considere $v(\{1,2\})=60$, $v(\{1,3\})=40$, $v(\{2,3\})=20$ e $v(N)=100$, com jogadores sozinhos valendo 0.
+Considere o jogo em que $v(\{1,2\})=60$, $v(\{1,3\})=40$, $v(\{2,3\})=20$ e $v(N)=100$, com valor 0 para os jogadores sozinhos.
 
-**Passo 1: a pior reclamação.** Os excessos de $\{1,2\}$ e $\{3\}$ são $60 - (x_1+x_2)$ e $-x_3$. Somam sempre $60 - 100 = -40$, logo o maior deles é pelo menos $-20$. O valor $-20$ é atingido com $x_3 = 20$ e $x_1 + x_2 = 80$.
+**Passo 1: a pior reclamação.** Os excessos de $\{1,2\}$ e $\{3\}$ são $60 - (x_1+x_2)$ e $-x_3$. Como a soma dos dois é sempre $60 - 100 = -40$, o maior deles é pelo menos $-20$. Esse valor é atingido quando $x_3 = 20$ e $x_1 + x_2 = 80$, o que já determina o pagamento do jogador 3.
 
-**Passo 2: a segunda pior.** Com $x_3 = 20$ fixo, restam:
+**Passo 2: a segunda pior.** Com $x_3 = 20$ fixo, restam os seguintes excessos:
 
 | Coalizão | Excesso |
 |---|---|
@@ -42,9 +42,9 @@ Considere $v(\{1,2\})=60$, $v(\{1,3\})=40$, $v(\{2,3\})=20$ e $v(N)=100$, com jo
 | $\{1\}$ | $-x_1$ |
 | $\{2\}$ | $-x_2$ |
 
-Os maiores são $20 - x_1$ e $-x_2$. Eles se igualam quando $x_1 = x_2 + 20$. Como $x_1 + x_2 = 80$, resulta $x = (50, 30, 20)$, com segundo nível $-30$.
+Os maiores são $20 - x_1$ e $-x_2$. Como diminuir um deles aumenta o outro, o melhor é igualá-los, o que ocorre quando $x_1 = x_2 + 20$. Junto com $x_1 + x_2 = 80$, isso dá $x = (50, 30, 20)$, e a segunda pior reclamação vale $-30$.
 
-O algoritmo da biblioteca faz o mesmo: uma sequência de programas lineares, cada um fixando as coalizões que chegaram ao limite.
+O algoritmo da biblioteca segue o mesmo raciocínio. Ele resolve uma sequência de programas lineares e, em cada um, fixa as coalizões cujo excesso não pode mais ser reduzido.
 
 ```python
 from tucoopy import Game
@@ -63,26 +63,26 @@ print([round(level, 6) for level in result.levels])  # [-20.0, -30.0]
 
 ## Como reconhecer o nucleolus
 
-Verificar a definição exigiria comparar $x$ com todas as outras alocações. Kohlberg (1971) encontrou um teste direto, que usa as [coleções balanceadas](balancedness.md).
+Verificar diretamente a definição exigiria comparar $x$ com todas as outras alocações. Kohlberg (1971) encontrou um teste muito mais simples, que utiliza as [coleções balanceadas](balancedness.md).
 
 !!! abstract "Teorema (critério de Kohlberg, versão para o prenucleolus)"
     Seja $x$ eficiente e, para cada $\alpha$, seja $\mathcal{D}(\alpha, x)$ o conjunto das coalizões próprias não vazias com $e(S,x) \ge \alpha$. Então $x$ é o prenucleolus se, e somente se, toda coleção $\mathcal{D}(\alpha,x)$ não vazia é balanceada.
 
-A intuição: se as coalizões mais insatisfeitas formam uma coleção balanceada, qualquer transferência que ajude uma delas prejudica outra. Não há como melhorar.
+A razão é a seguinte: quando as coalizões mais insatisfeitas formam uma coleção balanceada, qualquer transferência que ajude uma delas prejudica alguma outra, e não há como melhorar a situação do conjunto.
 
-No exemplo, com $x = (50, 30, 20)$:
+Vejamos o teste no exemplo anterior, com $x = (50, 30, 20)$:
 
-- $\mathcal{D}(-20, x) = \{\{1,2\}, \{3\}\}$ é uma partição, logo é balanceada.
-- $\mathcal{D}(-30, x)$ acrescenta $\{1,3\}$, $\{2,3\}$ e $\{2\}$. É balanceada com pesos $\frac12$ para $\{1,2\}$ e $\{1,3\}$, e $\frac14$ para $\{3\}$, $\{2,3\}$ e $\{2\}$.
-- $\mathcal{D}(-50, x)$ contém todas as coalizões próprias e é balanceada.
+- $\mathcal{D}(-20, x) = \{\{1,2\}, \{3\}\}$ é uma partição e, portanto, é balanceada.
+- $\mathcal{D}(-30, x)$ acrescenta $\{1,3\}$, $\{2,3\}$ e $\{2\}$. A coleção é balanceada com pesos $\frac12$ para $\{1,2\}$ e $\{1,3\}$, e $\frac14$ para $\{3\}$, $\{2,3\}$ e $\{2\}$.
+- $\mathcal{D}(-50, x)$ contém todas as coalizões próprias e também é balanceada.
 
-O jogo é superaditivo, e nesse caso o prenucleolus é individualmente racional e coincide com o nucleolus.
+O critério confirma que $x$ é o prenucleolus. Como o jogo é superaditivo, o prenucleolus é individualmente racional e coincide com o nucleolus.
 
 ---
 
 ## O problema do Talmude
 
-Um homem morre devendo 100, 200 e 300 a três credores. O Talmude prescreve divisões que, por séculos, pareceram não seguir uma regra única:
+Um homem morre devendo 100, 200 e 300 a três credores, e o patrimônio que deixa não cobre as dívidas. O Talmude prescreve, para três tamanhos de patrimônio, divisões que durante séculos pareceram não seguir uma regra única:
 
 | Patrimônio | Credor de 100 | Credor de 200 | Credor de 300 |
 |---|---|---|---|
@@ -90,7 +90,7 @@ Um homem morre devendo 100, 200 e 300 a três credores. O Talmude prescreve divi
 | 200 | 50 | 75 | 75 |
 | 300 | 50 | 100 | 150 |
 
-No primeiro caso a divisão é igual, no terceiro é proporcional, e o segundo parece um mistério. Aumann e Maschler (1985) mostraram que as três linhas são o **nucleolus** do [jogo de falência](convex_games.md#onde-aparecem) correspondente:
+A primeira linha é uma divisão igual, a terceira é proporcional às dívidas, e a segunda não parece ser nem uma coisa nem outra. Aumann e Maschler (1985) mostraram que as três são o **nucleolus** do [jogo de falência](convex_games.md#onde-aparecem) correspondente:
 
 ```python
 from tucoopy.games import bankruptcy_game
@@ -103,7 +103,7 @@ for estate in (100, 200, 300):
 # 300 [50.0, 100.0, 150.0]
 ```
 
-A explicação está em outra passagem do Talmude, sobre duas pessoas que disputam uma peça de roupa. Cada uma concede à outra a parte que não reivindica, e o restante, disputado, é dividido ao meio. As divisões da tabela são as únicas em que **cada par de credores** reparte o que recebeu segundo essa regra. É a mesma ideia de consistência dos [jogos reduzidos](reduced_games.md).
+A explicação está em outra passagem do Talmude, sobre duas pessoas que disputam uma peça de roupa. Cada uma concede à outra a parte que não reivindica, e o restante, que ambas disputam, é dividido ao meio. As divisões da tabela são as únicas em que **cada par de credores** reparte segundo essa regra o total que os dois receberam. É a mesma ideia de consistência dos [jogos reduzidos](reduced_games.md).
 
 ---
 
@@ -111,9 +111,10 @@ A explicação está em outra passagem do Talmude, sobre duas pessoas que disput
 
 - Pertence sempre ao [kernel e ao conjunto de barganha](bargaining_set.md).
 - Varia continuamente com os valores de $v$.
-- **Não é monótono.** Se $v(N)$ aumenta e nada mais muda, algum jogador pode receber menos. O valor de Shapley não tem esse defeito.
+- **Não é monótono.** Se $v(N)$ aumenta e nada mais muda, algum jogador pode passar a receber menos. O valor de Shapley não tem esse defeito.
 
 ### Variantes
 
-- **Prenucleolus** (`prenucleolus`): sem a exigência de racionalidade individual. É a versão caracterizada por axiomas.
-- **[Modiclus](modiclus.md)** (`modiclus`): minimiza lexicograficamente as diferenças $e(S,x) - e(T,x)$ entre pares de coalizões. Considera assim tanto o que uma coalizão consegue quanto o que pode impedir (Sudhölter, 1997).
+O **prenucleolus** (`prenucleolus`) é definido da mesma forma, mas sem exigir a racionalidade individual. É essa a versão caracterizada por axiomas.
+
+O **[modiclus](modiclus.md)** (`modiclus`) minimiza lexicograficamente as diferenças $e(S,x) - e(T,x)$ entre pares de coalizões. Dessa forma, considera tanto o que uma coalizão consegue por conta própria quanto o que ela pode impedir (Sudhölter, 1997).

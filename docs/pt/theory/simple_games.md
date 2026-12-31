@@ -1,17 +1,17 @@
 # Jogos simples e votação ponderada
 
-Em uma votação, o que importa é se um grupo consegue ou não aprovar uma proposta. Um **jogo simples** registra exatamente isso.
+Em uma votação, só importa saber se um grupo consegue ou não aprovar uma proposta. Os **jogos simples** descrevem essa situação com apenas dois valores, 0 e 1.
 
 !!! note "Definição"
     Um **jogo simples** satisfaz $v(S) \in \{0,1\}$ para toda coalizão $S$. Se $v(S)=1$, $S$ é **vencedora**; se $v(S)=0$, é **perdedora**.
 
-Nesta página supomos também que o jogo é **monótono** (acrescentar membros não transforma vitória em derrota) e que $v(N)=1$. A biblioteca exige apenas os valores 0 e 1 antes de calcular [índices de poder](power.md).
+Nesta página supomos também que o jogo é **monótono**, ou seja, que acrescentar membros a uma coalizão vencedora nunca a torna perdedora, e que $v(N)=1$. A biblioteca é menos exigente: para calcular os [índices de poder](power.md), ela verifica apenas se todos os valores são 0 ou 1.
 
 ---
 
 ## Coalizões vencedoras minimais
 
-Uma coalizão vencedora é **minimal** se perde ao retirar qualquer membro. Em um jogo monótono, a lista das minimais descreve tudo: uma coalizão vence se, e somente se, contém alguma delas.
+Uma coalizão vencedora é **minimal** quando perde se qualquer um de seus membros sair. Em um jogo monótono, conhecer as coalizões vencedoras minimais é conhecer o jogo inteiro, pois uma coalizão vence se, e somente se, contém alguma delas. Outros termos usados com frequência são:
 
 | Termo | Significado |
 |---|---|
@@ -21,7 +21,7 @@ Uma coalizão vencedora é **minimal** se perde ao retirar qualquer membro. Em u
 | **Ditador** | $\{i\}$ vence, e toda coalizão vencedora contém $i$ |
 | Jogador **nulo** | não pertence a nenhuma coalizão vencedora minimal |
 
-Um jogo próprio nunca aprova duas propostas contraditórias. Um jogo forte nunca trava.
+Um jogo próprio nunca aprova duas propostas contraditórias ao mesmo tempo, porque dois grupos separados não podem vencer. Em um jogo forte não há impasse, pois sempre que um grupo perde o complementar vence.
 
 ---
 
@@ -34,11 +34,11 @@ Um jogo próprio nunca aprova duas propostas contraditórias. Um jogo forte nunc
     v(S) = 1 \iff \sum_{i \in S} w_i \ge q.
     $$
 
-Os pesos são só uma representação. $[51;\, 50, 49, 1]$ e $[3;\, 2, 1, 1]$ são o **mesmo jogo**, com coalizões vencedoras minimais $\{1,2\}$ e $\{1,3\}$. O jogador 1 tem veto, e o de 49 votos vale tanto quanto o de 1 voto.
+Os pesos são apenas uma forma de representar o jogo, e a mesma votação pode ter várias representações. Por exemplo, $[51;\, 50, 49, 1]$ e $[3;\, 2, 1, 1]$ são o **mesmo jogo**, com coalizões vencedoras minimais $\{1,2\}$ e $\{1,3\}$. O jogador 1 tem veto, e o jogador com 49 votos tem exatamente a mesma importância que o jogador com 1 voto.
 
 ### Nem todo jogo simples é ponderado
 
-Com quatro jogadores, sejam $\{1,2\}$ e $\{3,4\}$ as coalizões vencedoras minimais. Se houvesse pesos e cota,
+Considere quatro jogadores e suponha que as coalizões vencedoras minimais sejam $\{1,2\}$ e $\{3,4\}$. Se esse jogo pudesse ser descrito por pesos e uma cota, teríamos
 
 $$
 w_1 + w_2 \ge q, \quad w_3 + w_4 \ge q
@@ -46,9 +46,9 @@ w_1 + w_2 \ge q, \quad w_3 + w_4 \ge q
 w_1 + w_2 + w_3 + w_4 \ge 2q.
 $$
 
-Mas $\{1,3\}$ e $\{2,4\}$ perdem, o que obriga a mesma soma a ser menor que $2q$. Contradição.
+Por outro lado, $\{1,3\}$ e $\{2,4\}$ são perdedoras, e isso obriga a mesma soma a ser menor que $2q$. A contradição mostra que não existem tais pesos.
 
-A ideia é geral. Partindo de uma lista de coalizões vencedoras, trocar jogadores entre elas nunca pode deixar todas perdedoras. Taylor e Zwicker (1992) mostraram que essa condição caracteriza os jogos ponderados.
+O argumento pode ser generalizado. Em uma votação ponderada, se partirmos de uma lista de coalizões vencedoras e trocarmos jogadores entre elas, nunca chegaremos a uma lista em que todas são perdedoras. Taylor e Zwicker (1992) mostraram que essa condição caracteriza os jogos ponderados.
 
 ```python
 from tucoopy import Game
@@ -64,11 +64,11 @@ blocks = Game.from_value_function(
 print(is_weighted_voting_game(blocks))  # False
 ```
 
-A busca é limitada por `max_weight`. Um resultado negativo significa que não há representação com pesos inteiros até esse limite; no exemplo acima, o argumento prova que não há nenhuma.
+A função procura uma representação com pesos inteiros até o limite `max_weight`. Um resultado negativo significa, portanto, que não há representação dentro desse limite. No exemplo acima, sabemos pelo argumento anterior que não há nenhuma.
 
 ---
 
-## O núcleo é o poder de veto
+## O núcleo e o poder de veto
 
 !!! abstract "Teorema"
     Seja $V$ o conjunto dos jogadores com veto em um jogo simples com $v(N)=1$. O núcleo é não vazio se, e somente se, $V \ne \emptyset$. Nesse caso,
@@ -82,4 +82,6 @@ A busca é limitada por `max_weight`. Um resultado negativo significa que não h
 
     Reciprocamente, seja $x$ do conjunto indicado. Toda coalizão vencedora contém $V$, portanto $x(S) \ge x(V) = 1 = v(S)$. As perdedoras exigem apenas $x(S) \ge 0$. $\blacksquare$
 
-Na maioria simples com três jogadores ninguém tem veto, e o núcleo é vazio: qualquer acordo pode ser desfeito por uma nova maioria. O teorema também mostra o limite do núcleo aqui. Ele enxerga veto, mas não distingue graus de influência. Para isso existem os [índices de poder](power.md).
+Em uma decisão por maioria simples entre três jogadores, ninguém tem veto. O núcleo é, portanto, vazio, e qualquer acordo pode ser desfeito por uma nova maioria.
+
+O teorema mostra também o limite do núcleo na análise de votações: ele identifica quem tem veto, mas não distingue graus de influência entre os demais. Os [índices de poder](power.md) foram criados para isso.

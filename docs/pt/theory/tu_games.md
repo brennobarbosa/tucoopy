@@ -1,16 +1,6 @@
-# O jogo cooperativo como uma função de valor das coalizões
+# O que é um jogo cooperativo
 
-Depois da intuição inicial sobre cooperação, precisamos agora dar um passo importante: descrever essa situação de forma precisa.
-
-A ideia central dos jogos cooperativos é surpreendentemente simples.
-
-Não modelamos estratégias.
-Não modelamos decisões passo a passo.
-Não modelamos sequências de jogadas.
-
-Modelamos apenas isto:
-
-> **quanto valor cada grupo possível de jogadores consegue gerar quando coopera.**
+Para estudar a cooperação com precisão, precisamos de um modelo. O da teoria dos jogos cooperativos é bastante econômico: em vez de descrever quem propõe o quê, em que ordem e com qual estratégia, ele registra apenas **quanto valor cada grupo de jogadores consegue gerar quando coopera**.
 
 ---
 
@@ -22,57 +12,26 @@ $$
 N = \{1,2,\dots,n\}.
 $$
 
-Qualquer subconjunto $S \subseteq N$ é chamado de **coalizão**.
+Qualquer subconjunto $S \subseteq N$ é chamado de **coalizão**. São coalizões, portanto, os jogadores isolados, como $\{i\}$, os grupos intermediários, como $\{1,3,4\}$, e o próprio conjunto $N$, que reúne todos e recebe o nome de **grande coalizão**.
 
-Isso inclui:
-
-* jogadores sozinhos, como $\{i\}$,
-* grupos intermediários, como $\{1,3,4\}$,
-* e o grande grupo $N$, contendo todos.
-
-A pergunta central passa a ser:
-
-> Se exatamente os jogadores de $S$ cooperarem entre si, quanto eles conseguem gerar?
+Para cada coalizão, queremos saber quanto seus membros conseguiriam gerar se cooperassem apenas entre si.
 
 ---
 
 ## A função característica
 
-Essa pergunta é respondida por uma função
+Essa informação é dada por uma função que associa um número a cada coalizão.
 
-$$
-v : 2^N \longrightarrow \mathbb{R},
-$$
+!!! note "Definição"
+    Um **jogo cooperativo com utilidade transferível** é um par $(N,v)$, em que $N$ é o conjunto de jogadores e
 
-onde $2^N$ é o conjunto de todas as coalizões possíveis.
+    $$
+    v:2^N \to \mathbb{R}, \qquad v(\emptyset)=0.
+    $$
 
-Para cada $S \subseteq N$, o número $v(S)$ representa o valor total que os jogadores de $S$ conseguem gerar ao cooperar.
+    A função $v$ é chamada de **função característica** do jogo, e $2^N$ denota o conjunto de todas as coalizões.
 
-Podemos agora escrever isso de forma precisa.
-
-Um jogo cooperativo (com utilidade transferível) é descrito por um par $(N,v)$, onde
-
-$$
-v:2^N \to \mathbb{R}, \qquad v(\emptyset)=0.
-$$
-
-Essa função é chamada de **função característica** ou **função de coalizão** do jogo.
-
----
-
-## O que essa função realmente significa?
-
-Dependendo do contexto, $v(S)$ pode representar:
-
-* lucro gerado por um consórcio de empresas,
-* economia de custos ao compartilhar infraestrutura,
-* votos obtidos por uma coalizão política,
-* capacidade de produção conjunta,
-* redução de risco ao atuar em grupo.
-
-O ponto essencial é que $v(S)$ mede o **valor total disponível** para aquele grupo.
-
-Pense em $v(S)$ como o *tamanho da torta* disponível para a coalizão $S$. Como essa torta é dividida vem depois.
+O significado de $v(S)$ depende da situação. Pode ser o lucro de um consórcio de empresas, a economia obtida ao compartilhar uma infraestrutura, a capacidade de produção de um grupo ou simplesmente 1 ou 0, conforme a coalizão consiga ou não aprovar uma proposta. Em todos os casos, $v(S)$ é o **valor total disponível** para o grupo. Como esse valor será dividido entre os membros é uma questão que vem depois.
 
 ---
 
@@ -84,13 +43,13 @@ $$
 N = \{1,2,3\}.
 $$
 
-Sozinhas, nenhuma consegue viabilizar o projeto:
+Sozinha, nenhuma consegue viabilizar o projeto:
 
 $$
 v(\{1\}) = v(\{2\}) = v(\{3\}) = 0.
 $$
 
-Mas juntas em pares, já conseguem extrair algum valor:
+Em pares, as empresas já obtêm algum resultado, que varia conforme o par:
 
 $$
 v(\{1,2\}) = 80, \quad
@@ -98,76 +57,25 @@ v(\{1,3\}) = 60, \quad
 v(\{2,3\}) = 70.
 $$
 
-E as três juntas conseguem um resultado melhor ainda:
+As três juntas conseguem um resultado ainda melhor:
 
 $$
 v(\{1,2,3\}) = 100.
 $$
 
-Essa tabela **é o jogo inteiro**. Nada mais é necessário.
+Esses números descrevem o jogo por completo. Voltaremos a esse exemplo várias vezes nas próximas páginas.
 
 ---
 
-## O que *não* estamos modelando
+## O que fica de fora
 
-Note o que ficou de fora:
+O modelo não registra quem propôs a aliança, quem negociou com quem, em que ordem as decisões foram tomadas ou que estratégias foram usadas. Em um jogo não cooperativo, esses detalhes seriam o centro da análise. Aqui eles são deixados de lado para que possamos nos concentrar na força de cada grupo.
 
-* quem propôs a aliança,
-* quem negociou com quem,
-* qual foi a ordem das decisões,
-* quais estratégias foram usadas.
-
-Tudo isso desaparece.
-
-Resta apenas a **estrutura de valor da cooperação**.
+Essa simplificação é o que torna a teoria tão geral. Conhecendo apenas $v$, já podemos perguntar como dividir $v(N)$ entre os jogadores, quais divisões são estáveis, quais são justas e quem tem mais poder. Todos os conceitos apresentados nas próximas páginas são construídos somente a partir dessa função.
 
 ---
 
-## Por que isso é poderoso?
+!!! tip "O que significa utilidade transferível"
+    O modelo contém uma hipótese importante: o valor $v(S)$ pode ser dividido entre os membros de $S$ de qualquer maneira. Isso é natural quando se trata de dinheiro, lucro ou custos, porque um jogador pode compensar outro transferindo parte do que recebeu.
 
-Porque, a partir apenas dessa função $v$, podemos começar a fazer perguntas profundas:
-
-* Como dividir $v(N)$ entre os jogadores?
-* Quem é essencial para gerar valor?
-* Existem divisões estáveis?
-* O que é uma divisão justa?
-* Quem tem mais poder dentro da estrutura de coalizões?
-
-Todos os conceitos clássicos da teoria dos jogos cooperativos nascem exclusivamente dessa função.
-
----
-
-## Uma mudança de perspectiva importante
-
-Em jogos não cooperativos, o foco está no comportamento dos jogadores.
-
-Aqui, o foco está na **estrutura matemática da cooperação**.
-
-O jogo não é uma sequência de ações.
-
-O jogo é uma **tabela de valores das coalizões**.
-
-E é a partir dessa tabela que toda a teoria será construída.
-
----
-
-!!! tip "Uma hipótese forte (e talvez invisível)"
-    Neste ponto, estamos assumindo algo muito forte.
-
-    Estamos assumindo que, se uma coalizão gera valor $v(S)$, então esse valor pode ser dividido entre seus membros de qualquer maneira que desejarmos.
-
-    Estamos assumindo que o valor é perfeitamente transferível.
-
-    Isso é natural quando falamos de dinheiro, lucro, custos ou energia.
-
-    Mas nem toda cooperação gera algo que possa ser redistribuído dessa forma.
-
-    Às vezes, cooperar não produz “uma torta para dividir”, mas sim um conjunto de resultados possíveis, e alguns simplesmente não podem ser transformados uns nos outros por compensações.
-
-    Quando isso acontece, o modelo que estamos usando deixa de ser adequado.
-
-    Entramos então no mundo dos jogos com utilidade não-transferível.
-
-    Eles existem. São importantes. E são matematicamente mais sutis.
-
-    Mas, para quase tudo o que queremos estudar aqui — justiça, estabilidade e poder quando o valor pode ser redistribuído — o modelo que estamos usando, chamado de utilidade transferível (TU), é não apenas suficiente, mas extraordinariamente expressivo.
+    Nem toda cooperação funciona assim. Às vezes ela produz resultados que não podem ser repartidos nem compensados, como a escolha do local de uma escola. Essas situações são estudadas pelos jogos com **utilidade não transferível**, que são mais complexos e estão fora do alcance desta biblioteca.
