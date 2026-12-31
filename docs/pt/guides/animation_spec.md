@@ -80,7 +80,7 @@ Em geral, não é necessário construí-las manualmente, pois há três funçõe
 
 Em especificações escritas à mão, como as usadas nesta documentação, o campo `series` pode ser omitido ou ficar vazio. Nesse caso, o programa que lê o arquivo pode criar uma série estática, com um único quadro.
 
-O `@tucoopjs/core` faz isso da seguinte forma. Ele toma $v(N)$ e os valores dos jogadores sozinhos, considerando 0 os que não foram informados, e então:
+O `tucoopjs` faz isso da seguinte forma. Ele toma $v(N)$ e os valores dos jogadores sozinhos, considerando 0 os que não foram informados, e então:
 
 - se $v(N) \ge \sum_i v(\{i\})$, cada jogador recebe o que vale sozinho mais uma parte igual do ganho da cooperação: `x_i = v({i}) + (v(N) - sum_j v({j})) / n`;
 - caso contrário, o total é dividido igualmente: `x_i = v(N) / n`.

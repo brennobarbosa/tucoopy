@@ -44,6 +44,13 @@ breaking changes may still occur. When possible, changes are documented here.
   `prekernel`, `core_polyhedron` and the result classes.
 - `tucoopy.base.tolerance`, with the margin used in comparisons.
 
+- `exact_nucleolus` and `exact_prenucleolus`: results in fractions, without SciPy.
+- `verify_nucleolus` and `verify_prenucleolus`: check an allocation by Kohlberg's criterion and, when it is not the
+  solution, return a transfer that improves it.
+- `tucoopy.solutions` exports `per_capita_nucleolus`, `per_capita_prenucleolus`, `proportional_nucleolus` and
+  `disruption_nucleolus`. The versions in `tucoopy.solutions.nucleolus` did not require individual rationality, and
+  the disruption nucleolus did not follow the definition of Littlechild and Vaidya.
+- Tests compare the results with [coopgame](https://github.com/matsu7874/coopgame), a library written in Rust.
 - `SCHEMA_VERSION` and `check_schema_version` in `tucoopy.io`, and example specs in `tests/specs`, tested here and
   in tucoopjs.
 

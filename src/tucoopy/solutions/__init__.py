@@ -15,10 +15,20 @@ from .cis import cis_value
 from .egalitarian import egalitarian_value
 from .ensc import ensc_value
 from .esd import esd_value
+from .exact import ExactNucleolusResult, exact_nucleolus, exact_prenucleolus
 from .gately import GatelyResult, gately_point
+from .kohlberg import NucleolusCheck, verify_nucleolus, verify_prenucleolus
 from .myerson import MyersonResult, myerson_value
 from .modiclus import ModiclusResult, modiclus
-from .nucleolus import NucleolusResult, nucleolus, prenucleolus
+from .nucleolus import (
+    NucleolusResult,
+    disruption_nucleolus,
+    nucleolus,
+    per_capita_nucleolus,
+    per_capita_prenucleolus,
+    prenucleolus,
+    proportional_nucleolus,
+)
 from .owen import OwenResult, owen_value
 from .proportional import proportional_value
 from .shapley import semivalue, shapley_value, shapley_value_sample, weighted_shapley_value
@@ -38,6 +48,16 @@ __all__ = [
     "nucleolus",
     "prenucleolus",
     "NucleolusResult",
+    "per_capita_nucleolus",
+    "per_capita_prenucleolus",
+    "proportional_nucleolus",
+    "disruption_nucleolus",
+    "exact_nucleolus",
+    "exact_prenucleolus",
+    "ExactNucleolusResult",
+    "verify_nucleolus",
+    "verify_prenucleolus",
+    "NucleolusCheck",
     "tau_value",
     "utopia_payoff",
     "minimal_rights",

@@ -31,7 +31,46 @@ Esta página acompanha o que já foi feito e o que está planejado para o projet
 - [x] Documentar os passos para lançar uma versão, em [Como contribuir](contributions.md#lancar-uma-versao)
 - [ ] Enxugar o README
 
-## 5. Depois
+## Rumo a uma referência na área
 
-- [ ] (*) Acrescentar outras soluções e outros conjuntos, conforme a necessidade
+O tucoopy não pretende ser a biblioteca mais rápida: a página [Outras bibliotecas](other_libraries.md) indica quando vale a pena usar outra. O objetivo é ser a melhor para **estudar, ensinar e pesquisar** jogos cooperativos, com resultados que qualquer pessoa possa conferir e entender. As seções 5 a 9 detalham esse plano, na ordem de prioridade.
+
+## 5. Resultados que podem ser conferidos
+
+- [x] Verificar se uma alocação é o nucleolus pelo critério de Kohlberg e, quando não for, mostrar como melhorá-la
+- [x] Calcular o nucleolus e o prenucleolus em frações, sem erros de arredondamento
+- [x] Comparar os resultados com a coopgame, uma biblioteca independente, na integração contínua
+- [ ] Comparar com os pacotes CoopGame e TUGLab, do R, a partir de resultados guardados no repositório
+- [ ] Calcular em frações os vértices do núcleo e o valor de Shapley
+
+## 6. Mais soluções
+
+- [x] Nucleolus per capita, proporcional e de ruptura
+- [ ] Centro do núcleo
+- [ ] Jogos com estruturas de coalizão (valor de Aumann-Drèze)
+- [ ] Teste de jogos totalmente balanceados
+- [ ] Jogos de sequenciamento e de passe de museu
+
+## 7. Aprender vendo
+
+- [ ] Mostrar o nucleolus passo a passo nas páginas de teoria, com o [tucoopjs](https://github.com/brennobarbosa/tucoopjs)
+- [ ] Mostrar o valor de Shapley como a chegada dos jogadores, um a um
+- [ ] Desenhar em 3D os jogos com 4 jogadores
+- [ ] Acrescentar estudos de caso resolvidos do começo ao fim, com dados reais
+
+## 8. Desempenho
+
+Uma tabela para 16 jogadores tem 65.535 valores, e ninguém a preenche à mão: jogos grandes vêm de uma regra, como pesos e uma quota, ou dívidas e um patrimônio. A prioridade é calcular a partir desses dados, sem percorrer todas as coalizões.
+
+- [ ] Jogo do aeroporto: valor de Shapley e nucleolus a partir dos custos
+- [ ] Jogo de falência: nucleolus a partir das dívidas e do patrimônio
+- [ ] Estudar outros jogos com estrutura: árvores, designação, votação ponderada
+- [ ] Acelerar o valor de Shapley com o NumPy
+- [ ] Calcular o nucleolus sem gerar todas as restrições de uma vez
 - [ ] (*) Integrar uma biblioteca de poliedros, como cddlib, caso o cálculo em Python não seja suficiente
+
+## 9. Ser encontrado e citado
+
+- [ ] Lançar a versão 0.3.0
+- [ ] Acrescentar o arquivo `CITATION.cff`, com a forma de citar a biblioteca
+- [ ] Submeter um artigo a uma revista de software científico, como o *Journal of Open Source Software*
