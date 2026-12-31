@@ -6,13 +6,14 @@ This module implements lexicographic LP refinement for the nucleolus (and pre-nu
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Callable
+from typing import TYPE_CHECKING
 
-from ..base.tolerance import game_margin
-from ..base.types import GameProtocol
 from ..base.coalition import all_coalitions
 from ..base.exceptions import InvalidGameError, InvalidParameterError
+from ..base.tolerance import game_margin
+from ..base.types import GameProtocol
 from ._lexmin import AffineExcess, lexicographic_minimize
 
 if TYPE_CHECKING:  # pragma: no cover

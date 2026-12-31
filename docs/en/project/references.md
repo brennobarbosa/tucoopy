@@ -71,6 +71,8 @@ Main references for the definitions used in the library. Notation varies by sour
 **Games with structure**
 
 - Littlechild, S. C. (1974). "A simple expression for the nucleolus in a special case". *International Journal of Game Theory* 3, 21-29.
+- Megiddo, N. (1978). "Computational complexity of the game theory approach to cost allocation for a tree". *Mathematics of Operations Research* 3, 189-196. [doi:10.1287/moor.3.3.189](https://doi.org/10.1287/moor.3.3.189).
+- Maschler, M., Potters, J., and Reijnierse, H. (2010). "The nucleolus of a standard tree game revisited: a study of its monotonicity and computational properties". *International Journal of Game Theory* 39, 89-104. [doi:10.1007/s00182-009-0176-3](https://doi.org/10.1007/s00182-009-0176-3).
 - O'Neill, B. (1982). "A problem of rights arbitration from the Talmud". *Mathematical Social Sciences* 2, 345-371.
 - Ieong, S., and Shoham, Y. (2005). "Marginal contribution nets: a compact representation scheme for coalitional games". *Proceedings of the 6th ACM Conference on Electronic Commerce*, 193-202.
 

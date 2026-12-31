@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tucoopy VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 14:31-0300\n"
+"POT-Creation-Date: 2026-12-31 15:13-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -9529,6 +9529,152 @@ msgid ""
 msgstr ""
 "Os valores são calculados quando são necessários, e por isso construir o jogo é rápido. As outras"
 " funções da biblioteca aceitam esse jogo, mas a maioria delas percorre todas as coalizões."
+
+#. tucoopy.structured.tree
+msgid "Tree game, from the network."
+msgstr "Jogo da árvore, a partir da rede."
+
+#. tucoopy.structured.tree
+msgid ""
+"A source supplies the players through a network with the shape of a tree, such as water pipes, "
+"gas pipelines or power lines. Each node $k$ is linked to the previous one, on the way to the "
+"source, by a section that costs $c_k$. A coalition pays for the sections that its members need to"
+" reach the source."
+msgstr ""
+"Uma fonte abastece os jogadores por uma rede em forma de árvore, como tubulações de água, "
+"gasodutos ou linhas de energia. Cada nó $k$ é ligado ao anterior, no caminho até a fonte, por um "
+"trecho que custa $c_k$. Uma coalizão paga os trechos de que seus membros precisam para chegar à "
+"fonte."
+
+#. tucoopy.structured.tree
+msgid ""
+"If the tree is a single line, this is the [airport game][tucoopy.structured.airport]: each "
+"section of the runway is a section of the network."
+msgstr ""
+"Se a árvore for uma única linha, este é o [jogo do aeroporto][tucoopy.structured.airport]: cada "
+"trecho da pista é um trecho da rede."
+
+#. tucoopy.structured.tree
+msgid ""
+"The network is described by two lists. `parents[k]` is the node before $k$, or `None` if $k$ is "
+"linked straight to the source, and `costs[k]` is the cost of the section between them. In "
+"general, player `i` is at node `i`. If there are nodes without players, or with more than one, "
+"`locations[i]` says where player `i` is."
+msgstr ""
+"A rede é descrita por duas listas. `parents[k]` é o nó anterior a $k$, ou `None` se $k$ estiver "
+"ligado diretamente à fonte, e `costs[k]` é o custo do trecho entre os dois. Em geral, o jogador "
+"`i` está no nó `i`. Se houver nós sem jogadores, ou com mais de um, `locations[i]` diz onde está "
+"o jogador `i`."
+
+#. tucoopy.structured.tree.tree_shapley
+msgid "Compute what each player pays under the **Shapley value** of a tree game."
+msgstr "Calcula quanto cada jogador paga pelo **valor de Shapley** de um jogo da árvore."
+
+#. tucoopy.structured.tree.tree_shapley
+msgid ""
+"Each section is divided equally among the players who use it, that is, those who are after it "
+"(Megiddo, 1978)."
+msgstr ""
+"O custo de cada trecho é dividido igualmente entre os jogadores que o usam, isto é, os que estão "
+"depois dele (Megiddo, 1978)."
+
+#. tucoopy.structured.tree.tree_shapley
+msgid ""
+"Previous node of each node, on the way to the source. `None` for the nodes linked straight to the"
+" source."
+msgstr "Nó anterior a cada nó, no caminho até a fonte. `None` para os nós ligados diretamente à fonte."
+
+#. tucoopy.structured.tree.tree_shapley
+msgid ""
+"Cost of the section between each node and the previous one. With `Fraction` values, the result is"
+" exact."
+msgstr "Custo do trecho entre cada nó e o anterior. Com valores do tipo `Fraction`, o resultado é exato."
+
+#. tucoopy.structured.tree.tree_shapley
+msgid "Node of each player. By default, there is one player at each node, with the same number."
+msgstr "Nó de cada jogador. Por padrão, há um jogador em cada nó, com o mesmo número."
+
+#. tucoopy.structured.tree.tree_shapley
+msgid "Payment of each player."
+msgstr "Pagamento de cada jogador."
+
+#. tucoopy.structured.tree.tree_shapley
+msgid ""
+"If the lists have different lengths, some cost is negative or not finite, or some node does not "
+"lead to the source."
+msgstr ""
+"Se as listas tiverem tamanhos diferentes, se algum custo for negativo ou não for finito, ou se "
+"algum nó não levar à fonte."
+
+#. tucoopy.structured.tree.tree_shapley
+msgid "The time is proportional to the size of the network."
+msgstr "O tempo é proporcional ao tamanho da rede."
+
+#. tucoopy.structured.tree.tree_shapley
+msgid ""
+"A pipe that costs 6 reaches player 0. From there, one branch goes to player 1 and another to "
+"player 2:"
+msgstr ""
+"Uma tubulação que custa 6 chega ao jogador 0. Dali, um ramal vai para o jogador 1 e outro para o "
+"jogador 2:"
+
+#. tucoopy.structured.tree.tree_nucleolus
+msgid "Compute what each player pays under the **nucleolus** of a tree game."
+msgstr "Calcula quanto cada jogador paga pelo **nucleolus** de um jogo da árvore."
+
+#. tucoopy.structured.tree.tree_nucleolus
+msgid ""
+"A group of players at the end of the network pays at least for its own sections. What it pays "
+"beyond that helps with the sections before them. The nucleolus makes the smallest of these "
+"contributions as large as possible, where a single player counts as a contributor to the section "
+"that reaches them."
+msgstr ""
+"Um grupo de jogadores no fim da rede paga pelo menos os trechos que só ele usa. O que paga além "
+"disso ajuda a cobrir os trechos anteriores. O nucleolus torna a menor dessas contribuições a "
+"maior possível, e cada jogador sozinho também conta como contribuinte do trecho que chega até "
+"ele."
+
+#. tucoopy.structured.tree.tree_nucleolus
+msgid ""
+"Start at a node linked to the source, and consider the connected parts $Q$ of the network that "
+"contain it. The cost of $Q$ is covered by the players in it and by the branches that leave it. If"
+" they are $m(Q)$ in total and each contributes the same, the contribution is $c(Q) / m(Q)$. The "
+"part with the smallest contribution $\\lambda$ is settled: its players pay $\\lambda$, and each "
+"branch that leaves it delivers $\\lambda$. This amount is added to the cost of the first section "
+"of the branch, which is then solved in the same way."
+msgstr ""
+"Comece por um nó ligado à fonte e considere as partes conexas $Q$ da rede que o contêm. O custo "
+"de $Q$ é coberto pelos jogadores que estão nela e pelos ramais que saem dela. Se são $m(Q)$ ao "
+"todo e cada um contribui com o mesmo valor, a contribuição é $c(Q) / m(Q)$. A parte com a menor "
+"contribuição $\\lambda$ fica resolvida: seus jogadores pagam $\\lambda$, e cada ramal que sai "
+"dela entrega $\\lambda$. Esse valor é somado ao custo do primeiro trecho do ramal, que é "
+"resolvido da mesma forma."
+
+#. tucoopy.structured.tree.tree_nucleolus
+msgid ""
+"No linear program and no coalitions. Megiddo (1978) gave the first algorithm of this kind, and "
+"Maschler, Potters and Reijnierse (2010) study the nucleolus of these games in detail."
+msgstr ""
+"Não usa programação linear nem percorre coalizões. Megiddo (1978) apresentou o primeiro algoritmo"
+" desse tipo, e Maschler, Potters e Reijnierse (2010) estudam em detalhe o nucleolus desses jogos."
+
+#. tucoopy.structured.tree.tree_nucleolus
+msgid "In a line, the result is the one of the airport game:"
+msgstr "Em uma linha, o resultado é o do jogo do aeroporto:"
+
+#. tucoopy.structured.tree.tree_game
+msgid "Build the tree game, in which the value of a coalition is minus the cost of the sections it needs."
+msgstr ""
+"Constrói o jogo da árvore, em que o valor de uma coalizão é o custo dos trechos de que ela "
+"precisa, com sinal negativo."
+
+#. tucoopy.structured.tree.tree_game
+msgid "Cost of the section between each node and the previous one."
+msgstr "Custo do trecho entre cada nó e o anterior."
+
+#. tucoopy.structured.tree.tree_game
+msgid "TU game with $v(S) = -c(S)$."
+msgstr "Jogo TU com $v(S) = -c(S)$."
 
 #. tucoopy.transforms.algebra
 msgid "Algebraic transformations of TU games."

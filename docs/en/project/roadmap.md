@@ -65,7 +65,8 @@ A table for 16 players has 65,535 values, and nobody fills it in by hand: large 
 - [x] Airport game: Shapley value and nucleolus from the costs
 - [x] Bankruptcy game: Shapley value and nucleolus from the claims and the estate
 - [x] Games described by rules, such as networks: Shapley value from the rules
-- [ ] Study other games with structure: trees, assignment, nucleolus of weighted voting
+- [x] Distribution networks with the shape of a tree: Shapley value and nucleolus from the cost of each section
+- [ ] Study other games with structure: assignment, nucleolus of weighted voting
 - [ ] Speed up the Shapley value with NumPy
 - [ ] Compute the nucleolus without generating all constraints at once
 - [ ] (*) Integrate a polyhedron library, such as cddlib, if the Python implementation is not enough
