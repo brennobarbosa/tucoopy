@@ -55,6 +55,7 @@ Nem todos têm a mesma natureza:
 | Valor de Banzhaf | sempre | – | superaditivos | ✓ | ✓ | ✓ | ✓ | – |
 | Prenucleolus | sempre | ✓ | superaditivos | ✓ | ✓ | ✓ | – | ✓ |
 | Nucleolus | se há imputações | ✓ | ✓ | ✓ | ✓ | ✓ | – | – |
+| Modiclus | sempre | ✓ | superaditivos | ✓ | ✓ | ✓ | – | – |
 | Valor tau | quase-balanceados | ✓ | ✓ | ✓ | ✓ | ✓ | – | – |
 
 "Superaditivos" significa que a propriedade vale nessa classe, mas pode falhar fora dela. JR refere-se ao jogo reduzido de Davis e Maschler.

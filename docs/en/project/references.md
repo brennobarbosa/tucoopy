@@ -36,6 +36,8 @@ Main references for the definitions used in the library. Notation varies by sour
 **Nucleolus and modiclus**
 
 - Schmeidler, D. (1969). "The nucleolus of a characteristic function game". *SIAM Journal on Applied Mathematics* 17, 1163-1170.
+- Peleg, B. (1968). "On weights of constant-sum majority games". *SIAM Journal on Applied Mathematics* 16, 527-532. [doi:10.1137/0116042](https://doi.org/10.1137/0116042).
+- Sudhölter, P. (1996). "The modified nucleolus as canonical representation of weighted majority games". *Mathematics of Operations Research* 21, 734-756. [doi:10.1287/moor.21.3.734](https://doi.org/10.1287/moor.21.3.734).
 - Sudhölter, P. (1997). "The modified nucleolus: properties and axiomatizations". *International Journal of Game Theory* 26, 147-182.
 - Aumann, R. J., and Maschler, M. (1985). "Game theoretic analysis of a bankruptcy problem from the Talmud". *Journal of Economic Theory* 36, 195-213.
 - Kohlberg, E. (1971). "On the nucleolus of a characteristic function game". *SIAM Journal on Applied Mathematics* 20, 62-66. [doi:10.1137/0120009](https://doi.org/10.1137/0120009).

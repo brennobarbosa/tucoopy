@@ -55,6 +55,7 @@ They are not all of the same kind:
 | Banzhaf value | always | – | superadditive | ✓ | ✓ | ✓ | ✓ | – |
 | Prenucleolus | always | ✓ | superadditive | ✓ | ✓ | ✓ | – | ✓ |
 | Nucleolus | if there are imputations | ✓ | ✓ | ✓ | ✓ | ✓ | – | – |
+| Modiclus | always | ✓ | superadditive | ✓ | ✓ | ✓ | – | – |
 | Tau value | quasi-balanced | ✓ | ✓ | ✓ | ✓ | ✓ | – | – |
 
 "Superadditive" means that the property holds on that class but may fail outside it. RGP refers to the Davis–Maschler reduced game.

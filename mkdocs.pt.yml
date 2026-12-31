@@ -64,6 +64,7 @@ nav:
           - Conjunto de barganha e kernel: theory/bargaining_set.md
       - Soluções pontuais:
           - Nucleolus: theory/nucleolus.md
+          - Modiclus: theory/modiclus.md
           - Valor de Shapley: theory/shapley_value.md
           - Jogos reduzidos e consistência: theory/reduced_games.md
           - Comparação das soluções: theory/solution_concepts.md

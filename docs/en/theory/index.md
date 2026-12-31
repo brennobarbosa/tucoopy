@@ -68,7 +68,7 @@ The first pages build **intuition**. The later ones read like a textbook: defini
 | How do we describe cooperation? | [TU games](tu_games.md), [Allocations](allocations.md), [Notation](notation.md) |
 | What kinds of games are there? | [Game properties](game_classes.md), [Convex games](convex_games.md), [Transforms](transforms.md) |
 | Which agreements resist deviations? | [Stability and the core](stability.md), [Bondareva–Shapley](balancedness.md), [Domination](domination.md), [ε-core](set_solutions.md) |
-| What about threats and answers? | [Bargaining set and kernel](bargaining_set.md), [Nucleolus](nucleolus.md) |
+| What about threats and answers? | [Bargaining set and kernel](bargaining_set.md), [Nucleolus](nucleolus.md), [Modiclus](modiclus.md) |
 | What is a fair division? | [Solutions and axioms](axioms.md), [Shapley value](shapley_value.md), [Reduced games](reduced_games.md) |
 | Who is in charge in a vote? | [Simple games](simple_games.md), [Power indices](power.md) |
 
@@ -80,6 +80,7 @@ Several examples use the same gas pipeline with three companies, so you can see 
 |---|---|---|---|
 | Shapley value | 33.33 | 38.33 | 28.33 |
 | Nucleolus | 33.33 | 43.33 | 23.33 |
+| Modiclus | 36.67 | 36.67 | 26.67 |
 | Myerson, without the 1–3 link | 23.33 | 58.33 | 18.33 |
 
 If, by the end, you can look at an allocation and say which principles it respects and which it sacrifices, you will have grasped the essence of cooperative game theory.
