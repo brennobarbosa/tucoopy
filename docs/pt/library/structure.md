@@ -11,6 +11,7 @@ O `tucoopy` é dividido em subpacotes, cada um com uma responsabilidade bem defi
 | `tucoopy.solutions` | soluções que devolvem uma única alocação, como Shapley e Banzhaf |
 | `tucoopy.geometry` | conjuntos de alocações e operações geométricas, como o cálculo dos vértices do núcleo |
 | `tucoopy.power` | índices de poder para votações e outros jogos simples |
+| `tucoopy.structured` | cálculos que usam a estrutura do jogo e servem para centenas de jogadores |
 | `tucoopy.properties` | verificação de propriedades, como convexidade e balanceamento |
 | `tucoopy.transforms` | transformações e outras representações, como os dividendos de Harsanyi |
 | `tucoopy.diagnostics` | explicações sobre uma alocação ou um conjunto |

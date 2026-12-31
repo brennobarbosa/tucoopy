@@ -62,9 +62,10 @@ tucoopy does not aim to be the fastest library: [Other libraries](other_librarie
 
 A table for 16 players has 65,535 values, and nobody fills it in by hand: large games come from a rule, such as weights and a quota, or debts and an estate. The priority is to compute from these data, without going through all coalitions.
 
-- [ ] Airport game: Shapley value and nucleolus from the costs
-- [ ] Bankruptcy game: nucleolus from the claims and the estate
-- [ ] Study other games with structure: trees, assignment, weighted voting
+- [x] Airport game: Shapley value and nucleolus from the costs
+- [x] Bankruptcy game: Shapley value and nucleolus from the claims and the estate
+- [x] Games described by rules, such as networks: Shapley value from the rules
+- [ ] Study other games with structure: trees, assignment, nucleolus of weighted voting
 - [ ] Speed up the Shapley value with NumPy
 - [ ] Compute the nucleolus without generating all constraints at once
 - [ ] (*) Integrate a polyhedron library, such as cddlib, if the Python implementation is not enough

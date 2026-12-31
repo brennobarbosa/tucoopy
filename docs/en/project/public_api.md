@@ -22,7 +22,7 @@ Everything else is internal and may change without notice. This includes names t
 
 ## What is stable
 
-These subpackages are stable: `tucoopy.base`, `tucoopy.games`, `tucoopy.solutions`, `tucoopy.geometry`, `tucoopy.properties`, `tucoopy.power` and `tucoopy.transforms`. For their public names:
+These subpackages are stable: `tucoopy.base`, `tucoopy.games`, `tucoopy.solutions`, `tucoopy.geometry`, `tucoopy.properties`, `tucoopy.power`, `tucoopy.structured` and `tucoopy.transforms`. For their public names:
 
 - names, parameters and the attributes of result objects do not change in a patch release (from `0.3.0` to `0.3.1`, for example);
 - a change that breaks existing code only happens in a minor release (from `0.3` to `0.4`) while the project is in the `0.x` series, and the changelog explains how to update;
