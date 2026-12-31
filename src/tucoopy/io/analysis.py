@@ -29,7 +29,7 @@ from dataclasses import asdict, is_dataclass
 from typing import Any
 
 from ..base.types import GameProtocol, is_tabular_game
-from ..base.exceptions import tucoopyError
+from ..base.exceptions import TucoopyError
 
 
 ANALYSIS_CONTRACT_VERSION = "0.1.0"
@@ -388,7 +388,7 @@ def build_analysis(
                     "mean_marginal": mu,
                     "meta": {"computed_by": ENGINE_ID, **pts_meta},
                 }
-            except tucoopyError as e:
+            except TucoopyError as e:
                 analysis["meta"]["skipped"]["sets.weber"] = str(e)
 
         # Optional bargaining sample points
@@ -435,7 +435,7 @@ def build_analysis(
                             "seed": int(sets_seed) if sets_seed is not None else None,
                         },
                     }
-                except tucoopyError as e:
+                except TucoopyError as e:
                     analysis["meta"]["skipped"]["sets.prekernel_set"] = str(e)
 
             if include_kernel_set and int(kernel_n_samples) > 0 and int(kernel_max_points) > 0:
@@ -457,7 +457,7 @@ def build_analysis(
                             "seed": int(sets_seed) if sets_seed is not None else None,
                         },
                     }
-                except tucoopyError as e:
+                except TucoopyError as e:
                     analysis["meta"]["skipped"]["sets.kernel_set"] = str(e)
 
         analysis["sets"] = sets

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tucoopy VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 11:13-0300\n"
+"POT-Creation-Date: 2026-12-31 13:07-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -306,11 +306,11 @@ msgstr ""
 "escapar `ValueError`/`RuntimeError` por toda parte. Assim fica mais fácil capturar e tratar os "
 "erros de modo consistente."
 
-#. tucoopy.base.exceptions.tucoopyError
+#. tucoopy.base.exceptions.TucoopyError
 msgid "Base error for tucoopy."
 msgstr "Erro base do tucoopy."
 
-#. tucoopy.base.exceptions.tucoopyError
+#. tucoopy.base.exceptions.TucoopyError
 msgid "This is the root exception for all errors raised by the tucoopy package."
 msgstr "É a exceção raiz de todos os erros lançados pelo pacote tucoopy."
 
