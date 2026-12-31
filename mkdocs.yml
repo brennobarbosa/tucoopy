@@ -80,6 +80,7 @@ nav:
       - Working with Large Games: guides/large_games.md
       - Optimizing Performance: guides/performance.md
       - How to Choose a Backend: guides/lp_backends.md
+      - Numerical Tolerances: guides/tolerances.md
       - Visualization (Matplotlib): guides/vizualization.md
       - Animation Specs: guides/animation_spec.md
       - Analysis Contract: guides/analysis_contract.md
@@ -111,6 +112,7 @@ nav:
           - reference/base/game.md
           - reference/base/config.md
           - reference/base/exceptions.md
+          - reference/base/tolerance.md
           - reference/base/types.md
 
       - diagnostics:
@@ -181,11 +183,16 @@ nav:
 
       - solutions:
           - reference/solutions/banzhaf.md
+          - reference/solutions/cis.md
+          - reference/solutions/egalitarian.md
+          - reference/solutions/ensc.md
+          - reference/solutions/esd.md
           - reference/solutions/gately.md
           - reference/solutions/modiclus.md
           - reference/solutions/myerson.md
           - reference/solutions/nucleolus.md
           - reference/solutions/owen.md
+          - reference/solutions/proportional.md
           - reference/solutions/shapley.md
           - reference/solutions/solve.md
           - reference/solutions/tau.md

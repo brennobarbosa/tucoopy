@@ -13,8 +13,9 @@ from __future__ import annotations
 
 from typing import Sequence
 
-from ..base.types import GameProtocol, require_tabular_game
-from ..base.exceptions import InvalidGameError, InvalidParameterError, NotSupportedError
+from ..base._checks import check_complete, check_max_players
+from ..base.types import GameProtocol
+from ..base.exceptions import InvalidParameterError
 from ..properties.simple_games import validate_simple_game
 
 
@@ -24,16 +25,8 @@ def require_complete_simple_game(game: GameProtocol, *, max_players: int = 20) -
     with all $2^n$ coalition values explicitly provided.
     """
     validate_simple_game(game)
-    n = game.n_players
-    if n > max_players:
-        raise NotSupportedError(f"requires a complete characteristic function for n<={max_players} (got n={n})")
-    tabular = require_tabular_game(game, context="require_complete_simple_game")
-    expected = 1 << n
-    if len(tabular.v) != expected:
-        raise InvalidGameError("requires a complete characteristic function (all coalition values must be provided)")
-    present = set(int(m) for m in tabular.v.keys())
-    if any(m not in present for m in range(expected)):
-        raise InvalidGameError("requires a complete characteristic function (all coalition values must be provided)")
+    check_max_players(game.n_players, max_players, context="power indices")
+    check_complete(game, context="power indices")
 
 
 def minimal_winning_coalitions(game: GameProtocol) -> list[int]:

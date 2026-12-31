@@ -22,6 +22,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from ..base.tolerance import game_margin
+from ..base._checks import check_length, check_max_players
 from ..base.config import (
     DEFAULT_GEOMETRY_MAX_DIM,
     DEFAULT_GEOMETRY_MAX_PLAYERS,
@@ -29,7 +31,6 @@ from ..base.config import (
     DEFAULT_IMPUTATION_SAMPLE_TOL,
 )
 from ..base.types import GameProtocol
-from ..base.exceptions import InvalidParameterError, NotSupportedError
 from .polyhedron import PolyhedralSet
 
 
@@ -141,14 +142,14 @@ def is_in_imputation_set(game: GameProtocol, x: list[float], *, tol: float = DEF
     This is a lightweight membership check. For richer diagnostics, use
     `ImputationSet.check` / `ImputationSet.explain`.
     """
-    if len(x) != game.n_players:
-        return False
+    check_length(x, game.n_players)
     vN = float(game.value(game.grand_coalition))
-    if abs(sum(x) - vN) > tol:
+    t = game_margin(game, tol)
+    if abs(sum(x) - vN) > t:
         return False
     l = imputation_lower_bounds(game)
     for i in range(game.n_players):
-        if float(x[i]) + tol < l[i]:
+        if float(x[i]) + t < l[i]:
             return False
     return True
 
@@ -760,7 +761,7 @@ class ImputationSet:
         >>> [round(v, 4) for v in center]
         [0.5, 0.5]
         >>> round(abs(radius), 4)
-        0.5
+        0.7071
         """
         return self.poly.chebyshev_center()
 
@@ -857,14 +858,14 @@ class ImputationSet:
         _ = max_dim  # part of the shared vertices(...) signature; not used here
         game = self.game
         n = game.n_players
-        if n > max_players:
-            raise NotSupportedError(f"imputation vertices enumeration is intended for small n (got n={n})")
+        check_max_players(n, max_players, context="ImputationSet.vertices")
         vN = float(game.value(game.grand_coalition))
         l = imputation_lower_bounds(game)
         r = vN - sum(l)
-        if r < -tol:
+        t = game_margin(game, tol)
+        if r < -t:
             return []
-        if abs(r) <= tol:
+        if abs(r) <= t:
             return [[float(v) for v in l]]
 
         verts: list[list[float]] = []
@@ -953,15 +954,15 @@ def project_to_imputation(
       single point $l$.
     """
     n = game.n_players
-    if len(x_hat) != n:
-        raise InvalidParameterError("x_hat must have length n_players")
+    check_length(x_hat, n, name="x_hat")
 
     vN = float(game.value(game.grand_coalition))
     l = imputation_lower_bounds(game)
     r = vN - sum(l)
-    if r < -tol:
+    t = game_margin(game, tol)
+    if r < -t:
         return ImputationProjection(x=[float(v) for v in x_hat], feasible=False)
-    if abs(r) <= tol:
+    if abs(r) <= t:
         return ImputationProjection(x=[float(v) for v in l], feasible=True)
 
     y = [float(x_hat[i]) - l[i] for i in range(n)]

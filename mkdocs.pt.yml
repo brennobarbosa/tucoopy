@@ -80,6 +80,7 @@ nav:
       - Trabalhando com jogos grandes: guides/large_games.md
       - Desempenho e limites: guides/performance.md
       - Backends de programação linear: guides/lp_backends.md
+      - Tolerâncias numéricas: guides/tolerances.md
       - Visualização com Matplotlib: guides/vizualization.md
       - Especificação de animação: guides/animation_spec.md
       - Conteúdo de analysis: guides/analysis_contract.md
@@ -111,6 +112,7 @@ nav:
           - reference/base/game.md
           - reference/base/config.md
           - reference/base/exceptions.md
+          - reference/base/tolerance.md
           - reference/base/types.md
 
       - diagnostics:
@@ -181,11 +183,16 @@ nav:
 
       - solutions:
           - reference/solutions/banzhaf.md
+          - reference/solutions/cis.md
+          - reference/solutions/egalitarian.md
+          - reference/solutions/ensc.md
+          - reference/solutions/esd.md
           - reference/solutions/gately.md
           - reference/solutions/modiclus.md
           - reference/solutions/myerson.md
           - reference/solutions/nucleolus.md
           - reference/solutions/owen.md
+          - reference/solutions/proportional.md
           - reference/solutions/shapley.md
           - reference/solutions/solve.md
           - reference/solutions/tau.md

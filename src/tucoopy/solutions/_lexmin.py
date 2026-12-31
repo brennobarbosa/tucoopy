@@ -20,6 +20,7 @@ from collections.abc import Hashable, Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Generic, TypeVar
 
+from ..base.tolerance import margin
 from ..backends.optional_deps import require_module
 from ..base.exceptions import BackendError, ConvergenceError
 
@@ -125,7 +126,7 @@ def lexicographic_minimize(
         )
         z = np.asarray(res.x.tolist(), dtype=float)
         t = float(z[n])
-        level = 0.0 if abs(t) <= tol else t
+        level = 0.0 if abs(t) <= margin(tol, float(np.max(np.abs(a)))) else t
 
         slack_tol = max(float(tol), 1e-9) * max(1.0, float(np.max(np.abs(a))))
         values = A[active] @ z[:n]

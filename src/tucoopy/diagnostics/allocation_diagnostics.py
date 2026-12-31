@@ -23,6 +23,8 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 
+from ..base._checks import check_length
+from ..base.tolerance import game_margin
 from ..base.config import DEFAULT_GEOMETRY_TOL
 from ..base.types import GameProtocol
 from .core_diagnostics import CoreDiagnostics, core_diagnostics
@@ -54,7 +56,8 @@ def is_efficient(game: GameProtocol, x: list[float], *, tol: float = DEFAULT_GEO
     >>> is_efficient(g, [0.2, 0.8])
     True
     """
-    return abs(sum(float(v) for v in x) - float(game.value(game.grand_coalition))) <= float(tol)
+    check_length(x, game.n_players)
+    return abs(sum(float(v) for v in x) - float(game.value(game.grand_coalition))) <= game_margin(game, tol)
 
 
 def is_individually_rational(game: GameProtocol, x: list[float], *, tol: float = DEFAULT_GEOMETRY_TOL) -> bool:
@@ -72,10 +75,10 @@ def is_individually_rational(game: GameProtocol, x: list[float], *, tol: float =
     False
     """
     n = game.n_players
-    if len(x) != n:
-        return False
+    check_length(x, n)
+    t = game_margin(game, tol)
     for i in range(n):
-        if float(x[i]) + float(tol) < float(game.value(1 << i)):
+        if float(x[i]) + t < float(game.value(1 << i)):
             return False
     return True
 

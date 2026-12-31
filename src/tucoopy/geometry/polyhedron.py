@@ -50,6 +50,8 @@ from ..base.config import (
 )
 from ..base.exceptions import BackendError, InvalidParameterError, NotSupportedError
 from ..backends.lp import linprog_solve
+from ..base._checks import check_length
+from ..base.tolerance import RELATIVE_TOL, margin
 from ._linalg import solve_linear_system
 from ._vertices import enumerate_vertices
 
@@ -99,6 +101,16 @@ def _row_norm(row: Sequence[float]) -> float:
     5.0
     """
     return sqrt(sum(float(v) * float(v) for v in row))
+
+
+def _reject(row: Sequence[float], basis: Sequence[Sequence[float]]) -> list[float]:
+    """Part of `row` orthogonal to an orthonormal `basis`."""
+    out = [float(v) for v in row]
+    for _ in range(2):  # the second pass removes the rounding error of the first
+        for q in basis:
+            f = _dot(out, q)
+            out = [a - f * b for a, b in zip(out, q)]
+    return out
 
 
 def _mat_vec(A: Sequence[Sequence[float]], x: Sequence[float]) -> list[float]:
@@ -481,6 +493,12 @@ class PolyhedralSet:
         object.__setattr__(self, "_b_ub_all_cache", b_ub_all)
         return A_ub_all, b_ub_all
 
+    def _independent_equalities(self, *, tol: float) -> tuple[list[list[float]], list[float], bool]:
+        """Reduced equalities, solved with right-hand sides of order 1."""
+        size = max(1.0, max((abs(v) for v in self.b_eq), default=0.0))
+        A, b, bad = _reduce_equalities(self.A_eq, [v / size for v in self.b_eq], n_vars=self.n_vars, tol=tol)
+        return A, [v * size for v in b], bad
+
     @classmethod
     def from_hrep(
         cls,
@@ -569,10 +587,17 @@ class PolyhedralSet:
         bool
             True if x satisfies all constraints within tolerance.
 
+        Raises
+        ------
+        InvalidParameterError
+            If ``x`` has the wrong length.
+
         Notes
         -----
         - Inequalities are accepted if $A_{ub} x \\leq b_{ub} + \\text{tol}$.
         - Equalities are accepted if $|A_{eq} x - b_{eq}| \\leq \\text{tol}$ row-wise.
+        - In both, `tol` includes a small margin for rounding errors, proportional to the
+          largest number involved.
 
         Examples
         --------
@@ -584,11 +609,11 @@ class PolyhedralSet:
         False
         """
         n = self.n_vars
-        if len(x) != n:
-            return False
+        check_length(x, n, per="variable")
 
         xt = [float(v) for v in x]
-        t = float(tol)
+        limits = [v for pair in self.bounds for v in pair if v is not None]
+        t = margin(tol, max((abs(v) for v in [*xt, *self.b_ub, *self.b_eq, *limits]), default=0.0))
 
         for i, (lb, ub) in enumerate(self.bounds):
             if lb is not None and xt[i] < float(lb) - t:
@@ -930,80 +955,137 @@ class PolyhedralSet:
             return None, res
         return [float(v) for v in res.x.tolist()], res
 
+    def _maximize(self, cost: list[float], *, context: str) -> Any:
+        """Maximize `cost . x` over the polyhedron (LP)."""
+        return linprog_solve(
+            [-v for v in cost],
+            A_ub=self.A_ub or None,
+            b_ub=self.b_ub or None,
+            A_eq=self.A_eq or None,
+            b_eq=self.b_eq or None,
+            bounds=self.bounds,
+            require_success=False,
+            context=context,
+        )
+
+    def _largest_ball(self, *, context: str) -> tuple[tuple[list[float], float] | None, Any]:
+        n = self.n_vars
+        A_ub, b_ub = self._hrep_with_bounds_as_ub()
+
+        # Orthonormal basis of the row space of the equalities.
+        basis: list[list[float]] = []
+        for row in self.A_eq:
+            q = _reject(row, basis)
+            size = _row_norm(q)
+            if size > 1e-9 * max(_row_norm(row), 1e-300):
+                basis.append([v / size for v in q])
+
+        # Distances are measured inside the affine subspace of the equalities, so each
+        # inequality enters with the norm of its projection onto that subspace.
+        norms = []
+        for row in A_ub:
+            size = _row_norm(_reject(row, basis))
+            norms.append(size if size > 1e-9 * _row_norm(row) else 0.0)
+
+        if not any(norms):
+            x, res = self.sample_point_with_diag()
+            if x is None:
+                return None, res
+            return (x, 0.0 if len(basis) == n else float("inf")), res
+
+        res = linprog_solve(
+            [0.0] * n + [-1.0],
+            A_ub=[[*row, size] for row, size in zip(A_ub, norms)],
+            b_ub=b_ub,
+            A_eq=[[*row, 0.0] for row in self.A_eq] or None,
+            b_eq=self.b_eq or None,
+            bounds=[(None, None)] * n + [(0.0, None)],
+            require_success=False,
+            context=context,
+        )
+        if not bool(getattr(res, "success", False)):
+            # Empty, or contains balls of any radius.
+            x = self.sample_point()
+            return (None if x is None else (x, float("inf"))), res
+        sol = [float(v) for v in res.x.tolist()]
+        x, radius = sol[:-1], max(0.0, sol[-1])
+
+        t = margin(DEFAULT_GEOMETRY_TOL, max(abs(v) for v in [*b_ub, *self.b_eq, 0.0]))
+        if radius > t:
+            return (x, radius), res
+
+        # The set is flat: some inequalities hold with equality at all of its points.
+        # They are moved to the equalities, and the ball is found in the smaller subspace.
+        loose: set[int] = set()
+
+        def mark_loose(point: list[float]) -> None:
+            for k, (row, rhs) in enumerate(zip(A_ub, b_ub)):
+                if norms[k] == 0.0 or (float(rhs) - _dot(row, point)) / norms[k] > t:
+                    loose.add(k)
+
+        mark_loose(x)
+        fixed = []
+        for k, row in enumerate(A_ub):
+            if k in loose:
+                continue
+            best = self._maximize([-v for v in row], context=context)
+            if not bool(getattr(best, "success", False)):
+                loose.add(k)
+                continue
+            mark_loose([float(v) for v in best.x.tolist()])
+            if k not in loose:
+                fixed.append(k)
+        if not fixed:
+            return (x, radius), res
+        rest = [k for k in range(len(A_ub)) if k not in fixed]
+        smaller = PolyhedralSet.from_hrep(
+            A_ub=[A_ub[k] for k in rest],
+            b_ub=[b_ub[k] for k in rest],
+            A_eq=[*self.A_eq, *(A_ub[k] for k in fixed)],
+            b_eq=[*self.b_eq, *(_dot(A_ub[k], x) for k in fixed)],
+        )
+        ball, res_smaller = smaller._largest_ball(context=context)
+        return (ball, res_smaller) if ball is not None else ((x, radius), res)
+
     def chebyshev_center(self) -> tuple[list[float], float] | None:
         """
-        Chebyshev center via LP (maximum inscribed ball).
+        Center and radius of the largest ball contained in the set (Chebyshev center).
 
-        The Chebyshev center is the point maximizing the radius of an Euclidean ball
-        contained in the polyhedron. For inequalities $a_k^T x \\leq b_k$, the ball
-        constraint becomes:
+        The core and most sets in this library are flat: the equality $x(N) = v(N)$ keeps
+        them inside a hyperplane, and some have an even smaller dimension. The ball is
+        taken inside the smallest affine subspace that contains the set. For the
+        inequalities $a_k^T x \\leq b_k$, the center maximizes $r$ subject to
 
         $$
-        a_k^T x + \\|a_k\\|_2 \\, r \\le b_k, \\qquad r \\geq 0.
+        a_k^T x + \\|P a_k\\|_2 \\, r \\le b_k, \\qquad r \\geq 0,
         $$
 
-        Equalities are kept as $a^T x = b$ (they do not involve $r$).
+        where $P$ is the orthogonal projection onto the directions of that subspace.
 
         Returns
         -------
         (center, radius) | None
-            The center `x` and radius `r` of the largest inscribed ball, or None if
-            infeasible.
+            The center and the radius of the ball, or None if the set is empty. The radius
+            is zero if the set is a single point, and infinite if the set contains balls
+            of any size.
 
         Notes
         -----
-        - Variable bounds count as inequalities.
-        - If there are **no inequalities at all** (only equalities), a meaningful
-          inscribed-ball radius is not defined in the same way. In that case we
-          return any feasible point and $r = +\\infty$ as a sentinel.
+        - Requires an LP backend at runtime.
+        - The center may not be unique. In a long rectangle, for example, the largest ball
+          can slide along the longer side.
 
         Examples
         --------
-        >>> P = PolyhedralSet.from_hrep(A_ub=[[1, 0], [0, 1], [-1, 0], [0, -1]], b_ub=[1, 1, 0, 0])
-        >>> center, r = P.chebyshev_center()
-        >>> r >= 0
-        True
+        The segment between $(0, 1)$ and $(1, 0)$, whose length is $\\sqrt{2}$:
+
+        >>> from tucoopy.geometry import PolyhedralSet
+        >>> P = PolyhedralSet.from_hrep(A_eq=[[1, 1]], b_eq=[1], bounds=[(0, None), (0, None)])
+        >>> center, radius = P.chebyshev_center()
+        >>> [round(v, 4) for v in center], round(radius, 4)
+        ([0.5, 0.5], 0.7071)
         """
-        # If there are no halfspaces, "radius" is not meaningful. Return any feasible point with r=inf-ish.
-        A_ub_all, b_ub_all = self._hrep_with_bounds_as_ub()
-        if not A_ub_all:
-            x = self.sample_point()
-            if x is None:
-                return None
-            return x, float("inf")
-
-        n = self.n_vars
-        # Variables: [x0..x_{n-1}, r]
-        c = [0.0] * n + [-1.0]
-
-        A_ub2: list[list[float]] = []
-        b_ub2: list[float] = []
-        for row, rhs in zip(A_ub_all, b_ub_all):
-            A_ub2.append([float(v) for v in row] + [_row_norm(row)])
-            b_ub2.append(float(rhs))
-
-        A_eq2: list[list[float]] = []
-        b_eq2: list[float] = []
-        for row, rhs in zip(self.A_eq, self.b_eq):
-            A_eq2.append([float(v) for v in row] + [0.0])
-            b_eq2.append(float(rhs))
-
-        bounds2 = list(self.bounds) + [(0.0, None)]
-        res = linprog_solve(
-            c,
-            A_ub=A_ub2,
-            b_ub=b_ub2,
-            A_eq=A_eq2 if A_eq2 else None,
-            b_eq=b_eq2 if b_eq2 else None,
-            bounds=bounds2,
-            method="highs",
-            require_success=False,
-            context="PolyhedralSet.chebyshev_center",
-        )
-        if not bool(getattr(res, "success", False)):
-            return None
-        sol = [float(v) for v in res.x.tolist()]
-        return sol[:-1], float(sol[-1])
+        return self._largest_ball(context="PolyhedralSet.chebyshev_center")[0]
 
     def chebyshev_center_with_diag(
         self,
@@ -1025,45 +1107,7 @@ class PolyhedralSet:
         >>> cc is None or len(cc[0]) == 1
         True
         """
-        # Keep behavior consistent with chebyshev_center.
-        A_ub_all, b_ub_all = self._hrep_with_bounds_as_ub()
-        if not A_ub_all:
-            x, res = self.sample_point_with_diag()
-            if x is None:
-                return None, res
-            return (x, float("inf")), res
-
-        n = self.n_vars
-        c = [0.0] * n + [-1.0]
-
-        A_ub2: list[list[float]] = []
-        b_ub2: list[float] = []
-        for row, rhs in zip(A_ub_all, b_ub_all):
-            A_ub2.append([float(v) for v in row] + [_row_norm(row)])
-            b_ub2.append(float(rhs))
-
-        A_eq2: list[list[float]] = []
-        b_eq2: list[float] = []
-        for row, rhs in zip(self.A_eq, self.b_eq):
-            A_eq2.append([float(v) for v in row] + [0.0])
-            b_eq2.append(float(rhs))
-
-        bounds2 = list(self.bounds) + [(0.0, None)]
-        res = linprog_solve(
-            c,
-            A_ub=A_ub2,
-            b_ub=b_ub2,
-            A_eq=A_eq2 if A_eq2 else None,
-            b_eq=b_eq2 if b_eq2 else None,
-            bounds=bounds2,
-            method="highs",
-            require_success=False,
-            context="PolyhedralSet.chebyshev_center_with_diag",
-        )
-        if not bool(getattr(res, "success", False)):
-            return None, res
-        sol = [float(v) for v in res.x.tolist()]
-        return (sol[:-1], float(sol[-1])), res
+        return self._largest_ball(context="PolyhedralSet.chebyshev_center_with_diag")
 
     def extreme_points(
         self, *, tol: float = DEFAULT_GEOMETRY_TOL, max_dim: int = DEFAULT_GEOMETRY_MAX_DIM
@@ -1083,8 +1127,8 @@ class PolyhedralSet:
         ----------
         tol
             Numerical tolerance for deciding whether a constraint is tight. It is absolute
-            for data of order 1 or smaller, and relative to the largest right-hand side
-            otherwise.
+            and includes a small margin for rounding errors, proportional to the size of the
+            right-hand sides.
         max_dim
             Safety limit: only dimensions `n <= max_dim` are supported.
 
@@ -1111,13 +1155,16 @@ class PolyhedralSet:
         """
         n = self.n_vars
         if n > int(max_dim):
-            raise NotSupportedError(f"extreme_points only supported for n<={max_dim} (got n={n})")
+            raise NotSupportedError(
+                f"extreme_points: the number of vertices grows exponentially with the dimension, and "
+                f"the limit is {max_dim} (got {n}). Pass a larger `max_dim` to run it anyway."
+            )
 
         # Convert bounds to inequalities once (cached) so vertices on bounds are found.
         A_ub_all, b_ub_all = self._hrep_with_bounds_as_ub()
 
         t = max(1e-12, float(tol))
-        A_eq, b_eq, bad = _reduce_equalities(self.A_eq, self.b_eq, n_vars=n, tol=t)
+        A_eq, b_eq, bad = self._independent_equalities(tol=t)
         if bad:
             return []
 
@@ -1155,7 +1202,7 @@ class PolyhedralSet:
         # Work with right-hand sides of order 1.
         scale = max((abs(v) for v in rhs), default=0.0) or 1.0
         rhs = [v / scale for v in rhs]
-        t_scaled = t * max(1.0, 1.0 / scale)
+        t_scaled = t / scale + RELATIVE_TOL
 
         verts: list[list[float]] = []
         seen: set[tuple[int, ...]] = set()
@@ -1406,13 +1453,12 @@ class PolyhedralSet:
             x = [float(v) for v in x0]
         else:
             x = [float(v) for v in start_point]
-            if len(x) != n:
-                raise InvalidParameterError("start_point must have length n_vars")
+            check_length(x, n, name="start_point", per="variable")
 
         A_ub_all, b_ub_all = self._hrep_with_bounds_as_ub()
-        t_tol = float(tol)
+        t_tol = margin(tol, max((abs(v) for v in [*self.b_ub, *self.b_eq, *x]), default=0.0))
         # Independent rows, so that the projection below is well defined.
-        A_eq, b_eq, _ = _reduce_equalities(self.A_eq, self.b_eq, n_vars=n, tol=max(1e-12, t_tol))
+        A_eq, b_eq, _ = self._independent_equalities(tol=max(1e-12, float(tol)))
 
         def project_to_eq_nullspace(d: list[float]) -> list[float]:
             if not A_eq:

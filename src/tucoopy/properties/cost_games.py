@@ -14,6 +14,7 @@ True
 """
 from __future__ import annotations
 
+from ..base.tolerance import game_margin
 from ..base.types import GameProtocol
 from ..base.coalition import all_coalitions
 from ..base.exceptions import InvalidGameError
@@ -36,6 +37,7 @@ def is_cost_game(game: GameProtocol, *, eps: float = 1e-12, max_players: int | N
     """
     n = game.n_players
     require_max_players(game, max_players=max_players, context="is_cost_game")
+    eps = game_margin(game, eps)
 
     # Non-positive values
     for S in all_coalitions(n):

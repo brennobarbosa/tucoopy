@@ -323,8 +323,9 @@ def coalition_sum(coalition: Coalition, x: Iterable[float], *, n_players: int) -
     n = int(n_players)
     if n < 0:
         raise InvalidCoalitionError("n_players must be >= 0")
-    if len(xs) != n:
-        raise InvalidCoalitionError("x must have length n_players")
+    from ._checks import check_length
+
+    check_length(xs, n)
     s = 0.0
     for i in range(n):
         if S & (1 << i):
@@ -389,8 +390,9 @@ def coalition_sums(x: Iterable[float], *, n_players: int) -> list[float]:
     n = int(n_players)
     if n < 0:
         raise InvalidCoalitionError("n_players must be >= 0")
-    if len(xs) != n:
-        raise InvalidCoalitionError("x must have length n_players")
+    from ._checks import check_length
+
+    check_length(xs, n)
 
     out = [0.0] * (1 << n)
     for mask in range(1, 1 << n):
