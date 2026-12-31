@@ -353,7 +353,7 @@
             },
             "lp": {
               "type": "object",
-              "description": "Optional LP-based explanations (requires SciPy at generation time).",
+              "description": "Optional LP-based explanations (requires an LP backend at generation time).",
               "properties": {
                 "balancedness_check": {
                   "type": "object",

@@ -36,9 +36,9 @@ def main() -> None:
     print("Shapley value:", phi)
 
     try:
-        import scipy  # noqa: F401
+        import highspy  # noqa: F401
     except Exception:
-        print("\nCore vertices require an LP backend (recommended: SciPy).")
+        print("\nCore vertices require an LP backend (highspy).")
         print('Install with: pip install "tucoopy[lp]"')
         return
 

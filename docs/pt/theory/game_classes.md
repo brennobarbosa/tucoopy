@@ -106,4 +106,4 @@ for name, g in games.items():
 # singles False True False
 ```
 
-A maioria das verificações percorre pares de coalizões e, por isso, aceita um limite de jogadores no parâmetro `max_players`. A função `balancedness_check` é diferente: ela resolve um programa linear e precisa de um [backend de PL](../guides/lp_backends.md).
+A maioria das verificações percorre pares de coalizões e, por isso, aceita um limite de jogadores no parâmetro `max_players`. A função `balancedness_check` é diferente: ela resolve um programa linear e precisa de um [solver de PL](../guides/lp_backends.md).

@@ -8,7 +8,7 @@ The public API is intentionally small at the top level; most functionality lives
 from tucoopy import Core, Game, glove_game, mask_from_players, nucleolus, shapley_value, weighted_voting_game
 ```
 
-`nucleolus` needs an LP backend when called. See [LP backends](../guides/lp_backends.md).
+`nucleolus` needs an LP solver when called. See [Linear programming](../guides/lp_backends.md).
 
 ## Subpackages
 
@@ -94,4 +94,4 @@ from tucoopy import Core, Game, glove_game, mask_from_players, nucleolus, shaple
 
 ### `tucoopy.backends`
 
-- `linprog_solve`, `LinprogResult`, `LinprogFailure`
+- `linprog_solve`, `LinprogResult`, `ConstraintInfo`, `LinprogFailure`

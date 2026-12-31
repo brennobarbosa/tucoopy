@@ -64,9 +64,9 @@ class TestTheoryCanonic(unittest.TestCase):
 
         try:
             import numpy  # noqa: F401
-            import scipy.optimize  # noqa: F401
+            import highspy  # noqa: F401
         except Exception:
-            self.skipTest("requires tucoopy[lp] (SciPy + NumPy)")
+            self.skipTest("requires tucoopy[lp] (highspy + NumPy)")
 
         from tucoopy.geometry.least_core_set import least_core  # noqa: E402
 
@@ -97,7 +97,7 @@ class TestTheoryCanonic(unittest.TestCase):
 
         g = Game.from_coalitions(n_players=2, values={0: 0.0, 3: 1.0})
 
-        # In the minimal install (no SciPy/NumPy), this should fail with a clear hint.
+        # In the minimal install (no highspy/NumPy), this should fail with a clear hint.
         try:
             _ = least_core(g)
         except MissingOptionalDependencyError as e:

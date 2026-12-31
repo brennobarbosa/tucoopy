@@ -14,10 +14,6 @@ Alguns recursos dependem de outras bibliotecas, que podem ser instaladas como ex
   ```bash
   pip install "tucoopy[lp]"
   ```
-- Uma alternativa ao SciPy para programação linear (PuLP):
-  ```bash
-  pip install "tucoopy[lp_alt]"
-  ```
 - Rotinas que usam NumPy, como o kernel e o prekernel:
   ```bash
   pip install "tucoopy[fast]"

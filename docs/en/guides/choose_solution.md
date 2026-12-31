@@ -20,4 +20,4 @@ Start from the question you want to answer.
 - `tau_value` and `gately_point` raise `InvalidGameError` when the solution is not defined for
   the game, instead of returning a meaningless vector.
 - For many players, prefer sampled estimates: see [Working with large games](large_games.md).
-- LP methods need a backend: see [LP backends](lp_backends.md).
+- LP methods need a solver: see [Linear programming](lp_backends.md).

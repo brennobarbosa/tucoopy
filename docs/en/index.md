@@ -18,8 +18,7 @@ It provides:
 - Keep a clean, well-structured API: a small top-level surface, with most functionality organized in subpackages.
 - Prefer correctness and clear diagnostics over maximum performance; many routines are exponential and intended for small `n`.
 - Optional heavy dependencies:
-  - `tucoopy[lp]` enables LP-based methods via `SciPy` (least-core, nucleolus, balancedness, bargaining set, ...)
-  - `tucoopy[lp_alt]` enables an alternative LP backend via `PuLP`
+  - `tucoopy[lp]` enables LP-based methods via `HiGHS` (least-core, nucleolus, balancedness, bargaining set, ...)
   - `tucoopy[fast]` enables `NumPy`-based helpers (kernel / prekernel)
   - `tucoopy[viz]` enables simple 2-3 player visualization via `Matplotlib`
 

@@ -5,16 +5,10 @@ This module contains small, serialization-friendly helpers to extract a stable
 subset of information from LP solver results, plus higher-level helpers used by
 tucoopy to expose LP-based explanations in analysis outputs.
 
-The low-level extractor `linprog_diagnostics` is designed to work with:
-
-- SciPy/HiGHS ``scipy.optimize.linprog`` result objects, and
-- the fallback `tucoopy.backends.lp.LinprogResult` wrapper used by the PuLP backend.
-
 Notes
 -----
-SciPy is an optional dependency in tucoopy. If SciPy (or the configured LP backend)
-is unavailable, higher-level helpers may raise an `ImportError` suggesting
-installing extra dependencies (e.g. ``pip install "tucoopy[lp]"``).
+Linear programming is optional in tucoopy. If no solver is installed, higher-level helpers raise an
+`ImportError` that says what to install (``pip install "tucoopy[lp]"``).
 
 Examples
 --------
@@ -29,13 +23,14 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import Any
 
+from ..backends.lp import LinprogResult
 from ..base.types import GameProtocol
 
 
 @dataclass(frozen=True)
 class LinprogDiagnostics:
     """
-    Diagnostics extracted from SciPy/HiGHS linear programming results.
+    Diagnostics of a linear program solved by HiGHS.
 
     Parameters
     ----------
@@ -91,14 +86,14 @@ class LinprogDiagnostics:
         return asdict(self)
 
 
-def linprog_diagnostics(res: Any) -> LinprogDiagnostics:
+def linprog_diagnostics(res: LinprogResult) -> LinprogDiagnostics:
     """
-    Extracts a stable subset of diagnostics from SciPy/HiGHS linprog results.
+    Extracts what is worth showing or saving from the result of a linear program.
 
     Parameters
     ----------
-    res : Any
-        Result object from linprog solver.
+    res : LinprogResult
+        Result of `tucoopy.backends.lp.linprog_solve`.
 
     Returns
     -------
@@ -113,37 +108,17 @@ def linprog_diagnostics(res: Any) -> LinprogDiagnostics:
     >>> diag.status
     0
     """
-    status = getattr(res, "status", None)
-    message = getattr(res, "message", None)
-    fun = getattr(res, "fun", None)
-    x = getattr(res, "x", None)
-    x_list = [float(v) for v in x.tolist()] if x is not None and hasattr(x, "tolist") else None
-    ineqlin = getattr(res, "ineqlin", None)
-    eqlin = getattr(res, "eqlin", None)
-    ineq_res = getattr(ineqlin, "residual", None) if ineqlin is not None else None
-    ineq_mar = getattr(ineqlin, "marginals", None) if ineqlin is not None else None
-    eq_mar = getattr(eqlin, "marginals", None) if eqlin is not None else None
-    ineq_res_list = (
-        [float(v) for v in ineq_res.tolist()]
-        if ineq_res is not None and hasattr(ineq_res, "tolist")
-        else None
-    )
-    ineq_mar_list = (
-        [float(v) for v in ineq_mar.tolist()]
-        if ineq_mar is not None and hasattr(ineq_mar, "tolist")
-        else None
-    )
-    eq_mar_list = (
-        [float(v) for v in eq_mar.tolist()] if eq_mar is not None and hasattr(eq_mar, "tolist") else None
-    )
+    def numbers(values: Any) -> list[float] | None:
+        return None if values is None else [float(v) for v in values]
+
     return LinprogDiagnostics(
-        status=status,
-        message=str(message) if message is not None else None,
-        fun=float(fun) if fun is not None else None,
-        x=x_list,
-        ineqlin_residual=ineq_res_list,
-        ineqlin_marginals=ineq_mar_list,
-        eqlin_marginals=eq_mar_list,
+        status=res.status,
+        message=res.message,
+        fun=res.fun,
+        x=numbers(res.x),
+        ineqlin_residual=numbers(res.ineqlin and res.ineqlin.residual),
+        ineqlin_marginals=numbers(res.ineqlin and res.ineqlin.marginals),
+        eqlin_marginals=numbers(res.eqlin and res.eqlin.marginals),
     )
 
 

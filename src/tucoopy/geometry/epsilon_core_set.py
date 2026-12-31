@@ -527,7 +527,7 @@ def least_core_polytope(
     The **least-core** is the epsilon-core with the smallest epsilon for which
     the epsilon-core is non-empty. This function:
 
-    1. computes least-core epsilon via an LP (SciPy/HiGHS),
+    1. computes least-core epsilon via an LP,
     2. enumerates vertices of the resulting epsilon-core (small $n$, brute force).
 
     Parameters
@@ -548,7 +548,7 @@ def least_core_polytope(
 
     Requires
     --------
-    SciPy at runtime (install with: ``pip install "tucoopy[lp]"``).
+    an LP backend at runtime (install with: ``pip install "tucoopy[lp]"``).
 
     Examples
     --------

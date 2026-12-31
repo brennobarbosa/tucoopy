@@ -7,7 +7,7 @@ This example computes the modiclus of a small TU game.
 
 Warning
 -------
-This example requires an LP backend at runtime (recommended: SciPy).
+This example requires an LP backend at runtime (highspy).
 Install with: `pip install \"tucoopy[lp]\"`.
 """
 
@@ -21,9 +21,9 @@ from tucoopy.solutions.modiclus import modiclus
 
 def main() -> None:
     try:
-        import scipy  # noqa: F401
+        import highspy  # noqa: F401
     except Exception:
-        print('This example requires SciPy. Install with: pip install "tucoopy[lp]"')
+        print('This example requires highspy. Install with: pip install "tucoopy[lp]"')
         return
 
     g = Game.from_coalitions(

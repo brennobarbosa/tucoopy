@@ -42,7 +42,7 @@ O fluxo recomendado tem três etapas:
 
 ## Por que manter dois projetos
 
-A separação permite que cada parte se concentre no que faz melhor. O projeto em JavaScript cuida da **visualização** e permanece leve, sem dependências pesadas. O projeto em Python cuida da **correção** dos algoritmos e dos **diagnósticos**, podendo contar com bibliotecas como SciPy e NumPy.
+A separação permite que cada parte se concentre no que faz melhor. O projeto em JavaScript cuida da **visualização** e permanece leve, sem dependências pesadas. O projeto em Python cuida da **correção** dos algoritmos e dos **diagnósticos**, podendo contar com bibliotecas como HiGHS e NumPy.
 
 Sem essa divisão, o renderizador acabaria se tornando uma biblioteca numérica pesada, e a biblioteca Python ficaria presa às decisões de desenho.
 

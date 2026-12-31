@@ -71,7 +71,7 @@ class NucleolusResult:
         For each round, the list of coalitions that were tight (achieved the
         maximum excess) at that level.
     lp_rounds : list[LinprogDiagnostics] | None
-        Optional diagnostics from each LP solve (HiGHS / SciPy).
+        Optional diagnostics from each LP solve (HiGHS).
     """
 
     x: list[float]
@@ -79,7 +79,7 @@ class NucleolusResult:
     levels: list[float]
     # Optional per-round diagnostics: tight coalitions achieving the max excess.
     tight_sets: list[list[int]] | None = None
-    # Optional per-round solver diagnostics (SciPy/HiGHS).
+    # Optional per-round solver diagnostics (HiGHS).
     lp_rounds: list[LinprogDiagnostics] | None = None
 
 
@@ -204,7 +204,7 @@ def prenucleolus(
     -----
     - Only **efficiency** is enforced (no individual rationality).
     - The result may lie outside the imputation set.
-    - Requires SciPy/HiGHS at runtime (`pip install "tucoopy[lp]"`).
+    - Requires an LP backend at runtime (`pip install "tucoopy[lp]"`).
     - The algorithm terminates when the solution is uniquely determined
       by the accumulated tight constraints.
 
@@ -283,7 +283,7 @@ def nucleolus(
     - The nucleolus always lies in the imputation set.
     - It is one of the most important solution concepts in cooperative
       game theory due to its strong stability properties.
-    - Requires SciPy/HiGHS at runtime (`pip install "tucoopy[lp]"`).
+    - Requires an LP backend at runtime (`pip install "tucoopy[lp]"`).
     - The algorithm terminates when enough tight coalitions determine
       the allocation uniquely.
 

@@ -18,8 +18,7 @@ pip install -e ".[dev,docs]"
 
 Se for trabalhar em partes que usam dependências opcionais, instale também os extras correspondentes:
 
-- `lp`: `pip install -e ".[lp]"`, para programação linear com SciPy
-- `lp_alt`: `pip install -e ".[lp_alt]"`, para programação linear com PuLP
+- `lp`: `pip install -e ".[lp]"`, para programação linear com o HiGHS
 - `fast`: `pip install -e ".[fast]"`, para as rotinas que usam NumPy
 - `viz`: `pip install -e ".[viz]"`, para os gráficos com Matplotlib
 

@@ -124,7 +124,7 @@ def modiclus(
       follow Sudholter's definition and use all ordered pairs of coalitions
       S, T of N, S != T, including the empty and the grand coalition (whose
       excess is 0).
-    - Requires SciPy/HiGHS at runtime (`pip install "tucoopy[lp]"`).
+    - Requires an LP backend at runtime (`pip install "tucoopy[lp]"`).
 
     References
     ----------

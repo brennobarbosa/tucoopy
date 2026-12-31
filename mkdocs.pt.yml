@@ -81,7 +81,7 @@ nav:
       - Diagnosticando resultados: guides/diagnostics.md
       - Trabalhando com jogos grandes: guides/large_games.md
       - Desempenho e limites: guides/performance.md
-      - Backends de programação linear: guides/lp_backends.md
+      - Programação linear: guides/lp_backends.md
       - Tolerâncias numéricas: guides/tolerances.md
       - Visualização com Matplotlib: guides/vizualization.md
       - Especificação de animação: guides/animation_spec.md

@@ -11,7 +11,7 @@ As funções de `tucoopy.solutions` recebem um jogo e devolvem uma única aloca�
 
 ## Baseadas em reclamações
 
-Estas funções precisam de um [backend de programação linear](../guides/lp_backends.md).
+Estas funções precisam de um [solver de programação linear](../guides/lp_backends.md).
 
 - [`nucleolus`, `prenucleolus`](../reference/solutions/nucleolus.md), com as versões per capita, proporcional e de ruptura
 - [`modiclus`](../reference/solutions/modiclus.md): exige o valor de todas as $2^n$ coalizões

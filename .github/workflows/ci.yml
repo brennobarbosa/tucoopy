@@ -104,7 +104,7 @@ jobs:
       - name: Install (editable + extras)
         run: |
           python -m pip install -U pip
-          python -m pip install -e ".[dev,lp,lp_alt,fast,viz]" jsonschema coopgame-py
+          python -m pip install -e ".[dev,lp,fast,viz]" jsonschema coopgame-py scipy
 
       - name: Pytest
         run: |

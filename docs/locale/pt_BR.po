@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tucoopy VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 17:39-0300\n"
+"POT-Creation-Date: 2026-12-31 20:18-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -708,14 +708,6 @@ msgstr "Exige que `game` exponha `.v` (o dicionário da função característica
 #. tucoopy.base.types.require_tabular_game
 msgid "If the object does not provide a `.v` mapping."
 msgstr "Se o objeto não oferecer um dicionário `.v`."
-
-#. tucoopy.base.types.LPBackend
-msgid "Protocol for LP backends (intentionally minimal)."
-msgstr "Protocolo dos backends de programação linear (mínimo de propósito)."
-
-#. tucoopy.base.types.LPBackend
-msgid "Solves a linear program with given coefficients and options."
-msgstr "Resolve um problema de programação linear com os coeficientes e as opções dados."
 
 #. tucoopy.diagnostics.allocation_diagnostics
 msgid "Allocation-level diagnostics."
@@ -1676,30 +1668,16 @@ msgstr ""
 "tucoopy usa para incluir explicações baseadas em PL nas análises."
 
 #. tucoopy.diagnostics.linprog_diagnostics
-msgid "The low-level extractor `linprog_diagnostics` is designed to work with:"
-msgstr "A função de baixo nível `linprog_diagnostics` funciona com:"
-
-#. tucoopy.diagnostics.linprog_diagnostics
-msgid "SciPy/HiGHS ``scipy.optimize.linprog`` result objects, and"
-msgstr "os resultados de ``scipy.optimize.linprog`` (SciPy/HiGHS), e"
-
-#. tucoopy.diagnostics.linprog_diagnostics
-msgid "the fallback `tucoopy.backends.lp.LinprogResult` wrapper used by the PuLP backend."
-msgstr "a classe alternativa `tucoopy.backends.lp.LinprogResult`, usada pelo backend PuLP."
-
-#. tucoopy.diagnostics.linprog_diagnostics
 msgid ""
-"SciPy is an optional dependency in tucoopy. If SciPy (or the configured LP backend) is "
-"unavailable, higher-level helpers may raise an `ImportError` suggesting installing extra "
-"dependencies (e.g. ``pip install \"tucoopy[lp]\"``)."
+"Linear programming is optional in tucoopy. If no solver is installed, higher-level helpers raise "
+"an `ImportError` that says what to install (``pip install \"tucoopy[lp]\"``)."
 msgstr ""
-"O SciPy é uma dependência opcional do tucoopy. Se ele (ou o backend de PL configurado) não "
-"estiver disponível, as funções de nível mais alto podem lançar um `ImportError` que sugere "
-"instalar as dependências extras (por exemplo, ``pip install \"tucoopy[lp]\"``)."
+"A programação linear é opcional no tucoopy. Se nenhum solver estiver instalado, as funções de "
+"nível mais alto lançam um `ImportError` que diz o que instalar (``pip install \"tucoopy[lp]\"``)."
 
 #. tucoopy.diagnostics.linprog_diagnostics.LinprogDiagnostics
-msgid "Diagnostics extracted from SciPy/HiGHS linear programming results."
-msgstr "Diagnósticos extraídos dos resultados de programação linear do SciPy/HiGHS."
+msgid "Diagnostics of a linear program solved by HiGHS."
+msgstr "Diagnósticos de um programa linear resolvido pelo HiGHS."
 
 #. tucoopy.diagnostics.linprog_diagnostics.LinprogDiagnostics
 msgid "Solver status code."
@@ -1734,12 +1712,12 @@ msgid "Returns diagnostics as a dictionary."
 msgstr "Retorna os diagnósticos em forma de dicionário."
 
 #. tucoopy.diagnostics.linprog_diagnostics.linprog_diagnostics
-msgid "Extracts a stable subset of diagnostics from SciPy/HiGHS linprog results."
-msgstr "Extrai um conjunto estável de diagnósticos dos resultados do linprog (SciPy/HiGHS)."
+msgid "Extracts what is worth showing or saving from the result of a linear program."
+msgstr "Extrai do resultado de um programa linear o que vale a pena mostrar ou salvar."
 
 #. tucoopy.diagnostics.linprog_diagnostics.linprog_diagnostics
-msgid "Result object from linprog solver."
-msgstr "Objeto de resultado do solucionador linprog."
+msgid "Result of `tucoopy.backends.lp.linprog_solve`."
+msgstr "Resultado de `tucoopy.backends.lp.linprog_solve`."
 
 #. tucoopy.diagnostics.linprog_diagnostics.linprog_diagnostics
 msgid "Diagnostics extracted from the result."
@@ -3495,8 +3473,8 @@ msgid ""
 msgstr "O **least-core** é o ε-núcleo com o menor epsilon para o qual ele não é vazio. Esta função:"
 
 #. tucoopy.geometry.epsilon_core_set.least_core_polytope
-msgid "computes least-core epsilon via an LP (SciPy/HiGHS),"
-msgstr "calcula o epsilon do least-core por PL (SciPy/HiGHS),"
+msgid "computes least-core epsilon via an LP,"
+msgstr "calcula o epsilon do least-core com um PL,"
 
 #. tucoopy.geometry.epsilon_core_set.least_core_polytope
 msgid "enumerates vertices of the resulting epsilon-core (small $n$, brute force)."
@@ -3524,8 +3502,8 @@ msgid "Requires"
 msgstr "Requisitos"
 
 #. tucoopy.geometry.epsilon_core_set.least_core_polytope
-msgid "SciPy at runtime (install with: ``pip install \"tucoopy[lp]\"``)."
-msgstr "SciPy em tempo de execução (instale com ``pip install \"tucoopy[lp]\"``)."
+msgid "an LP backend at runtime (install with: ``pip install \"tucoopy[lp]\"``)."
+msgstr "um solver de PL na execução (instale com ``pip install \"tucoopy[lp]\"``)."
 
 #. tucoopy.geometry.imputation_set
 msgid "Imputation and pre-imputation sets."
@@ -4821,8 +4799,8 @@ msgid "Least-core value ``epsilon*`` (computed lazily)."
 msgstr "Valor do least-core, ``epsilon*`` (calculado no primeiro acesso)."
 
 #. tucoopy.geometry.least_core_set.LeastCore.epsilon
-msgid "This requires an LP backend (typically SciPy/HiGHS via ``tucoopy[lp]``)."
-msgstr "Exige um backend de PL (em geral, SciPy/HiGHS, via ``tucoopy[lp]``)."
+msgid "This requires an LP backend (``pip install \"tucoopy[lp]\"``)."
+msgstr "Precisa de um solver de PL (``pip install \"tucoopy[lp]\"``)."
 
 #. tucoopy.geometry.least_core_set.LeastCore.epsilon_core
 msgid "Epsilon-core object at ``epsilon*``."
@@ -5127,8 +5105,8 @@ msgid "projecting extreme points to selected coordinates."
 msgstr "projetar os pontos extremos nas coordenadas escolhidas."
 
 #. tucoopy.geometry.polyhedron.PolyhedralSet
-msgid "LP-based methods require an LP backend (SciPy/HiGHS or PuLP via your `linprog_solve` wrapper)."
-msgstr "Os métodos baseados em PL exigem um backend (SciPy/HiGHS ou PuLP, por meio de `linprog_solve`)."
+msgid "LP-based methods require an LP backend (`pip install \"tucoopy[lp]\"`)."
+msgstr "Os métodos baseados em PL precisam de um solver (`pip install \"tucoopy[lp]\"`)."
 
 #. tucoopy.geometry.polyhedron.PolyhedralSet
 msgid ""
@@ -5243,10 +5221,6 @@ msgstr ""
 #. tucoopy.geometry.polyhedron.PolyhedralSet.is_empty
 msgid "True if the set is infeasible (empty); False otherwise."
 msgstr "True se o conjunto for inviável (vazio); False caso contrário."
-
-#. tucoopy.geometry.polyhedron.PolyhedralSet.is_empty
-msgid "Requires an LP backend at runtime (e.g. SciPy/HiGHS through `linprog_solve`)."
-msgstr "Exige um backend de PL em tempo de execução (por exemplo, SciPy/HiGHS, via `linprog_solve`)."
 
 #. tucoopy.geometry.polyhedron.PolyhedralSet.affine_dimension
 msgid "Estimate the affine dimension of the equality/bound hull."
@@ -7411,11 +7385,10 @@ msgstr ""
 #. tucoopy.properties.balancedness
 msgid ""
 "The LP has one variable per non-empty, non-grand coalition, i.e. ``2^n - 2``. This grows quickly "
-"with ``n`` and typically requires an LP backend (SciPy HiGHS)."
+"with ``n`` and typically requires an LP backend (HiGHS)."
 msgstr ""
-"O problema de PL tem uma variável para cada coalizão não vazia diferente da grande coalizão, isto"
-" é, ``2^n - 2``. Esse número cresce rapidamente com ``n``, e em geral é preciso um backend de PL "
-"(SciPy/HiGHS)."
+"O PL tem uma variável para cada coalizão não vazia e diferente da grande coalizão, ou seja, ``2^n"
+" - 2``. Esse número cresce depressa com ``n``, e em geral é preciso um solver de PL (HiGHS)."
 
 #. tucoopy.properties.balancedness.BalancednessResult
 msgid "Result of a Bondareva–Shapley balancedness check."
@@ -7447,8 +7420,8 @@ msgid "Warning"
 msgstr "Atenção"
 
 #. tucoopy.properties.balancedness.balancedness_check
-msgid "Requires: SciPy (`pip install \"tucoopy[lp]\"`)"
-msgstr "Exige o SciPy (`pip install \"tucoopy[lp]\"`)"
+msgid "Requires an LP backend (`pip install \"tucoopy[lp]\"`)"
+msgstr "Precisa de um solver de PL (`pip install \"tucoopy[lp]\"`)"
 
 #. tucoopy.properties.basic
 msgid "Basic property checks for TU cooperative games."
@@ -7940,10 +7913,10 @@ msgstr "Se o conjunto de imputações for vazio, isto é, $\\sum_i v(\\{i\\}) > 
 
 #. tucoopy.solutions.exact.exact_nucleolus
 msgid ""
-"Does not need SciPy. For games with more players, use "
+"Does not need a solver. For games with more players, use "
 "[`nucleolus`][tucoopy.solutions.nucleolus.nucleolus]."
 msgstr ""
-"Não precisa do SciPy. Para jogos com mais jogadores, use "
+"Não precisa de um solver. Para jogos com mais jogadores, use "
 "[`nucleolus`][tucoopy.solutions.nucleolus.nucleolus]."
 
 #. tucoopy.solutions.exact.exact_nucleolus
@@ -8343,10 +8316,6 @@ msgstr ""
 "a grande coalizão (cujos excessos são 0)."
 
 #. tucoopy.solutions.modiclus.modiclus
-msgid "Requires SciPy/HiGHS at runtime (`pip install \"tucoopy[lp]\"`)."
-msgstr "Exige o SciPy/HiGHS em tempo de execução (`pip install \"tucoopy[lp]\"`)."
-
-#. tucoopy.solutions.modiclus.modiclus
 msgid ""
 "Sudholter, P. (1997). The modified nucleolus: properties and axiomatizations. International "
 "Journal of Game Theory, 26(2), 147-182."
@@ -8465,8 +8434,8 @@ msgid ""
 msgstr "Para cada rodada, a lista das coalizões que atingem o excesso máximo naquele nível."
 
 #. tucoopy.solutions.nucleolus.NucleolusResult
-msgid "Optional diagnostics from each LP solve (HiGHS / SciPy)."
-msgstr "Diagnósticos opcionais de cada problema de PL (HiGHS/SciPy)."
+msgid "Optional diagnostics from each LP solve (HiGHS)."
+msgstr "Diagnósticos opcionais de cada PL resolvido (HiGHS)."
 
 #. tucoopy.solutions.nucleolus.prenucleolus
 msgid "Compute the **pre-nucleolus** of a TU cooperative game."

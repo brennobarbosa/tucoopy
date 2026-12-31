@@ -1,49 +1,58 @@
-# LP backends (SciPy vs PuLP)
+# Linear programming
 
-Some `tucoopy` algorithms need to solve Linear Programming (LP) problems, for example:
+Some methods of `tucoopy` solve linear programs (LP): the least core, the nucleolus, the modiclus, the bargaining
+sets, the Bondareva-Shapley test of balancedness and several questions about polyhedra.
 
-- least-core / nucleolus / modiclus
-- balancedness checks (Bondareva-Shapley)
+The solver is [HiGHS](https://highs.dev), an open-source project. It comes in a small package without other
+dependencies than NumPy:
 
-These methods use a single adapter: `tucoopy.backends.lp.linprog_solve`.
+```bash
+pip install "tucoopy[lp]"
+```
 
-## Options
+If it is missing, the methods that need it raise `MissingOptionalDependencyError` and say what to install.
 
-### SciPy (recommended)
+## Without a solver
 
-- Extra: `pip install "tucoopy[lp]"`
-- Implementation: `scipy.optimize.linprog` (HiGHS)
-- Best when you already have constraints in matrix form (`A_ub`, `A_eq`, ...), which is how `tucoopy` solvers are written.
+For small games, [`exact_nucleolus`](../reference/solutions/exact.md) and `exact_prenucleolus` need no solver and
+return fractions instead of rounded numbers. The Shapley value, the power indices and the test of whether an
+allocation is in the core do not need one either.
 
-### PuLP (alternative / fallback)
+## In the browser
 
-- Extra: `pip install "tucoopy[lp_alt]"`
-- Implementation: a PuLP model solved by CBC (default)
-- Useful if you cannot install SciPy, or if you later need MILP (integer/binary).
+`tucoopy` also runs in [Pyodide](https://pyodide.org), which is Python inside a web page. HiGHS is one of the packages
+that Pyodide provides, so the installation is the same:
 
-## How to choose
+```js
+const pyodide = await loadPyodide();
+await pyodide.loadPackage("micropip");
+await pyodide.runPythonAsync(`
+  import micropip
+  await micropip.install("tucoopy[lp]")
+  from tucoopy import Game, nucleolus
+`);
+```
 
-- Prefer SciPy for performance/robustness in continuous LP.
-- Use PuLP when SciPy is not available or you need MILP (tucoopy does not use MILP today).
+## Solve a problem of your own
 
-## Example
+All methods call the function `linprog_solve`, which you can also use. It minimizes a cost subject to inequalities,
+equalities and bounds:
 
 ```py
 from tucoopy.backends.lp import linprog_solve
 
 res = linprog_solve(
-    [1.0, 0.0],               # minimize x
-    A_eq=[[1.0, 1.0]],         # x + y = 1
-    b_eq=[1.0],
-    bounds=[(0, None), (0, None)],
-    backend="scipy",           # or "pulp"
+    [2.0, 1.0],         # minimize 2x + y
+    A_ub=[[-1.0, -1.0]],  # x + y >= 3, written with <=
+    b_ub=[-3.0],
+    bounds=(0, None),   # x, y >= 0
 )
-print([float(xi) for xi in res.x])  # [0.0, 1.0]
+print(res.x.tolist(), res.fun)       # [0.0, 3.0] 3.0
+print(res.ineqlin.marginals.tolist())  # [-1.0]
 ```
 
-## Backend selection and PuLP versions
+The dual value of a constraint (`marginals`) is the change of the cost when its right-hand side grows by one unit.
 
-The default `backend="auto"` uses SciPy when it is installed and falls back to PuLP.
-
-PuLP 4 and later do not bundle a solver. `pip install "tucoopy[lp_alt]"` also installs CBC;
-if you install PuLP on its own, use `pip install "pulp[cbc]"`.
+The result is a `LinprogResult`. If there is no solution, the function raises `LinprogFailure`; with
+`require_success=False` it returns a result whose `success` is `False`. The dictionary `options` is passed to HiGHS,
+for example `options={"time_limit": 10.0}`.

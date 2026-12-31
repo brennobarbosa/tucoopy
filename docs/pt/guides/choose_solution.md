@@ -13,7 +13,7 @@ Não existe uma solução melhor do que as outras em todas as situações. O pon
 | Em que divisão todos têm o mesmo incentivo para romper o acordo? | `gately_point` | veja abaixo |
 | Quem tem mais poder em uma votação? | `shapley_shubik_index`, `banzhaf_index` | jogo simples |
 
-As funções marcadas com PL resolvem problemas de programação linear e precisam de uma biblioteca adicional, como explicado em [Backends de programação linear](lp_backends.md).
+As funções marcadas com PL resolvem problemas de programação linear e precisam de uma biblioteca adicional, como explicado em [Programação linear](lp_backends.md).
 
 ## O que convém lembrar
 

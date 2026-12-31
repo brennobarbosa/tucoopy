@@ -29,7 +29,7 @@ PAIR = {(0,): 0, (1,): 0, (2,): 0, (0, 1): 60, (0, 1, 2): 100}
 
 def needs_lp() -> None:
     pytest.importorskip("numpy")
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
 
 
 def random_game(r: random.Random, n: int, kind: str) -> Game:

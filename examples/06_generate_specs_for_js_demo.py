@@ -175,9 +175,9 @@ def make_4p() -> AnimationSpec:
 
 def main() -> None:
     try:
-        import scipy  # noqa: F401
+        import highspy  # noqa: F401
     except Exception:
-        print('This example requires SciPy (analysis/sets). Install with: pip install "tucoopy[lp]"')
+        print('This example requires highspy (analysis/sets). Install with: pip install "tucoopy[lp]"')
         return
 
     parser = argparse.ArgumentParser()

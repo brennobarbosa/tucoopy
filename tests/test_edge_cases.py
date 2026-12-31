@@ -23,7 +23,7 @@ class TestEdgeCases(unittest.TestCase):
         self.assertEqual(len(res.x), 3)
 
     def test_lp_normalize_bounds_variants(self) -> None:
-        # Internal helper: stable, deterministic, and does not require SciPy/PuLP.
+        # Internal helper: stable, deterministic, and does not require a solver.
         from tucoopy.backends import lp as lp_mod  # noqa: E402
 
         self.assertEqual(lp_mod._normalize_bounds(None, 2), [(0.0, None), (0.0, None)])

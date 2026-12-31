@@ -8,7 +8,7 @@ Esta página lista os nomes públicos da biblioteca. O pacote principal expõe a
 from tucoopy import Core, Game, glove_game, mask_from_players, nucleolus, shapley_value, weighted_voting_game
 ```
 
-A função `nucleolus` precisa de um backend de programação linear (PL) quando é chamada. O mesmo vale para os itens marcados com PL nesta página. Veja [Backends de programação linear](../guides/lp_backends.md).
+A função `nucleolus` precisa de um solver de programação linear (PL) quando é chamada. O mesmo vale para os itens marcados com PL nesta página. Veja [Programação linear](../guides/lp_backends.md).
 
 ## Subpacotes
 
@@ -94,4 +94,4 @@ A função `nucleolus` precisa de um backend de programação linear (PL) quando
 
 ### `tucoopy.backends`
 
-- `linprog_solve`, `LinprogResult`, `LinprogFailure`
+- `linprog_solve`, `LinprogResult`, `ConstraintInfo`, `LinprogFailure`

@@ -24,7 +24,7 @@ Optional dependencies
 Some features rely on optional dependencies and will raise a tucoopy-specific
 exception with installation instructions when missing:
 
-- LP routines: install `tucoopy[lp]` (SciPy backend)
+- LP routines: install `tucoopy[lp]` (HiGHS solver)
 - Matplotlib visualization: install `tucoopy[viz]`
 
 Examples
@@ -44,7 +44,7 @@ from .solutions import shapley_value
 from .geometry import Core
 
 # Optional convenience re-exports (still stable, but kept minimal)
-from .solutions import nucleolus  # requires SciPy at runtime when called
+from .solutions import nucleolus  # requires tucoopy[lp] at runtime when called
 
 __all__ = [
     "Game",

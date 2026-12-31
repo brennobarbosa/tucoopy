@@ -66,7 +66,7 @@ def _has_unanswered_objection_on_grid(g: Game, x: list[float], steps: int) -> bo
 
 @pytest.mark.parametrize("n, games, steps", [(3, 60, 4), (4, 25, 2)])
 def test_agrees_with_a_literal_search_for_objections(n: int, games: int, steps: int) -> None:
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
     rng = Random(0)
     outcomes = set()
     for _ in range(games):
@@ -80,7 +80,7 @@ def test_agrees_with_a_literal_search_for_objections(n: int, games: int, steps: 
 
 
 def test_witness_is_an_objection_without_an_answer() -> None:
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
     rng = Random(1)
     sizes = set()
     for _ in range(60):
@@ -99,7 +99,7 @@ def test_witness_is_an_objection_without_an_answer() -> None:
 
 
 def test_contains_the_core_and_the_prekernel() -> None:
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
     rng = Random(2)
     vertices = 0
     for _ in range(20):
@@ -113,7 +113,7 @@ def test_contains_the_core_and_the_prekernel() -> None:
 
 
 def test_contains_the_davis_maschler_set_in_superadditive_games() -> None:
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
     rng = Random(3)
     seen = set()
     for _ in range(150):
