@@ -344,3 +344,5 @@ Isso nos coloca diante de uma escolha conceitual:
 > Quando não existe uma imputação perfeitamente estável, o que devemos procurar?
 
 É aqui que entram conceitos mais refinados — que relaxam a estabilidade absoluta do núcleo e tentam capturar **o quão instável** uma imputação é.
+
+Há um teste exato para saber se o núcleo é vazio, o [teorema de Bondareva–Shapley](balancedness.md). Para medir o tamanho da instabilidade, veja [ε-núcleo e least-core](set_solutions.md).

@@ -11,6 +11,8 @@ A solution concept picks one allocation, or a set of them, according to some ide
 
 It always exists and is always efficient, but it may lie outside the core.
 
+Axioms, proof, and an example by hand: [The Shapley value](shapley_value.md).
+
 ## Banzhaf value
 
 Also an average of marginal contributions, but every coalition of the other players counts the same:
@@ -29,6 +31,8 @@ The excess $e(S,x) = v(S) - x(S)$ measures the complaint of coalition $S$. The n
 
 The **prenucleolus** drops individual rationality. The **modiclus** also considers what each coalition can block, by comparing the complaints of all pairs of coalitions.
 
+Proofs, a step-by-step computation, and the Talmud problem: [The nucleolus](nucleolus.md).
+
 ## Kernel and bargaining set
 
 Both look at pairs of players.
@@ -37,6 +41,8 @@ Both look at pairs of players.
 - **Bargaining set**: $i$ objects to $j$ by proposing a better deal without $j$. An allocation belongs to the set if $j$ can answer every such objection.
 
 $$\text{nucleolus} \in \text{kernel} \subseteq \text{bargaining set}$$
+
+Full definitions and examples: [Bargaining set and kernel](bargaining_set.md).
 
 ## Tau value and Gately point
 
@@ -70,3 +76,5 @@ for name, x in [
 ```
 
 All of them favor player 0, who belongs to the most valuable pairs, but not to the same degree. Tau and Gately happen to coincide in this game; in general they do not.
+
+To see which principles each one respects, check the table in [Solutions and axioms](axioms.md#who-satisfies-what).

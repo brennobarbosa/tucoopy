@@ -11,6 +11,8 @@ Um conceito de solução escolhe uma alocação, ou um conjunto delas, segundo a
 
 Sempre existe e é sempre eficiente, mas pode ficar fora do núcleo.
 
+Axiomas, demonstração e exemplo à mão: [O valor de Shapley](shapley_value.md).
+
 ## Valor de Banzhaf
 
 Também é uma média de contribuições marginais, mas toda coalizão dos outros jogadores conta igual:
@@ -29,6 +31,8 @@ O excesso $e(S,x) = v(S) - x(S)$ mede a reclamação da coalizão $S$. O nucleol
 
 O **prenucleolus** dispensa a racionalidade individual. O **modiclus** também considera o que cada coalizão pode bloquear, comparando as reclamações de todos os pares de coalizões.
 
+Demonstrações, cálculo passo a passo e o problema do Talmude: [O nucleolus](nucleolus.md).
+
 ## Kernel e conjunto de barganha
 
 Ambos olham para pares de jogadores.
@@ -37,6 +41,8 @@ Ambos olham para pares de jogadores.
 - **Conjunto de barganha**: $i$ faz uma objeção a $j$ propondo um acordo melhor sem $j$. Uma alocação pertence ao conjunto se $j$ consegue responder a toda objeção desse tipo.
 
 $$\text{nucleolus} \in \text{kernel} \subseteq \text{conjunto de barganha}$$
+
+Definições completas e exemplos: [Conjunto de barganha e kernel](bargaining_set.md).
 
 ## Valor tau e ponto de Gately
 
@@ -70,3 +76,5 @@ for name, x in [
 ```
 
 Todas favorecem o jogador 0, que participa dos pares mais valiosos, mas não no mesmo grau. Tau e Gately coincidem neste jogo; em geral, não coincidem.
+
+Para saber quais princípios cada uma respeita, veja a tabela em [Soluções e axiomas](axioms.md#quem-satisfaz-o-que).
