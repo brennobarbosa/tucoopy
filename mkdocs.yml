@@ -20,7 +20,7 @@ theme:
     - content.code.copy
     - content.footnote.tooltips
   logo: assets/logo.png
-  favicon: assets/favicon.ico
+  favicon: assets/favicon.png
   palette: 
     # Palette toggle for light mode
     - scheme: default
@@ -271,6 +271,6 @@ extra_javascript:
   - https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js
   - https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js
   - javascripts/katex.js
-  - javascripts/cg-tooltips.js
-  - javascripts/tucoopcore.global.js
-  - javascripts/tucoopjs-demos.js
+  # Makes the drawings described with data-drawing. Source: https://github.com/brennobarbosa/tucoopjs
+  - path: https://brennobarbosa.github.io/tucoopjs/javascripts/page.js
+    type: module

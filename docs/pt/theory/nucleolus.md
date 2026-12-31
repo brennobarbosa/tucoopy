@@ -44,6 +44,13 @@ Considere o jogo em que $v(\{1,2\})=60$, $v(\{1,3\})=40$, $v(\{2,3\})=20$ e $v(N
 
 Os maiores são $20 - x_1$ e $-x_2$. Como diminuir um deles aumenta o outro, o melhor é igualá-los, o que ocorre quando $x_1 = x_2 + 20$. Junto com $x_1 + x_2 = 80$, isso dá $x = (50, 30, 20)$, e a segunda pior reclamação vale $-30$.
 
+O desenho repete esses passos. Cada rodada diminui o maior excesso permitido, até que nenhuma divisão atenda todas as coalizões:
+
+<div
+  data-drawing="nucleolus"
+  data-game='{"players": ["1", "2", "3"], "v": {"12": 60, "13": 40, "23": 20, "123": 100}}'
+></div>
+
 O algoritmo da biblioteca segue o mesmo raciocínio. Ele resolve uma sequência de programas lineares e, em cada um, fixa as coalizões cujo excesso não pode mais ser reduzido.
 
 ```python
@@ -117,6 +124,13 @@ for estate in (100, 200, 300):
 # 200 [50.0, 75.0, 75.0]
 # 300 [50.0, 100.0, 150.0]
 ```
+
+Veja como se chega à segunda linha, com um patrimônio de 200:
+
+<div
+  data-drawing="nucleolus"
+  data-game='{"players": ["1", "2", "3"], "v": {"23": 100, "123": 200}}'
+></div>
 
 A explicação está em outra passagem do Talmude, sobre duas pessoas que disputam uma peça de roupa. Cada uma concede à outra a parte que não reivindica, e o restante, que ambas disputam, é dividido ao meio. As divisões da tabela são as únicas em que **cada par de credores** reparte segundo essa regra o total que os dois receberam. É a mesma ideia de consistência dos [jogos reduzidos](reduced_games.md).
 

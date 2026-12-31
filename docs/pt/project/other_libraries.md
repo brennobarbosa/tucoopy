@@ -26,7 +26,7 @@ Se o mais importante for a velocidade, ou se o jogo for muito grande, use a **co
 | Nucleolus em frações | 8 | **4** | 36 |
 | Nucleolus em frações | 10 | **11** | 141 |
 
-No nucleolus em frações, o tucoopy resolve o problema dual, que tem apenas $n + 1$ linhas. Os tempos dependem do jogo. Para repetir as medidas, execute `scripts/compare_coopgame.py`.
+No nucleolus em frações, o tucoopy resolve o problema dual, que tem apenas $n + 1$ linhas. Os tempos dependem do jogo.
 
 ## Conferência independente
 

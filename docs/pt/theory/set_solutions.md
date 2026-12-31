@@ -57,6 +57,13 @@ for total in (80.0, 100.0):
 # 100.0 3 -6.667
 ```
 
+No desenho, a tolerância diminui até sobrar um único ponto, no jogo em que $v(N) = 80$. Ela nunca chega a zero, porque o núcleo é vazio:
+
+<div
+  data-drawing="nucleolus"
+  data-game='{"players": ["1", "2", "3"], "v": {"12": 60, "13": 60, "23": 60, "123": 80}}'
+></div>
+
 ---
 
 ## O que ainda falta decidir

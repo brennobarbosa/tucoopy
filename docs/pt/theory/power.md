@@ -35,6 +35,14 @@ O primeiro número é a probabilidade de o voto de $i$ ser decisivo. O segundo �
 
     Segundo os dois índices, o jogador com 49 votos tem exatamente o mesmo poder que o jogador com 1 voto.
 
+No desenho, os jogadores chegam em cada uma das seis ordens, e o pivô de cada ordem marca 1:
+
+<div
+  data-drawing="shapley"
+  data-game='{"players": ["1", "2", "3"], "v": {"12": 1, "13": 1, "123": 1}}'
+  data-options='{"controls": false}'
+></div>
+
 ---
 
 ## Dois casos reais

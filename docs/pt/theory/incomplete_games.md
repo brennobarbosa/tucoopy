@@ -109,6 +109,13 @@ A segunda é descobrir mais. Suponha que Ana e Caio façam um teste e ganhem 40.
 | Convexo | 30 a 50 | 30 a 50 | 13,3 a 26,7 |
 | Convexo, e Ana e Caio ganham 40 | 36,7 a 50 | 30 a 36,7 | 20 a 26,7 |
 
+Experimente as duas no desenho. A área mais escura tem as divisões estáveis em todos os casos, e a clara, as que dependem dos valores que faltam:
+
+<div
+  data-drawing="incomplete"
+  data-game='{"players": ["Ana", "Bia", "Caio"], "v": {"Ana,Bia": 60, "Ana,Caio": null, "Bia,Caio": null, "Ana,Bia,Caio": 100}}'
+></div>
+
 O valor de Shapley é uma soma ponderada dos valores das coalizões, e por isso cada limite é o ótimo de um programa linear cujas variáveis são os valores que faltam.
 
 !!! warning "A conclusão vale o que vale a suposição"

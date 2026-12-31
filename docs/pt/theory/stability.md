@@ -37,6 +37,26 @@ Em outras palavras, uma alocação está no núcleo quando cada coalizão já re
 
 ---
 
+## Com dois jogadores: BATNA e ZOPA
+
+O caso mais simples é bem conhecido nos cursos de negociação. Ana e Bia podem abrir uma empresa e ganhar 100 em conjunto. Sem acordo, Ana ganha 40 em outro emprego e Bia ganha 20. Essa alternativa é chamada de **BATNA**, sigla em inglês para a melhor alternativa a um acordo negociado (Fisher e Ury, 1981). Em um jogo, ela é o valor do jogador sozinho: $v(\{1\}) = 40$ e $v(\{2\}) = 20$.
+
+Ana aceita qualquer acordo que pague pelo menos 40, e Bia, qualquer um que pague pelo menos 20. Os acordos que servem a ambas as partes, em que Ana recebe de 40 a 80, formam a **ZOPA**, a zona de acordo possível. Ela é exatamente o núcleo do jogo.
+
+<div
+  data-drawing="negotiation"
+  data-game='{"players": ["Ana", "Bia"], "v": {"Ana": 40, "Bia": 20, "Ana,Bia": 100}}'
+></div>
+
+Se $v(\{1\}) + v(\{2\}) > v(\{1,2\})$, não há ZOPA, e o núcleo é vazio. Caso contrário, há um ganho de $v(\{1,2\}) - v(\{1\}) - v(\{2\})$ a repartir. Dividi-lo ao meio leva ao centro da ZOPA, que é ao mesmo tempo o [valor de Shapley](shapley_value.md) e o [nucleolus](nucleolus.md).
+
+??? example "E em uma venda?"
+    Ana tem uma oferta de 300 por uma bicicleta, e Bia pode comprar outra igual por 500. Se Ana vender para Bia ao preço $p$, Ana recebe $p$ e Bia economiza $500 - p$. O jogo é $v(\{1\}) = 300$, $v(\{2\}) = 0$ e $v(\{1,2\}) = 500$, e o seu núcleo é $300 \le p \le 500$.
+
+Com três ou mais jogadores aparece uma novidade: os grupos também têm alternativas. O núcleo leva todas elas em conta.
+
+---
+
 ## O núcleo no triângulo
 
 Com três jogadores, as imputações formam um triângulo. Cada condição do tipo
@@ -49,37 +69,12 @@ elimina uma parte dele, e o núcleo é o que resta depois de aplicadas todas as 
 
 [^1]: Em dimensões maiores, o núcleo é um politopo, isto é, um conjunto limitado formado pela interseção de semiespaços.
 
+A área verde é o núcleo. Arraste o ponto para fora dela e veja que grupo sairia, ou mude os valores e veja o núcleo diminuir:
+
 <div
-  class="tucoopjs-figure"
-  data-tucoopjs-demo="simplex"
-  data-tucoopjs-height="600"
-  data-tucoopjs-player='{
-  "enableBlockingRegionOverlay": true
-  }'
-  data-tucoopjs-draw='{
-  "showCore": true
-  }'
-  data-tucoopjs-spec='{
-    "schema_version": "0.2.0",
-    "game": {
-      "n_players": 3,
-      "player_labels": ["P1", "P2", "P3"],
-      "characteristic_function": [
-        { "coalition_mask": 1, "value": 0 },
-        { "coalition_mask": 2, "value": 0 },
-        { "coalition_mask": 4, "value": 0 },
-        { "coalition_mask": 3, "value": 60 },
-        { "coalition_mask": 5, "value": 60 },
-        { "coalition_mask": 6, "value": 60 },
-        { "coalition_mask": 7, "value": 120 }
-      ]
-    },
-    "series": []
-  }'
+  data-drawing="core"
+  data-game='{"players": ["1", "2", "3"], "v": {"12": 60, "13": 60, "23": 60, "123": 120}}'
 ></div>
-<div class="tucoopjs-caption">
-  Demo (tucoopjs): simplex das imputações + polígono do núcleo (quando não-vazio).
-</div>
 
 ---
 
@@ -100,36 +95,9 @@ v(\{1,2,3\}) &= 100.
 $$
 
 <div
-  class="tucoopjs-figure"
-  data-tucoopjs-demo="simplex"
-  data-tucoopjs-height="600"
-  data-tucoopjs-player='{
-  "enableBlockingRegionOverlay": true
-  }'
-  data-tucoopjs-draw='{
-  "showCore": true
-  }'
-  data-tucoopjs-spec='{
-    "schema_version": "0.2.0",
-    "game": {
-      "n_players": 3,
-      "player_labels": ["P1", "P2", "P3"],
-      "characteristic_function": [
-        { "coalition_mask": 1, "value": 0 },
-        { "coalition_mask": 2, "value": 0 },
-        { "coalition_mask": 4, "value": 0 },
-        { "coalition_mask": 3, "value": 60 },
-        { "coalition_mask": 5, "value": 60 },
-        { "coalition_mask": 6, "value": 60 },
-        { "coalition_mask": 7, "value": 100 }
-      ]
-    },
-    "series": []
-  }'
+  data-drawing="core"
+  data-game='{"players": ["1", "2", "3"], "v": {"12": 60, "13": 60, "23": 60, "123": 100}}'
 ></div>
-<div class="tucoopjs-caption">
-  Demo (tucoopjs): simplex das imputações + polígono do núcleo (quando não-vazio).
-</div>
 
 Uma alocação do núcleo precisa ser eficiente,
 
@@ -164,36 +132,9 @@ v(\{1,2,3\}) &= 80.
 $$
 
 <div
-  class="tucoopjs-figure"
-  data-tucoopjs-demo="simplex"
-  data-tucoopjs-height="600"
-  data-tucoopjs-player='{
-  "enableBlockingRegionOverlay": true
-  }'
-  data-tucoopjs-draw='{
-  "showCore": true
-  }'
-  data-tucoopjs-spec='{
-    "schema_version": "0.2.0",
-    "game": {
-      "n_players": 3,
-      "player_labels": ["P1", "P2", "P3"],
-      "characteristic_function": [
-        { "coalition_mask": 1, "value": 0 },
-        { "coalition_mask": 2, "value": 0 },
-        { "coalition_mask": 4, "value": 0 },
-        { "coalition_mask": 3, "value": 60 },
-        { "coalition_mask": 5, "value": 60 },
-        { "coalition_mask": 6, "value": 60 },
-        { "coalition_mask": 7, "value": 80 }
-      ]
-    },
-    "series": []
-  }'
+  data-drawing="core"
+  data-game='{"players": ["1", "2", "3"], "v": {"12": 60, "13": 60, "23": 60, "123": 80}}'
 ></div>
-<div class="tucoopjs-caption">
-  Demo (tucoopjs): simplex das imputações + polígono do núcleo (quando não-vazio).
-</div>
 
 As condições dos pares são as mesmas de antes. Somando as três desigualdades, cada jogador aparece duas vezes, e obtemos
 

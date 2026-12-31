@@ -26,7 +26,7 @@ If speed or very large games are what matters most, use **coopgame**. These are 
 | Nucleolus in fractions | 8 | **4** | 36 |
 | Nucleolus in fractions | 10 | **11** | 141 |
 
-For the nucleolus in fractions, tucoopy solves the dual problem, which has only $n + 1$ rows. The times depend on the game. To repeat the measurements, run `scripts/compare_coopgame.py`.
+For the nucleolus in fractions, tucoopy solves the dual problem, which has only $n + 1$ rows. The times depend on the game.
 
 ## Independent check
 

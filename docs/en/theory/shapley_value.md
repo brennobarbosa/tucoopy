@@ -35,6 +35,13 @@ In the [pipeline](tu_games.md), $v(\{1,2\})=80$, $v(\{1,3\})=60$, $v(\{2,3\})=70
 
 Each row adds up to 100, so the average does too: the value is efficient. Company 2 leads because it belongs to the two most valuable pairs.
 
+The drawing builds the same table, one arrival at a time:
+
+<div
+  data-drawing="shapley"
+  data-game='{"players": ["1", "2", "3"], "v": {"12": 80, "13": 60, "23": 70, "123": 100}}'
+></div>
+
 ```python
 from tucoopy import Game
 from tucoopy.solutions import shapley_value
@@ -106,6 +113,34 @@ In terms of dividends, $P(N,v) = \sum_{T} d(T)/\lvert T\rvert$.
 The Shapley value does not always belong to the core, even when the core is non-empty. In the [glove game](balancedness.md#market-games), the core is $\{(0,0,1)\}$, but the value is $(1/6, 1/6, 2/3)$. It rewards the owners of left gloves because their contribution is sometimes decisive, even though competition leaves them without bargaining power.
 
 In [convex games](convex_games.md) the conflict disappears, and the value is always in the core.
+
+---
+
+## Explaining a machine learning model
+
+A model estimates the price of houses. Its average answer is 300 thousand, and for one house it answered 400 thousand. How much of the difference comes from the size, from the location, and from the age?
+
+This is a game. The players are the features, and $v(S)$ is how much the average answer changes when the model knows only the features in $S$. Suppose that the values are these:
+
+<div
+  data-drawing="shapley"
+  data-game='{"players": ["Size", "Location", "Age"], "v": {"Size": 40, "Location": 30, "Size,Location": 90, "Size,Age": 50, "Location,Age": 40, "Size,Location,Age": 100}}'
+></div>
+
+```python
+house = Game.from_coalitions(
+    n_players=3,
+    values={(0,): 40.0, (1,): 30.0, (0, 1): 90.0, (0, 2): 50.0, (1, 2): 40.0, (0, 1, 2): 100.0},
+)
+print([round(xi, 2) for xi in shapley_value(house)])  # [51.67, 41.67, 6.67]
+```
+
+The size explains about 52 thousand, the location 42 thousand, and the age 7 thousand. By efficiency, the parts add up to exactly the difference of 100. The age has no effect alone, but it receives something because it matters together with the others.
+
+Štrumbelj and Kononenko (2010) proposed this use of the Shapley value, and Lundberg and Lee (2017) made it popular with the name **SHAP**. Two cautions:
+
+- With many features, there are too many coalitions, and practical methods use approximations or the structure of the model.
+- The result explains **the model**, not the world. It also depends on what "not knowing" a feature means, especially when the features are correlated.
 
 ---
 

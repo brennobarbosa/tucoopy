@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <rect width="48" height="48" rx="11" fill="#1b2c52"/>
+  <!-- One snake looking at the other, which is its reflection. -->
+  <defs>
+    <path id="snake" d="M4 40V20Q4 8 13 8Q23 9 23 18Q23 25 15 25V40Q15 42 13 42H6Q4 42 4 40z"/>
+    <g id="face"><circle cx="13.5" cy="15" r="2.7" fill="#0e1830"/><path d="M12.5 20.5q4.5 2 9-1" fill="none" stroke="#0e1830" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <use href="#snake" fill="#4a9bf0"/><use href="#face"/>
+  <g transform="matrix(-1 0 0 1 48 0)"><use href="#snake" fill="#ffd52e"/><use href="#face"/></g>
+</svg>

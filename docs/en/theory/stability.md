@@ -76,6 +76,26 @@ The condition $x(S) \ge v(S)$ says:
 
 ---
 
+## With two players: BATNA and ZOPA
+
+The simplest case is well known in negotiation courses. Ana and Bia can open a company and earn 100 together. Without an agreement, Ana earns 40 in another job and Bia earns 20. This alternative is what they call the **BATNA**, the best alternative to a negotiated agreement (Fisher and Ury, 1981). In a game, it is the value of the player alone: $v(\{1\}) = 40$ and $v(\{2\}) = 20$.
+
+Ana accepts any agreement that pays at least 40, and Bia any that pays at least 20. The agreements that suit both, in which Ana receives from 40 to 80, are the **ZOPA**, the zone of possible agreement. It is exactly the core of the game.
+
+<div
+  data-drawing="negotiation"
+  data-game='{"players": ["Ana", "Bia"], "v": {"Ana": 40, "Bia": 20, "Ana,Bia": 100}}'
+></div>
+
+If $v(\{1\}) + v(\{2\}) > v(\{1,2\})$, there is no ZOPA, and the core is empty. Otherwise, there is a gain of $v(\{1,2\}) - v(\{1\}) - v(\{2\})$ to share. Dividing it equally gives the middle of the ZOPA, which is at the same time the [Shapley value](shapley_value.md) and the [nucleolus](nucleolus.md).
+
+??? example "And in a sale?"
+    Ana has an offer of 300 for a bicycle, and Bia can buy an equal one for 500. If Ana sells to Bia at price $p$, Ana receives $p$ and Bia saves $500 - p$. The game is $v(\{1\}) = 300$, $v(\{2\}) = 0$, and $v(\{1,2\}) = 500$, and its core is $300 \le p \le 500$.
+
+With three or more players there is something new: groups also have alternatives. The core takes all of them into account.
+
+---
+
 ## A geometric view (the 3-player case)
 
 When $n=3$, the imputation set is a triangle (as you saw earlier).
@@ -93,37 +113,12 @@ That is why it is often a smaller polygon[^1] inside the triangle -- and sometim
 
 [^1]: In higher dimensions we call it a polytope: an intersection of half-spaces.
 
+The green area is the core. Drag the point out of it to see which group would leave, or change the values to see the core shrink:
+
 <div
-  class="tucoopjs-figure"
-  data-tucoopjs-demo="simplex"
-  data-tucoopjs-height="600"
-  data-tucoopjs-player='{
-  "enableBlockingRegionOverlay": true
-  }'
-  data-tucoopjs-draw='{
-  "showCore": true
-  }'
-  data-tucoopjs-spec='{
-    "schema_version": "0.2.0",
-    "game": {
-      "n_players": 3,
-      "player_labels": ["P1", "P2", "P3"],
-      "characteristic_function": [
-        { "coalition_mask": 1, "value": 0 },
-        { "coalition_mask": 2, "value": 0 },
-        { "coalition_mask": 4, "value": 0 },
-        { "coalition_mask": 3, "value": 60 },
-        { "coalition_mask": 5, "value": 60 },
-        { "coalition_mask": 6, "value": 60 },
-        { "coalition_mask": 7, "value": 120 }
-      ]
-    },
-    "series": []
-  }'
+  data-drawing="core"
+  data-game='{"players": ["1", "2", "3"], "v": {"12": 60, "13": 60, "23": 60, "123": 120}}'
 ></div>
-<div class="tucoopjs-caption">
-  Demo (tucoopjs): imputation simplex + core polygon (when non-empty).
-</div>
 
 ---
 
@@ -154,36 +149,9 @@ v(\{1,2,3\}) &= 100.
 $$
 
 <div
-  class="tucoopjs-figure"
-  data-tucoopjs-demo="simplex"
-  data-tucoopjs-height="600"
-  data-tucoopjs-player='{
-  "enableBlockingRegionOverlay": true
-  }'
-  data-tucoopjs-draw='{
-  "showCore": true
-  }'
-  data-tucoopjs-spec='{
-    "schema_version": "0.2.0",
-    "game": {
-      "n_players": 3,
-      "player_labels": ["P1", "P2", "P3"],
-      "characteristic_function": [
-        { "coalition_mask": 1, "value": 0 },
-        { "coalition_mask": 2, "value": 0 },
-        { "coalition_mask": 4, "value": 0 },
-        { "coalition_mask": 3, "value": 60 },
-        { "coalition_mask": 5, "value": 60 },
-        { "coalition_mask": 6, "value": 60 },
-        { "coalition_mask": 7, "value": 100 }
-      ]
-    },
-    "series": []
-  }'
+  data-drawing="core"
+  data-game='{"players": ["1", "2", "3"], "v": {"12": 60, "13": 60, "23": 60, "123": 100}}'
 ></div>
-<div class="tucoopjs-caption">
-  Demo (tucoopjs): imputation simplex + core polygon (when non-empty).
-</div>
 
 An imputation is in the core if it adds up to 100 and gives every pair at least 60. These three inequalities cut the triangle of imputations but do not destroy it. For example, $x = (40, 30, 30)$ is in the core, and so are its permutations.
 
@@ -194,36 +162,9 @@ No player alone has a complaint, no pair can offer something better to both of i
 Now let $v(\{1,2,3\}) = 80$ and keep everything else. The pairs are worth the same as before, but there is less to share.
 
 <div
-  class="tucoopjs-figure"
-  data-tucoopjs-demo="simplex"
-  data-tucoopjs-height="600"
-  data-tucoopjs-player='{
-  "enableBlockingRegionOverlay": true
-  }'
-  data-tucoopjs-draw='{
-  "showCore": true
-  }'
-  data-tucoopjs-spec='{
-    "schema_version": "0.2.0",
-    "game": {
-      "n_players": 3,
-      "player_labels": ["P1", "P2", "P3"],
-      "characteristic_function": [
-        { "coalition_mask": 1, "value": 0 },
-        { "coalition_mask": 2, "value": 0 },
-        { "coalition_mask": 4, "value": 0 },
-        { "coalition_mask": 3, "value": 60 },
-        { "coalition_mask": 5, "value": 60 },
-        { "coalition_mask": 6, "value": 60 },
-        { "coalition_mask": 7, "value": 80 }
-      ]
-    },
-    "series": []
-  }'
+  data-drawing="core"
+  data-game='{"players": ["1", "2", "3"], "v": {"12": 60, "13": 60, "23": 60, "123": 80}}'
 ></div>
-<div class="tucoopjs-caption">
-  Demo (tucoopjs): imputation simplex + core polygon (when non-empty).
-</div>
 
 Adding up the three pair constraints gives
 

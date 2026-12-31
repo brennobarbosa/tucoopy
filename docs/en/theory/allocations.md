@@ -96,73 +96,12 @@ Geometrically, imputations form a subset of a hyperplane in $\mathbb{R}^n$: all 
 
 This is the "space" where all classic solutions will live.
 
-<div class="cg-figure">
-  <svg
-    class="cg-svg"
-    viewBox="0 0 600 450"
-    role="img"
-    aria-label="Imputation set for 3 players (v(N)=100, v({i})=0)"
-  >
-    <!-- Triangle: x1+x2+x3=100 with xi>=0 -->
-    <path
-      id="imputation-set"
-      class="region imputation"
-      d="M 300 60 L 100 420 L 500 420 Z"
-      data-tex=""
-      fill="currentColor"
-      fill-opacity="0.4"
-    ></path>
-
-    <path
-      class="outline"
-      d="M 300 60 L 100 420 L 500 420 Z"
-      fill="none"
-      stroke="currentColor"
-    ></path>
-
-    <!-- Vertices / labels (optional) -->
-    <circle class="vertex" cx="300" cy="60" r="2"></circle>
-    <circle class="vertex" cx="100" cy="420" r="2"></circle>
-    <circle class="vertex" cx="500" cy="420" r="2"></circle>
-
-    <text class="label" x="300" y="40" text-anchor="middle">P1</text>
-    <text class="label" x="85" y="445" text-anchor="end">P2</text>
-    <text class="label" x="515" y="445" text-anchor="start">P3</text>
-  </svg>
-  <div class="cg-caption">
-    Imputation set for the pipeline example:
-    <span class="arithmatex">$ \{(x_1,x_2,x_3) \, : \, x_1+x_2+x_3 = 100,\; x_i \ge 0\} $</span>
-  </div>
-  <div class="cg-tooltip" id="cgTip"></div>
-</div>
+In the [pipeline example](tu_games.md), the triangle has every way to divide the 100. Drag the point to see other divisions. For each one, the drawing says whether some group would rather leave, which is the subject of the [next page](stability.md).
 
 <div
-  class="tucoopjs-figure"
-  data-tucoopjs-demo="simplex"
-  data-tucoopjs-height="420"
-  data-tucoopjs-spec='{
-    "schema_version": "0.2.0",
-    "game": {
-      "n_players": 3,
-      "player_labels": ["P1", "P2", "P3"],
-      "characteristic_function": [
-        { "coalition_mask": 1, "value": 0 },
-        { "coalition_mask": 2, "value": 0 },
-        { "coalition_mask": 4, "value": 0 },
-        { "coalition_mask": 3, "value": 60 },
-        { "coalition_mask": 5, "value": 60 },
-        { "coalition_mask": 6, "value": 60 },
-        { "coalition_mask": 7, "value": 100 }
-      ]
-    },
-    "series": [
-      { "id": "static", "frames": [ { "t": 0, "allocation": [34, 33, 33] } ] }
-    ]
-  }'
+  data-drawing="core"
+  data-game='{"players": ["1", "2", "3"], "v": {"12": 80, "13": 60, "23": 70, "123": 100}}'
 ></div>
-<div class="tucoopjs-caption">
-  Demo (tucoopjs): imputation simplex + core polygon (when non-empty).
-</div>
 
 ---
 

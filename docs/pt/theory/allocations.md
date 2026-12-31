@@ -61,37 +61,12 @@ No [exemplo das três empresas que constroem um gasoduto](tu_games.md), nenhuma 
 
 Com três jogadores, as imputações formam um triângulo. Cada vértice corresponde à situação em que um jogador fica com todo o ganho da cooperação e os outros recebem apenas o que conseguiriam sozinhos. Quanto mais perto de um vértice, mais favorável ao jogador correspondente é a divisão.
 
+No exemplo do gasoduto, o triângulo contém todas as formas de dividir os 100. Arraste o ponto para ver outras divisões. Para cada uma, o desenho diz se algum grupo prefere sair, que é o assunto da [próxima página](stability.md).
+
 <div
-  class="tucoopjs-figure"
-  data-tucoopjs-demo="simplex"
-  data-tucoopjs-height="600"
-  data-tucoopjs-player='{
-  "enableBlockingRegionOverlay": false
-  }'
-  data-tucoopjs-draw='{
-  "showCore": false
-  }'
-  data-tucoopjs-spec='{
-    "schema_version": "0.2.0",
-    "game": {
-      "n_players": 3,
-      "player_labels": ["P1", "P2", "P3"],
-      "characteristic_function": [
-        { "coalition_mask": 1, "value": 0 },
-        { "coalition_mask": 2, "value": 0 },
-        { "coalition_mask": 4, "value": 0 },
-        { "coalition_mask": 3, "value": 60 },
-        { "coalition_mask": 5, "value": 60 },
-        { "coalition_mask": 6, "value": 60 },
-        { "coalition_mask": 7, "value": 100 }
-      ]
-    },
-    "series": []
-  }'
+  data-drawing="core"
+  data-game='{"players": ["1", "2", "3"], "v": {"12": 80, "13": 60, "23": 70, "123": 100}}'
 ></div>
-<div class="tucoopjs-caption">
-  Demo (tucoopjs): simplex das imputações + polígono do núcleo (quando não-vazio).
-</div>
 
 Com $n$ jogadores, a figura é um simplex de dimensão $n-1$. Com quatro jogadores, por exemplo, é um tetraedro.
 

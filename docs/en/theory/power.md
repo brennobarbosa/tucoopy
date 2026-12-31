@@ -35,6 +35,14 @@ The first is the probability that $i$ is decisive. The second is normalized to a
 
     The player with 49 votes has the same power as the player with 1 vote.
 
+In the drawing, the players arrive in each of the six orders, and the pivot of each order scores 1:
+
+<div
+  data-drawing="shapley"
+  data-game='{"players": ["1", "2", "3"], "v": {"12": 1, "13": 1, "123": 1}}'
+  data-options='{"controls": false}'
+></div>
+
 ---
 
 ## Two real cases
