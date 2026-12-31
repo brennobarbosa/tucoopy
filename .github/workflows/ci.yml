@@ -21,9 +21,9 @@ jobs:
         python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
@@ -75,6 +75,9 @@ jobs:
 
       - name: MkDocs (en + pt)
         if: runner.os == 'Linux' && matrix.python-version == '3.12'
+        env:
+          # The checkout is shallow, so page dates would be wrong. The docs workflow uses the full history.
+          MKDOCS_GIT_DATES: "false"
         run: |
           python -m mkdocs build -f mkdocs.yml --clean
           python -m mkdocs build -f mkdocs.pt.yml -d site/pt --clean
@@ -87,9 +90,9 @@ jobs:
       matrix:
         python-version: ["3.12", "3.14"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
