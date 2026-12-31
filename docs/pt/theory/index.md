@@ -38,6 +38,7 @@ As primeiras páginas desenvolvem a intuição e quase não exigem matemática. 
 | Que acordos resistem a desvios? | [Estabilidade e núcleo](stability.md), [Bondareva–Shapley](balancedness.md), [Dominação](domination.md), [ε-núcleo](set_solutions.md) |
 | E quando há ameaças e respostas? | [Conjunto de barganha e kernel](bargaining_set.md), [Nucleolus](nucleolus.md), [Modiclus](modiclus.md) |
 | O que é uma divisão justa? | [Soluções e axiomas](axioms.md), [Valor de Shapley](shapley_value.md), [Jogos reduzidos](reduced_games.md) |
+| E se faltarem valores? | [Jogos incompletos](incomplete_games.md) |
 | Quem manda em uma votação? | [Jogos simples](simple_games.md), [Índices de poder](power.md) |
 
 A [visão geral das soluções](solution_concepts.md) compara os principais conceitos em uma única página, e os [exercícios resolvidos](exercises.md) servem para praticar.

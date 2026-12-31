@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tucoopy VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 15:13-0300\n"
+"POT-Creation-Date: 2026-12-31 15:28-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -10368,6 +10368,319 @@ msgstr "A operação também é conhecida como **transformada zeta sobre subconj
 #. tucoopy.transforms.mobius.inverse_mobius_transform
 msgid "Applying this to Harsanyi dividends reconstructs the original characteristic function."
 msgstr "Aplicada aos dividendos de Harsanyi, reconstrói a função característica original."
+
+#. tucoopy.uncertainty.incomplete
+msgid "Incomplete games."
+msgstr "Jogos incompletos."
+
+#. tucoopy.uncertainty.incomplete
+msgid ""
+"An incomplete game gives the value of some coalitions and says nothing about the others (Willson,"
+" 1993). To conclude something, we need an assumption about the values that are missing. For "
+"example, if joining forces never hurts, the game is superadditive, and a coalition is worth at "
+"least the sum of its parts."
+msgstr ""
+"Um jogo incompleto dá o valor de algumas coalizões e não diz nada sobre as outras (Willson, "
+"1993). Para concluir algo, precisamos de uma suposição sobre os valores que faltam. Por exemplo, "
+"se juntar esforços nunca atrapalha, o jogo é superaditivo, e uma coalizão vale pelo menos a soma "
+"de suas partes."
+
+#. tucoopy.uncertainty.incomplete
+msgid ""
+"An **extension** is a complete game with the known values that satisfies the assumptions. The "
+"functions of this module consider all extensions at once:"
+msgstr ""
+"Uma **extensão** é um jogo completo com os valores conhecidos que satisfaz as suposições. As "
+"funções deste módulo consideram todas as extensões de uma vez:"
+
+#. tucoopy.uncertainty.incomplete
+msgid ""
+"[`has_extension`][tucoopy.uncertainty.incomplete.has_extension]: do the known values agree with "
+"the assumptions?"
+msgstr ""
+"[`has_extension`][tucoopy.uncertainty.incomplete.has_extension]: os valores conhecidos são "
+"compatíveis com as suposições?"
+
+#. tucoopy.uncertainty.incomplete
+msgid ""
+"[`value_bounds`][tucoopy.uncertainty.incomplete.value_bounds]: how much can each coalition be "
+"worth?"
+msgstr "[`value_bounds`][tucoopy.uncertainty.incomplete.value_bounds]: quanto cada coalizão pode valer?"
+
+#. tucoopy.uncertainty.incomplete
+msgid ""
+"[`shapley_bounds`][tucoopy.uncertainty.incomplete.shapley_bounds]: how much can each player "
+"receive?"
+msgstr ""
+"[`shapley_bounds`][tucoopy.uncertainty.incomplete.shapley_bounds]: quanto cada jogador pode "
+"receber?"
+
+#. tucoopy.uncertainty.incomplete
+msgid ""
+"[`check_stability`][tucoopy.uncertainty.incomplete.check_stability]: is an allocation in the "
+"core, whatever the missing values are?"
+msgstr ""
+"[`check_stability`][tucoopy.uncertainty.incomplete.check_stability]: uma alocação está no núcleo,"
+" quaisquer que sejam os valores que faltam?"
+
+#. tucoopy.uncertainty.incomplete.IncompleteGame
+msgid "Game in which only some coalitions have a known value."
+msgstr "Jogo em que apenas algumas coalizões têm valor conhecido."
+
+#. tucoopy.uncertainty.incomplete.IncompleteGame
+msgid ""
+"The functions made for complete games do not accept it, so a missing value is never taken for "
+"zero."
+msgstr ""
+"As funções feitas para jogos completos não o aceitam, e assim um valor que falta nunca é "
+"confundido com zero."
+
+#. tucoopy.uncertainty.incomplete.IncompleteGame
+msgid ""
+"Known values. As in [`Game`][tucoopy.base.game.Game], each coalition is a bitmask or a group of "
+"players. The empty coalition is worth zero and may be left out."
+msgstr ""
+"Valores conhecidos. Como em [`Game`][tucoopy.base.game.Game], cada coalizão é uma máscara de bits"
+" ou um grupo de jogadores. A coalizão vazia vale zero e pode ser omitida."
+
+#. tucoopy.uncertainty.incomplete.IncompleteGame
+msgid "What is assumed about the game, in one word or in a list:"
+msgstr "O que se supõe sobre o jogo, em uma palavra ou em uma lista:"
+
+#. tucoopy.uncertainty.incomplete.IncompleteGame
+msgid "`\"monotonic\"`: a coalition is worth at least as much as any part of it."
+msgstr "`\"monotonic\"`: uma coalizão vale pelo menos tanto quanto qualquer parte dela."
+
+#. tucoopy.uncertainty.incomplete.IncompleteGame
+msgid "`\"superadditive\"`: two separate coalitions are worth at least as much together as apart."
+msgstr ""
+"`\"superadditive\"`: duas coalizões separadas valem, juntas, pelo menos a soma do que valem "
+"sozinhas."
+
+#. tucoopy.uncertainty.incomplete.IncompleteGame
+msgid "`\"convex\"`: the larger the coalition, the more a new player adds to it."
+msgstr "`\"convex\"`: quanto maior a coalizão, mais um novo jogador acrescenta a ela."
+
+#. tucoopy.uncertainty.incomplete.IncompleteGame
+msgid "Names of the players, if any."
+msgstr "Nomes dos jogadores, se houver."
+
+#. tucoopy.uncertainty.incomplete.IncompleteGame
+msgid "If the known values are not valid for a game."
+msgstr "Se os valores conhecidos não forem válidos para um jogo."
+
+#. tucoopy.uncertainty.incomplete.IncompleteGame
+msgid "If some assumption is unknown, or none is given."
+msgstr "Se alguma suposição for desconhecida ou se nenhuma for dada."
+
+#. tucoopy.uncertainty.incomplete.IncompleteGame.grand_coalition
+msgid "Bitmask with all players."
+msgstr "Máscara de bits com todos os jogadores."
+
+#. tucoopy.uncertainty.incomplete.IncompleteGame.unknown
+msgid "Coalitions whose value is not known, as bitmasks."
+msgstr "Coalizões cujo valor não é conhecido, como máscaras de bits."
+
+#. tucoopy.uncertainty.incomplete.IncompleteGame.reveal
+msgid "Return the game after the value of one more coalition becomes known."
+msgstr "Devolve o jogo depois que o valor de mais uma coalizão se torna conhecido."
+
+#. tucoopy.uncertainty.incomplete.IncompleteGame.reveal
+msgid "Coalition, as a bitmask or a group of players."
+msgstr "Coalizão, como máscara de bits ou grupo de jogadores."
+
+#. tucoopy.uncertainty.incomplete.IncompleteGame.reveal
+msgid "Its value."
+msgstr "Seu valor."
+
+#. tucoopy.uncertainty.incomplete.IncompleteGame.reveal
+msgid "New game. The original does not change."
+msgstr "Novo jogo. O original não muda."
+
+#. tucoopy.uncertainty.incomplete.ValueBounds
+msgid "Smallest and largest value of each coalition among all extensions."
+msgstr "Menor e maior valor de cada coalizão entre todas as extensões."
+
+#. tucoopy.uncertainty.incomplete.ValueBounds
+msgid "Each bound is reached by some extension, but usually not all at the same time."
+msgstr "Cada limite é atingido por alguma extensão, mas em geral não todos ao mesmo tempo."
+
+#. tucoopy.uncertainty.incomplete.ValueBounds
+msgid "Smallest value of each coalition, in the order of the bitmasks. It is `-inf` if there is no limit."
+msgstr "Menor valor de cada coalizão, na ordem das máscaras de bits. É `-inf` se não houver limite."
+
+#. tucoopy.uncertainty.incomplete.ValueBounds
+msgid "Largest value of each coalition. It is `inf` if there is no limit."
+msgstr "Maior valor de cada coalizão. É `inf` se não houver limite."
+
+#. tucoopy.uncertainty.incomplete.ValueBounds.lower_game
+msgid "Build the game with the smallest values, called the **lower game**."
+msgstr "Constrói o jogo com os menores valores, chamado de **jogo inferior**."
+
+#. tucoopy.uncertainty.incomplete.ValueBounds.lower_game
+msgid "If some coalition has no lower limit."
+msgstr "Se alguma coalizão não tiver limite inferior."
+
+#. tucoopy.uncertainty.incomplete.ValueBounds.upper_game
+msgid "Build the game with the largest values, called the **upper game**."
+msgstr "Constrói o jogo com os maiores valores, chamado de **jogo superior**."
+
+#. tucoopy.uncertainty.incomplete.ValueBounds.upper_game
+msgid "An allocation in its core is in the core of every extension."
+msgstr "Uma alocação no núcleo dele está no núcleo de todas as extensões."
+
+#. tucoopy.uncertainty.incomplete.ValueBounds.upper_game
+msgid "If some coalition has no upper limit."
+msgstr "Se alguma coalizão não tiver limite superior."
+
+#. tucoopy.uncertainty.incomplete.StabilityCheck
+msgid "Answer of [`check_stability`][tucoopy.uncertainty.incomplete.check_stability]."
+msgstr "Resposta de [`check_stability`][tucoopy.uncertainty.incomplete.check_stability]."
+
+#. tucoopy.uncertainty.incomplete.StabilityCheck
+msgid ""
+"`\"always\"` if the allocation is in the core of every extension, `\"sometimes\"` if it is in the"
+" core of some of them, and `\"never\"` if it is in none."
+msgstr ""
+"`\"always\"` se a alocação está no núcleo de todas as extensões, `\"sometimes\"` se está no "
+"núcleo de algumas delas e `\"never\"` se não está no de nenhuma."
+
+#. tucoopy.uncertainty.incomplete.StabilityCheck
+msgid "Explanation of the answer."
+msgstr "Explicação da resposta."
+
+#. tucoopy.uncertainty.incomplete.StabilityCheck
+msgid ""
+"If the answer is `\"never\"`, the coalitions with a known value above what they receive. If it is"
+" `\"sometimes\"`, the ones whose value decides the matter, starting with the one that could gain "
+"most by leaving."
+msgstr ""
+"Se a resposta for `\"never\"`, as coalizões com valor conhecido acima do que recebem. Se for "
+"`\"sometimes\"`, aquelas cujo valor decide a questão, começando pela que mais poderia ganhar ao "
+"sair."
+
+#. tucoopy.uncertainty.incomplete.has_extension
+msgid "Check if some complete game has the known values and satisfies the assumptions."
+msgstr "Verifica se algum jogo completo tem os valores conhecidos e satisfaz as suposições."
+
+#. tucoopy.uncertainty.incomplete.has_extension
+msgid "Incomplete game."
+msgstr "Jogo incompleto."
+
+#. tucoopy.uncertainty.incomplete.has_extension
+msgid "Tolerance for comparing values."
+msgstr "Tolerância para comparar valores."
+
+#. tucoopy.uncertainty.incomplete.has_extension
+msgid "Whether there is an extension."
+msgstr "Indica se existe uma extensão."
+
+#. tucoopy.uncertainty.incomplete.has_extension
+msgid "Convex games need a linear program. The others do not."
+msgstr "Jogos convexos precisam de um programa linear. Os outros, não."
+
+#. tucoopy.uncertainty.incomplete.has_extension
+msgid ""
+"Two pairs worth 60 cannot fit in a convex game in which all three are worth 100, because player 1"
+" adds 60 to player 0 alone and only 40 to players 0 and 2:"
+msgstr ""
+"Duas duplas que valem 60 não cabem em um jogo convexo em que os três valem 100, porque o jogador "
+"1 acrescenta 60 ao jogador 0 sozinho e apenas 40 aos jogadores 0 e 2:"
+
+#. tucoopy.uncertainty.incomplete.value_bounds
+msgid "Compute the smallest and the largest value of each coalition among all extensions."
+msgstr "Calcula o menor e o maior valor de cada coalizão entre todas as extensões."
+
+#. tucoopy.uncertainty.incomplete.value_bounds
+msgid "Limits of each coalition."
+msgstr "Limites de cada coalizão."
+
+#. tucoopy.uncertainty.incomplete.value_bounds
+msgid "If the known values contradict the assumptions."
+msgstr "Se os valores conhecidos contradisserem as suposições."
+
+#. tucoopy.uncertainty.incomplete.value_bounds
+msgid ""
+"In a superadditive game, the smallest value of $S$ is that of its best division into known "
+"coalitions, and"
+msgstr "Em um jogo superaditivo, o menor valor de $S$ é o da sua melhor divisão em coalizões conhecidas, e"
+
+#. tucoopy.uncertainty.incomplete.value_bounds
+msgid ""
+"Superadditive and monotonic games take $O(3^n)$ operations and no linear program. Convex games "
+"need two programs for each missing value, which takes about a second with 7 players and much "
+"longer after that."
+msgstr ""
+"Jogos superaditivos e monótonos exigem $O(3^n)$ operações e nenhum programa linear. Jogos "
+"convexos precisam de dois programas para cada valor que falta, o que leva cerca de um segundo com"
+" 7 jogadores e muito mais a partir daí."
+
+#. tucoopy.uncertainty.incomplete.value_bounds
+msgid "Players 0 and 1 make 60 together, and all three make 100. The other pairs were never tried:"
+msgstr "Os jogadores 0 e 1 fazem 60 juntos, e os três fazem 100. As outras duplas nunca foram testadas:"
+
+#. tucoopy.uncertainty.incomplete.shapley_bounds
+msgid "Compute the smallest and the largest **Shapley value** of each player among all extensions."
+msgstr "Calcula o menor e o maior **valor de Shapley** de cada jogador entre todas as extensões."
+
+#. tucoopy.uncertainty.incomplete.shapley_bounds
+msgid ""
+"The Shapley value is a weighted sum of the values of the coalitions, so each limit is a linear "
+"program over the missing values."
+msgstr ""
+"O valor de Shapley é uma soma ponderada dos valores das coalizões, e por isso cada limite é um "
+"programa linear cujas variáveis são os valores que faltam."
+
+#. tucoopy.uncertainty.incomplete.shapley_bounds
+msgid "Limits for each player. They are infinite if the known values are not enough."
+msgstr "Limites para cada jogador. São infinitos se os valores conhecidos não forem suficientes."
+
+#. tucoopy.uncertainty.incomplete.shapley_bounds
+msgid ""
+"The limits of different players are usually not reached at the same time, because the sum has to "
+"be $v(N)$."
+msgstr ""
+"Os limites de jogadores diferentes em geral não são atingidos ao mesmo tempo, porque a soma tem "
+"de ser $v(N)$."
+
+#. tucoopy.uncertainty.incomplete.shapley_bounds
+msgid "If players 0 and 2 try working together and make 40, the limits get closer:"
+msgstr "Se os jogadores 0 e 2 trabalharem juntos e fizerem 40, os limites se aproximam:"
+
+#. tucoopy.uncertainty.incomplete.check_stability
+msgid "Check if an allocation is in the core, considering all extensions."
+msgstr "Verifica se uma alocação está no núcleo, considerando todas as extensões."
+
+#. tucoopy.uncertainty.incomplete.check_stability
+msgid "Incomplete game. The value of the grand coalition must be known."
+msgstr "Jogo incompleto. O valor da grande coalizão precisa ser conhecido."
+
+#. tucoopy.uncertainty.incomplete.check_stability
+msgid "`\"always\"`, `\"sometimes\"` or `\"never\"`, with the reason and the coalitions involved."
+msgstr "`\"always\"`, `\"sometimes\"` ou `\"never\"`, com o motivo e as coalizões envolvidas."
+
+#. tucoopy.uncertainty.incomplete.check_stability
+msgid "If $v(N)$ is not known, or `x` has the wrong length."
+msgstr "Se $v(N)$ não for conhecido ou se `x` tiver o tamanho errado."
+
+#. tucoopy.uncertainty.incomplete.check_stability
+#, python-brace-format
+msgid ""
+"The allocation is stable in every extension if $x(S) \\ge \\overline{v}(S)$ for all $S$, because "
+"some extension reaches each upper bound. It is stable in some extension if there is one with "
+"$v(S) \\le x(S)$ for all $S$."
+msgstr ""
+"A alocação é estável em todas as extensões se $x(S) \\ge \\overline{v}(S)$ para toda $S$, porque "
+"alguma extensão atinge cada limite superior. É estável em alguma extensão se existe uma com $v(S)"
+" \\le x(S)$ para toda $S$."
+
+#. tucoopy.uncertainty.incomplete.check_stability
+msgid ""
+"The answer depends on coalitions 5 (players 0 and 2) and 6 (players 1 and 2). If they turn out to"
+" be worth 50 and 30, the doubt is over:"
+msgstr ""
+"A resposta depende das coalizões 5 (jogadores 0 e 2) e 6 (jogadores 1 e 2). Se elas valerem 50 e "
+"30, a dúvida acaba:"
 
 #. tucoopy.viz.mpl2
 msgid "Matplotlib helpers for 2-player games (2D segment plots)."

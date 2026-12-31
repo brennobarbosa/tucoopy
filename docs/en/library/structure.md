@@ -28,6 +28,9 @@ This package is organized to keep the public API explicit, small, and easy to na
 - `tucoopy.transforms`
   - representations / transforms (e.g. Harsanyi dividends)
 
+- `tucoopy.uncertainty`
+  - conclusions about games with missing values
+
 - `tucoopy.geometry`
   - geometric objects/operations used for visualization (e.g. core vertices)
 

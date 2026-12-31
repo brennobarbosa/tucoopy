@@ -14,6 +14,7 @@ O `tucoopy` é dividido em subpacotes, cada um com uma responsabilidade bem defi
 | `tucoopy.structured` | cálculos que usam a estrutura do jogo e servem para centenas de jogadores |
 | `tucoopy.properties` | verificação de propriedades, como convexidade e balanceamento |
 | `tucoopy.transforms` | transformações e outras representações, como os dividendos de Harsanyi |
+| `tucoopy.uncertainty` | conclusões sobre jogos em que faltam valores |
 | `tucoopy.diagnostics` | explicações sobre uma alocação ou um conjunto |
 | `tucoopy.io` | leitura e escrita de JSON, no formato compartilhado com o projeto em JavaScript |
 | `tucoopy.viz` | gráficos com Matplotlib |

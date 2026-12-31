@@ -71,6 +71,8 @@ nav:
       - Votação e poder:
           - Jogos simples: theory/simple_games.md
           - Índices de poder: theory/power.md
+      - Incerteza:
+          - Jogos incompletos: theory/incomplete_games.md
       - Exercícios resolvidos: theory/exercises.md
 
   - Uso:
@@ -214,6 +216,9 @@ nav:
           - reference/transforms/combine.md
           - reference/transforms/communication.md
           - reference/transforms/derived.md
+
+      - uncertainty:
+          - reference/uncertainty/incomplete.md
 
       - viz:
           - reference/viz/mpl2.md

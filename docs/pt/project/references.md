@@ -76,6 +76,15 @@ Principais referências das definições usadas na biblioteca. A notação varia
 - O'Neill, B. (1982). "A problem of rights arbitration from the Talmud". *Mathematical Social Sciences* 2, 345-371.
 - Ieong, S., and Shoham, Y. (2005). "Marginal contribution nets: a compact representation scheme for coalitional games". *Proceedings of the 6th ACM Conference on Electronic Commerce*, 193-202.
 
+**Jogos incompletos e incerteza**
+
+- Willson, S. J. (1993). "A value for partially defined cooperative games". *International Journal of Game Theory* 21, 371-384. [doi:10.1007/BF01240152](https://doi.org/10.1007/BF01240152).
+- Masuya, S., and Inuiguchi, M. (2016). "A fundamental study for partially defined cooperative games". *Fuzzy Optimization and Decision Making* 15, 281-306. [doi:10.1007/s10700-015-9229-1](https://doi.org/10.1007/s10700-015-9229-1).
+- Černý, M., Bok, J., Hartman, D., and Hladík, M. (2024). "Positivity and convexity in incomplete cooperative games". *Annals of Operations Research* 340, 785-809. [doi:10.1007/s10479-024-06082-6](https://doi.org/10.1007/s10479-024-06082-6).
+- Branzei, R., Branzei, O., Alparslan Gök, S. Z., and Tijs, S. (2010). "Cooperative interval games: a survey". *Central European Journal of Operations Research* 18, 397-411. [doi:10.1007/s10100-009-0116-0](https://doi.org/10.1007/s10100-009-0116-0).
+- Ieong, S., and Shoham, Y. (2008). "Bayesian coalitional games". *Proceedings of the 23rd AAAI Conference on Artificial Intelligence*, 95-100.
+- Grabisch, M., and Lorenzini, S. (2026). "Cooperative games with uncertainty: a survey". [arXiv:2603.00211](https://arxiv.org/abs/2603.00211).
+
 ## Programas
 
 - **coopgame**, de matsu7874 (Rust e Python). [github.com/matsu7874/coopgame](https://github.com/matsu7874/coopgame). É a nossa referência de velocidade, e nossos testes comparam os resultados das duas bibliotecas. Veja [Outras bibliotecas](other_libraries.md).
