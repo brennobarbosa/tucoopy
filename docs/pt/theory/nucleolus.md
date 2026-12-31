@@ -70,7 +70,7 @@ Verificar diretamente a definição exigiria comparar $x$ com todas as outras al
 
 A razão é a seguinte: quando as coalizões mais insatisfeitas formam uma coleção balanceada, qualquer transferência que ajude uma delas prejudica alguma outra, e não há como melhorar a situação do conjunto.
 
-Vejamos o teste no exemplo anterior, com $x = (50, 30, 20)$:
+Vamos aplicar o teste à alocação $x = (50, 30, 20)$, que calculamos acima:
 
 - $\mathcal{D}(-20, x) = \{\{1,2\}, \{3\}\}$ é uma partição e, portanto, é balanceada.
 - $\mathcal{D}(-30, x)$ acrescenta $\{1,3\}$, $\{2,3\}$ e $\{2\}$. A coleção é balanceada com pesos $\frac12$ para $\{1,2\}$ e $\{1,3\}$, e $\frac14$ para $\{3\}$, $\{2,3\}$ e $\{2\}$.

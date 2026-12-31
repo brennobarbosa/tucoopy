@@ -8,7 +8,7 @@
 
 A biblioteca oferece:
 
-- geradores de jogos clássicos, como luvas, votação ponderada, aeroporto, falência e unanimidade;
+- geradores de jogos clássicos, como votações ponderadas, a divisão do custo de um aeroporto e a partilha de um patrimônio em uma falência;
 - conceitos de solução, como o valor de Shapley, o valor de Banzhaf, o nucleolus, o valor tau e o ponto de Gately;
 - conjuntos de alocações que podem ser calculados e desenhados, como o núcleo, o ε-núcleo, o least-core, o kernel, o conjunto de barganha e o conjunto de Weber;
 - índices de poder para votações;

@@ -61,7 +61,7 @@ Para um par $S = \{i,j\}$, vale $v_{S,x}(\{i\}) - x_i = s_{ij}(x)$, que é o exc
 
 O **prenucleolus** também satisfaz a propriedade do jogo reduzido. Sobolev (1975) mostrou que, junto com a covariância e o anonimato, essa propriedade o distingue de todas as outras soluções pontuais.
 
-Podemos conferir isso no [gasoduto](tu_games.md), retirando a empresa 3 e refazendo a conta para as outras duas:
+Podemos conferir isso com as [três empresas que constroem um gasoduto](tu_games.md). Suponha que a empresa 3 receba sua parte e saia, e que as outras duas refaçam a conta entre si:
 
 ```python
 from itertools import combinations

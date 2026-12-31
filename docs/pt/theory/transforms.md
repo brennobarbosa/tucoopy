@@ -39,7 +39,7 @@ $$
 d(T) = v(T) - \sum_{\emptyset \ne S \subsetneq T} d(S).
 $$
 
-No [exemplo do gasoduto](tu_games.md), os jogadores sozinhos valem 0, e obtemos
+No [exemplo das três empresas que constroem um gasoduto](tu_games.md), nenhuma empresa gera valor sozinha. Os dividendos dos pares são, portanto, os próprios valores dos pares, e obtemos
 
 $$
 d(\{1,2\}) = 80, \quad d(\{1,3\}) = 60, \quad d(\{2,3\}) = 70, \quad
@@ -107,7 +107,7 @@ $$
 v^g(S) = \sum_{C \in S/g} v(C).
 $$
 
-O **valor de Myerson** é o valor de Shapley do jogo $v^g$. No gasoduto, suponha que as empresas 1 e 3 só possam se comunicar por meio da empresa 2:
+O **valor de Myerson** é o valor de Shapley do jogo $v^g$. No exemplo das três empresas, suponha que as empresas 1 e 3 só possam se comunicar por meio da empresa 2:
 
 ```python
 from tucoopy.solutions import myerson_value

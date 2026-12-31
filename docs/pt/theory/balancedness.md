@@ -6,7 +6,7 @@ Como [vimos](stability.md), o núcleo pode ser vazio. Seria útil ter um teste q
 
 ## A ideia: dividir o tempo entre coalizões
 
-Voltemos ao [gasoduto](tu_games.md), em que $v(\{1,2\})=80$, $v(\{1,3\})=60$, $v(\{2,3\})=70$ e $v(N)=100$. Cada empresa participa de dois pares. Imagine que ela disponha de uma unidade de tempo e dedique metade a cada um deles. Todos os pares funcionariam então por meio período, e a produção total seria
+Voltemos ao [exemplo das três empresas que querem construir um gasoduto](tu_games.md), em que $v(\{1,2\})=80$, $v(\{1,3\})=60$, $v(\{2,3\})=70$ e $v(N)=100$. Cada empresa participa de dois pares. Imagine que ela disponha de uma unidade de tempo e dedique metade a cada um deles. Todos os pares funcionariam então por meio período, e a produção total seria
 
 $$
 \tfrac12 \cdot 80 + \tfrac12 \cdot 60 + \tfrac12 \cdot 70 = 105 > 100.
@@ -100,7 +100,7 @@ Suponha que cada agente possua uma dotação de bens e uma função de utilidade
 
 Em particular, os mercados com utilidades côncavas sempre têm núcleo não vazio. O mesmo vale para os jogos de atribuição, em que compradores e vendedores formam pares (Shapley e Shubik, 1971).
 
-O exemplo mais simples é o das luvas. Dois jogadores têm uma luva esquerda cada um, um terceiro tem a única luva direita, e só um par completo tem valor:
+Um exemplo simples de mercado é o chamado **jogo das luvas**. Dois jogadores têm uma luva esquerda cada um, e um terceiro tem a única luva direita. Como uma luva sozinha não serve para nada, só um par completo tem valor:
 
 ```python
 from tucoopy.games import glove_game
