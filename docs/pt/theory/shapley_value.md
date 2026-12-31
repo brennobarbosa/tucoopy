@@ -21,7 +21,7 @@ O peso de cada coalizão $S$ é a probabilidade de que exatamente os seus membro
 
 ## Fazendo à mão
 
-No [gasoduto](tu_games.md), em que $v(\{1,2\})=80$, $v(\{1,3\})=60$, $v(\{2,3\})=70$ e $v(N)=100$, as seis ordens possíveis dão as seguintes contribuições:
+Voltemos às [três empresas que querem construir um gasoduto](tu_games.md). Os valores dos grupos são $v(\{1,2\})=80$, $v(\{1,3\})=60$, $v(\{2,3\})=70$ e $v(N)=100$. A tabela mostra quanto cada empresa acrescenta em cada uma das seis ordens de chegada possíveis:
 
 | Ordem | Empresa 1 | Empresa 2 | Empresa 3 |
 |---|---|---|---|
@@ -107,7 +107,7 @@ Em termos dos dividendos, $P(N,v) = \sum_{T} d(T)/\lvert T\rvert$.
 
 ## Shapley e o núcleo
 
-O valor de Shapley pode ficar fora do núcleo, mesmo quando o núcleo é não vazio. No [jogo das luvas](balancedness.md#jogos-de-mercado), por exemplo, o núcleo é $\{(0,0,1)\}$, mas o valor de Shapley é $(1/6, 1/6, 2/3)$. Ele recompensa os donos de luvas esquerdas porque, em algumas ordens de chegada, a contribuição deles é decisiva, ainda que a concorrência entre os dois lhes tire o poder de barganha.
+O valor de Shapley pode ficar fora do núcleo, mesmo quando o núcleo é não vazio. No [jogo das luvas](balancedness.md#jogos-de-mercado), por exemplo, dois jogadores têm uma luva esquerda, um terceiro tem a única direita, e só um par completo tem valor. O núcleo é $\{(0,0,1)\}$, mas o valor de Shapley é $(1/6, 1/6, 2/3)$. Ele recompensa os donos de luvas esquerdas porque, em algumas ordens de chegada, a contribuição deles é decisiva, ainda que a concorrência entre os dois lhes tire o poder de barganha.
 
 Nos [jogos convexos](convex_games.md) esse conflito desaparece, e o valor de Shapley sempre pertence ao núcleo.
 

@@ -20,8 +20,8 @@ Podemos imaginar a definição como um diálogo. O jogador $k$ diz a $l$: "Posso
 
 Toda alocação do núcleo pertence a $\mathcal{M}$, pois, quando nenhuma coalizão tem excesso positivo, nem sequer é possível fazer uma objeção.
 
-!!! example "Divisão igual no gasoduto"
-    O núcleo do [gasoduto](tu_games.md) é vazio. Considere a divisão igual, $x = (33{,}3;\; 33{,}3;\; 33{,}3)$.
+!!! example "Dividir igualmente resiste às objeções?"
+    No [exemplo das três empresas que constroem um gasoduto](tu_games.md), o núcleo é vazio. Suponha que elas decidam dividir os 100 em partes iguais, isto é, $x = (33{,}3;\; 33{,}3;\; 33{,}3)$.
 
     A empresa 1 pode fazer uma objeção contra a 3: ela forma a coalizão $\{1,2\}$, que vale 80, e propõe $y = (38, 42)$. Para responder, a empresa 3 teria de formar $\{2,3\}$, pagando pelo menos 42 à empresa 2 e ficando com pelo menos 33,3. Isso exigiria 75,3, mas $v(\{2,3\}) = 70$. Sozinha, a empresa 3 também não consegue manter o que recebe, pois vale 0.
 
@@ -50,8 +50,8 @@ O kernel resume a disputa entre dois jogadores comparando a maior ameaça que ca
 
 O número $s_{kl}(x)$ é o máximo que $k$ pode esperar ganhar, ou o mínimo que terá de perder, ao cooperar com outros jogadores sem a participação de $l$. No kernel, essas forças se equilibram para todos os pares. A única exceção ocorre quando $l$ já recebe apenas o que garante sozinho, porque nesse caso não há mais nada que $k$ possa exigir.
 
-!!! example "Equilíbrio no gasoduto"
-    Na alocação $x = (33{,}3;\; 43{,}3;\; 23{,}3)$, os três pares de empresas têm o mesmo excesso, $10/3$. Assim, em qualquer disputa entre duas empresas, cada uma pode ameaçar a outra aliando-se à terceira, e as duas ameaças têm a mesma força. Essa alocação está no kernel.
+!!! example "Uma divisão em que as ameaças se equilibram"
+    Voltemos às três empresas do exemplo anterior. Na alocação $x = (33{,}3;\; 43{,}3;\; 23{,}3)$, os três pares de empresas têm o mesmo excesso, $10/3$. Assim, em qualquer disputa entre duas empresas, cada uma pode ameaçar a outra aliando-se à terceira, e as duas ameaças têm a mesma força. Essa alocação está no kernel.
 
 ---
 

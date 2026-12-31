@@ -39,7 +39,7 @@ O primeiro número é a probabilidade de o voto de $i$ ser decisivo. O segundo �
 
 ## Dois casos reais
 
-**Conselho de Ministros da CEE (1958).** França, Alemanha e Itália tinham 4 votos cada uma, Bélgica e Holanda tinham 2, Luxemburgo tinha 1, e a cota era 12. Como todos os outros países tinham um número par de votos, qualquer soma sem Luxemburgo também era par. Seu único voto nunca podia transformar 11 em 12, e o poder do país era, portanto, **zero**.
+**Conselho de Ministros da CEE (1958).** A Comunidade Econômica Europeia, precursora da União Europeia, tomava decisões por votação ponderada. França, Alemanha e Itália tinham 4 votos cada uma, Bélgica e Holanda tinham 2, Luxemburgo tinha 1, e a cota era 12. Como todos os outros países tinham um número par de votos, qualquer soma sem Luxemburgo também era par. Seu único voto nunca podia transformar 11 em 12, e o poder do país era, portanto, **zero**.
 
 **Conselho de Segurança da ONU.** O conselho tem 15 membros, dos quais 5 são permanentes e têm direito a veto, e uma resolução exige 9 votos favoráveis. Se ignorarmos as abstenções, o jogo equivale a $[39;\, 7,7,7,7,7,1,\dots,1]$. Pelo índice de Shapley–Shubik, os cinco membros permanentes concentram cerca de 98% do poder.
 
@@ -81,7 +81,7 @@ Os demais índices partem de ideias parecidas, mas contam coisas diferentes:
 | Rae | coalizões cujo resultado coincide com o voto de $i$ |
 | Koenig–Brauninger | fração das coalizões vencedoras que contêm $i$ |
 
-Por isso, eles podem ordenar os jogadores de maneiras diferentes, e em alguns até um jogador nulo recebe um valor positivo. Na CEE de 1958, por exemplo, o índice de Rae de Luxemburgo é 0,5, porque mesmo quem não tem influência alguma concorda com o resultado em metade das vezes. **Coincidir com o resultado não significa ter poder sobre ele.**
+Por isso, eles podem ordenar os jogadores de maneiras diferentes, e em alguns até um jogador nulo recebe um valor positivo. No Conselho de Ministros de 1958, por exemplo, Luxemburgo não tinha poder algum, mas seu índice de Rae é 0,5, porque mesmo quem não tem influência alguma concorda com o resultado em metade das vezes. **Coincidir com o resultado não significa ter poder sobre ele.**
 
 ### Qual escolher?
 

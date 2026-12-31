@@ -53,7 +53,7 @@ Essa condição é chamada de **racionalidade individual**.
 
 Dizer que uma alocação é uma imputação é dizer pouco sobre sua qualidade. Ela distribui todo o valor e não prejudica ninguém em comparação com agir sozinho, mas ainda pode ser injusta ou levar algum grupo a abandonar o acordo.
 
-No [gasoduto](tu_games.md), por exemplo, as empresas sozinhas valem 0 e o total é 100. Tanto $(100, 0, 0)$ quanto uma divisão em partes iguais são imputações.
+No [exemplo das três empresas que constroem um gasoduto](tu_games.md), nenhuma empresa gera valor sozinha, e as três juntas geram 100. Tanto $(100, 0, 0)$ quanto uma divisão em partes iguais são imputações.
 
 ---
 

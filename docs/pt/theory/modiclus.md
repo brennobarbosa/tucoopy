@@ -6,7 +6,7 @@ O [nucleolus](nucleolus.md) considera apenas um tipo de reclamação, a do grupo
 
 ## O que o nucleolus não vê
 
-Voltemos ao jogo das luvas, em que os jogadores 1 e 2 têm uma luva esquerda cada um, o jogador 3 tem a única luva direita e um par completo vale 1. O nucleolus desse jogo é $(0, 0, 1)$.
+Considere o [jogo das luvas](balancedness.md#jogos-de-mercado): os jogadores 1 e 2 têm uma luva esquerda cada um, o jogador 3 tem a única luva direita, e só um par completo tem valor, igual a 1. O nucleolus desse jogo é $(0, 0, 1)$.
 
 Essa resposta ignora um fato importante. Juntos, os jogadores 1 e 2 não produzem nada, pois $v(\{1,2\}) = 0$, mas sem eles o jogador 3 também não produz. Se agirem em bloco, têm portanto um grande poder de negociação. Esse poder aparece no [jogo dual](transforms.md#o-jogo-dual), que mede o que cada coalizão pode impedir, e no qual $v^*(\{1,2\}) = 1$.
 
@@ -66,7 +66,7 @@ $$
 
 ## Fazendo à mão
 
-No jogo das luvas, os jogadores 1 e 2 são simétricos. Como o modiclus é único, eles recebem o mesmo valor, e podemos escrever $x = (a, a, 1-2a)$.
+Vamos calcular o modiclus do jogo das luvas. Os jogadores 1 e 2 têm exatamente o mesmo papel, ou seja, são simétricos. Como o modiclus é único, eles recebem o mesmo valor, e podemos escrever $x = (a, a, 1-2a)$.
 
 A maior diferença entre excessos é o maior excesso menos o menor. Para $0 \le a \le \frac12$, o maior excesso é $e(\{1,3\},x) = a$. O menor é o mais negativo entre $e(\{1,2\},x) = -2a$ e $e(\{3\},x) = -(1-2a)$. A maior diferença é, portanto,
 

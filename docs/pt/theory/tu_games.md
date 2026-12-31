@@ -63,7 +63,7 @@ $$
 v(\{1,2,3\}) = 100.
 $$
 
-Esses números descrevem o jogo por completo. Voltaremos a esse exemplo várias vezes nas próximas páginas.
+Esses números descrevem o jogo por completo. Voltaremos a esse cenário várias vezes nas próximas páginas, sempre com as mesmas três empresas e os mesmos valores.
 
 ---
 

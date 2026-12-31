@@ -42,13 +42,13 @@ As primeiras páginas desenvolvem a intuição e quase não exigem matemática. 
 
 A [visão geral das soluções](solution_concepts.md) compara os principais conceitos em uma única página, e os [exercícios resolvidos](exercises.md) servem para praticar.
 
-Vários exemplos usam o mesmo gasoduto com três empresas, para que você possa ver como cada conceito responde à mesma situação:
+Vários exemplos usam o mesmo cenário, a construção e o compartilhamento de um gasoduto por três empresas, para que você possa ver como cada conceito responde à mesma situação. A tabela abaixo mostra quanto cada empresa recebe segundo quatro soluções:
 
 | Solução | Empresa 1 | Empresa 2 | Empresa 3 |
 |---|---|---|---|
 | Valor de Shapley | 33,33 | 38,33 | 28,33 |
 | Nucleolus | 33,33 | 43,33 | 23,33 |
 | Modiclus | 36,67 | 36,67 | 26,67 |
-| Myerson, sem a ligação 1–3 | 23,33 | 58,33 | 18,33 |
+| Valor de Myerson, quando as empresas 1 e 3 não negociam diretamente | 23,33 | 58,33 | 18,33 |
 
 O desenvolvimento segue de perto a organização de Peleg e Sudhölter, *Introduction to the Theory of Cooperative Games*. Essa e outras obras estão nas [referências](../project/references.md).
