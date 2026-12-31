@@ -2610,8 +2610,8 @@ msgstr "Esta implementação segue a versão usual, *baseada em imputações*:"
 
 #. tucoopy.geometry.bargaining_set.Objection
 #, python-brace-format
-msgid "$y$ is feasible for $S$:  $$\\sum_{k \\in S} y_k = v(S)$$"
-msgstr "$y$ é viável para $S$:  $$\\sum_{k \\in S} y_k = v(S)$$"
+msgid "$y$ is feasible for $S$: $\\sum_{k \\in S} y_k = v(S)$"
+msgstr "$y$ é viável para $S$: $\\sum_{k \\in S} y_k = v(S)$"
 
 #. tucoopy.geometry.bargaining_set.Objection
 msgid "each $k \\in S$ is at least as well off as in $x: y_k \\geq x_k$"
@@ -7215,8 +7215,8 @@ msgid "Corner cases:"
 msgstr "Casos-limite:"
 
 #. tucoopy.power.shapley_shubik.shapley_shubik_index_weighted_voting
-msgid "If $ q = 0$, everyone is never pivotal (returns all zeros)."
-msgstr "Se $ q = 0$, ninguém é pivô (retorna só zeros)."
+msgid "If $q = 0$, everyone is never pivotal (returns all zeros)."
+msgstr "Se $q = 0$, ninguém é pivô (retorna só zeros)."
 
 #. tucoopy.power.shapley_shubik.shapley_shubik_index_weighted_voting
 #, python-brace-format

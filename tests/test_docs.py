@@ -32,6 +32,13 @@ def test_code_blocks_run(page: Path, capsys: pytest.CaptureFixture[str]) -> None
         exec(compile(block, str(page), "exec"), namespace)
 
 
+@pytest.mark.parametrize("page", PAGES, ids=_id)
+def test_commands_in_formulas_have_one_backslash(page: Path) -> None:
+    # KaTeX reads "\\\\subseteq" as a line break and the word "subseteq", without any error.
+    text = re.sub(r"^```.*?^```", "", _read(page), flags=re.S | re.M)
+    assert re.findall(r"\\\\[a-zA-Z{}]\w*", text) == []
+
+
 @pytest.mark.parametrize("lang", ["en", "pt"])
 def test_api_map_lists_only_existing_names(lang: str) -> None:
     text = _read(DOCS / lang / "library" / "api.md")

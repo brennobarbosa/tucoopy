@@ -65,7 +65,7 @@ class Objection:
 
     In this implementation we follow the common *imputation-based* notion:
 
-    - $y$ is feasible for $S$:  $$\\sum_{k \\in S} y_k = v(S)$$
+    - $y$ is feasible for $S$: $\\sum_{k \\in S} y_k = v(S)$
     - each $k \\in S$ is at least as well off as in $x: y_k \\geq x_k$
     - player $i$ strictly improves: $y_i > x_i$
 

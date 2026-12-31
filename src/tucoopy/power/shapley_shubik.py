@@ -117,7 +117,7 @@ def shapley_shubik_index_weighted_voting(weights: Sequence[int], quota: int) -> 
     - Complexity is pseudo-polynomial in the quota/weight scale: it depends on
       the maximum tracked weight sum (effectively up to `quota-1` after validation).
     - Corner cases:
-        * If $ q = 0$, everyone is never pivotal (returns all zeros).
+        * If $q = 0$, everyone is never pivotal (returns all zeros).
         * If $quota > \\sum_{i=1}^n w_i$, no coalition can win (returns all zeros).
 
     Examples
