@@ -66,6 +66,7 @@ breaking changes may still occur. When possible, changes are documented here.
 - `tucoopy.backends.fallback`, which nothing used.
 
 ### Fixed
+- `contains` rejects allocations with `nan` or infinite values. `Core` and other sets answered `True`.
 - `prekernel` could return a point outside the prekernel when the iteration did not converge. It now returns the
   prenucleolus in that case (an LP backend is needed).
 - `ensc_value` did not distribute `v(N)`: the payoffs did not add up to it.

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tucoopy VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 17:31-0300\n"
+"POT-Creation-Date: 2026-12-31 17:39-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -5205,6 +5205,10 @@ msgstr "Tolerância para os limites, as desigualdades e as igualdades."
 #. tucoopy.geometry.polyhedron.PolyhedralSet.contains
 msgid "True if x satisfies all constraints within tolerance."
 msgstr "True se x satisfizer todas as restrições dentro da tolerância."
+
+#. tucoopy.geometry.polyhedron.PolyhedralSet.contains
+msgid "If ``x`` has the wrong length, or a value that is not finite."
+msgstr "Se ``x`` tiver o tamanho errado ou algum valor que não é finito."
 
 #. tucoopy.geometry.polyhedron.PolyhedralSet.contains
 #, python-brace-format
