@@ -12,7 +12,7 @@ Para responder, não basta saber quanto o projeto rende no total. É preciso sab
 
 ## O que a teoria descreve
 
-Na abordagem cooperativa, supomos que os participantes podem firmar acordos vinculantes[^1]. Por isso, deixamos de lado a sequência de decisões e as estratégias individuais e nos concentramos na **estrutura de valor das coalizões**, isto é, em quanto cada grupo possível consegue gerar quando coopera.
+Na abordagem cooperativa, supomos que os participantes podem firmar acordos vinculantes[^1]. Por isso, deixamos de lado a sequência de decisões e as estratégias individuais e nos concentramos na **estrutura de valor das coalizões**, isto é, no quanto cada grupo possível consegue gerar quando coopera.
 
 [^1]: Um acordo é vinculante quando seu cumprimento está garantido: depois de firmado, nenhuma das partes pode deixar de cumpri-lo.
 
