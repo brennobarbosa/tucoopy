@@ -1,6 +1,6 @@
 # Especificação de animação
 
-O `tucoopy` faz os cálculos em Python, e o `tucoopjs` desenha os resultados no navegador. Os dois se comunicam por meio de um arquivo JSON, chamado de **especificação de animação**, que descreve o jogo, os resultados da análise e uma sequência de alocações ao longo do tempo.
+O `tucoopy` faz os cálculos em Python, e o `tucoopjs` desenha os resultados no navegador. Os dois se comunicam por meio de um arquivo JSON, chamado de **especificação de animação**, que descreve o jogo, os resultados da análise e uma sequência de alocações ao longo do tempo. Os desenhos do `tucoopjs` leem apenas o jogo. Os demais campos servem a outros programas.
 
 O formato é definido por dois esquemas JSON, que ficam no repositório do `tucoopy`:
 
@@ -80,7 +80,7 @@ Em geral, não é necessário construí-las manualmente, pois há três funçõe
 
 Em especificações escritas à mão, como as usadas nesta documentação, o campo `series` pode ser omitido ou ficar vazio. Nesse caso, o programa que lê o arquivo pode criar uma série estática, com um único quadro.
 
-O `tucoopjs` faz isso da seguinte forma. Ele toma $v(N)$ e os valores dos jogadores sozinhos, considerando 0 os que não foram informados, e então:
+Sugerimos fazer isso da seguinte forma. O programa toma $v(N)$ e os valores dos jogadores sozinhos, considerando 0 os que não foram informados, e então:
 
 - se $v(N) \ge \sum_i v(\{i\})$, cada jogador recebe o que vale sozinho mais uma parte igual do ganho da cooperação: `x_i = v({i}) + (v(N) - sum_j v({j})) / n`;
 - caso contrário, o total é dividido igualmente: `x_i = v(N) / n`.

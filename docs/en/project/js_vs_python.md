@@ -1,6 +1,6 @@
 # JS vs Python (renderer vs library)
 
-Python produces JSON and JavaScript renders it. This repository contains **the Python library** (`tucoopy`) and the JSON schemas used by `tucoopy.io`. The renderer, `tucoopjs`, lives in the `tucoopjs` repository.
+Python computes and JavaScript draws. This repository contains **the Python library** (`tucoopy`) and the JSON schemas used by `tucoopy.io`. The renderer, `tucoopjs`, lives in the `tucoopjs` repository.
 
 - `src/tucoopy/io/schemas/tucoop-animation.schema.json`
 - `src/tucoopy/io/schemas/tucoop-game.schema.json`
@@ -11,9 +11,11 @@ The main compatibility boundary is the **JSON contract** (schemas), not internal
 
 `tucoopjs` can:
 
-- validate specs against the schema;
-- render allocations/sets/diagnostics (Canvas/SVG);
-- fill in cheap analysis for up to 4 players with `deriveAnalysis`: Shapley and Banzhaf values, and the imputation, core and Weber sets.
+- read the game from a spec, in place of a game written by hand;
+- draw games with 2 to 4 players, with values and splits that can be changed on the screen;
+- compute the core, the Shapley value and the nucleolus again as the values change. Its tests check that the results are the same as in Python.
+
+See [Games from Python](https://brennobarbosa.github.io/tucoopjs/guides/python/).
 
 ## What should stay in Python
 
@@ -31,7 +33,7 @@ A reasonable pipeline is:
 
 1. Run Python to compute `analysis` (solutions, sets, diagnostics).
 2. Export the JSON spec.
-3. The renderer only **renders** and optionally fills in missing cheap pieces for very small `n`.
+3. The browser draws the game, and an allocation computed in Python can be the starting point.
 
 ## See also
 

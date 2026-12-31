@@ -7,4 +7,4 @@ O subpacote `tucoopy.viz` desenha gráficos estáticos para jogos com dois ou tr
 
 As funções disponíveis estão na [página da biblioteca](../library/viz.md), e todos os parâmetros estão descritos na referência da API, em [mpl2](../reference/viz/mpl2.md) e [mpl3](../reference/viz/mpl3.md).
 
-Para figuras interativas no navegador, exporte uma [especificação de animação](animation_spec.md) e use o renderizador `tucoopjs`.
+Para figuras interativas no navegador, use o [`tucoopjs`](https://brennobarbosa.github.io/tucoopjs/pt/guides/python/). Ele desenha jogos com 2 a 4 jogadores e aceita o arquivo exportado como [especificação de animação](animation_spec.md).

@@ -66,7 +66,7 @@ O resultado traz o pagamento de cada jogador, na ordem dos índices. Para conhec
 
 ## Gerar uma especificação de animação
 
-O `tucoopy` também pode exportar o jogo e suas soluções para um arquivo JSON, que o renderizador `tucoopjs` usa para desenhar o resultado no navegador:
+O `tucoopy` também pode exportar o jogo e suas soluções para um arquivo JSON. O [`tucoopjs`](https://brennobarbosa.github.io/tucoopjs/pt/guides/python/) lê o jogo desse arquivo para desenhá-lo no navegador:
 
 ```py
 from tucoopy.io.animation_spec import build_animation_spec
