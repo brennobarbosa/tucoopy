@@ -60,6 +60,11 @@ O tucoopy não pretende ser a biblioteca mais rápida: a página [Outras bibliot
 
 ## 8. Desempenho
 
+Uma tabela para 16 jogadores tem 65.535 valores, e ninguém a preenche à mão: jogos grandes vêm de uma regra, como pesos e uma quota, ou dívidas e um patrimônio. A prioridade é calcular a partir desses dados, sem percorrer todas as coalizões.
+
+- [ ] Jogo do aeroporto: valor de Shapley e nucleolus a partir dos custos
+- [ ] Jogo de falência: nucleolus a partir das dívidas e do patrimônio
+- [ ] Estudar outros jogos com estrutura: árvores, designação, votação ponderada
 - [ ] Acelerar o valor de Shapley com o NumPy
 - [ ] Calcular o nucleolus sem gerar todas as restrições de uma vez
 - [ ] (*) Integrar uma biblioteca de poliedros, como cddlib, caso o cálculo em Python não seja suficiente
