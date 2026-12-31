@@ -334,11 +334,11 @@ def blocking_regions(game: GameProtocol, *, tol: float = DEFAULT_GEOMETRY_TOL) -
     Examples
     --------
     >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
     >>> from tucoopy.diagnostics.blocking_regions import blocking_regions
-    >>> g = Game.from_value_function(3, lambda S: float(len(S)))  # additive
     >>> br = blocking_regions(g)
-    >>> br.regions
-    []
+    >>> sorted(r.coalition_mask for r in br.regions)
+    [3, 5, 6]
     """
     n = game.n_players
     if n != 3:

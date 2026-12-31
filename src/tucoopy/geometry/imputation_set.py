@@ -456,7 +456,7 @@ class PreImputationSet:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import PreImputationSet
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> PreImputationSet(g).is_empty()  # doctest: +SKIP
+        >>> PreImputationSet(g).is_empty()
         False
         """
         return self.poly.is_empty()
@@ -475,8 +475,9 @@ class PreImputationSet:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import PreImputationSet
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> PreImputationSet(g).sample_point()  # doctest: +SKIP
-        [0.5, 0.5]
+        >>> S = PreImputationSet(g)
+        >>> S.contains(S.sample_point())
+        True
         """
         return self.poly.sample_point()
 
@@ -493,8 +494,12 @@ class PreImputationSet:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import PreImputationSet
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> PreImputationSet(g).chebyshev_center()  # doctest: +SKIP
-        ([0.5, 0.5], 0.0)
+        >>> S = PreImputationSet(g)
+        >>> center, radius = S.chebyshev_center()
+        >>> S.contains(center)
+        True
+        >>> radius  # there are no inequalities
+        inf
         """
         return self.poly.chebyshev_center()
 
@@ -721,7 +726,7 @@ class ImputationSet:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import ImputationSet
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> ImputationSet(g).is_empty()  # doctest: +SKIP
+        >>> ImputationSet(g).is_empty()
         False
         """
         return self.poly.is_empty()
@@ -735,8 +740,9 @@ class ImputationSet:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import ImputationSet
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> ImputationSet(g).sample_point()  # doctest: +SKIP
-        [0.5, 0.5]
+        >>> S = ImputationSet(g)
+        >>> S.contains(S.sample_point())
+        True
         """
         return self.poly.sample_point()
 
@@ -749,8 +755,12 @@ class ImputationSet:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import ImputationSet
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> ImputationSet(g).chebyshev_center()  # doctest: +SKIP
-        ([0.5, 0.5], 0.0)
+        >>> S = ImputationSet(g)
+        >>> center, radius = S.chebyshev_center()
+        >>> [round(v, 4) for v in center]
+        [0.5, 0.5]
+        >>> round(abs(radius), 4)
+        0.5
         """
         return self.poly.chebyshev_center()
 

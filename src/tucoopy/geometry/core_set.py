@@ -67,7 +67,7 @@ def core_polyhedron(game: GameProtocol, *, restrict_to_imputation: bool = False)
     Examples
     --------
     >>> from tucoopy import Game
-    >>> from tucoopy.geometry import core_polyhedron
+    >>> from tucoopy.geometry.core_set import core_polyhedron
     >>>
     >>> g = Game.from_value_function(n_players=3, value_fn=lambda ps: float(len(ps)))
     >>> poly = core_polyhedron(g)

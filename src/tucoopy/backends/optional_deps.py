@@ -38,7 +38,7 @@ def require_module(module: str, *, extra: str, context: str | None = None) -> An
 
     Examples
     --------
-    >>> require_module(\"matplotlib\", extra=\"viz\")  # doctest: +SKIP
+    >>> require_module(\"matplotlib\", extra=\"viz\")
     <module 'matplotlib' ...>
     """
     try:

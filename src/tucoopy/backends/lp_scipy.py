@@ -33,8 +33,8 @@ class SciPyLPBackend:
     Examples
     --------
     >>> backend = SciPyLPBackend()
-    >>> res = backend.solve([1, 2], A_ub=[[1, 1]], b_ub=[2])  # doctest: +SKIP
-    >>> res.success  # doctest: +SKIP
+    >>> res = backend.solve([1, 2], A_ub=[[1, 1]], b_ub=[2])
+    >>> res.success
     True
     """
 
@@ -83,8 +83,8 @@ class SciPyLPBackend:
         Examples
         --------
         >>> backend = SciPyLPBackend()
-        >>> res = backend.solve([1, 2], A_ub=[[1, 1]], b_ub=[2])  # doctest: +SKIP
-        >>> res.success  # doctest: +SKIP
+        >>> res = backend.solve([1, 2], A_ub=[[1, 1]], b_ub=[2])
+        >>> res.success
         True
         """
         optimize = require_module("scipy.optimize", extra=self.extra, context="LP routines")

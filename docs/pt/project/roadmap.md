@@ -5,8 +5,8 @@ Esta página acompanha o que já foi feito e o que está planejado para o projet
 ## 1. Confiabilidade dos resultados
 
 - [x] Executar o `pytest` e o `mypy` em Windows e Linux na integração contínua
-- [ ] Testar os módulos pouco cobertos, comparando os resultados com exemplos da literatura e propriedades conhecidas: geradores de jogos, transformações, geometria, conjunto de barganha, diagnósticos e gráficos
-- [ ] Acelerar o cálculo dos vértices do núcleo e dos demais conjuntos a partir de 6 jogadores
+- [x] Testar os módulos pouco cobertos, comparando os resultados com exemplos da literatura e propriedades conhecidas: geradores de jogos, transformações, geometria, conjunto de barganha, diagnósticos e gráficos
+- [x] Acelerar o cálculo dos vértices do núcleo e dos demais conjuntos a partir de 6 jogadores
 
 ## 2. Estabilidade da API
 
@@ -21,6 +21,7 @@ Esta página acompanha o que já foi feito e o que está planejado para o projet
 - [x] Revisar as páginas de teoria e os guias em português
 - [x] Traduzir a referência da API para o português
 - [x] Gerar o site, em inglês e em português, na integração contínua
+- [x] Executar os exemplos da referência da API como testes
 - [ ] Ampliar a página de exemplos, com casos mais curtos e representativos
 
 ## 4. Empacotamento

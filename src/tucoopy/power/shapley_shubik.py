@@ -58,10 +58,11 @@ def shapley_shubik_index(game: GameProtocol) -> list[float]:
 
     Examples
     --------
-    >>> validate_simple_game(g)
-    >>> ssi = shapley_shubik_index(g)
-    >>> len(ssi) == g.n_players
-    True
+    >>> from tucoopy import weighted_voting_game
+    >>> g = weighted_voting_game([2, 1, 1], quota=3)
+    >>> from tucoopy.power.shapley_shubik import shapley_shubik_index
+    >>> [round(v, 4) for v in shapley_shubik_index(g)]
+    [0.6667, 0.1667, 0.1667]
     """
     validate_simple_game(game)
     return shapley_value(game)
@@ -123,8 +124,9 @@ def shapley_shubik_index_weighted_voting(weights: Sequence[int], quota: int) -> 
     --------
     Majority game with weights [2,1,1] and quota 3:
 
-    >>> shapley_shubik_index_weighted_voting([2, 1, 1], quota=3)
-    [0.666..., 0.166..., 0.166...]
+    >>> from tucoopy.power.shapley_shubik import shapley_shubik_index_weighted_voting
+    >>> [round(v, 4) for v in shapley_shubik_index_weighted_voting([2, 1, 1], quota=3)]
+    [0.6667, 0.1667, 0.1667]
     """
     w, q = validate_int_weights(weights, quota)
     n = len(w)

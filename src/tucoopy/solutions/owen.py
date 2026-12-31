@@ -120,9 +120,12 @@ def owen_value(
 
     Examples
     --------
-    >>> # Two unions: {0,1} and {2,3}
-    >>> res = owen_value(g, unions=[[0,1], [2,3]])
-    >>> res.x
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.solutions import owen_value
+    >>> res = owen_value(g, unions=[[0, 1], [2]])
+    >>> [round(v, 4) for v in res.x]
+    [55.0, 45.0, 20.0]
     """
     n = game.n_players
     if n > int(max_players):

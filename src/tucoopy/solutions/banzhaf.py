@@ -45,9 +45,11 @@ def banzhaf_value(game: GameProtocol) -> list[float]:
 
     Examples
     --------
-    >>> beta = banzhaf_value(g)
-    >>> len(beta) == g.n_players
-    True
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.solutions import banzhaf_value
+    >>> banzhaf_value(g)
+    [55.0, 45.0, 35.0]
     """
     n = game.n_players
     denom = 2 ** (n - 1)
@@ -95,9 +97,11 @@ def normalized_banzhaf_value(game: GameProtocol) -> list[float]:
 
     Examples
     --------
-    >>> nb = normalized_banzhaf_value(g)
-    >>> sum(nb) == g.value(g.grand_coalition)
-    True
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.solutions import normalized_banzhaf_value
+    >>> [round(v, 4) for v in normalized_banzhaf_value(g)]
+    [48.8889, 40.0, 31.1111]
     """
     beta = banzhaf_value(game)
     s = sum(beta)

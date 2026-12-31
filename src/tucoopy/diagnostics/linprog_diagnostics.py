@@ -62,8 +62,8 @@ class LinprogDiagnostics:
     Examples
     --------
     >>> d = LinprogDiagnostics(0, "Optimal", 1.0, [1.0, 2.0], [0.0], [0.0], [0.0])
-    >>> d.to_dict()
-    {...}
+    >>> d.to_dict()["message"]
+    'Optimal'
     """
     status: int | None
     message: str | None
@@ -85,8 +85,8 @@ class LinprogDiagnostics:
         Examples
         --------
         >>> d = LinprogDiagnostics(0, "Optimal", 1.0, [1.0, 2.0], [0.0], [0.0], [0.0])
-        >>> d.to_dict()
-        {...}
+        >>> d.to_dict()["x"]
+        [1.0, 2.0]
         """
         return asdict(self)
 
@@ -107,9 +107,10 @@ def linprog_diagnostics(res: Any) -> LinprogDiagnostics:
 
     Examples
     --------
-    >>> # res = scipy.optimize.linprog(...)
-    >>> diag = linprog_diagnostics(res)  # doctest: +SKIP
-    >>> diag.status  # doctest: +SKIP
+    >>> from tucoopy.backends.lp import linprog_solve
+    >>> res = linprog_solve([-1, -2], A_ub=[[1, 1]], b_ub=[2])
+    >>> diag = linprog_diagnostics(res)
+    >>> diag.status
     0
     """
     status = getattr(res, "status", None)
@@ -225,11 +226,11 @@ def build_lp_explanations(game: GameProtocol, *, tol: float = 1e-9, max_list: in
 
     Examples
     --------
-    >>> from tucoopy.base.game import Game
-    >>> from tucoopy.diagnostics.linprog import build_lp_explanations
-    >>> g = Game.from_coalitions(n_players=2, values={(): 0, (0,): 1, (1,): 1, (0, 1): 2})
-    >>> build_lp_explanations(g)  # doctest: +SKIP
-    {...}
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.diagnostics.linprog_diagnostics import build_lp_explanations
+    >>> sorted(build_lp_explanations(g))
+    ['balancedness_check', 'least_core']
     """
     from ..properties.balancedness import balancedness_check
     from ..geometry.least_core_set import least_core

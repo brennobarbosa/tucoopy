@@ -1248,7 +1248,7 @@ def kernel(
     >>> kernel(bad)
     Traceback (most recent call last):
         ...
-    InvalidGameError: kernel undefined: imputation set is empty (sum v({i}) > v(N))
+    tucoopy.base.exceptions.InvalidGameError: kernel undefined: imputation set is empty (sum v({i}) > v(N))
     """
     np = require_numpy(context="kernel")
 

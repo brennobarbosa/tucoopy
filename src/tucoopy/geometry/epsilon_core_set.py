@@ -352,7 +352,7 @@ class EpsilonCore:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import EpsilonCore
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> EpsilonCore(g, epsilon=0.0).is_empty()  # doctest: +SKIP
+        >>> EpsilonCore(g, epsilon=0.0).is_empty()
         False
         """
         return self.poly.is_empty()
@@ -368,8 +368,9 @@ class EpsilonCore:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import EpsilonCore
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> EpsilonCore(g, epsilon=0.0).sample_point()  # doctest: +SKIP
-        [0.5, 0.5]
+        >>> S = EpsilonCore(g, epsilon=0.0)
+        >>> S.contains(S.sample_point())
+        True
         """
         return self.poly.sample_point()
 
@@ -387,8 +388,12 @@ class EpsilonCore:
         >>> from tucoopy import Game
         >>> from tucoopy.geometry import EpsilonCore
         >>> g = Game.from_coalitions(n_players=2, values={0: 0, 3: 1})
-        >>> EpsilonCore(g, epsilon=0.0).chebyshev_center()  # doctest: +SKIP
-        ([0.5, 0.5], 0.0)
+        >>> S = EpsilonCore(g, epsilon=0.0)
+        >>> center, radius = S.chebyshev_center()
+        >>> [round(v, 4) for v in center]
+        [0.5, 0.5]
+        >>> round(abs(radius), 4)
+        0.5
         """
         return self.poly.chebyshev_center()
 

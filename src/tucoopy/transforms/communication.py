@@ -119,17 +119,14 @@ def myerson_restriction(
     --------
     Restrict a 3-player game with a path graph 0--1--2:
 
+    >>> from tucoopy import Game
+    >>> g = Game.from_coalitions(n_players=3, values={1: 0, 2: 0, 3: 80, 4: 0, 5: 60, 6: 40, 7: 120})
+    >>> from tucoopy.transforms import myerson_restriction
     >>> gG = myerson_restriction(g, edges=[(0, 1), (1, 2)])
-    >>> gG.value(0)  # empty coalition
+    >>> gG.value(0b101)  # players 0 and 2 are not connected without player 1
     0.0
-
-    If players 0 and 2 cannot communicate directly (only through 1),
-    then coalition {0,2} has two singleton components:
-
-    >>> from tucoopy.base.coalition import mask_from_players
-    >>> S = mask_from_players([0, 2])
-    >>> gG.value(S) == g.value(mask_from_players([0])) + g.value(mask_from_players([2]))
-    True
+    >>> gG.value(0b111)
+    120.0
     """
     n = game.n_players
     if n > int(max_players):
