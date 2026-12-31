@@ -17,34 +17,38 @@ Warnings
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
-from typing import Any, cast
-from ..base.types import GameProtocol
+from collections.abc import Iterator, Mapping, Sequence
+from itertools import cycle
+from math import atan2
+from typing import Any
+
 from ..base.exceptions import InvalidParameterError
+from ..base.types import GameProtocol
 from ..geometry.core_set import Core
-from ..geometry.core_cover_set import CoreCover
-from ..geometry.epsilon_core_set import EpsilonCore
-from ..geometry.imputation_set import ImputationSet, imputation_lower_bounds
-from ..geometry.kernel_set import KernelSet, PreKernelSet
-from ..geometry.least_core_set import LeastCore
-from ..geometry.reasonable_set import ReasonableSet
-from ..geometry.weber_set import weber_marginal_vectors
-from ..solutions.banzhaf import banzhaf_value, normalized_banzhaf_value
-from ..solutions.shapley import shapley_value
-from ..solutions.tau import tau_value
-from ..io.game_spec import (
-    game_from_animation_spec,
-    analysis_sets,
-    analysis_solutions,
-    get_field,
-    select_frame_allocation,
-)
+from ..geometry.imputation_set import imputation_lower_bounds
+from ._spec import spec_layers
 from .utils import (
-    add_ternary_guides,
+    OTHER_STYLES,
+    POINT_STYLES,
+    SET_COLORS,
     as_points,
-    polygon_order,
+    display_name,
+    nearest_efficient,
+    player_names,
     require_pyplot,
 )
+
+XY = tuple[float, float]
+HEIGHT = 3**0.5 / 2
+CORNERS: tuple[XY, XY, XY] = ((0.0, 0.0), (1.0, 0.0), (0.5, HEIGHT))
+
+
+def _point(shares: Sequence[float]) -> XY:
+    """Point of the triangle for the share of each player, with a sum of 1."""
+    return (
+        sum(s * x for s, (x, _) in zip(shares, CORNERS)),
+        sum(s * y for s, (_, y) in zip(shares, CORNERS)),
+    )
 
 
 def plot_ternary(
@@ -64,6 +68,13 @@ def plot_ternary(
     The imputation set is drawn as the background triangle (after the standard
     affine normalization using individual lower bounds). Other sets are drawn
     either as polygons (>=3 vertices), segments (2 vertices), or points.
+
+    Each corner gives the player with that name everything above the individual values of the
+    others. The scale of each player is on one side of the triangle, and the short mark next to a
+    number shows the direction of the grid line it belongs to.
+
+    An allocation that is not efficient, such as the Banzhaf value, is drawn at the closest
+    efficient one.
 
     Parameters
     ----------
@@ -100,183 +111,129 @@ def plot_ternary(
     `pip install "tucoopy[viz]"`).
     """
     _, plt = require_pyplot()
-
-    n = game.n_players
-    if n != 3:
+    if game.n_players != 3:
         raise InvalidParameterError("plot_ternary expects n_players=3")
-
-    pts = as_points(points, n)
-
     if ax is None:
-        fig, ax = plt.subplots(figsize=(6, 5.5))
-    else:
-        fig = ax.figure
-
+        _, ax = plt.subplots(figsize=(6, 6), layout="constrained")
     ax.set_aspect("equal", adjustable="box")
     ax.axis("off")
 
-    # Triangle vertices (equilateral)
-    A = (0.0, 0.0)
-    B = (1.0, 0.0)
-    C = (0.5, 0.8660254037844386)  # sqrt(3)/2
+    lower = imputation_lower_bounds(game)
+    total = float(game.value(game.grand_coalition))
+    spare = total - sum(lower)
+    if spare <= 0:
+        ax.text(0.5, 0.5, "Imputation set is empty or degenerate.", transform=ax.transAxes, ha="center")
+        return ax.figure, ax
 
-    # Triangle outline
-    ax.plot([A[0], B[0]], [A[1], B[1]], color="#666666", linewidth=2)
-    ax.plot([B[0], C[0]], [B[1], C[1]], color="#666666", linewidth=2)
-    ax.plot([C[0], A[0]], [C[1], A[1]], color="#666666", linewidth=2)
+    def to_xy(allocations: Sequence[Sequence[float]]) -> list[XY]:
+        efficient = [nearest_efficient(x, total) for x in as_points(allocations, 3)]
+        return [_point([(xi - li) / spare for xi, li in zip(x, lower)]) for x in efficient]
 
-    def bary_to_xy(b0: float, b1: float, b2: float) -> tuple[float, float]:
-        x = b0 * A[0] + b1 * B[0] + b2 * C[0]
-        y = b0 * A[1] + b1 * B[1] + b2 * C[1]
-        return (x, y)
-
-    # --- normalization (imputation simplex) ---
-    l = imputation_lower_bounds(game)
-    vN = float(game.value(game.grand_coalition))
-    r = vN - sum(l)
-
-    if r <= 0:
-        ax.text(
-            0.02,
-            0.98,
-            "Imputation set is empty or degenerate.",
-            transform=ax.transAxes,
-            va="top",
-        )
-        return fig, ax
-
-    # Now we can add guides with ticks in allocation units
-    add_ternary_guides(
-        ax,
-        bary_to_xy=bary_to_xy,
-        lower_bounds=l,
-        r=r,
-        steps=10,
-        show_grid=True,
-        show_ticks=True,
-    )
-
-    def allocation_to_xy(x: Sequence[float]) -> tuple[float, float] | None:
-        b = [(float(x[i]) - l[i]) / r for i in range(3)]
-        return bary_to_xy(b[0], b[1], b[2])
-
+    _draw_axes(ax, player_names(game), lower, spare)
     if show_imputation:
-        ax.fill(
-            [A[0], B[0], C[0]],
-            [A[1], B[1], C[1]],
-            color="#999999",
-            alpha=0.08,
-            label="imputation",
-        )
+        ax.fill(*zip(*CORNERS), color="#8a8a8a", alpha=0.10, linewidth=0, label="imputation", zorder=0)
 
-    default_sets: dict[str, list[list[float]]] = {}
+    all_sets: dict[str, Sequence[Sequence[float]]] = {}
     if show_core:
-        default_sets["core"] = Core(game).vertices()
+        all_sets["core"] = Core(game).vertices()
+    all_sets.update(sets_vertices or {})
+    for key, vertices in all_sets.items():
+        if vertices:
+            _draw_set(ax, str(key), to_xy(vertices))
 
-    all_sets: dict[str, list[list[float]]] = {
-        k: [list(map(float, v)) for v in vs] for k, vs in default_sets.items()
-    }
-    if sets_vertices:
-        for k, vs in sets_vertices.items():
-            all_sets[str(k)] = [list(map(float, v)) for v in vs]
-
-    colors = {
-        "core": ("#00aaff", 0.10),
-        "epsilon_core": ("#ffaa00", 0.10),
-        "core_cover": ("#66ccff", 0.08),
-        "reasonable": ("#cc66ff", 0.08),
-    }
-
-    for key, verts in all_sets.items():
-        poly_xy: list[tuple[float, float]] = []
-        for v in verts:
-            p = allocation_to_xy(v)
-            if p is not None:
-                poly_xy.append(p)
-        if not poly_xy:
-            continue
-
-        if len(poly_xy) >= 3:
-            poly_xy = polygon_order(poly_xy)
-            xs = [p[0] for p in poly_xy] + [poly_xy[0][0]]
-            ys = [p[1] for p in poly_xy] + [poly_xy[0][1]]
-            stroke, alpha = colors.get(key, ("#00aaff", 0.10))
-            ax.fill(xs, ys, color=stroke, alpha=alpha)
-            ax.plot(xs, ys, color=stroke, linewidth=2.2, label=key)
-        elif len(poly_xy) == 2:
-            stroke, _ = colors.get(key, ("#00aaff", 0.10))
-            ax.plot(
-                [poly_xy[0][0], poly_xy[1][0]],
-                [poly_xy[0][1], poly_xy[1][1]],
-                color=stroke,
-                linewidth=2.5,
-                label=key,
-            )
-        else:
-            stroke, _ = colors.get(key, ("#00aaff", 0.10))
-            ax.scatter([poly_xy[0][0]], [poly_xy[0][1]], color=stroke, s=40, label=key)
-
-    if pts:
-        pts_xy: list[tuple[float, float]] = []
-        for alloc in pts:
-            p = allocation_to_xy(alloc)
-            if p is not None:
-                pts_xy.append(p)
-        if pts_xy:
-            ax.scatter(
-                [p[0] for p in pts_xy],
-                [p[1] for p in pts_xy],
-                color="#00ffaa",
-                s=30,
-                label="points",
-            )
-
-    if point_sets:
-        for label, ps in point_sets.items():
-            pts3 = as_points(ps, n)
-            if not pts3:
-                continue
-            set_pts_xy: list[tuple[float, float]] = []
-            for alloc in pts3:
-                p = allocation_to_xy(alloc)
-                if p is not None:
-                    set_pts_xy.append(p)
-            if set_pts_xy:
-                ax.scatter(
-                    [p[0] for p in set_pts_xy],
-                    [p[1] for p in set_pts_xy],
-                    s=14,
-                    alpha=0.30,
-                    label=str(label),
-                )
-
-    if points_by_label:
-        for label, alloc_seq in points_by_label.items():
-            if len(alloc_seq) != 3:
-                continue
-            p = allocation_to_xy([float(xi) for xi in alloc_seq])
-            if p is None:
-                continue
-            ax.scatter([p[0]], [p[1]], s=45, label=str(label))
-
-    # Corner labels (player names)
-    game_labels = getattr(game, "player_labels", None)
-    labels = list(game_labels) if game_labels else ["P1", "P2", "P3"]
-    while len(labels) < 3:
-        labels.append(f"P{len(labels)+1}")
-
-    ax.text(A[0] - 0.02, A[1] - 0.04, labels[0])
-    ax.text(B[0] + 0.01, B[1] - 0.04, labels[1])
-    ax.text(C[0], C[1] + 0.03, labels[2], ha="center")
-
-    ax.legend(
-        loc="upper center",
-        bbox_to_anchor=(0.5, -0.10),
-        ncol=4,
-        frameon=False,
+    _draw_points(
+        ax,
+        points=to_xy(points or ()),
+        by_label={str(key): to_xy([x])[0] for key, x in (points_by_label or {}).items()},
+        clouds={str(key): to_xy(xs) for key, xs in (point_sets or {}).items()},
     )
-    fig.subplots_adjust(bottom=0.20)
-    return fig, ax
+    _draw_legend(ax)
+    return ax.figure, ax
+
+
+def _draw_axes(ax: Any, names: Sequence[str], lower: Sequence[float], spare: float) -> None:
+    """Draw the triangle, the grid and the scale of each player."""
+    matplotlib, _ = require_pyplot()
+    locator = matplotlib.ticker.MaxNLocator(nbins=6, steps=[1, 2, 2.5, 5, 10])
+
+    ax.fill(*zip(*CORNERS), facecolor="none", edgecolor="#8a8a8a", linewidth=1.5, joinstyle="round", zorder=1.5)
+    # Player i has the scale on the side that goes from the corner of `start` to the corner of i,
+    # where the third player, `other`, gets the least. The grid lines start there.
+    for i, start, other in ((1, 0, 2), (2, 1, 0), (0, 2, 1)):
+
+        def on_side(share: float, i: int = i, start: int = start) -> XY:
+            return _point([share if k == i else 1 - share if k == start else 0.0 for k in range(3)])
+
+        # Unit vector of the grid lines, from the corner of `other` to the one of `start`.
+        dx = CORNERS[start][0] - CORNERS[other][0]
+        dy = CORNERS[start][1] - CORNERS[other][1]
+        for value in locator.tick_values(lower[i], lower[i] + spare):
+            share = (value - lower[i]) / spare
+            if not 0.03 < share < 0.97:
+                continue
+            x, y = on_side(share)
+            length = 1 - share
+            ax.plot([x + 0.018 * dx, x], [y + 0.018 * dy, y], color="#8a8a8a", linewidth=1, zorder=1)
+            ax.plot([x, x - length * dx], [y, y - length * dy], color="#8a8a8a", linewidth=0.7, alpha=0.35, zorder=1)
+            ax.text(x + 0.05 * dx, y + 0.05 * dy, f"{value:g}", ha="center", va="center", fontsize=9, alpha=0.8)
+
+        x, y = on_side(0.5)
+        # The arrow points to where the player gets more.
+        title, angle = ((f"$\\leftarrow$ {names[i]}", 60), (f"{names[i]} $\\rightarrow$", 0), (f"$\\leftarrow$ {names[i]}", -60))[i]
+        ax.text(x + 0.12 * dx, y + 0.12 * dy, title, rotation=angle, ha="center", va="center", alpha=0.8)
+
+    for name, (x, y), (ha, va, sx, sy) in zip(
+        names, CORNERS, (("right", "top", -0.02, -0.02), ("left", "top", 0.02, -0.02), ("center", "bottom", 0, 0.03))
+    ):
+        ax.text(x + sx, y + sy, name, ha=ha, va=va, fontsize=12, fontweight="bold")
+
+
+def _polygon_order(points: Sequence[XY]) -> list[XY]:
+    """Vertices of a convex polygon in the order in which its border goes through them."""
+    cx = sum(x for x, _ in points) / len(points)
+    cy = sum(y for _, y in points) / len(points)
+    return sorted(points, key=lambda p: atan2(p[1] - cy, p[0] - cx))
+
+
+def _draw_set(ax: Any, key: str, vertices: Sequence[XY]) -> None:
+    """Draw a convex set given by its vertices: a polygon, a segment or a single point."""
+    color, label = SET_COLORS.get(key, "#257de0"), display_name(key)
+    xs, ys = zip(*_polygon_order(vertices))
+    if len(vertices) > 2:
+        ax.fill(xs, ys, facecolor=(color, 0.22), edgecolor=color, linewidth=2.2, joinstyle="round", label=label, zorder=2)
+    elif len(vertices) == 2:
+        ax.plot(xs, ys, color=color, linewidth=3, solid_capstyle="round", label=label, zorder=2)
+    else:
+        ax.scatter(xs, ys, s=40, color=color, label=label, zorder=2)
+
+
+def _draw_points(
+    ax: Any,
+    *,
+    points: Sequence[XY],
+    by_label: Mapping[str, XY],
+    clouds: Mapping[str, Sequence[XY]],
+) -> None:
+    """Draw clouds of points, loose points and named points, in this order, above the sets."""
+    others: Iterator[tuple[str, str]] = cycle(OTHER_STYLES)
+    for key, cloud in clouds.items():
+        if cloud:
+            ax.scatter(*zip(*cloud), s=16, alpha=0.45, linewidths=0, color=next(others)[0], label=display_name(key),
+                       zorder=4)
+    # The border has the color of the background, so that points close to each other can be told apart.
+    border = {"edgecolors": [ax.get_facecolor()], "linewidths": 1.2}
+    if points:
+        ax.scatter(*zip(*points), s=34, color="#555555", label="points", zorder=5, **border)
+    for key, xy in by_label.items():
+        color, marker = POINT_STYLES.get(key) or next(others)
+        ax.scatter(*zip(xy), s=75, color=color, marker=marker, label=display_name(key), zorder=6, **border)
+
+
+def _draw_legend(ax: Any) -> None:
+    """Legend below the drawing, where it does not cover anything."""
+    handles, _ = ax.get_legend_handles_labels()
+    if handles:
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=min(len(handles), 4), frameon=False)
 
 
 def plot_spec_ternary(
@@ -341,121 +298,30 @@ def plot_spec_ternary(
     This function requires Matplotlib at runtime (install with
     `pip install "tucoopy[viz]"`).
     """
-    game = game_from_animation_spec(spec)
-    if game.n_players != 3:
-        raise InvalidParameterError("plot_spec_ternary expects n_players=3")
-
-    show_imputation = "imputation" in set(sets)
-
-    frame_alloc = select_frame_allocation(
-        spec, series_id=series_id, frame_index=frame_index, t=t
+    layers = spec_layers(
+        spec,
+        n_players=3,
+        context="plot_spec_ternary",
+        sets=sets,
+        solutions=solutions,
+        series_id=series_id,
+        frame_index=frame_index,
+        t=t,
+        use_analysis=use_analysis,
+        compute_missing=compute_missing,
+        epsilon=epsilon,
+        n_samples=n_samples,
+        seed=seed,
     )
-    points_by_label: dict[str, list[float]] = {}
-    if frame_alloc is not None:
-        points_by_label["frame"] = frame_alloc
-
-    sets_vertices: dict[str, list[list[float]]] = {}
-    point_sets: dict[str, list[list[float]]] = {}
-
-    sets_obj = analysis_sets(spec) if use_analysis else None
-    for key in sets:
-        if key == "imputation":
-            # In ternary plots the imputation set is always the full simplex after normalization,
-            # so we render it as the background triangle only (no duplicated polygon outline).
-            continue
-        if key == "weber":
-            pts = None
-            if sets_obj is not None:
-                entry = get_field(sets_obj, "weber", None)
-                pts = get_field(entry, "points", None) if entry is not None else None
-            if pts is not None:
-                point_sets["weber"] = [list(map(float, p)) for p in pts]
-            elif compute_missing:
-                point_sets["weber"] = weber_marginal_vectors(game)
-            continue
-
-        # Generic "points" support from analysis (e.g., bargaining/kernel sampling).
-        if sets_obj is not None:
-            entry = get_field(sets_obj, key, None)
-            pts = get_field(entry, "points", None) if entry is not None else None
-            if pts is not None:
-                point_sets[str(key)] = [list(map(float, p)) for p in pts]
-                continue
-
-        verts = None
-        if sets_obj is not None:
-            entry = get_field(sets_obj, key, None)
-            verts = get_field(entry, "vertices", None) if entry is not None else None
-        if verts is not None:
-            sets_vertices[str(key)] = [list(map(float, v)) for v in verts]
-            continue
-        if not compute_missing:
-            continue
-        if key == "imputation":
-            sets_vertices[key] = ImputationSet(game).vertices()
-        elif key == "core":
-            sets_vertices[key] = Core(game).vertices()
-        elif key == "epsilon_core":
-            eps = epsilon
-            if eps is None and sets_obj is not None:
-                entry = get_field(sets_obj, "epsilon_core", None)
-                eps = get_field(entry, "epsilon", None) if entry is not None else None
-            if eps is not None:
-                sets_vertices[key] = EpsilonCore(game, float(eps)).vertices()
-        elif key == "core_cover":
-            sets_vertices[key] = CoreCover(game).vertices()
-        elif key == "reasonable":
-            sets_vertices[key] = ReasonableSet(game).vertices()
-        elif key == "least_core":
-            sets_vertices[key] = LeastCore(game).vertices()
-        elif key == "prekernel_set":
-            point_sets[key] = PreKernelSet(game).sample_points(
-                n_samples=int(n_samples), seed=seed
-            )
-        elif key == "kernel_set":
-            point_sets[key] = KernelSet(game).sample_points(
-                n_samples=int(n_samples), seed=seed
-            )
-        elif key == "bargaining":
-            from ..geometry.bargaining_set import BargainingSet
-
-            point_sets[key] = BargainingSet(game).sample_points(
-                n_samples=int(n_samples), seed=seed
-            )
-
-    sols_obj = analysis_solutions(spec) if use_analysis else None
-    for sid in solutions:
-        alloc = None
-        if sols_obj is not None:
-            entry = get_field(sols_obj, sid, None)
-            alloc = get_field(entry, "allocation", None) if entry is not None else None
-        if alloc is not None:
-            points_by_label[str(sid)] = [float(x) for x in alloc]
-            continue
-        if not compute_missing:
-            continue
-        if sid == "shapley":
-            points_by_label[sid] = shapley_value(game)
-        elif sid == "banzhaf":
-            points_by_label[sid] = banzhaf_value(game)
-        elif sid == "normalized_banzhaf":
-            points_by_label[sid] = normalized_banzhaf_value(game)
-        elif sid == "tau":
-            points_by_label[sid] = tau_value(game)
-        else:
-            from ..solutions.solve import solve as solve_dispatch
-
-            res = solve_dispatch(game, method=cast(Any, sid))
-            points_by_label[sid] = [float(v) for v in res.x]
-
+    # The imputation set is always the whole triangle, which `plot_ternary` draws.
+    layers.sets_vertices.pop("imputation", None)
     return plot_ternary(
-        game,
-        show_imputation=show_imputation,
-        # We pass show_core=False here because "core" may already be included in sets_vertices.
-        show_core=False,
-        sets_vertices=sets_vertices,
-        point_sets=point_sets,
-        points_by_label=points_by_label,
+        layers.game,
+        points_by_label=layers.points_by_label,
+        point_sets=layers.point_sets,
+        sets_vertices=layers.sets_vertices,
+        show_imputation="imputation" in sets,
+        show_core=False,  # the core, when asked for, is already in the layers
         ax=ax,
     )
 

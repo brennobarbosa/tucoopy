@@ -63,7 +63,6 @@ def main() -> None:
         show_core=True,
     )
     fig.suptitle("3-player simplex viz (mpl3)", fontsize=14)
-    fig.tight_layout()
 
     out_dir = _resolve_out_dir(str(args.out))
     out_dir.mkdir(parents=True, exist_ok=True)
