@@ -136,6 +136,34 @@ This is the "space" where all classic solutions will live.
   <div class="cg-tooltip" id="cgTip"></div>
 </div>
 
+<div
+  class="tucoopjs-figure"
+  data-tucoopjs-demo="simplex"
+  data-tucoopjs-height="420"
+  data-tucoopjs-spec='{
+    "schema_version": "0.1",
+    "game": {
+      "n_players": 3,
+      "player_labels": ["P1", "P2", "P3"],
+      "characteristic_function": [
+        { "coalition_mask": 1, "value": 0 },
+        { "coalition_mask": 2, "value": 0 },
+        { "coalition_mask": 4, "value": 0 },
+        { "coalition_mask": 3, "value": 60 },
+        { "coalition_mask": 5, "value": 60 },
+        { "coalition_mask": 6, "value": 60 },
+        { "coalition_mask": 7, "value": 100 }
+      ]
+    },
+    "series": [
+      { "id": "static", "frames": [ { "t": 0, "allocation": [34, 33, 33] } ] }
+    ]
+  }'
+></div>
+<div class="tucoopjs-caption">
+  Demo (tucoopjs): imputation simplex + core polygon (when non-empty).
+</div>
+
 ---
 
 ## Why is this such an important step?
@@ -149,4 +177,3 @@ Because now we can restate all the theory's questions very clearly:
 The concepts that come next -- core, Shapley value, least-core, kernel, power indices -- are nothing more than different ways of selecting points inside this set.
 
 From here on, cooperative game theory becomes the art of selecting good imputations.
-

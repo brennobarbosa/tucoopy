@@ -51,7 +51,8 @@ def _max_weight_matching_value(values: list[list[float]]) -> float:
     dp = [-1e300] * (1 << n)
     dp[0] = 0.0
     for i in range(m):
-        nxt = [-1e300] * (1 << n)
+        # Leaving a row unmatched is allowed (relevant for negative values).
+        nxt = dp[:]
         for mask in range(1 << n):
             base = dp[mask]
             if base <= -1e200:

@@ -74,5 +74,5 @@ spec = build_animation_spec(
 print(spec.to_json())
 ```
 
-More runnable scripts live in `packages/tucoopy/examples/`.
+More runnable scripts live in `examples/`.
 

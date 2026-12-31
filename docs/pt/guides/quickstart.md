@@ -74,4 +74,4 @@ spec = build_animation_spec(
 print(spec.to_json())
 ```
 
-Mais scripts executáveis ficam em `packages/tucoopy-py/examples/`.
+Mais scripts executáveis ficam em `examples/`.

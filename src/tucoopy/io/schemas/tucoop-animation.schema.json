@@ -3,7 +3,7 @@
   "$id": "https://example.org/tucoop/tucoop-animation.schema.json",
   "title": "Cooperative Game Theory Animation Spec",
   "type": "object",
-  "required": ["schema_version", "game", "series"],
+  "required": ["schema_version", "game"],
   "properties": {
     "schema_version": {
       "type": "string",
@@ -301,7 +301,7 @@
     },
     "series": {
       "type": "array",
-      "description": "One or more animation series (each with frames).",
+      "description": "Optional animation series (each with frames). If omitted (or empty), consumers may synthesize a default static series.",
       "items": {
         "type": "object",
         "required": ["id", "frames"],

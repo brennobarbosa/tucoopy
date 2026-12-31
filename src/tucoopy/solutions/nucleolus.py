@@ -7,11 +7,12 @@ This module implements lexicographic LP refinement for the nucleolus (and pre-nu
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, Callable
+from typing import TYPE_CHECKING, Callable
 
 from ..base.types import GameProtocol
 from ..base.coalition import all_coalitions
-from ..base.exceptions import ConvergenceError, InvalidGameError
+from ..base.exceptions import InvalidGameError, InvalidParameterError
+from ._lexmin import AffineExcess, lexicographic_minimize
 from .tau import utopia_payoff
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -81,6 +82,59 @@ class NucleolusResult:
     lp_rounds: list[LinprogDiagnostics] | None = None
 
 
+def _affine_excesses(
+    game: GameProtocol,
+    excess: Callable[[int, float, GameProtocol], float],
+) -> list[AffineExcess[int]]:
+    """
+    Express ``excess(S, x(S), game)`` as ``const - slope * x(S)`` for every proper coalition.
+
+    Coalitions whose excess does not depend on ``x`` are skipped: a constant
+    cannot influence the lexicographic comparison.
+    """
+    n = game.n_players
+    out: list[AffineExcess[int]] = []
+    for S in all_coalitions(n):
+        if S == 0 or S == game.grand_coalition:
+            continue
+        e0 = float(excess(S, 0.0, game))
+        slope = e0 - float(excess(S, 1.0, game))
+        e2 = float(excess(S, 2.0, game))
+        if abs(e2 - (e0 - 2.0 * slope)) > 1e-9 * max(1.0, abs(e0), abs(slope)):
+            raise InvalidParameterError("excess must be an affine function of x(S)")
+        if slope == 0.0:
+            continue
+        coeffs = tuple(slope if S & (1 << i) else 0.0 for i in range(n))
+        out.append(AffineExcess(label=int(S), const=e0, coeffs=coeffs))
+    return out
+
+
+def _solve(
+    game: GameProtocol,
+    *,
+    excess: Callable[[int, float, GameProtocol], float] | None,
+    lower_bounds: list[float] | None,
+    tol: float,
+    max_rounds: int,
+    context: str,
+) -> NucleolusResult:
+    res = lexicographic_minimize(
+        _affine_excesses(game, excess or _default_excess),
+        n=game.n_players,
+        total=float(game.value(game.grand_coalition)),
+        lower_bounds=lower_bounds,
+        tol=tol,
+        max_rounds=max_rounds,
+        context=context,
+    )
+    return NucleolusResult(
+        x=res.x,
+        levels=res.levels,
+        tight_sets=res.tight,
+        lp_rounds=res.lp_rounds or None,
+    )
+
+
 def prenucleolus(
     game: GameProtocol,
     *,
@@ -111,7 +165,7 @@ def prenucleolus(
     allowing the algorithm to minimize lexicographically any transformed
     excess such as:
 
-    - per-capita excess: $\\fra{v(S)-x(S)}{|S|}$,
+    - per-capita excess: $\\frac{v(S)-x(S)}{|S|}$,
     - proportional excess: $\\frac{v(S)-x(S)}{v(S)}$,
     - disruption-based excess, etc.
 
@@ -124,7 +178,8 @@ def prenucleolus(
 
     1. Solve an LP minimizing the maximum excess over all coalitions.
     2. Identify coalitions that achieve this maximum excess (tight sets).
-    3. Fix their excess as equality constraints.
+    3. Fix, as equality constraints, those whose excess is the same at every optimum
+       (certified by a positive dual multiplier).
     4. Repeat on the reduced problem.
 
     Parameters
@@ -136,7 +191,8 @@ def prenucleolus(
     max_rounds : int, default=200
         Maximum number of lexicographic refinement rounds.
     excess : callable, optional
-        Custom excess function ``excess(S, xS, game)``.
+        Custom excess function ``excess(S, xS, game)``. It must be affine in ``xS``
+        (all the examples above are); otherwise `InvalidParameterError` is raised.
 
     Returns
     -------
@@ -155,156 +211,7 @@ def prenucleolus(
     --------
     >>> prenucleolus(g).x
     """
-    from ..backends.optional_deps import require_module
-
-    np = require_module("numpy", extra="lp", context="prenucleolus")  # type: ignore
-
-    n = game.n_players
-    excess_fn = excess or _default_excess
-    grand = game.grand_coalition
-    vN = float(game.value(grand))
-
-    # Remaining coalitions to constrain (proper, non-empty).
-    remaining: list[int] = []
-    for S in all_coalitions(n):
-        if S == 0 or S == grand:
-            continue
-        remaining.append(S)
-
-    # Fixed equalities: coalition mask -> fixed excess value (epsilon level).
-    fixed: dict[int, float] = {}
-    levels: list[float] = []
-    tight_sets: list[list[int]] = []
-    lp_rounds: list[LinprogDiagnostics] = []
-
-    # Base equality: efficiency.
-    A_eq_base = np.zeros((1, n), dtype=float)
-    A_eq_base[0, :] = 1.0
-    b_eq_base = np.array([vN], dtype=float)
-
-    def mask_row(S: int) -> Any:
-        row = np.zeros(n, dtype=float)
-        for i in range(n):
-            if S & (1 << i):
-                row[i] = 1.0
-        return row
-
-    def current_rank(A_eq: Any) -> int:
-        return int(np.linalg.matrix_rank(A_eq, tol=1e-10))
-
-    for _round in range(max_rounds):
-        # Variables: [x0..x_{n-1}, t]
-        c = np.zeros(n + 1, dtype=float)
-        c[n] = 1.0
-
-        # Equalities: efficiency + fixed coalitions (excess fixed to their levels).
-        Aeq_rows = [A_eq_base[0, :].tolist()]
-        beq_vals = [vN]
-        for S, eps_S in fixed.items():
-            Aeq_rows.append(mask_row(S).tolist())
-            beq_vals.append(float(game.value(S)) - float(eps_S))
-
-        A_x = np.asarray(Aeq_rows, dtype=float)
-        A_eq = np.hstack([A_x, np.zeros((A_x.shape[0], 1), dtype=float)])
-        b_eq = np.asarray(beq_vals, dtype=float)
-
-        # Inequalities: for remaining coalitions, v(S) - x(S) <= t  <=>  -x(S) - t <= -v(S)
-        Aub_rows: list[list[float]] = []
-        bub_vals: list[float] = []
-        for S in remaining:
-            row = [0.0] * (n + 1)
-            for i in range(n):
-                if S & (1 << i):
-                    row[i] = -1.0
-            row[n] = -1.0
-            Aub_rows.append(row)
-            bub_vals.append(-float(game.value(S)))
-
-        A_ub = np.asarray(Aub_rows, dtype=float) if Aub_rows else None
-        b_ub = np.asarray(bub_vals, dtype=float) if bub_vals else None
-
-        # Pre-nucleolus only enforces efficiency; x is otherwise unrestricted.
-        bounds = [(None, None)] * n + [(None, None)]
-
-        from ..backends.lp import linprog_solve
-
-        res = linprog_solve(
-            c,
-            A_ub=A_ub,
-            b_ub=b_ub,
-            A_eq=A_eq,
-            b_eq=b_eq,
-            bounds=bounds,
-            method="highs",
-            context="prenucleolus",
-        )
-
-        z = res.x.tolist()
-        x = np.asarray(z[:n], dtype=float)
-        t = float(z[n])
-        if abs(t) <= tol:
-            t = 0.0
-
-        # Compute excesses for remaining coalitions and find tight ones.
-        tight: list[int] = []
-        for S in remaining:
-            xs = float((mask_row(S) @ x).item())
-            exc = float(excess_fn(S, xs, game))
-            if exc >= t - tol:
-                tight.append(S)
-        tight.sort()
-        tight_sets.append(tight[:])
-
-        # Fix t level for this round.
-        levels.append(t)
-        try:
-            from ..diagnostics.linprog_diagnostics import linprog_diagnostics
-
-            lp_rounds.append(linprog_diagnostics(res))
-        except Exception:
-            pass
-
-        # Add tight coalitions as equalities only if they increase rank.
-        base_rank = current_rank(A_eq[:, :n])
-        added_any = False
-        newly_fixed: list[int] = []
-
-        for S in tight:
-            if S in fixed:
-                continue
-            cand_A = np.vstack([A_eq[:, :n], mask_row(S)[None, :]])
-            cand_rank = current_rank(cand_A)
-            if cand_rank > base_rank:
-                fixed[S] = t
-                newly_fixed.append(S)
-                base_rank = cand_rank
-                added_any = True
-                if base_rank >= n:
-                    break
-
-        # Remove fixed coalitions from remaining constraints.
-        if newly_fixed:
-            fixed_set = set(newly_fixed)
-            remaining = [S for S in remaining if S not in fixed_set]
-
-        # Stop if x is uniquely determined (rank n) or no constraints left.
-        if base_rank >= n or not remaining:
-            return NucleolusResult(
-                x=[float(v) for v in x.tolist()],
-                levels=levels,
-                tight_sets=tight_sets,
-                lp_rounds=lp_rounds or None,
-            )
-
-        if not added_any:
-            # Degeneracy: we did not find an independent tight coalition.
-            # As a fallback, fix all tight coalitions at this level (may be redundant),
-            # then continue; HiGHS can handle redundant equalities.
-            for S in tight:
-                fixed.setdefault(S, t)
-            remaining = [S for S in remaining if S not in fixed]
-
-    raise ConvergenceError("prenucleolus did not converge: max_rounds exceeded")
+    return _solve(game, excess=excess, lower_bounds=None, tol=tol, max_rounds=max_rounds, context="prenucleolus")
 
 
 def nucleolus(
@@ -352,7 +259,8 @@ def nucleolus(
     max_rounds : int, default=200
         Maximum number of lexicographic refinement rounds.
     excess : callable, optional
-        Custom excess function ``excess(S, xS, game)``.
+        Custom excess function ``excess(S, xS, game)``. It must be affine in ``xS``
+        (all the examples above are); otherwise `InvalidParameterError` is raised.
 
     Returns
     -------
@@ -378,145 +286,11 @@ def nucleolus(
     --------
     >>> nucleolus(g).x
     """
-    from ..backends.optional_deps import require_module
-
-    np = require_module("numpy", extra="lp", context="nucleolus")  # type: ignore
-
-    n = game.n_players
-    excess_fn = excess or _default_excess
-    grand = game.grand_coalition
-    vN = float(game.value(grand))
-
-    # Imputation feasibility check.
-    lb = [float(game.value(1 << i)) for i in range(n)]
+    lb = [float(game.value(1 << i)) for i in range(game.n_players)]
+    vN = float(game.value(game.grand_coalition))
     if sum(lb) > vN + tol:
         raise InvalidGameError("nucleolus undefined: imputation set is empty (sum v({i}) > v(N))")
-
-    remaining: list[int] = []
-    for S in all_coalitions(n):
-        if S == 0 or S == grand:
-            continue
-        remaining.append(S)
-
-    fixed: dict[int, float] = {}
-    levels: list[float] = []
-    tight_sets: list[list[int]] = []
-    lp_rounds: list[LinprogDiagnostics] = []
-
-    A_eq_base = np.zeros((1, n), dtype=float)
-    A_eq_base[0, :] = 1.0
-    b_eq_base = np.array([vN], dtype=float)
-
-    def mask_row(S: int) -> Any:
-        row = np.zeros(n, dtype=float)
-        for i in range(n):
-            if S & (1 << i):
-                row[i] = 1.0
-        return row
-
-    def current_rank(A_eq: Any) -> int:
-        return int(np.linalg.matrix_rank(A_eq, tol=1e-10))
-
-    for _round in range(max_rounds):
-        # Variables: [x0..x_{n-1}, t]
-        c = np.zeros(n + 1, dtype=float)
-        c[n] = 1.0
-
-        Aeq_rows = [A_eq_base[0, :].tolist()]
-        beq_vals = [vN]
-        for S, eps_S in fixed.items():
-            Aeq_rows.append(mask_row(S).tolist())
-            beq_vals.append(float(game.value(S)) - float(eps_S))
-
-        A_x = np.asarray(Aeq_rows, dtype=float)
-        A_eq = np.hstack([A_x, np.zeros((A_x.shape[0], 1), dtype=float)])
-        b_eq = np.asarray(beq_vals, dtype=float)
-
-        Aub_rows: list[list[float]] = []
-        bub_vals: list[float] = []
-        for S in remaining:
-            row = [0.0] * (n + 1)
-            for i in range(n):
-                if S & (1 << i):
-                    row[i] = -1.0
-            row[n] = -1.0
-            Aub_rows.append(row)
-            bub_vals.append(-float(game.value(S)))
-
-        A_ub = np.asarray(Aub_rows, dtype=float) if Aub_rows else None
-        b_ub = np.asarray(bub_vals, dtype=float) if bub_vals else None
-
-        # Nucleolus is computed over the imputation set.
-        bounds = [(lb[i], None) for i in range(n)] + [(None, None)]
-
-        from ..backends.lp import linprog_solve
-
-        res = linprog_solve(
-            c,
-            A_ub=A_ub,
-            b_ub=b_ub,
-            A_eq=A_eq,
-            b_eq=b_eq,
-            bounds=bounds,
-            method="highs",
-            context="nucleolus",
-        )
-
-        z = res.x.tolist()
-        x = np.asarray(z[:n], dtype=float)
-        t = float(z[n])
-        if abs(t) <= tol:
-            t = 0.0
-
-        tight: list[int] = []
-        for S in remaining:
-            xs = float((mask_row(S) @ x).item())
-            exc = float(excess_fn(S, xs, game))
-            if exc >= t - tol:
-                tight.append(S)
-        tight.sort()
-        tight_sets.append(tight[:])
-
-        levels.append(t)
-        try:
-            from ..diagnostics.linprog_diagnostics import linprog_diagnostics
-
-            lp_rounds.append(linprog_diagnostics(res))
-        except Exception:
-            pass
-
-        base_rank = current_rank(A_eq[:, :n])
-        newly_fixed: list[int] = []
-        for S in tight:
-            if S in fixed:
-                continue
-            cand_A = np.vstack([A_eq[:, :n], mask_row(S)[None, :]])
-            cand_rank = current_rank(cand_A)
-            if cand_rank > base_rank:
-                fixed[S] = t
-                newly_fixed.append(S)
-                base_rank = cand_rank
-                if base_rank >= n:
-                    break
-
-        if newly_fixed:
-            fixed_set = set(newly_fixed)
-            remaining = [S for S in remaining if S not in fixed_set]
-
-        if base_rank >= n or not remaining:
-            return NucleolusResult(
-                x=[float(v) for v in x.tolist()],
-                levels=levels,
-                tight_sets=tight_sets,
-                lp_rounds=lp_rounds or None,
-            )
-
-        if not newly_fixed:
-            for S in tight:
-                fixed.setdefault(S, t)
-            remaining = [S for S in remaining if S not in fixed]
-
-    raise ConvergenceError("nucleolus did not converge: max_rounds exceeded")
+    return _solve(game, excess=excess, lower_bounds=lb, tol=tol, max_rounds=max_rounds, context="nucleolus")
 
 
 def per_capita_nucleolus(game: GameProtocol) -> NucleolusResult:
