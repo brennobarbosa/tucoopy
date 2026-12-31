@@ -44,6 +44,8 @@ breaking changes may still occur. When possible, changes are documented here.
   `prekernel`, `core_polyhedron` and the result classes.
 - `tucoopy.base.tolerance`, with the margin used in comparisons.
 
+- `tucoopy.structured`: Shapley value and nucleolus of airport and bankruptcy games from their data, and Shapley value
+  of games written as rules, without going through the coalitions. They work with hundreds of players.
 - `exact_nucleolus` and `exact_prenucleolus`: results in fractions, without SciPy.
 - `verify_nucleolus` and `verify_prenucleolus`: check an allocation by Kohlberg's criterion and, when it is not the
   solution, return a transfer that improves it.

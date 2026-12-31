@@ -64,6 +64,11 @@ from tucoopy import Core, Game, glove_game, mask_from_players, nucleolus, shaple
 - Fast versions for integer weights: `shapley_shubik_index_weighted_voting`, `banzhaf_index_weighted_voting`
 - Values for general games: `solidarity_value`, `egalitarian_shapley_value`
 
+### `tucoopy.structured`
+
+- From the data, without going through the coalitions: `airport_shapley`, `airport_nucleolus`, `bankruptcy_shapley`, `bankruptcy_nucleolus`, `rules_shapley`
+- Games written as rules: `Rule`, `rules_game`
+
 ### `tucoopy.transforms`
 
 - `mobius_transform`, `inverse_mobius_transform`, `harsanyi_dividends`, `to_dense_values`

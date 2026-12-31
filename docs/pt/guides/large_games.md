@@ -2,6 +2,10 @@
 
 O número de coalizões dobra a cada novo jogador, e a figura do simplex só pode ser desenhada com até quatro. Para jogos maiores, convém trocar os cálculos exatos por estimativas e as figuras por tabelas.
 
+## Usar a estrutura do jogo
+
+Se o jogo vem de custos, dívidas, pesos ou ligações entre jogadores, talvez não seja preciso percorrer as coalizões. A página [Jogos com estrutura](../library/structured.md) mostra os casos que podem ser resolvidos com centenas de jogadores.
+
 ## Estimar em vez de calcular
 
 A função `shapley_value_sample` estima o valor de Shapley sorteando ordens de chegada dos jogadores e devolve também o erro padrão, com o qual você pode avaliar a precisão do resultado. Quando um cálculo exato for indispensável, consulte os tempos medidos em [Desempenho e limites](performance.md).

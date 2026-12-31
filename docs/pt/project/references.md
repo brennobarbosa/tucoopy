@@ -68,6 +68,12 @@ Principais referências das definições usadas na biblioteca. A notação varia
 - Gately, D. (1974). "Sharing the gains from regional cooperation: a game theoretic application to planning investment in electric power". *International Economic Review* 15, 195-208.
 - Nowak, A. S., and Radzik, T. (1994). "A solidarity value for n-person transferable utility games". *International Journal of Game Theory* 23, 43-48.
 
+**Jogos com estrutura**
+
+- Littlechild, S. C. (1974). "A simple expression for the nucleolus in a special case". *International Journal of Game Theory* 3, 21-29.
+- O'Neill, B. (1982). "A problem of rights arbitration from the Talmud". *Mathematical Social Sciences* 2, 345-371.
+- Ieong, S., and Shoham, Y. (2005). "Marginal contribution nets: a compact representation scheme for coalitional games". *Proceedings of the 6th ACM Conference on Electronic Commerce*, 193-202.
+
 ## Programas
 
 - **coopgame**, de matsu7874 (Rust e Python). [github.com/matsu7874/coopgame](https://github.com/matsu7874/coopgame). É a nossa referência de velocidade, e nossos testes comparam os resultados das duas bibliotecas. Veja [Outras bibliotecas](other_libraries.md).
