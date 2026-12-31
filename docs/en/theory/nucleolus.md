@@ -78,6 +78,21 @@ In the example, with $x = (50, 30, 20)$:
 
 The game is superadditive, and in that case the prenucleolus is individually rational and coincides with the nucleolus.
 
+The library runs this test with `verify_nucleolus`. When the allocation is not the nucleolus, the answer includes the coalitions that can be helped and a transfer that helps all of them:
+
+```python
+from tucoopy.solutions import exact_nucleolus, verify_nucleolus
+
+print(bool(verify_nucleolus(g, [50, 30, 20])))  # True
+
+check = verify_nucleolus(g, [40, 30, 30])
+print(check.coalitions, check.direction)  # [3] [1.0, 0.0, -1.0]
+```
+
+In the split $(40, 30, 30)$, coalition $\{1,2\}$, with mask 3, is the most dissatisfied. The suggested transfer takes from player 3 and gives to player 1.
+
+The arithmetic uses rational numbers. If the allocation is also in fractions, like the one returned by `exact_nucleolus(g)`, use `tol=0`: the answer is then a proof, without any rounding error.
+
 ---
 
 ## The Talmud problem
@@ -115,5 +130,8 @@ The explanation lies in another passage of the Talmud, about two people disputin
 
 ### Variants
 
+- **Per-capita nucleolus** (`per_capita_nucleolus`): divides the excess by the number of players in the coalition.
+- **Proportional nucleolus** (`proportional_nucleolus`): divides the excess by $v(S)$.
+- **Disruption nucleolus** (`disruption_nucleolus`): compares what the others would lose if the coalition left with what it would lose itself (Littlechild and Vaidya, 1976).
 - **Prenucleolus** (`prenucleolus`): without the individual rationality requirement. It is the version characterized by axioms.
 - **[Modiclus](modiclus.md)** (`modiclus`): lexicographically minimizes the differences $e(S,x) - e(T,x)$ between pairs of coalitions. It thus considers both what a coalition can achieve and what it can prevent (Sudhölter, 1997).

@@ -531,7 +531,7 @@
     }
   },
   "additionalProperties": false,
-  "description": "Format 0.2: a TU game, optional precomputed analysis and an optional sequence of allocations. Shared by tucoopy (Python) and @tucoopjs/core (JavaScript).",
+  "description": "Format 0.2: a TU game, optional precomputed analysis and an optional sequence of allocations. Shared by tucoopy (Python) and tucoopjs (JavaScript).",
   "$defs": {
     "allocation": {
       "type": "array",

@@ -27,6 +27,7 @@ Os tempos abaixo foram medidos com um jogo convexo aleatório em um computador d
 |---|---|
 | `shapley_value` | 0,1 s com 15 jogadores, 7 s com 20 |
 | `nucleolus` | 0,1 s com 10 jogadores, 0,3 s com 14 |
+| `exact_nucleolus` | 0,01 s com 10 jogadores, 0,2 s com 15 |
 | `LeastCore(g).epsilon` | 0,2 s com 14 jogadores, 0,9 s com 16 |
 | `modiclus` | 0,5 s com 8 jogadores, 8 s com 10 |
 | `kernel` | 0,5 s com 14 jogadores, 16 s com 16 |
