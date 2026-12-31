@@ -1,27 +1,18 @@
-#
-# Transformacoes
+# Transformações
 
-`tucoopy.transforms` contem transformacoes que mudam a representacao do jogo ou
-derivam novos jogos a partir de um jogo base.
+`tucoopy.transforms` muda a representação de um jogo ou deriva um novo. As ideias estão em [Decomposição e transformações](../theory/transforms.md).
 
-See Also
---------
-- Referencia (API) -> transforms: `../reference/index.md`
+## Decomposições
 
-Bases e decomposicoes
----------------------
+- [`mobius_transform`, `inverse_mobius_transform`](../reference/transforms/mobius.md)
+- [`harsanyi_dividends`](../reference/transforms/harsanyi.md)
 
-- Mobius transform: `../reference/transforms/mobius.md`
-- Harsanyi dividends: `../reference/transforms/harsanyi.md`
+## Álgebra
 
-Algebra / combinacao
---------------------
+- [`scale_game`, `shift_game`, `affine_game`](../reference/transforms/algebra.md)
+- [`add_games`, `sub_games`](../reference/transforms/combine.md)
 
-- Algebra (scale/shift/normalize): `../reference/transforms/algebra.md`
-- Combine (soma/subtracao): `../reference/transforms/combine.md`
+## Jogos derivados
 
-Derivadas / restricoes
-----------------------
-
-- Derived games (dual/subgame/etc): `../reference/transforms/derived.md`
-- Communication restriction (Myerson): `../reference/transforms/communication.md`
+- [`dual_game`, `subgame`, `restrict_to_players`](../reference/transforms/derived.md)
+- [`myerson_restriction`](../reference/transforms/communication.md): cooperação limitada por um grafo

@@ -2,7 +2,13 @@ name: ci
 
 on:
   push:
+    branches: [main]
   pull_request:
+
+# A new commit replaces the run still in progress for the same pull request.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test-min:
@@ -12,12 +18,12 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
@@ -69,19 +75,26 @@ jobs:
 
       - name: MkDocs (en + pt)
         if: runner.os == 'Linux' && matrix.python-version == '3.12'
+        env:
+          # The checkout is shallow, so page dates would be wrong. The docs workflow uses the full history.
+          MKDOCS_GIT_DATES: "false"
         run: |
           python -m mkdocs build -f mkdocs.yml --clean
           python -m mkdocs build -f mkdocs.pt.yml -d site/pt --clean
 
   test-full:
-    name: test (full extras) - ubuntu / py3.12
+    name: test (full extras) - ubuntu / py${{ matrix.python-version }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.14"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
           cache: pip
           cache-dependency-path: |
             pyproject.toml

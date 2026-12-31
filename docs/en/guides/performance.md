@@ -1,4 +1,4 @@
-﻿# Performance, limits, and computational costs
+# Performance, limits, and computational costs
 
 This page summarizes the main **asymptotic costs** in `tucoopy` and how to choose practical limits for larger games.
 
@@ -26,6 +26,19 @@ As $n$ grows, the recommended strategy is:
 | Polyhedra (vertices) | exponential | vertex enumeration does not scale to large $n$ |
 | Hit-and-run (sampling) | many steps | requires a **bounded** set and an initial point (LP) |
 
+## Measured times
+
+Reference times for one random convex game on a desktop computer. Use them to compare methods, not as a promise.
+
+| Routine | Time |
+|---|---|
+| `shapley_value` | 0.1 s with 15 players, 7 s with 20 |
+| `nucleolus` | 0.1 s with 10 players, 0.3 s with 14 |
+| `LeastCore(g).epsilon` | 0.2 s with 14 players, 0.9 s with 16 |
+| `modiclus` | 0.5 s with 8 players, 8 s with 10 |
+| `kernel` | 0.5 s with 14 players, 16 s with 16 |
+| `Core(g).vertices()` | 0.9 s with 5 players, over 40 s with 6 |
+
 ## Practical recommendations by family
 
 ### Point solutions
@@ -33,7 +46,7 @@ As $n$ grows, the recommended strategy is:
 - For small $n$ (~10-12): `shapley_value`, `normalized_banzhaf_value`, and similar can be used exactly, as long as the game is "complete" (tabular).
 - For larger $n$:
   - prefer approximating Shapley by sampling permutations (when available),
-  - avoid routines with many LPs (nucleolus/modiclus) without clear limits.
+  - `nucleolus` and `modiclus` solve one LP per step over all coalitions (all pairs, for the modiclus), so set clear limits.
 
 ### Geometry (sets / polytopes)
 
@@ -54,7 +67,7 @@ The Weber set is the convex hull of marginal vectors. The exact generator has si
 
 ## Backends and dependencies
 
-- LP routines depend on a backend (recommended: SciPy/HiGHS). See `guides/lp_backends.md`.
+- LP routines depend on a backend (recommended: SciPy/HiGHS). See [LP backends](lp_backends.md).
 - Some performance-sensitive routines use NumPy when available (extra `tucoopy[fast]`).
 
 ## Checklist: what to do when things get slow

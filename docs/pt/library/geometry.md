@@ -1,48 +1,24 @@
-#
-# Geometria (set-valued)
+# Geometria (conjuntos de alocações)
 
-Esta pagina e um mapa do subpacote `tucoopy.geometry`.
+`tucoopy.geometry` representa soluções que são conjuntos. A maioria das classes oferece `contains`, `vertices` e amostragem.
 
-O foco aqui e **orientacao**: o que cada conjunto representa e onde esta a
-documentacao de API, sem reescrever as docstrings.
+## Estabilidade
 
-See Also
---------
-- Referencia (API) -> geometry: `../reference/index.md`
-- `PolyhedralSet` (base): `../reference/geometry/polyhedron.md`
+- [`Core`](../reference/geometry/core_set.md): nenhuma coalizão ganha ao sair
+- [`EpsilonCore`](../reference/geometry/epsilon_core_set.md): o núcleo com uma tolerância
+- [`LeastCore`](../reference/geometry/least_core_set.md): a menor tolerância que ainda deixa solução
+- [`KernelSet`, `PreKernelSet`](../reference/geometry/kernel_set.md): ameaças equilibradas entre pares de jogadores
+- [`BargainingSet`](../reference/geometry/bargaining_set.md): toda objeção tem uma contraobjeção
 
-Conjuntos principais
--------------------
+## Conjuntos de referência
 
-## ImputationSet
+- [`ImputationSet`, `PreImputationSet`](../reference/geometry/imputation_set.md): alocações eficientes, com ou sem racionalidade individual
+- [`CoreCover`](../reference/geometry/core_cover_set.md): entre direitos mínimos e pagamentos de utopia
+- [`ReasonableSet`](../reference/geometry/reasonable_set.md): ninguém recebe mais que sua maior contribuição
+- [`WeberSet`](../reference/geometry/weber_set.md): fecho convexo dos vetores marginais
 
-- Classe: `../reference/geometry/imputation_set.md`
+## Ferramentas
 
-## Core / EpsilonCore / LeastCore
-
-- Core: `../reference/geometry/core_set.md`
-- Epsilon-core: `../reference/geometry/epsilon_core_set.md`
-- Least-core (como conjunto): `../reference/geometry/least_core_set.md`
-
-## CoreCover / ReasonableSet
-
-- Core cover: `../reference/geometry/core_cover_set.md`
-- Reasonable set: `../reference/geometry/reasonable_set.md`
-
-## KernelSet / BargainingSet (amostragem)
-
-- Kernel set: `../reference/geometry/kernel_set.md`
-- Bargaining set: `../reference/geometry/bargaining_set.md`
-
-## WeberSet
-
-O Weber set e o fecho convexo dos vetores marginais (V-rep). Para fins de
-visualizacao, a API pode fornecer vertices/pontos para `n` pequeno.
-
-- Weber set: `../reference/geometry/weber_set.md`
-
-Utilitarios
------------
-
-- Sampling: `../reference/geometry/sampling.md`
-- Projection: `../reference/geometry/projection.md`
+- [`PolyhedralSet`](../reference/geometry/polyhedron.md): o poliedro por trás desses conjuntos
+- [`sample_imputation_set`](../reference/geometry/sampling.md): pontos aleatórios
+- [`project_allocation`](../reference/geometry/projection.md): coordenadas para desenhar

@@ -1,4 +1,4 @@
-﻿# Roadmap (reset)
+# Roadmap (reset)
 
 This roadmap was reset to start a new phase of the project (product release).
 Use the checkboxes to track progress.
@@ -29,9 +29,9 @@ Use the checkboxes to track progress.
 
 ## 3) Quality (CI + tests)
 
-- [ ] Run `pytest` on Windows and Linux (CI)
-- [ ] Run `mypy` on Windows and Linux (CI)
-- [ ] Run `mkdocs build` (EN + PT) as part of CI
+- [x] Run `pytest` on Windows and Linux (CI)
+- [x] Run `mypy` on Windows and Linux (CI)
+- [x] Run `mkdocs build` (EN + PT) as part of CI
 - [ ] Increase coverage in higher-risk areas (LP/geometry/diagnostics)
 - [ ] Evaluate parallelization (hotspots in coalition loops, sampling, excess scans)
 

@@ -48,16 +48,30 @@ nav:
 
   - Theory:
       - General View: theory/index.md
-      - TU Cooperative Games: theory/tu_games.md
-      - Allocations and Imputation: theory/allocations.md
-      - Blocking and Stability: theory/stability.md
-      - Game Properties: theory/game_classes.md
-      - Simple Games: theory/simple_games.md
       - Notation: theory/notation.md
-      - Set Solutions: theory/set_solutions.md
-      - Solution Concepts: theory/solution_concepts.md
-      - Power in Simple Games: theory/power.md
-      - Decompositions and Transforms: theory/transforms.md
+      - Foundations:
+          - TU Cooperative Games: theory/tu_games.md
+          - Allocations and Imputations: theory/allocations.md
+          - Game Properties: theory/game_classes.md
+          - Decompositions and Transforms: theory/transforms.md
+          - Solutions and Axioms: theory/axioms.md
+      - Stability:
+          - Blocking and the Core: theory/stability.md
+          - Bondareva–Shapley Theorem: theory/balancedness.md
+          - Convex Games: theory/convex_games.md
+          - Domination and Stable Sets: theory/domination.md
+          - ε-core and Least-core: theory/set_solutions.md
+          - Bargaining Set and Kernel: theory/bargaining_set.md
+      - Single-valued Solutions:
+          - Nucleolus: theory/nucleolus.md
+          - Modiclus: theory/modiclus.md
+          - Shapley Value: theory/shapley_value.md
+          - Reduced Games and Consistency: theory/reduced_games.md
+          - Comparing Solutions: theory/solution_concepts.md
+      - Voting and Power:
+          - Simple Games: theory/simple_games.md
+          - Power Indices: theory/power.md
+      - Solved Exercises: theory/exercises.md
 
   - Guides:
       - Quickstart: guides/quickstart.md
@@ -206,6 +220,8 @@ plugins:
   - search
   - awesome-pages
   - git-revision-date-localized:
+      # Runs git once per page, which is slow on Windows. Set MKDOCS_GIT_DATES=false for local previews.
+      enabled: !ENV [MKDOCS_GIT_DATES, true]
       type: date
       locale: en
       enable_parallel_processing: false

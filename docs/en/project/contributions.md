@@ -1,4 +1,4 @@
-﻿<!--
+<!--
 This guide is short by design. Theory/API docs live on other pages.
 -->
 
@@ -63,9 +63,7 @@ mkdocs build -f mkdocs.yml --dirty
 
 ## Windows/OneDrive
 
-If you are developing inside OneDrive, see:
-
-- `../guides/dev_windows_onedrive.md`
+OneDrive may block writes to `__pycache__` while it syncs. Prefer cloning outside the synced folder. If that is not possible, set `PYTHONDONTWRITEBYTECODE=1` in your environment.
 
 ## Pull requests
 

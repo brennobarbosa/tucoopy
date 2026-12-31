@@ -1,3 +1,4 @@
+import importlib
 import sys
 from pathlib import Path
 import unittest
@@ -14,10 +15,12 @@ class TestLPExplanationsOptional(unittest.TestCase):
 
         g = Game.from_coalitions(n_players=2, values={(): 0.0, (0, 1): 1.0})
 
+        real_import = importlib.import_module
+
         def fake_import(name: str, *args, **kwargs):
             if name.startswith("scipy"):
                 raise ModuleNotFoundError("scipy")
-            return __import__(name)
+            return real_import(name, *args, **kwargs)
 
         with mock.patch("importlib.import_module", side_effect=fake_import):
             a = build_analysis(g, max_players=4, include_lp_explanations=True, lp_explanations_max_players=4)
