@@ -14,7 +14,6 @@ from ..base.types import GameProtocol
 from ..base.coalition import all_coalitions
 from ..base.exceptions import InvalidGameError, InvalidParameterError
 from ._lexmin import AffineExcess, lexicographic_minimize
-from .tau import utopia_payoff
 
 if TYPE_CHECKING:  # pragma: no cover
     from ..diagnostics.linprog_diagnostics import LinprogDiagnostics
@@ -302,104 +301,193 @@ def nucleolus(
     return _solve(game, excess=excess, lower_bounds=lb, tol=tol, max_rounds=max_rounds, context="nucleolus")
 
 
-def per_capita_nucleolus(game: GameProtocol) -> NucleolusResult:
+def _per_capita_excess(S: int, xS: float, game: GameProtocol) -> float:
+    return (float(game.value(S)) - xS) / S.bit_count()
+
+
+def per_capita_nucleolus(game: GameProtocol, *, tol: float = 1e-9) -> NucleolusResult:
     """
-    Per-capita nucleolus.
+    Compute the **per-capita nucleolus**.
 
-    Minimizes the lexicographic vector of
+    It is defined like the nucleolus, but the excess of a coalition is divided by its number of players:
 
-    $$e_{pc}(S, x) = \\frac{v(S) - x(S)}{|S|}.$$
+    $$
+    e_{pc}(S, x) = \\frac{v(S) - x(S)}{|S|}.
+    $$
 
+    A complaint of 10 weighs more in a coalition with 2 players than in one with 5.
+
+    Parameters
+    ----------
+    game
+        TU game.
+    tol
+        Numerical tolerance for tightness detection.
+
+    Returns
+    -------
+    NucleolusResult
+        Allocation in the imputation set, levels and optional diagnostics.
+
+    Raises
+    ------
+    InvalidGameError
+        If the imputation set is empty.
+
+    Examples
+    --------
+    >>> from tucoopy import Game
+    >>> from tucoopy.solutions import per_capita_nucleolus
+    >>> g = Game.from_coalitions(n_players=3, values={3: 60, 5: 40, 6: 20, 7: 100})
+    >>> [round(xi, 4) for xi in per_capita_nucleolus(g).x]
+    [53.3333, 33.3333, 13.3333]
     """
-
-    def excess(S: int, xS: float, game: GameProtocol) -> float:
-        k = int(S).bit_count()
-        return (game.value(S) - xS) / float(k)
-
-    return prenucleolus(game, excess=excess)
+    return nucleolus(game, tol=tol, excess=_per_capita_excess)
 
 
-def proportional_nucleolus(game: GameProtocol) -> NucleolusResult:
+def per_capita_prenucleolus(game: GameProtocol, *, tol: float = 1e-9) -> NucleolusResult:
     """
-    Proportional nucleolus.
+    Compute the **per-capita pre-nucleolus**.
 
-    This solution minimizes the lexicographic vector of
-    **relative (proportional) excesses**:
+    It is like [`per_capita_nucleolus`][tucoopy.solutions.nucleolus.per_capita_nucleolus], but the players may receive
+    less than they are worth alone.
+
+    Parameters
+    ----------
+    game
+        TU game.
+    tol
+        Numerical tolerance for tightness detection.
+
+    Returns
+    -------
+    NucleolusResult
+        Allocation, levels and optional diagnostics.
+
+    Notes
+    -----
+    When only $v(N)$ changes, all players gain or lose the same amount. The pre-nucleolus does not
+    have this property: some player may receive less when $v(N)$ increases (Young, Okada and Hashimoto, 1982).
+
+    Examples
+    --------
+    >>> from tucoopy import Game
+    >>> from tucoopy.solutions import per_capita_prenucleolus
+    >>> g = Game.from_coalitions(n_players=2, values={1: 2, 2: 1, 3: 2})
+    >>> [round(xi, 4) for xi in per_capita_prenucleolus(g).x]
+    [1.5, 0.5]
+    """
+    return prenucleolus(game, tol=tol, excess=_per_capita_excess)
+
+
+def proportional_nucleolus(game: GameProtocol, *, tol: float = 1e-9) -> NucleolusResult:
+    """
+    Compute the **proportional nucleolus**.
+
+    It is defined like the nucleolus, but the excess of a coalition is divided by its worth:
 
     $$
     e_{prop}(S, x) = \\frac{v(S) - x(S)}{v(S)}.
     $$
 
-    Coalitions are evaluated by how large their dissatisfaction is
-    *relative to their own worth*.
-
-    Notes
-    -----
-    - Coalitions with larger worth are normalized accordingly.
-    - Common in bankruptcy and allocation problems where proportional
-      dissatisfaction is more meaningful than absolute dissatisfaction.
-    - Coalitions with $v(S)=0$ are ignored (excess defined as 0).
+    Parameters
+    ----------
+    game
+        TU game with $v(S) \\ge 0$ for every coalition.
+    tol
+        Numerical tolerance for tightness detection.
 
     Returns
     -------
     NucleolusResult
-        Allocation and diagnostic information.
-    """
-    def excess(S: int, xS: float, game: GameProtocol) -> float:
-        vS = game.value(S)
-        if vS == 0.0:
-            return 0.0
-        return (vS - xS) / vS
+        Allocation in the imputation set, levels and optional diagnostics.
 
-    return prenucleolus(game, excess=excess)
-
-
-def disruption_nucleolus(game: GameProtocol) -> NucleolusResult:
-    """
-    Disruption nucleolus.
-
-    This variant minimizes the lexicographic vector of **disruption ratios**:
-
-    $$
-    e_{dis}(S, x) = \\frac{v(S) - x(S)}{M(S)},
-    $$
-
-    where $M$ is the utopia payoff vector and
-
-    $$
-    M(S) = \\sum_{i \\in S} M_i.
-    $$
-
-    Interpretation
-    --------------
-    The excess of a coalition is scaled by its *utopia potential*.
-    Coalitions that could potentially demand more (high utopia value)
-    are weighted accordingly.
+    Raises
+    ------
+    InvalidGameError
+        If some coalition has negative worth, or the imputation set is empty.
+    ConvergenceError
+        If the coalitions with positive worth do not determine a single allocation.
 
     Notes
     -----
-    - Closely related to the concept of *propensity to disrupt*.
-    - Used in bargaining and stability analyses.
-    - When all utopia payoffs are equal, excesses are divided by a multiple of the
-      coalition size, as in the per-capita nucleolus.
+    Coalitions with $v(S) = 0$ have no proportional excess and are left out of the comparison.
+
+    Examples
+    --------
+    >>> from tucoopy import Game
+    >>> from tucoopy.solutions import proportional_nucleolus
+    >>> g = Game.from_coalitions(n_players=2, values={1: 10, 2: 30, 3: 80})
+    >>> [round(xi, 4) for xi in proportional_nucleolus(g).x]
+    [20.0, 60.0]
+    """
+    if any(game.value(S) < 0 for S in all_coalitions(game.n_players)):
+        raise InvalidGameError("proportional_nucleolus requires v(S) >= 0 for every coalition")
+
+    def excess(S: int, xS: float, game: GameProtocol) -> float:
+        vS = float(game.value(S))
+        return (vS - xS) / vS if vS > 0.0 else 0.0
+
+    return nucleolus(game, tol=tol, excess=excess)
+
+
+def disruption_nucleolus(game: GameProtocol, *, tol: float = 1e-9) -> NucleolusResult:
+    """
+    Compute the **disruption nucleolus** (Littlechild and Vaidya, 1976).
+
+    The propensity of a coalition to disrupt an allocation compares what the others would lose if it left
+    with what it would lose itself:
+
+    $$
+    d(S, x) = \\frac{x(N \\setminus S) - v(N \\setminus S)}{x(S) - v(S)}.
+    $$
+
+    The disruption nucleolus minimizes lexicographically these numbers. This is the same as using the excess
+
+    $$
+    \\frac{v(S) - x(S)}{v(N) - v(S) - v(N \\setminus S)}.
+    $$
+
+    Parameters
+    ----------
+    game
+        TU game in which $v(S) + v(N \\setminus S) < v(N)$ for every proper coalition.
+    tol
+        Numerical tolerance for tightness detection.
 
     Returns
     -------
     NucleolusResult
-        Allocation and diagnostic information.
+        Allocation, levels and optional diagnostics. The levels refer to the second formula.
+
+    Raises
+    ------
+    InvalidGameError
+        If some coalition and its complement together are worth $v(N)$ or more.
+
+    Notes
+    -----
+    The [Gately point][tucoopy.solutions.gately.gately_point] applies the same idea to single players only.
+
+    Examples
+    --------
+    >>> from tucoopy import Game
+    >>> from tucoopy.solutions import disruption_nucleolus
+    >>> g = Game.from_coalitions(n_players=2, values={1: 10, 2: 30, 3: 80})
+    >>> [round(xi, 4) for xi in disruption_nucleolus(g).x]
+    [30.0, 50.0]
     """
-    M = utopia_payoff(game)
+    N = game.grand_coalition
+    vN = float(game.value(N))
+    margin = game_margin(game, tol)
+    gains = {S: vN - float(game.value(S)) - float(game.value(N ^ S)) for S in range(1, N)}
+    if any(gain <= margin for gain in gains.values()):
+        raise InvalidGameError("disruption_nucleolus requires v(S) + v(N\\S) < v(N) for every proper coalition")
 
     def excess(S: int, xS: float, game: GameProtocol) -> float:
-        MS = 0.0
-        for i in range(game.n_players):
-            if S & (1 << i):
-                MS += M[i]
-        if MS == 0.0:
-            return 0.0
-        return (game.value(S) - xS) / MS
+        return (float(game.value(S)) - xS) / gains[S]
 
-    return prenucleolus(game, excess=excess)
+    return nucleolus(game, tol=tol, excess=excess)
 
 
 __all__ = [
@@ -407,6 +495,7 @@ __all__ = [
     "prenucleolus",
     "nucleolus",
     "per_capita_nucleolus",
+    "per_capita_prenucleolus",
     "proportional_nucleolus",
     "disruption_nucleolus",
 ]

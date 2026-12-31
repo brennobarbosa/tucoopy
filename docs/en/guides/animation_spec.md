@@ -82,7 +82,7 @@ Notes:
 For hand-written specs (especially in docs), `series` can be omitted (or be an empty array).
 
 When `series` is missing, a consumer may **synthesize a default static series** with a single frame.
-In `@tucoopjs/core`, the rule is:
+In `tucoopjs`, the rule is:
 
 - take `v(N)` and singleton values `v({i})` (missing singletons are treated as 0);
 - if `v(N) >= sum_i v({i})`, use `x_i = v({i}) + (v(N) - sum_j v({j})) / n`;

@@ -27,11 +27,13 @@ from tucoopy import Core, Game, glove_game, mask_from_players, nucleolus, shaple
 ### `tucoopy.solutions`
 
 - Marginal contributions: `shapley_value`, `shapley_value_sample`, `weighted_shapley_value`, `banzhaf_value`, `normalized_banzhaf_value`, `weighted_banzhaf_value`, `semivalue`, `owen_value`, `myerson_value`
-- Complaints (LP): `nucleolus`, `prenucleolus`, `modiclus`
+- Complaints (LP): `nucleolus`, `prenucleolus`, `per_capita_nucleolus`, `per_capita_prenucleolus`, `proportional_nucleolus`, `disruption_nucleolus`, `modiclus`
+- Complaints in fractions, without LP: `exact_nucleolus`, `exact_prenucleolus`
+- Verification: `verify_nucleolus`, `verify_prenucleolus`
 - Compromises: `tau_value`, `utopia_payoff`, `minimal_rights`, `gately_point`
 - Simple divisions: `egalitarian_value`, `cis_value`, `ensc_value`, `esd_value`, `proportional_value`
 - By name: `solve`
-- Result objects: `NucleolusResult`, `ModiclusResult`, `GatelyResult`, `OwenResult`, `MyersonResult`, `SolveResult`
+- Result objects: `NucleolusResult`, `ExactNucleolusResult`, `NucleolusCheck`, `ModiclusResult`, `GatelyResult`, `OwenResult`, `MyersonResult`, `SolveResult`
 
 ### `tucoopy.geometry`
 

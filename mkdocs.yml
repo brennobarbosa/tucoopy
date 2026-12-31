@@ -97,6 +97,7 @@ nav:
       - Package Structure: library/structure.md
 
   - Project:
+      - Other libraries: project/other_libraries.md
       - References: project/references.md
       - Roadmap: project/roadmap.md
       - Public API: project/public_api.md
@@ -187,7 +188,9 @@ nav:
           - reference/solutions/egalitarian.md
           - reference/solutions/ensc.md
           - reference/solutions/esd.md
+          - reference/solutions/exact.md
           - reference/solutions/gately.md
+          - reference/solutions/kohlberg.md
           - reference/solutions/modiclus.md
           - reference/solutions/myerson.md
           - reference/solutions/nucleolus.md

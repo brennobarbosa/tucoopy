@@ -31,7 +31,46 @@ This page tracks what has been done and what is planned for the project. Items m
 - [x] Document the release steps: see [Contributing](contributions.md#releasing)
 - [ ] Shorten the README
 
-## 5. Later
+## Becoming a reference
 
-- [ ] (*) Add other solutions and sets, as needed
+tucoopy does not aim to be the fastest library: [Other libraries](other_libraries.md) says when another one is a better choice. The goal is to be the best one for **studying, teaching and researching** cooperative games, with results that anyone can check and understand. Sections 5 to 9 describe this plan, in order of priority.
+
+## 5. Results that can be checked
+
+- [x] Check whether an allocation is the nucleolus, by Kohlberg's criterion, and show how to improve it when it is not
+- [x] Compute the nucleolus and the prenucleolus in fractions, without rounding errors
+- [x] Compare the results with coopgame, an independent library, in CI
+- [ ] Compare with the R packages CoopGame and TUGLab, using results stored in the repository
+- [ ] Compute the vertices of the core and the Shapley value in fractions
+
+## 6. More solutions
+
+- [x] Per-capita, proportional and disruption nucleolus
+- [ ] Core-centre
+- [ ] Games with coalition structures (Aumann-Drèze value)
+- [ ] Test for totally balanced games
+- [ ] Sequencing and museum pass games
+
+## 7. Learning by seeing
+
+- [ ] Show the nucleolus step by step in the theory pages, with [tucoopjs](https://github.com/brennobarbosa/tucoopjs)
+- [ ] Show the Shapley value as the arrival of the players, one by one
+- [ ] Draw games with 4 players in 3D
+- [ ] Add case studies solved from start to finish, with real data
+
+## 8. Performance
+
+A table for 16 players has 65,535 values, and nobody fills it in by hand: large games come from a rule, such as weights and a quota, or debts and an estate. The priority is to compute from these data, without going through all coalitions.
+
+- [ ] Airport game: Shapley value and nucleolus from the costs
+- [ ] Bankruptcy game: nucleolus from the claims and the estate
+- [ ] Study other games with structure: trees, assignment, weighted voting
+- [ ] Speed up the Shapley value with NumPy
+- [ ] Compute the nucleolus without generating all constraints at once
 - [ ] (*) Integrate a polyhedron library, such as cddlib, if the Python implementation is not enough
+
+## 9. Being found and cited
+
+- [ ] Release version 0.3.0
+- [ ] Add a `CITATION.cff` file, with how to cite the library
+- [ ] Submit a paper to a scientific software journal, such as the *Journal of Open Source Software*

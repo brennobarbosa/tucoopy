@@ -25,7 +25,7 @@ New-Item -ItemType Directory -Path $docsDir -Force | Out-Null
 Write-Utf8NoBom (Join-Path $docsDir "index.md") @'
 # tucoopjs
 
-`@tucoopjs/core` is a small, dependency-free visualization/player for cooperative TU games.
+`tucoopjs` is a small, dependency-free visualization/player for cooperative TU games.
 
 This package is **contract-first**:
 - The canonical JSON Schema files ship in `schema/`.
@@ -35,13 +35,13 @@ This package is **contract-first**:
 ## Install
 
 ```bash
-npm i @tucoopjs/core
+npm i tucoopjs
 ```
 
 ## Quickstart (browser)
 
 ```js
-import { CanvasVizPlayer, parseAnimationSpec } from "@tucoopjs/core";
+import { CanvasVizPlayer, parseAnimationSpec } from "tucoopjs";
 
 const raw = await fetch("/spec.json").then((r) => r.json());
 const spec = parseAnimationSpec(raw);

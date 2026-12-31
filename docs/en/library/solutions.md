@@ -11,8 +11,13 @@
 
 ## Based on complaints (need an LP backend)
 
-- [`nucleolus`, `prenucleolus`](../reference/solutions/nucleolus.md)
+- [`nucleolus`, `prenucleolus`](../reference/solutions/nucleolus.md): with per-capita, proportional and disruption variants
 - [`modiclus`](../reference/solutions/modiclus.md): needs a value for all $2^n$ coalitions
+
+## Exact results and verification (no LP backend)
+
+- [`exact_nucleolus`, `exact_prenucleolus`](../reference/solutions/exact.md): in fractions, without rounding errors
+- [`verify_nucleolus`, `verify_prenucleolus`](../reference/solutions/kohlberg.md): check an allocation and show how to improve it
 
 ## Compromises
 

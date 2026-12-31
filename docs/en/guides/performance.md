@@ -34,6 +34,7 @@ Reference times for one random convex game on a desktop computer. Use them to co
 |---|---|
 | `shapley_value` | 0.1 s with 15 players, 7 s with 20 |
 | `nucleolus` | 0.1 s with 10 players, 0.3 s with 14 |
+| `exact_nucleolus` | 0.01 s with 10 players, 0.2 s with 15 |
 | `LeastCore(g).epsilon` | 0.2 s with 14 players, 0.9 s with 16 |
 | `modiclus` | 0.5 s with 8 players, 8 s with 10 |
 | `kernel` | 0.5 s with 14 players, 16 s with 16 |

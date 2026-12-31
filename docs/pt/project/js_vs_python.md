@@ -3,7 +3,7 @@
 O projeto tem duas partes complementares, cada uma em seu próprio repositório:
 
 - **`tucoopy`**, em Python, contém os métodos da teoria dos jogos cooperativos, incluindo os cálculos mais pesados, e exporta os resultados em JSON;
-- **`tucoopjs`**, em TypeScript, publicado como `@tucoopjs/core`, **valida, completa e desenha** esses resultados no navegador.
+- **`tucoopjs`**, em TypeScript, **valida, completa e desenha** esses resultados no navegador.
 
 ## O que liga os dois projetos
 
@@ -16,7 +16,7 @@ A organização interna de cada um pode mudar livremente, desde que esses esquem
 
 ## O que o JavaScript consegue calcular
 
-Se o arquivo recebido contém apenas o jogo e a série de alocações, o `@tucoopjs/core` pode calcular parte da análise no próprio navegador, por meio da função `deriveAnalysis(spec, opts)`, no arquivo `src/compute.ts` do repositório `tucoopjs`. Para jogos pequenos, ela obtém:
+Se o arquivo recebido contém apenas o jogo e a série de alocações, o `tucoopjs` pode calcular parte da análise no próprio navegador, por meio da função `deriveAnalysis(spec, opts)`, no arquivo `src/compute.ts` do repositório `tucoopjs`. Para jogos pequenos, ela obtém:
 
 - em `analysis.solutions`, os valores de Shapley e de Banzhaf, este também na versão normalizada, com custo $O(n 2^n)$;
 - em `analysis.sets`:
