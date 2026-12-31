@@ -36,7 +36,7 @@ class TestIoSchema(unittest.TestCase):
             dt=1 / 60,
             include_analysis=True,
         )
-        self.assertEqual(spec.schema_version, "0.1.0")
+        self.assertEqual(spec.schema_version, "0.2.0")
 
         schema = animation_spec_schema()
         self.assertIn("properties", schema)

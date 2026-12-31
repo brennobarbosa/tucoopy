@@ -72,7 +72,7 @@ from tucoopy import Core, Game, glove_game, mask_from_players, nucleolus, shaple
 
 - Animation spec: `AnimationSpec`, `GameSpec`, `SeriesSpec`, `FrameSpec`, `CharacteristicEntry`, `build_animation_spec`, `game_to_spec`, `series_from_allocations`, `spec_from_json`
 - Games as JSON: `game_to_wire_dict`, `game_from_wire_dict`, `game_from_animation_spec`
-- Analysis and schemas: `build_analysis`, `animation_spec_schema`, `game_schema`, `write_schema`
+- Analysis and schemas: `build_analysis`, `animation_spec_schema`, `game_schema`, `write_schema`, `check_schema_version`, `SCHEMA_VERSION`
 - Reading a spec: `get_field`, `analysis_sets`, `analysis_solutions`, `select_frame_allocation`
 
 ### `tucoopy.viz`

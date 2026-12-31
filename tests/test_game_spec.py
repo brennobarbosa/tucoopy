@@ -11,7 +11,7 @@ class TestGameSpecHelpers(unittest.TestCase):
         from tucoopy.io.game_spec import select_frame_allocation  # noqa: E402
 
         spec = {
-            "schema_version": "0.1.0",
+            "schema_version": "0.2.0",
             "game": {
                 "n_players": 2,
                 "characteristic_function": [
@@ -29,7 +29,7 @@ class TestGameSpecHelpers(unittest.TestCase):
         from tucoopy.io.game_spec import select_frame_allocation  # noqa: E402
 
         spec = {
-            "schema_version": "0.1.0",
+            "schema_version": "0.2.0",
             "game": {
                 "n_players": 2,
                 "characteristic_function": [
@@ -48,7 +48,7 @@ class TestGameSpecHelpers(unittest.TestCase):
         from tucoopy.io.game_spec import select_frame_allocation  # noqa: E402
 
         spec = {
-            "schema_version": "0.1.0",
+            "schema_version": "0.2.0",
             "game": {
                 "n_players": 2,
                 "characteristic_function": [

@@ -44,7 +44,7 @@ from .game_spec import (
     select_frame_allocation,
 )
 from .analysis import build_analysis
-from .schema import animation_spec_schema, game_schema, write_schema
+from .schema import SCHEMA_VERSION, animation_spec_schema, check_schema_version, game_schema, write_schema
 
 __all__ = [
     "AnimationSpec",
@@ -67,5 +67,6 @@ __all__ = [
     "animation_spec_schema",
     "game_schema",
     "write_schema",
-
+    "SCHEMA_VERSION",
+    "check_schema_version",
 ]

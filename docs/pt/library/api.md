@@ -72,7 +72,7 @@ A função `nucleolus` precisa de um backend de programação linear (PL) quando
 
 - Especificação de animação: `AnimationSpec`, `GameSpec`, `SeriesSpec`, `FrameSpec`, `CharacteristicEntry`, `build_animation_spec`, `game_to_spec`, `series_from_allocations`, `spec_from_json`
 - Jogos em JSON: `game_to_wire_dict`, `game_from_wire_dict`, `game_from_animation_spec`
-- Análise e esquemas JSON: `build_analysis`, `animation_spec_schema`, `game_schema`, `write_schema`
+- Análise e esquemas JSON: `build_analysis`, `animation_spec_schema`, `game_schema`, `write_schema`, `check_schema_version`, `SCHEMA_VERSION`
 - Leitura de uma especificação: `get_field`, `analysis_sets`, `analysis_solutions`, `select_frame_allocation`
 
 ### `tucoopy.viz`

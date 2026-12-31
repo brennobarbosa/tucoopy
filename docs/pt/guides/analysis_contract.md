@@ -12,7 +12,6 @@ Esse limite de quatro jogadores é o valor padrão de `max_players`, na função
 ## `analysis.meta`: como a análise foi feita
 
 - `analysis.meta.computed_by`: programa que gerou a análise, por exemplo `tucoopy-py`;
-- `analysis.meta.contract_version`: versão do formato descrito nesta página;
 - `analysis.meta.build_analysis`: opções usadas, como `max_players`, `tol` e `diagnostics_top_k`;
 - `analysis.meta.computed`: seções que foram incluídas, como `solutions`, `sets`, `diagnostics` e `blocking_regions`;
 - `analysis.meta.skipped`: seções que foram omitidas e o motivo de cada omissão;

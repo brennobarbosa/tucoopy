@@ -1,0 +1,45 @@
+{
+ "schema_version": "0.2.0",
+ "game": {
+  "n_players": 3,
+  "characteristic_function": [
+   {
+    "coalition_mask": 0,
+    "value": 0.0
+   },
+   {
+    "coalition_mask": 1,
+    "value": 1.0
+   },
+   {
+    "coalition_mask": 2,
+    "value": 1.2
+   },
+   {
+    "coalition_mask": 3,
+    "value": 2.8
+   },
+   {
+    "coalition_mask": 4,
+    "value": 0.8
+   },
+   {
+    "coalition_mask": 5,
+    "value": 2.2
+   },
+   {
+    "coalition_mask": 6,
+    "value": 2.0
+   },
+   {
+    "coalition_mask": 7,
+    "value": 4.0
+   }
+  ],
+  "player_labels": [
+   "P1",
+   "P2",
+   "P3"
+  ]
+ }
+}

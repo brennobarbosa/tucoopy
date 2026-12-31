@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tucoopy VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 13:07-0300\n"
+"POT-Creation-Date: 2026-12-31 13:18-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -6449,6 +6449,32 @@ msgstr "retornar os esquemas como dicionários (para ferramentas de validação)
 #. tucoopy.io.schema
 msgid "write schema files to disk (for editors/CI)."
 msgstr "gravar os arquivos de esquema em disco (para editores e CI)."
+
+#. tucoopy.io.schema.SCHEMA_VERSION
+msgid "Version of the animation spec format that this package writes."
+msgstr "Versão do formato da especificação de animação que este pacote escreve."
+
+#. tucoopy.io.schema.check_schema_version
+msgid "Raise an error if a spec was written in a version of the format this package cannot read."
+msgstr ""
+"Gera um erro se a especificação foi escrita em uma versão do formato que este pacote não consegue"
+" ler."
+
+#. tucoopy.io.schema.check_schema_version
+msgid ""
+"A spec can be read if it has the same major version as `SCHEMA_VERSION` and a minor version that "
+"is not newer."
+msgstr ""
+"Uma especificação pode ser lida se tiver a mesma versão principal de `SCHEMA_VERSION` e uma "
+"versão menor que não seja mais nova."
+
+#. tucoopy.io.schema.check_schema_version
+msgid "Value of the `schema_version` field."
+msgstr "Valor do campo `schema_version`."
+
+#. tucoopy.io.schema.check_schema_version
+msgid "If the version is malformed or not supported."
+msgstr "Se a versão estiver malformada ou não for suportada."
 
 #. tucoopy.io.schema.animation_spec_schema
 msgid "Return the JSON Schema for the tucoopy animation spec."

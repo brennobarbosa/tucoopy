@@ -32,7 +32,6 @@ from ..base.types import GameProtocol, is_tabular_game
 from ..base.exceptions import TucoopyError
 
 
-ANALYSIS_CONTRACT_VERSION = "0.1.0"
 ENGINE_ID = "tucoopy"
 
 
@@ -94,7 +93,6 @@ def build_analysis(
     analysis: dict[str, Any] = {
         "meta": {
             "computed_by": ENGINE_ID,
-            "contract_version": ANALYSIS_CONTRACT_VERSION,
             "build_analysis": {
                 "include_sets": bool(include_sets),
                 "include_solutions": bool(include_solutions),

@@ -55,7 +55,6 @@ def make_2p() -> AnimationSpec:
 
     spec = build_animation_spec(
         g,
-        schema_version="0.1.0",
         series_id="segment_walk",
         allocations=allocs,
         dt=1 / 60,
@@ -106,7 +105,6 @@ def make_3p() -> AnimationSpec:
 
     spec = build_animation_spec(
         g,
-        schema_version="0.1.0",
         series_id="equal_to_shapley",
         allocations=allocs,
         dt=1 / 60,
@@ -155,7 +153,6 @@ def make_4p() -> AnimationSpec:
 
     spec = build_animation_spec(
         g,
-        schema_version="0.1.0",
         series_id="tetra_walk",
         allocations=allocs,
         dt=1 / 60,
