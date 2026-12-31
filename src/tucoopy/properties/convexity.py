@@ -23,6 +23,7 @@ False
 """
 from __future__ import annotations
 
+from ..base.tolerance import game_margin
 from ..base.types import GameProtocol
 from ..base.coalition import all_coalitions
 from ._utils import require_max_players
@@ -37,6 +38,7 @@ def is_convex(game: GameProtocol, *, eps: float = 1e-12, max_players: int | None
     """
     n = game.n_players
     require_max_players(game, max_players=max_players, context="is_convex")
+    eps = game_margin(game, eps)
 
     # Equivalent local condition for supermodularity:
     # For all S and i<j not in S:
@@ -70,6 +72,7 @@ def is_concave(game: GameProtocol, *, eps: float = 1e-12, max_players: int | Non
     """
     n = game.n_players
     require_max_players(game, max_players=max_players, context="is_concave")
+    eps = game_margin(game, eps)
 
     # Equivalent local condition for submodularity (reverse inequality).
     for S in all_coalitions(n):

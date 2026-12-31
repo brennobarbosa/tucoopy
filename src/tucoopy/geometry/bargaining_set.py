@@ -40,6 +40,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from random import Random
 
+from ..base.tolerance import game_margin
+from ..base._checks import check_max_players
 from ..base.config import DEFAULT_BARGAINING_TOL, DEFAULT_MAX_PLAYERS
 from ..base.coalition import Coalition, all_coalitions, coalition_sum, players
 from ..base.types import GameProtocol
@@ -236,6 +238,10 @@ class BargainingSet:
         default=None, init=False, repr=False, compare=False
     )
 
+    @property
+    def _margin(self) -> float:
+        return game_margin(self.game, self.tol)
+
     def _lp_maximize_component(
         self,
         *,
@@ -311,9 +317,9 @@ class BargainingSet:
 
         lb_sum = float(sum(float(lower_bounds[p]) for p in T))
         slack = float(vT - lb_sum)
-        if slack < -float(self.tol):
+        if slack < -self._margin:
             return None, None
-        if abs(slack) <= float(self.tol):
+        if abs(slack) <= self._margin:
             slack = 0.0
 
         z_full = [0.0] * n
@@ -333,7 +339,7 @@ class BargainingSet:
         $S \\setminus \\{i\\}$ covering every other $e(T, x)$ costs less than $e(S, x)$.
         """
         n = self.game.n_players
-        tol = float(self.tol)
+        tol = self._margin
         budget = float(self.game.value(S)) - coalition_sum(S, x, n_players=n)
 
         # need[R]: total the members of R = S & T must gain so that no such T can counter.
@@ -511,7 +517,7 @@ class BargainingSet:
                         required_value=required,
                     )
                 )
-            if float(zj) >= required - float(self.tol):
+            if float(zj) >= required - self._margin:
                 if record_attempts:
                     object.__setattr__(self, "_last_counter_attempts", attempts)
                 return True
@@ -572,10 +578,9 @@ class BargainingSet:
         - For $n \\geq 5$ it may need an LP backend (`pip install "tucoopy[lp]"`).
         """
         n = self.game.n_players
-        if n > int(self.n_max):
-            raise NotSupportedError(f"BargainingSet is restricted to n<={self.n_max} (got n={n})")
+        check_max_players(n, self.n_max, context="BargainingSet", parameter="n_max")
 
-        if not ImputationSet(self.game).contains(x, tol=self.tol):
+        if not ImputationSet(self.game).contains(x, tol=float(self.tol)):
             return BargainingCheckResult(in_set=False, witness=None)
 
         N = self.game.grand_coalition
@@ -602,7 +607,7 @@ class BargainingSet:
                         continue
                     if S & (1 << j):
                         continue
-                    if excess(S) <= float(self.tol):
+                    if excess(S) <= self._margin:
                         continue
                     candidates.append(S)
 
@@ -731,17 +736,16 @@ class BargainingSet:
         If it is a singleton, returns either ``[x0]`` or ``[]`` depending on membership.
         """
         n = self.game.n_players
-        if n > int(self.n_max):
-            raise NotSupportedError(f"BargainingSet is restricted to n<={self.n_max} (got n={n})")
+        check_max_players(n, self.n_max, context="BargainingSet", parameter="n_max")
         if n_samples < 1:
             raise InvalidParameterError("n_samples must be >= 1")
 
         vN = float(self.game.value(self.game.grand_coalition))
         l = imputation_lower_bounds(self.game)
         r = vN - sum(l)
-        if r < -float(self.tol):
+        if r < -self._margin:
             return []
-        if abs(r) <= float(self.tol):
+        if abs(r) <= self._margin:
             x0 = [float(v) for v in l]
             return [x0] if self.contains(x0) else []
 
@@ -856,9 +860,9 @@ class BargainingSet:
         vN = float(self.game.value(self.game.grand_coalition))
         l = imputation_lower_bounds(self.game)
         r = float(vN - sum(l))
-        if r < -float(self.tol):
+        if r < -self._margin:
             return []
-        if abs(r) <= float(self.tol):
+        if abs(r) <= self._margin:
             x0 = [float(v) for v in l]
             return [(x0, bool(self.contains(x0)))]
 

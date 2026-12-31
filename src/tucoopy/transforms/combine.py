@@ -73,7 +73,7 @@ def add_games(left: GameProtocol, right: GameProtocol) -> Game:
     83.0
     """
     if left.n_players != right.n_players:
-        raise InvalidParameterError("Both games must have the same n_players")
+        raise InvalidParameterError(f"both games must have the same number of players (got {left.n_players} and {right.n_players})")
     n = left.n_players
     v = {mask: left.value(mask) + right.value(mask) for mask in all_coalitions(n)}
     v[0] = 0.0
@@ -137,7 +137,7 @@ def sub_games(left: GameProtocol, right: GameProtocol) -> Game:
     77.0
     """
     if left.n_players != right.n_players:
-        raise InvalidParameterError("Both games must have the same n_players")
+        raise InvalidParameterError(f"both games must have the same number of players (got {left.n_players} and {right.n_players})")
     n = left.n_players
     v = {mask: left.value(mask) - right.value(mask) for mask in all_coalitions(n)}
     v[0] = 0.0

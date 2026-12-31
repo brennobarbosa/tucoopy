@@ -54,10 +54,10 @@ def _mst_cost_complete_graph(nodes: list[int], w: list[list[float]]) -> float:
         while heap and heap[0][1] in visited:
             heapq.heappop(heap)
         if not heap:
-            raise InvalidParameterError("graph appears disconnected or has invalid weights")
+            raise InvalidParameterError("every pair of players must be connected by an edge of finite weight")
         cost, nxt = heapq.heappop(heap)
         if not (cost == cost and cost < 1e200):
-            raise InvalidParameterError("graph appears disconnected or has invalid weights")
+            raise InvalidParameterError("every pair of players must be connected by an edge of finite weight")
         visited.add(nxt)
         total += cost
         for v in nodes:

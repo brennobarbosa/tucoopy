@@ -11,6 +11,7 @@ from math import factorial
 from random import Random
 from typing import Sequence, Literal
 
+from ..base._checks import check_length
 from ..base.types import GameProtocol
 from ..base.exceptions import InvalidParameterError
 from ..transforms._utils import to_dense_values
@@ -147,8 +148,7 @@ def weighted_shapley_value(game: GameProtocol, *, weights: Sequence[float]) -> l
     [63.3333, 31.6667, 25.0]
     """
     n = game.n_players
-    if len(weights) != n:
-        raise InvalidParameterError("weights must have length n_players")
+    check_length(weights, n, name="weights")
     w = [float(v) for v in weights]
     if any(v <= 0.0 for v in w):
         raise InvalidParameterError("weights must be positive")

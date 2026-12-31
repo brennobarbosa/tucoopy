@@ -33,6 +33,8 @@ from __future__ import annotations
 
 from typing import Literal
 
+from ..base.tolerance import game_margin
+from ..base._checks import check_length
 from ..base.config import DEFAULT_IMPUTATION_SAMPLE_TOL
 from ..base.types import GameProtocol
 from ..base.exceptions import InvalidGameError, InvalidParameterError, NotSupportedError
@@ -100,12 +102,11 @@ def allocation_to_barycentric_imputation(
     [0.5, 0.3333, 0.1667]
     """
     n = game.n_players
-    if len(x) != n:
-        raise InvalidParameterError("x must have length n_players")
+    check_length(x, n)
     vN = float(game.value(game.grand_coalition))
     l = imputation_lower_bounds(game)
     r = vN - sum(l)
-    if r <= tol:
+    if r <= game_margin(game, tol):
         raise InvalidGameError("imputation simplex is empty or degenerate")
     return [(float(x[i]) - float(l[i])) / float(r) for i in range(n)]
 

@@ -56,7 +56,7 @@ def proportional_value(game: GameProtocol) -> list[float]:
     if abs(s) <= 1e-12 * max(1.0, *(abs(v) for v in singletons)):
         if vN != 0.0:
             raise InvalidGameError(
-                "proportional value is undefined: singleton values add up to 0 but v(N) != 0"
+                "proportional_value undefined: singleton values add up to 0 but v(N) != 0"
             )
         return [0.0 for _ in range(n)]
     return [v / s * vN for v in singletons]

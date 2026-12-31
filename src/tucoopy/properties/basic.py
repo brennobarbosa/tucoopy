@@ -25,6 +25,7 @@ True
 """
 from __future__ import annotations
 
+from ..base.tolerance import game_margin
 from ..base.coalition import all_coalitions, grand_coalition, subcoalitions
 from ..base.types import GameProtocol
 from ._utils import require_max_players
@@ -63,6 +64,7 @@ def is_monotone(game: GameProtocol, *, eps: float = 1e-12, max_players: int | No
     """
     n = game.n_players
     require_max_players(game, max_players=max_players, context="is_monotone")
+    eps = game_margin(game, eps)
 
     # Adjacent coalition check: it is enough to verify monotonicity for one-player
     # expansions S -> S ∪ {i}. This reduces complexity to O(n 2^n).
@@ -97,6 +99,7 @@ def is_superadditive(game: GameProtocol, *, eps: float = 1e-12, max_players: int
     """
     n = game.n_players
     require_max_players(game, max_players=max_players, context="is_superadditive")
+    eps = game_margin(game, eps)
 
     # Iterate only disjoint pairs by enumerating subcoalitions of the complement.
     # This reduces work from ~4^n to ~3^n checks (still exponential but much cheaper).
@@ -131,7 +134,7 @@ def is_essential(game: GameProtocol, *, eps: float = 1e-12) -> bool:
     s = 0.0
     for i in range(n):
         s += float(game.value(1 << i))
-    return vN > s + eps
+    return vN > s + game_margin(game, eps)
 
 
 __all__ = [

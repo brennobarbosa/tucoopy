@@ -26,9 +26,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from ..base._checks import check_max_players
 from ..base.config import DEFAULT_GEOMETRY_MAX_DIM, DEFAULT_GEOMETRY_MAX_PLAYERS, DEFAULT_GEOMETRY_TOL
 from ..base.types import GameProtocol
-from ..base.exceptions import NotSupportedError
 from ..base.coalition import all_coalitions
 from .polyhedron import PolyhedralSet
 
@@ -67,7 +67,7 @@ def core_polyhedron(game: GameProtocol, *, restrict_to_imputation: bool = False)
     Examples
     --------
     >>> from tucoopy import Game
-    >>> from tucoopy.geometry.core_set import core_polyhedron
+    >>> from tucoopy.geometry import core_polyhedron
     >>>
     >>> g = Game.from_value_function(n_players=3, value_fn=lambda ps: float(len(ps)))
     >>> poly = core_polyhedron(g)
@@ -173,8 +173,7 @@ class Core:
         [[1.0, 1.0, 1.0]]
         """
         n = self.game.n_players
-        if n > max_players:
-            raise NotSupportedError(f"core vertices enumeration is intended for small n (got n={n})")
+        check_max_players(n, max_players, context="Core.vertices")
 
         return self.poly.extreme_points(tol=tol, max_dim=min(n, int(max_dim)))
 

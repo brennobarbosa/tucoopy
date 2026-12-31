@@ -21,7 +21,7 @@ Examples
 Instantiate the set-valued helpers for a small 3-player game:
 
 >>> from tucoopy import Game
->>> from tucoopy.geometry.kernel_set import PreKernelSet, KernelSet
+>>> from tucoopy.geometry import PreKernelSet, KernelSet
 >>> g = Game.from_coalitions(n_players=3, values={
 ...     0: 0.0,
 ...     1: 1.0, 2: 1.0, 4: 1.0,
@@ -38,6 +38,8 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 
+from ..base.tolerance import game_margin
+from ..base._checks import check_length, check_max_players
 from ..base.config import (
     DEFAULT_KERNEL_APPROX_MAX_COALITIONS_PER_PAIR,
     DEFAULT_KERNEL_APPROX_SEED,
@@ -50,7 +52,6 @@ from ..base.exceptions import (
     InvalidGameError,
     InvalidParameterError,
     MissingOptionalDependencyError,
-    NotSupportedError,
 )
 from ..backends.numpy_fast import require_numpy
 from ._surplus import SurplusEvaluator, _all_values_list, _coalition_sums_dp
@@ -282,7 +283,7 @@ class PreKernelSet:
     Run a basic check (the returned object contains detailed diagnostics):
 
     >>> from tucoopy import Game
-    >>> from tucoopy.geometry.kernel_set import PreKernelSet
+    >>> from tucoopy.geometry import PreKernelSet
     >>> g = Game.from_coalitions(n_players=3, values={
     ...     0: 0.0,
     ...     1: 1.0, 2: 1.0, 4: 1.0,
@@ -370,7 +371,7 @@ class PreKernelSet:
         Minimal 3-player example (complete characteristic function):
 
         >>> from tucoopy import Game
-        >>> from tucoopy.geometry.kernel_set import PreKernelSet
+        >>> from tucoopy.geometry import PreKernelSet
         >>> g = Game.from_coalitions(n_players=3, values={
         ...     0:0, 1:0, 2:0, 4:0,
         ...     3:0, 5:0, 6:0,
@@ -382,13 +383,12 @@ class PreKernelSet:
         True
         """
         n = self.game.n_players
-        if n > int(self.max_players):
-            raise NotSupportedError(f"PreKernelSet.check is exponential; requires n<={self.max_players} (got n={n})")
-        if len(x) != n:
-            raise InvalidParameterError("x must have length n_players")
+        check_max_players(n, self.max_players, context="PreKernelSet.check")
+        check_length(x, n)
 
         t = self.tol if tol is None else float(tol)
         efficient = _is_efficient(self.game, x, tol=t)
+        t = game_margin(self.game, t)
         evaluator = _get_evaluator(n)
         values = None if self.approx_max_coalitions_per_pair is not None else _all_values_list(self.game)
         rng = None
@@ -500,8 +500,7 @@ class PreKernelSet:
         - Does not guarantee finding any point, even if the set is non-empty.
         """
         n = self.game.n_players
-        if n > int(self.max_players):
-            raise NotSupportedError(f"PreKernelSet.sample_points is exponential; requires n<={self.max_players} (got n={n})")
+        check_max_players(n, self.max_players, context="PreKernelSet.sample_points")
 
         t = self.tol if tol is None else float(tol)
         xs = _solver_point(self) + sample_imputation_set(self.game, n_samples=int(n_samples), seed=seed)
@@ -579,7 +578,7 @@ class KernelSet:
     Examples
     --------
     >>> from tucoopy import Game
-    >>> from tucoopy.geometry.kernel_set import KernelSet
+    >>> from tucoopy.geometry import KernelSet
     >>> g = Game.from_coalitions(n_players=3, values={
     ...     0: 0.0,
     ...     1: 1.0, 2: 1.0, 4: 1.0,
@@ -667,21 +666,20 @@ class KernelSet:
         Minimal 2-player game:
 
         >>> from tucoopy import Game
-        >>> from tucoopy.geometry.kernel_set import KernelSet
+        >>> from tucoopy.geometry import KernelSet
         >>> g = Game.from_coalitions(n_players=2, values={0:0, 1:0, 2:0, 3:1})
         >>> ks = KernelSet(g)
         >>> ks.check([0.5, 0.5]).imputation
         True
         """
         n = self.game.n_players
-        if n > int(self.max_players):
-            raise NotSupportedError(f"KernelSet.check is exponential; requires n<={self.max_players} (got n={n})")
-        if len(x) != n:
-            raise InvalidParameterError("x must have length n_players")
+        check_max_players(n, self.max_players, context="KernelSet.check")
+        check_length(x, n)
 
         t = self.tol if tol is None else float(tol)
         efficient = _is_efficient(self.game, x, tol=t)
         imputation = _is_imputation(self.game, x, tol=t)
+        t = game_margin(self.game, t)
         lb = imputation_lower_bounds(self.game)
         evaluator = _get_evaluator(n)
         values = None if self.approx_max_coalitions_per_pair is not None else _all_values_list(self.game)
@@ -819,8 +817,7 @@ class KernelSet:
         - Points are de-duplicated with a cheap L-infinity rule within tolerance.
         """
         n = self.game.n_players
-        if n > int(self.max_players):
-            raise NotSupportedError(f"KernelSet.sample_points is exponential; requires n<={self.max_players} (got n={n})")
+        check_max_players(n, self.max_players, context="KernelSet.sample_points")
 
         t = self.tol if tol is None else float(tol)
         xs = _solver_point(self) + sample_imputation_set(self.game, n_samples=int(n_samples), seed=seed)
@@ -833,7 +830,7 @@ class KernelSet:
             # De-dup by L-infinity within tolerance (cheap).
             dup = False
             for y in seen:
-                if max(abs(float(x[i]) - float(y[i])) for i in range(n)) <= 5.0 * t:
+                if max(abs(float(x[i]) - float(y[i])) for i in range(n)) <= 5.0 * game_margin(self.game, t):
                     dup = True
                     break
             if dup:
@@ -1026,12 +1023,17 @@ def prekernel(
     -----
     - This is a **bounded numerical search** intended for small games and visualization.
       Convergence is not guaranteed for all games.
+    - If the iteration does not converge from the default starting point, the result is
+      the prenucleolus, which always belongs to the pre-kernel. This step needs an LP
+      backend. Without one, or with `x0` or an approximation, the last iterate is
+      returned, so check `residual`.
+    - The pre-kernel may have several elements, and the result is one of them.
     - Requires NumPy (`pip install "tucoopy[fast]"`) for least-squares solves.
 
     Examples
     --------
     >>> from tucoopy import Game
-    >>> from tucoopy.geometry.kernel_set import prekernel
+    >>> from tucoopy.geometry import prekernel
     >>>
     >>> # Additive game: v(S) = |S|
     >>> g = Game.from_value_function(
@@ -1045,6 +1047,7 @@ def prekernel(
     True
     """
     np = require_numpy(context="prekernel")
+    tol = game_margin(game, tol)
 
     n = game.n_players
     vN = float(game.value(game.grand_coalition))
@@ -1062,8 +1065,7 @@ def prekernel(
 
         x = np.asarray(shapley_value(game), dtype=float)
     else:
-        if len(x0) != n:
-            raise InvalidParameterError("x0 must have length n_players")
+        check_length(x0, n, name="x0")
         x = np.asarray([float(v) for v in x0], dtype=float)
 
     last_argmax: dict[tuple[int, int], int] = {}
@@ -1140,7 +1142,23 @@ def prekernel(
         last_argmax = argmax
         x = x_upd
 
-    # Return best effort.
+    if approx_max_coalitions_per_pair is None and x0 is None:
+        # The iteration may cycle. The prenucleolus always belongs to the prekernel.
+        from ..solutions.nucleolus import prenucleolus
+
+        try:
+            x = np.asarray(prenucleolus(game).x, dtype=float)
+        except MissingOptionalDependencyError:
+            pass  # without an LP backend, return the last iterate and its residual
+        else:
+            x_sums = _coalition_sums_dp(x.tolist(), n_players=n)
+            imbalance = 0.0
+            for i in range(n):
+                for j in range(i + 1, n):
+                    s_ij, S_ij = evaluator.surplus_and_argmax(game, x.tolist(), i, j, values=values, x_sums=x_sums)
+                    s_ji, S_ji = evaluator.surplus_and_argmax(game, x.tolist(), j, i, values=values, x_sums=x_sums)
+                    last_argmax[(i, j)], last_argmax[(j, i)] = S_ij, S_ji
+                    imbalance = max(imbalance, abs(float(s_ij) - float(s_ji)))
     return PreKernelResult(
         x=[float(v) for v in x.tolist()],
         iterations=max_iter,
@@ -1222,7 +1240,7 @@ def kernel(
     Examples
     --------
     >>> from tucoopy import Game
-    >>> from tucoopy.geometry.kernel_set import kernel
+    >>> from tucoopy.geometry import kernel
     >>>
     >>> # Additive game: kernel is the equal split
     >>> g = Game.from_value_function(
@@ -1251,6 +1269,7 @@ def kernel(
     tucoopy.base.exceptions.InvalidGameError: kernel undefined: imputation set is empty (sum v({i}) > v(N))
     """
     np = require_numpy(context="kernel")
+    tol = game_margin(game, tol)
 
     n = game.n_players
     vN = float(game.value(game.grand_coalition))
@@ -1268,8 +1287,7 @@ def kernel(
 
         start = [float(v) for v in shapley_value(game)]
     else:
-        if len(x0) != n:
-            raise InvalidParameterError("x0 must have length n_players")
+        check_length(x0, n, name="x0")
         start = [float(v) for v in x0]
 
     proj = project_to_imputation(game, start)

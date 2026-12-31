@@ -29,9 +29,8 @@ def esd_value(game: GameProtocol) -> list[float]:
 
     Notes
     -----
-    - Algebraically identical to the CIS value.
-    - Included separately for conceptual clarity and compatibility
-      with CoopGame terminology.
+    - It is the same allocation as the CIS value. Both names are used in the literature,
+      so the library has a function for each.
 
     Examples
     --------

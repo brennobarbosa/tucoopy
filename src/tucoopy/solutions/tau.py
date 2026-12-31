@@ -6,6 +6,7 @@ This module provides the utopia payoff and minimal rights vectors, and a tau val
 
 from __future__ import annotations
 
+from ..base.tolerance import game_margin
 from ..base.types import GameProtocol
 from ..base.exceptions import InvalidGameError
 from ..base.coalition import all_coalitions
@@ -176,6 +177,7 @@ def tau_value(game: GameProtocol, *, tol: float = 1e-9) -> list[float]:
     M = utopia_payoff(game)
     m = minimal_rights(game, M=M)
 
+    tol = game_margin(game, tol)
     sum_m = sum(m)
     sum_M = sum(M)
     if any(m[i] > M[i] + tol for i in range(n)) or not (sum_m - tol <= vN <= sum_M + tol):
