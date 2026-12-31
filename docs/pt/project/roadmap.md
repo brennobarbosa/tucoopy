@@ -38,8 +38,8 @@ Use as caixinhas para acompanhar o andamento.
 
 - [ ] Revisar `pyproject.toml` (extras, classifiers, python_requires)
 - [ ] Revisar README do pacote Python (curto, com tabela "feature -> extra")
-- [ ] Revisar `CHANGELOG.md` (mínimo para release)
-- [ ] Preparar checklist de release (tag, build, publish)
+- [x] Revisar `CHANGELOG.md` (mínimo para release)
+- [x] Preparar checklist de release (tag, build, publish): ver [Contribuições](contributions.md#lancar-uma-versao)
 
 ## 5) Depois (não bloquear o lançamento)
 

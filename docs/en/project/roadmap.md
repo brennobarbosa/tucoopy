@@ -39,8 +39,8 @@ Use the checkboxes to track progress.
 
 - [ ] Review `pyproject.toml` (extras, classifiers, python_requires)
 - [ ] Review Python package README (short, with a "feature -> extra" table)
-- [ ] Review `CHANGELOG.md` (minimal for release)
-- [ ] Prepare release checklist (tag, build, publish)
+- [x] Review `CHANGELOG.md` (minimal for release)
+- [x] Prepare release checklist (tag, build, publish): see [Contributing](contributions.md#releasing)
 
 ## 5) Later (do not block the release)
 

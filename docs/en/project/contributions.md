@@ -73,3 +73,15 @@ Before opening a PR:
 - validate `mkdocs build` (EN/PT) if you touched docs/docstrings;
 - describe API impact and changes to optional extras/dependencies when applicable.
 
+## Releasing
+
+1. In a pull request, set `version` in `pyproject.toml` and move the *Unreleased* entries of `CHANGELOG.md` to a section for the new version.
+2. After merging, optionally run the `publish` workflow by hand on GitHub: it tests and builds the package without publishing it.
+3. Tag the merge commit and push the tag:
+
+    ```bash
+    git tag v0.2.0
+    git push origin v0.2.0
+    ```
+
+The tag starts the `publish` workflow, which checks that the tag matches the version, runs all tests, and only then publishes to PyPI. A version published on PyPI cannot be replaced: a mistake requires a new version number.
