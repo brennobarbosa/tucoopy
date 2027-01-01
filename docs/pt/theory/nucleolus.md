@@ -48,10 +48,13 @@ O desenho repete esses passos. Cada rodada diminui o maior excesso permitido, at
 
 <div
   data-drawing="nucleolus"
+  data-python-game="g"
   data-game='{"players": ["1", "2", "3"], "v": {"12": 60, "13": 40, "23": 20, "123": 100}}'
 ></div>
 
 O algoritmo da biblioteca segue o mesmo raciocínio. Ele resolve uma sequência de programas lineares e, em cada um, fixa as coalizões cujo excesso não pode mais ser reduzido.
+
+<div data-python data-packages="highspy" data-archive="/tucoopy/pt/python/tucoopy.zip"></div>
 
 ```python
 from tucoopy import Game
@@ -65,6 +68,8 @@ result = nucleolus(g)
 print([round(xi, 6) for xi in result.x])  # [50.0, 30.0, 20.0]
 print([round(level, 6) for level in result.levels])  # [-20.0, -30.0]
 ```
+
+Mude um valor do jogo, por exemplo de 60 para 80, e execute o exemplo de novo: o desenho acima também muda.
 
 ---
 
