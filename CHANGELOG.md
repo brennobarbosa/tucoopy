@@ -5,7 +5,11 @@ This file tracks user-facing changes in `tucoopy` (Python package).
 The project is currently in the `0.x` series (Alpha). The API is stabilizing, but
 breaking changes may still occur. When possible, changes are documented here.
 
-## Unreleased
+## 0.3.0
+
+Lighter to install, easier to check and able to run in a web page with Pyodide. Entries marked **Breaking** may need
+changes in your code. The most likely ones are the exception `TucoopyError`, which has a new name, and code that calls
+`linprog_solve` directly.
 
 ### Changed
 - **Breaking**: linear programs are solved by HiGHS through `highspy`, a package of about 3 MB, instead of SciPy or
@@ -51,12 +55,11 @@ breaking changes may still occur. When possible, changes are documented here.
 - `tucoopy.geometry` exports `least_core`, `least_core_point`, `least_core_epsilon_star`, `kernel`,
   `prekernel`, `core_polyhedron` and the result classes.
 - `tucoopy.base.tolerance`, with the margin used in comparisons.
-
 - `tucoopy.structured`: Shapley value and nucleolus of airport, bankruptcy and tree games (distribution networks) from
   their data, and Shapley value of games written as rules, without going through the coalitions. They work with hundreds of players.
 - `tucoopy.uncertainty`: games in which only some values are known (`IncompleteGame`). Limits for the missing values
   and for the Shapley value, and stability of an allocation in all, some or none of the possible games.
-- `exact_nucleolus` and `exact_prenucleolus`: results in fractions, without SciPy.
+- `exact_nucleolus` and `exact_prenucleolus`: results in fractions, without a solver.
 - `verify_nucleolus` and `verify_prenucleolus`: check an allocation by Kohlberg's criterion and, when it is not the
   solution, return a transfer that improves it.
 - `tucoopy.solutions` exports `per_capita_nucleolus`, `per_capita_prenucleolus`, `proportional_nucleolus` and

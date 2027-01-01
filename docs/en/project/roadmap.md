@@ -58,7 +58,7 @@ tucoopy does not aim to be the fastest library: [Other libraries](other_librarie
 - [x] Show the nucleolus step by step in the theory pages, with [tucoopjs](https://github.com/brennobarbosa/tucoopjs)
 - [x] Show the Shapley value as the arrival of the players, one by one
 - [x] Show the core of a game with unknown values, and how it changes as they are revealed
-- [ ] Draw games with 4 players in 3D
+- [x] Draw games with 4 players in 3D
 - [ ] Add case studies solved from start to finish, with real data
 
 ## 8. Performance
