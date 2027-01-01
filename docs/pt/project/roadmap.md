@@ -58,7 +58,7 @@ O tucoopy não pretende ser a biblioteca mais rápida: a página [Outras bibliot
 - [x] Mostrar o nucleolus passo a passo nas páginas de teoria, com o [tucoopjs](https://github.com/brennobarbosa/tucoopjs)
 - [x] Mostrar o valor de Shapley como a chegada dos jogadores, um a um
 - [x] Mostrar o núcleo de um jogo com valores desconhecidos e como ele muda quando são revelados
-- [ ] Desenhar em 3D os jogos com 4 jogadores
+- [x] Desenhar em 3D os jogos com 4 jogadores
 - [ ] Acrescentar estudos de caso resolvidos do começo ao fim, com dados reais
 
 ## 8. Desempenho
