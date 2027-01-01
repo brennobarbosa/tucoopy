@@ -48,10 +48,13 @@ The drawing repeats these steps. Each round lowers the largest excess allowed, u
 
 <div
   data-drawing="nucleolus"
+  data-python-game="g"
   data-game='{"players": ["1", "2", "3"], "v": {"12": 60, "13": 40, "23": 20, "123": 100}}'
 ></div>
 
 The library's algorithm does the same: a sequence of linear programs, each fixing the coalitions that have reached their limit.
+
+<div data-python data-packages="highspy" data-archive="/tucoopy/python/tucoopy.zip"></div>
 
 ```python
 from tucoopy import Game
@@ -65,6 +68,8 @@ result = nucleolus(g)
 print([round(xi, 6) for xi in result.x])  # [50.0, 30.0, 20.0]
 print([round(level, 6) for level in result.levels])  # [-20.0, -30.0]
 ```
+
+Change a value of the game, such as 60 to 80, and run the example again: the drawing above changes too.
 
 ---
 
