@@ -42,7 +42,6 @@ A API também é pequena de propósito: o pacote principal expõe apenas o essen
 
 | Extra | Biblioteca | O que habilita |
 |---|---|---|
-| `tucoopy[lp]` | `SciPy` | métodos de programação linear: least-core, nucleolus, balanceamento, conjunto de barganha |
-| `tucoopy[lp_alt]` | `PuLP` | uma alternativa ao SciPy para programação linear |
+| `tucoopy[lp]` | `HiGHS` | métodos de programação linear: least-core, nucleolus, balanceamento, conjunto de barganha |
 | `tucoopy[fast]` | `NumPy` | kernel e prekernel |
 | `tucoopy[viz]` | `Matplotlib` | gráficos simples para jogos com 2 ou 3 jogadores |

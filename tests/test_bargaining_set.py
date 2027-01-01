@@ -85,7 +85,7 @@ def test_contains_the_core() -> None:
 
 
 def test_equals_the_core_in_convex_games() -> None:
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
     g = Game(4, {S: float(S.bit_count() ** 2) for S in range(16)})
     points = sample_imputation_set(g, n_samples=200, seed=0)
     inside = [BargainingSet(g).contains(x) for x in points]
@@ -94,7 +94,7 @@ def test_equals_the_core_in_convex_games() -> None:
 
 
 def test_all_coalitions_are_tried_by_default() -> None:
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
     rng = Random(0)
     missed = 0
     for _ in range(50):

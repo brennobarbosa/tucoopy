@@ -18,7 +18,7 @@ O `tucoopy` é dividido em subpacotes, cada um com uma responsabilidade bem defi
 | `tucoopy.diagnostics` | explicações sobre uma alocação ou um conjunto |
 | `tucoopy.io` | leitura e escrita de JSON, no formato compartilhado com o projeto em JavaScript |
 | `tucoopy.viz` | gráficos com Matplotlib |
-| `tucoopy.backends` | adaptadores para dependências opcionais, como SciPy e NumPy |
+| `tucoopy.backends` | adaptadores para dependências opcionais, como HiGHS e NumPy |
 
 ## Regras de importação
 

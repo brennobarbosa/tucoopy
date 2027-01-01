@@ -105,7 +105,7 @@ def exact_nucleolus(game: GameProtocol, *, max_players: int = 15) -> ExactNucleo
 
     Notes
     -----
-    Does not need SciPy. For games with more players, use
+    Does not need a solver. For games with more players, use
     [`nucleolus`][tucoopy.solutions.nucleolus.nucleolus].
 
     Examples

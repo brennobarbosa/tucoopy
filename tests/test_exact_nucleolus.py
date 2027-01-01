@@ -145,14 +145,14 @@ def test_rounded_allocations_need_a_tolerance() -> None:
 
 
 def test_floating_point_agrees_with_fractions() -> None:
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
     for g in random_games(60, seed=21):
         for approximate, exact in ((nucleolus, exact_nucleolus), (prenucleolus, exact_prenucleolus)):
             assert approximate(g).x == pytest.approx([float(xi) for xi in exact(g).x], abs=1e-7)
 
 
 def test_variants_satisfy_the_criterion() -> None:
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
 
     def per_capita(S: int, xS: float, g: Game) -> float:
         return (g.value(S) - xS) / S.bit_count()
@@ -168,14 +168,14 @@ def test_variants_satisfy_the_criterion() -> None:
 
 
 def test_per_capita_prenucleolus_shares_changes_of_the_total_equally() -> None:
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
     more = Game(n_players=3, v={**PIPELINE.v, 7: 130})
     before, after = per_capita_prenucleolus(PIPELINE).x, per_capita_prenucleolus(more).x
     assert [b - a for a, b in zip(before, after)] == pytest.approx([10, 10, 10])
 
 
 def test_disruption_nucleolus_minimizes_the_largest_disruption() -> None:
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
     x = disruption_nucleolus(PIPELINE).x
 
     def largest(y: list[float]) -> float:

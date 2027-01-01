@@ -37,7 +37,7 @@ def _assert_same(a: Any, b: Any, where: str) -> None:
 
 
 def test_specs_are_up_to_date() -> None:
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
     pytest.importorskip("numpy")
     made = make_specs()
     assert {p.stem for p in SPECS.glob("*.json")} == {*made, "invalid"}

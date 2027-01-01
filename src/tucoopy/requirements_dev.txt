@@ -4,8 +4,7 @@
 numpy>=2.4
 
 # Required for linear programming
-scipy>=1.17 # recommend
-pulp>=3.3 # fallback
+highspy>=1.13
 
 # Required for visualizations
 matplotlib>=3.10

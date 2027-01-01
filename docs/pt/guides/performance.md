@@ -53,11 +53,10 @@ Se o jogo simples for uma votação ponderada com pesos inteiros, prefira `shapl
 
 ### Bibliotecas opcionais
 
-Os métodos de PL são mais rápidos com o SciPy do que com o PuLP, como explicado em [Backends de programação linear](lp_backends.md). Algumas rotinas também usam o NumPy, instalado pelo extra `tucoopy[fast]`.
+Os métodos de PL precisam do extra `tucoopy[lp]`, como explicado em [Programação linear](lp_backends.md). Algumas rotinas também usam o NumPy, instalado pelo extra `tucoopy[fast]`.
 
 ## Quando um cálculo demora demais
 
 1. Verifique se o jogo contém o valor de todas as coalizões, caso a rotina suponha isso.
 2. Reduza os limites `max_players`, `max_dim` ou `max_points`.
 3. Troque a enumeração de vértices por amostragem, com as funções `sample_points_*`, ou por uma projeção aproximada.
-4. Se o método usa PL, confirme que o SciPy está instalado.

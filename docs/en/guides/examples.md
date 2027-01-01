@@ -31,7 +31,7 @@ python examples/16_io_roundtrip_animation_spec.py
 !!! warning
     Some examples require extras at runtime.
 
-    - LP (SciPy): `pip install "tucoopy[lp]"`
+    - LP (HiGHS): `pip install "tucoopy[lp]"`
     - Fast (NumPy): `pip install "tucoopy[fast]"`
     - Viz (Matplotlib): `pip install "tucoopy[viz]"`
 

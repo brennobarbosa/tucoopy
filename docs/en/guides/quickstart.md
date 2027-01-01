@@ -14,10 +14,6 @@ Optional extras:
   ```bash
   pip install "tucoopy[lp]"
   ```
-- Alternative LP backend (PuLP):
-  ```bash
-  pip install "tucoopy[lp_alt]"
-  ```
 - NumPy-based speedups (kernel / prekernel and some utilities):
   ```bash
   pip install "tucoopy[fast]"

@@ -7,7 +7,7 @@ Bondareva–Shapley theorem is equivalent to **core non-emptiness** for TU games
 Notes
 -----
 The LP has one variable per non-empty, non-grand coalition, i.e. ``2^n - 2``.
-This grows quickly with ``n`` and typically requires an LP backend (SciPy HiGHS).
+This grows quickly with ``n`` and typically requires an LP backend (HiGHS).
 
 Examples
 --------
@@ -66,7 +66,7 @@ def balancedness_check(game: GameProtocol, *, tol: float = DEFAULT_LP_TOL) -> Ba
 
     Warning
     ---
-    Requires: SciPy (`pip install "tucoopy[lp]"`)
+    Requires an LP backend (`pip install "tucoopy[lp]"`)
     """
     from ..backends.optional_deps import require_module
 
@@ -103,19 +103,12 @@ def balancedness_check(game: GameProtocol, *, tol: float = DEFAULT_LP_TOL) -> Ba
 
     from ..backends.lp import linprog_solve
 
-    res = linprog_solve(c, A_eq=A_eq, b_eq=b_eq, bounds=bounds, method="highs", context="balancedness_check")
+    res = linprog_solve(c, A_eq=A_eq, b_eq=b_eq, bounds=bounds, context="balancedness_check")
 
-    fun = getattr(res, "fun", None)
-    if fun is None:
+    if res.fun is None:
         raise BackendError("balancedness_check: LP backend did not provide objective value (fun)")
-    x_raw = getattr(res, "x", None)
-    if x_raw is None:
-        raise BackendError("balancedness_check: LP backend did not provide primal solution (x)")
-    if hasattr(x_raw, "tolist"):
-        lamb = [float(v) for v in x_raw.tolist()]
-    else:
-        lamb = [float(v) for v in list(x_raw)]
-    obj = float(-float(fun))
+    lamb = res.x.tolist()
+    obj = -res.fun
     weights = {coalitions[j]: lamb[j] for j in range(m) if lamb[j] > tol}
 
     core_nonempty = obj <= vN + game_margin(game, tol)

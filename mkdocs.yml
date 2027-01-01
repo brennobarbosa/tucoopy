@@ -81,7 +81,7 @@ nav:
       - Diagnostics: guides/diagnostics.md
       - Working with Large Games: guides/large_games.md
       - Optimizing Performance: guides/performance.md
-      - How to Choose a Backend: guides/lp_backends.md
+      - Linear Programming: guides/lp_backends.md
       - Numerical Tolerances: guides/tolerances.md
       - Visualization (Matplotlib): guides/vizualization.md
       - Animation Specs: guides/animation_spec.md

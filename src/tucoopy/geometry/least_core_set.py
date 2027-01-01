@@ -152,7 +152,7 @@ class LeastCore:
 
         Notes
         -----
-        This requires an LP backend (typically SciPy/HiGHS via ``tucoopy[lp]``).
+        This requires an LP backend (``pip install "tucoopy[lp]"``).
 
         Examples
         --------
@@ -407,7 +407,6 @@ def least_core(game: GameProtocol, *, tol: float = 1e-9) -> LeastCoreResult:
         A_eq=A_eq,
         b_eq=b_eq,
         bounds=bounds,
-        method="highs",
         context="least_core",
     )
 
@@ -430,8 +429,8 @@ def least_core(game: GameProtocol, *, tol: float = 1e-9) -> LeastCoreResult:
                 tight.append(S)
         tight.sort()
 
-        marg = getattr(getattr(res, "ineqlin", None), "marginals", None)
-        if marg is not None:
+        if res.ineqlin is not None:
+            marg = res.ineqlin.marginals
             for idx, S in enumerate([S for S in all_coalitions(n) if S not in (0, grand)]):
                 if idx >= len(marg):
                     break

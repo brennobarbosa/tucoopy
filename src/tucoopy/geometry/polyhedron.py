@@ -390,7 +390,7 @@ class PolyhedralSet:
 
     Notes
     -----
-    - LP-based methods require an LP backend (SciPy/HiGHS or PuLP via your `linprog_solve` wrapper).
+    - LP-based methods require an LP backend (`pip install "tucoopy[lp]"`).
     - The `extreme_points` enumerator is **exponential** and intended only for
       small dimension (visualization).
 
@@ -646,7 +646,7 @@ class PolyhedralSet:
 
         Notes
         -----
-        Requires an LP backend at runtime (e.g. SciPy/HiGHS through `linprog_solve`).
+        Requires an LP backend at runtime (`pip install "tucoopy[lp]"`).
 
         Examples
         --------
@@ -669,11 +669,10 @@ class PolyhedralSet:
             A_eq=A_eq,
             b_eq=b_eq,
             bounds=self.bounds,
-            method="highs",
             require_success=False,
             context="PolyhedralSet.is_empty",
         )
-        return not bool(getattr(res, "success", False))
+        return not res.success
 
     def affine_dimension(self, *, tol: float = DEFAULT_GEOMETRY_TOL) -> int:
         """
@@ -780,23 +779,21 @@ class PolyhedralSet:
         A_eq = self.A_eq if self.A_eq else None
         b_eq = self.b_eq if self.b_eq else None
 
-        def looks_unbounded(res: Any) -> bool:
-            status = getattr(res, "status", None)
-            msg = str(getattr(res, "message", "")).lower()
-            if status == 3:
-                return True
-            if "unbounded" in msg:
-                return True
-            return False
-
-        def ok_or_raise(res: Any) -> None:
-            if bool(getattr(res, "success", False)):
-                return
-            if looks_unbounded(res):
-                return
-            status = getattr(res, "status", None)
-            msg = str(getattr(res, "message", "linprog failed"))
-            raise BackendError(f"is_bounded: LP failed (status={status}): {msg}")
+        def has_limit(cost: list[float]) -> bool:
+            res = linprog_solve(
+                cost,
+                A_ub=A_ub,
+                b_ub=b_ub,
+                A_eq=A_eq,
+                b_eq=b_eq,
+                bounds=self.bounds,
+                require_success=False,
+                context="PolyhedralSet.is_bounded",
+            )
+            # The set is not empty, so "infeasible or unbounded" can only mean unbounded.
+            if not res.success and "unbounded" not in res.message.lower():
+                raise BackendError(f"is_bounded: LP failed (status={res.status}): {res.message}")
+            return res.success
 
         for i, (lb, ub) in enumerate(self.bounds):
             if lb is not None and ub is not None and isfinite(float(lb)) and isfinite(float(ub)):
@@ -804,38 +801,9 @@ class PolyhedralSet:
             if lb is not None and ub is not None and abs(float(lb) - float(ub)) <= 10.0 * t:
                 continue
 
-            c_min = [0.0] * n
-            c_min[int(i)] = 1.0
-            res_min = linprog_solve(
-                c_min,
-                A_ub=A_ub,
-                b_ub=b_ub,
-                A_eq=A_eq,
-                b_eq=b_eq,
-                bounds=self.bounds,
-                method="highs",
-                require_success=False,
-                context="PolyhedralSet.is_bounded(min)",
-            )
-            ok_or_raise(res_min)
-            if looks_unbounded(res_min):
-                return False
-
-            c_max = [0.0] * n
-            c_max[int(i)] = -1.0
-            res_max = linprog_solve(
-                c_max,
-                A_ub=A_ub,
-                b_ub=b_ub,
-                A_eq=A_eq,
-                b_eq=b_eq,
-                bounds=self.bounds,
-                method="highs",
-                require_success=False,
-                context="PolyhedralSet.is_bounded(max)",
-            )
-            ok_or_raise(res_max)
-            if looks_unbounded(res_max):
+            direction = [0.0] * n
+            direction[i] = 1.0
+            if not has_limit(direction) or not has_limit([-v for v in direction]):
                 return False
 
         return True
@@ -870,11 +838,10 @@ class PolyhedralSet:
             A_eq=A_eq,
             b_eq=b_eq,
             bounds=self.bounds,
-            method="highs",
             require_success=False,
             context="PolyhedralSet.is_empty_with_diag",
         )
-        return (not bool(getattr(res, "success", False))), res
+        return not res.success, res
 
     def sample_point(self) -> list[float] | None:
         """
@@ -909,11 +876,10 @@ class PolyhedralSet:
             A_eq=A_eq,
             b_eq=b_eq,
             bounds=self.bounds,
-            method="highs",
             require_success=False,
             context="PolyhedralSet.sample_point",
         )
-        if not bool(getattr(res, "success", False)):
+        if not res.success:
             return None
         return [float(v) for v in res.x.tolist()]
 
@@ -948,11 +914,10 @@ class PolyhedralSet:
             A_eq=A_eq,
             b_eq=b_eq,
             bounds=self.bounds,
-            method="highs",
             require_success=False,
             context="PolyhedralSet.sample_point_with_diag",
         )
-        if not bool(getattr(res, "success", False)):
+        if not res.success:
             return None, res
         return [float(v) for v in res.x.tolist()], res
 
@@ -1004,7 +969,7 @@ class PolyhedralSet:
             require_success=False,
             context=context,
         )
-        if not bool(getattr(res, "success", False)):
+        if not res.success:
             # Empty, or contains balls of any radius.
             x = self.sample_point()
             return (None if x is None else (x, float("inf"))), res

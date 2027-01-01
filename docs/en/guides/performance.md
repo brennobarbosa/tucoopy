@@ -68,7 +68,7 @@ The Weber set is the convex hull of marginal vectors. The exact generator has si
 
 ## Backends and dependencies
 
-- LP routines depend on a backend (recommended: SciPy/HiGHS). See [LP backends](lp_backends.md).
+- LP routines need the extra `tucoopy[lp]`. See [Linear programming](lp_backends.md).
 - Some performance-sensitive routines use NumPy when available (extra `tucoopy[fast]`).
 
 ## Checklist: what to do when things get slow
@@ -76,5 +76,4 @@ The Weber set is the convex hull of marginal vectors. The exact generator has si
 1. Check whether the game is complete/tabular (when the routine assumes it).
 2. Reduce `max_players` / `max_dim` / `max_points`.
 3. Replace vertices with sampling (`sample_points_*`) and approximate projection.
-4. If there is LP, confirm SciPy is installed and being used.
 

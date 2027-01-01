@@ -1,42 +1,50 @@
-# Backends de programação linear
+# Programação linear
 
-Alguns métodos do `tucoopy` precisam resolver problemas de programação linear (PL). É o caso do least-core, do nucleolus, do modiclus e do teste de balanceamento de Bondareva–Shapley.
+Alguns métodos do `tucoopy` precisam resolver problemas de programação linear (PL). É o caso do least-core, do nucleolus, do modiclus, dos conjuntos de barganha, do teste de balanceamento de Bondareva–Shapley e de várias perguntas sobre poliedros.
 
-A biblioteca não traz um solver próprio. Todos esses métodos chamam a função `tucoopy.backends.lp.linprog_solve`, que repassa o problema a uma biblioteca externa, chamada aqui de *backend*. Há duas opções.
-
-## SciPy (recomendado)
+Quem resolve esses problemas é o [HiGHS](https://highs.dev), um projeto de código aberto. Ele vem em um pacote pequeno, que só depende do NumPy:
 
 ```bash
 pip install "tucoopy[lp]"
 ```
 
-O problema é resolvido por `scipy.optimize.linprog`, com o solver HiGHS. É a opção mais rápida e robusta, porque o `tucoopy` já formula os problemas em forma matricial, que é a que o SciPy espera.
+Se ele não estiver instalado, os métodos que precisam dele lançam `MissingOptionalDependencyError` e dizem o que instalar.
 
-## PuLP
+## Sem instalar um solver
 
-```bash
-pip install "tucoopy[lp_alt]"
+Em jogos pequenos, [`exact_nucleolus`](../reference/solutions/exact.md) e `exact_prenucleolus` dispensam o solver e devolvem frações em vez de números arredondados. O valor de Shapley, os índices de poder e o teste que verifica se uma alocação está no core também não precisam dele.
+
+## No navegador
+
+O `tucoopy` também funciona no [Pyodide](https://pyodide.org), que é o Python dentro de uma página web. O HiGHS é um dos pacotes que o Pyodide oferece, então a instalação é a mesma:
+
+```js
+const pyodide = await loadPyodide();
+await pyodide.loadPackage("micropip");
+await pyodide.runPythonAsync(`
+  import micropip
+  await micropip.install("tucoopy[lp]")
+  from tucoopy import Game, nucleolus
+`);
 ```
 
-O problema é convertido em um modelo do PuLP e resolvido pelo CBC. Use essa opção quando não for possível instalar o SciPy.
+## Como resolver um problema seu
 
-A partir da versão 4, o PuLP não traz mais um solver embutido. O extra `lp_alt` já instala o CBC, mas, se você instalar o PuLP separadamente, use `pip install "pulp[cbc]"`.
-
-## Como o backend é escolhido
-
-O padrão é `backend="auto"`, que usa o SciPy quando ele está instalado e recorre ao PuLP caso contrário. Na maioria dos casos, portanto, basta instalar um dos dois.
-
-Se quiser, você também pode indicar o backend ou resolver diretamente um problema seu:
+Todos os métodos chamam a função `linprog_solve`, que você também pode usar. Ela minimiza um custo sujeito a desigualdades, igualdades e limites para as variáveis:
 
 ```py
 from tucoopy.backends.lp import linprog_solve
 
 res = linprog_solve(
-    [1.0, 0.0],              # minimizar x
-    A_eq=[[1.0, 1.0]],        # x + y = 1
-    b_eq=[1.0],
-    bounds=[(0, None), (0, None)],
-    backend="scipy",          # ou "pulp"
+    [2.0, 1.0],         # minimizar 2x + y
+    A_ub=[[-1.0, -1.0]],  # x + y >= 3, escrita com <=
+    b_ub=[-3.0],
+    bounds=(0, None),   # x, y >= 0
 )
-print([float(xi) for xi in res.x])  # [0.0, 1.0]
+print(res.x.tolist(), res.fun)       # [0.0, 3.0] 3.0
+print(res.ineqlin.marginals.tolist())  # [-1.0]
 ```
+
+O valor dual de uma restrição (`marginals`) diz quanto o custo muda quando o lado direito dela aumenta uma unidade.
+
+O resultado é um `LinprogResult`. Se o problema não tiver solução, a função lança `LinprogFailure`. Com `require_success=False`, ela devolve um resultado em que `success` é `False`. O dicionário `options` é repassado ao HiGHS, como em `options={"time_limit": 10.0}`.

@@ -121,7 +121,6 @@ def lexicographic_minimize(
             A_eq=np.hstack([np.asarray(eq_rows), np.zeros((len(eq_rows), 1), dtype=float)]),
             b_eq=np.asarray(eq_rhs, dtype=float),
             bounds=bounds,
-            method="highs",
             context=context,
         )
         z = np.asarray(res.x.tolist(), dtype=float)
@@ -138,10 +137,9 @@ def lexicographic_minimize(
         ]
         round_tight.sort()  # type: ignore[type-var]
 
-        marginals = getattr(getattr(res, "ineqlin", None), "marginals", None)
-        if marginals is None:
+        if res.ineqlin is None:
             raise BackendError(f"{context}: LP backend did not provide dual values")
-        duals = np.abs(np.asarray(list(marginals), dtype=float))
+        duals = np.abs(res.ineqlin.marginals)
         order = np.argsort(-duals, kind="stable")
         frozen = 0
         for pos in order.tolist():

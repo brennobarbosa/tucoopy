@@ -11,7 +11,6 @@ from tucoopy import Game
 from tucoopy.base.exceptions import (
     InvalidGameError,
     InvalidParameterError,
-    MissingOptionalDependencyError,
 )
 from tucoopy.games import OwnedEdge, assignment_game, flow_game, unanimity_game, weighted_voting_game
 from tucoopy.power import egalitarian_shapley_value, solidarity_value
@@ -59,7 +58,7 @@ def _lex_excess(game: Game, x: list[float]) -> list[float]:
 )
 def test_nucleolus_reproduces_the_talmud_division(estate: float, expected: list[float]) -> None:
     """Aumann & Maschler (1985)."""
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
     from tucoopy.solutions import nucleolus
 
     game = _bankruptcy(estate, [100.0, 200.0, 300.0])
@@ -67,7 +66,7 @@ def test_nucleolus_reproduces_the_talmud_division(estate: float, expected: list[
 
 
 def test_nucleolus_is_lexicographically_minimal_against_samples() -> None:
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
     from tucoopy.geometry import sample_imputation_set
     from tucoopy.solutions import nucleolus
 
@@ -82,7 +81,7 @@ def test_nucleolus_is_lexicographically_minimal_against_samples() -> None:
 
 
 def test_nucleolus_belongs_to_kernel_and_bargaining_set() -> None:
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
     from tucoopy.geometry import BargainingSet, KernelSet
     from tucoopy.solutions import nucleolus
 
@@ -96,7 +95,7 @@ def test_nucleolus_belongs_to_kernel_and_bargaining_set() -> None:
 
 def test_modiclus_is_self_dual() -> None:
     """The modiclus of a game and of its dual coincide (Sudhoelter)."""
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
     from tucoopy.solutions import modiclus
     from tucoopy.transforms import dual_game
 
@@ -204,31 +203,8 @@ def test_unanimity_game_rejects_coalition_outside_the_player_set() -> None:
 # --- LP backends ------------------------------------------------------------
 
 
-def test_pulp_backend_agrees_with_scipy() -> None:
-    pytest.importorskip("scipy")
-    pulp = pytest.importorskip("pulp")
-    from tucoopy.backends.lp import _get_pulp_solver, linprog_solve
-
-    try:
-        _get_pulp_solver(pulp)
-    except MissingOptionalDependencyError:
-        pytest.skip("PuLP has no LP solver installed")
-
-    # min x + 2y  s.t.  x + y >= 3 (as <=), x - y = 1, x, y free
-    problem = {"A_ub": [[-1.0, -1.0]], "b_ub": [-3.0], "A_eq": [[1.0, -1.0]], "b_eq": [1.0]}
-    a, b = (
-        linprog_solve([1.0, 2.0], **problem, bounds=(None, None), backend=k)
-        for k in ("scipy", "pulp")
-    )
-    assert list(a.x) == pytest.approx([2.0, 1.0])
-    assert list(b.x) == pytest.approx([2.0, 1.0])
-    assert b.fun == pytest.approx(a.fun)
-    assert list(b.ineqlin.marginals) == pytest.approx(list(a.ineqlin.marginals))
-    assert list(b.eqlin.marginals) == pytest.approx(list(a.eqlin.marginals))
-
-
 def test_chebyshev_center_respects_variable_bounds() -> None:
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
     from tucoopy.geometry import PolyhedralSet
 
     box = PolyhedralSet.from_hrep(A_ub=[[1.0, 1.0]], b_ub=[10.0], bounds=[(0.0, 2.0), (0.0, 2.0)])

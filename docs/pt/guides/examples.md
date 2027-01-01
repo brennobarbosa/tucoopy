@@ -33,7 +33,7 @@ python examples/16_io_roundtrip_animation_spec.py
 !!! warning "Dependências"
     Os exemplos abaixo só funcionam com o extra indicado ao lado de cada um:
 
-    - Programação linear (SciPy): `pip install "tucoopy[lp]"`
+    - Programação linear (HiGHS): `pip install "tucoopy[lp]"`
     - NumPy: `pip install "tucoopy[fast]"`
     - Gráficos (Matplotlib): `pip install "tucoopy[viz]"`
 

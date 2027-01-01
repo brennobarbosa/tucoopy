@@ -9,7 +9,7 @@ sys.path.insert(0, str(PKG_ROOT / "src"))
 
 
 class TestLPExplanationsOptional(unittest.TestCase):
-    def test_build_analysis_lp_explanations_no_scipy_does_not_raise(self) -> None:
+    def test_build_analysis_lp_explanations_no_solver_does_not_raise(self) -> None:
         from tucoopy import Game  # noqa: E402
         from tucoopy.io import build_analysis  # noqa: E402
 
@@ -18,8 +18,8 @@ class TestLPExplanationsOptional(unittest.TestCase):
         real_import = importlib.import_module
 
         def fake_import(name: str, *args, **kwargs):
-            if name.startswith("scipy"):
-                raise ModuleNotFoundError("scipy")
+            if name.startswith("highspy"):
+                raise ModuleNotFoundError("highspy")
             return real_import(name, *args, **kwargs)
 
         with mock.patch("importlib.import_module", side_effect=fake_import):

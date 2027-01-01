@@ -58,7 +58,7 @@ def _pair(values: dict[int, float], scale: float) -> tuple[Game, Game]:
 @pytest.mark.parametrize("scale", SCALES)
 @pytest.mark.parametrize("values", VALUES)
 def test_solutions_follow_the_unit_of_the_game(values: dict[int, float], scale: float) -> None:
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
     g, h = _pair(values, scale)
     for f in (
         lambda G: nucleolus(G).x,
@@ -73,7 +73,7 @@ def test_solutions_follow_the_unit_of_the_game(values: dict[int, float], scale: 
 @pytest.mark.parametrize("scale", SCALES)
 @pytest.mark.parametrize("values", VALUES)
 def test_sets_follow_the_unit_of_the_game(values: dict[int, float], scale: float) -> None:
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
     g, h = _pair(values, scale)
     for cls in (Core, LeastCore, ImputationSet, ReasonableSet, CoreCover):
         a, b = cls(g).vertices(), cls(h).vertices()
@@ -86,14 +86,13 @@ def test_sets_follow_the_unit_of_the_game(values: dict[int, float], scale: float
         assert check(g) == check(h)
 
 
-@pytest.mark.parametrize("backend", ["scipy", "pulp"])
-def test_lp_with_large_and_small_data(backend: str) -> None:
-    pytest.importorskip(backend)
+def test_lp_with_large_and_small_data() -> None:
+    pytest.importorskip("highspy")
     for size in (1e-9, 1.0, 1e9):
         for cost in (1e-9, 1.0, 1e9):
             # max 2x + y  subject to  x + y <= 3, x <= 2, x, y >= 0  has optimum (2, 1).
             res = linprog_solve(
-                [-2 * cost, -cost], A_ub=[[1, 1]], b_ub=[3 * size], bounds=[(0, 2 * size), (0, None)], backend=backend
+                [-2 * cost, -cost], A_ub=[[1, 1]], b_ub=[3 * size], bounds=[(0, 2 * size), (0, None)]
             )
             assert [v / size for v in res.x.tolist()] == pytest.approx([2, 1])
             assert res.fun / (size * cost) == pytest.approx(-5)
@@ -131,7 +130,7 @@ def _radius(P: PolyhedralSet) -> float:
 
 
 def test_chebyshev_center() -> None:
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
     H = PolyhedralSet.from_hrep
     pos2, pos3 = [(0.0, None)] * 2, [(0.0, None)] * 3
     # Incircle of the triangle with legs 1, and of the equilateral triangle with side sqrt(2).
@@ -152,7 +151,7 @@ def test_chebyshev_center() -> None:
 
 def test_prekernel_result_belongs_to_the_prekernel() -> None:
     pytest.importorskip("numpy")
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
     r = Random(7)
     for _ in range(150):
         n = r.choice([3, 4])

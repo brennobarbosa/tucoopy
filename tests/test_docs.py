@@ -25,7 +25,7 @@ def _id(path: Path) -> str:
 
 @pytest.mark.parametrize("page", [p for p in PAGES if CODE.search(_read(p))], ids=_id)
 def test_code_blocks_run(page: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
     namespace: dict[str, object] = {}
     # Later blocks of a page may build on the earlier ones.
     for block in CODE.findall(_read(page)):

@@ -22,8 +22,7 @@ pip install -e ".[dev,docs]"
 
 Optional extras:
 
-- `lp`: `pip install -e ".[lp]"` (SciPy; enables LP-based methods)
-- `lp_alt`: `pip install -e ".[lp_alt]"` (PuLP; fallback)
+- `lp`: `pip install -e ".[lp]"` (HiGHS; enables LP-based methods)
 - `fast`: `pip install -e ".[fast]"` (NumPy; speedups)
 - `viz`: `pip install -e ".[viz]"` (Matplotlib; static visualization)
 

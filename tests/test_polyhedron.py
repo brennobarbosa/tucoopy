@@ -105,9 +105,9 @@ class TestPolyhedralSet(unittest.TestCase):
 
     def test_is_empty_and_chebyshev_center_optional(self) -> None:
         try:
-            import scipy  # noqa: F401
+            import highspy  # noqa: F401
         except Exception:
-            self.skipTest("SciPy not installed (install with tucoopy[lp])")
+            self.skipTest("highspy not installed (install with tucoopy[lp])")
 
         from tucoopy.geometry import PolyhedralSet  # noqa: E402
 
@@ -126,9 +126,9 @@ class TestPolyhedralSet(unittest.TestCase):
 
     def test_is_bounded_optional(self) -> None:
         try:
-            import scipy  # noqa: F401
+            import highspy  # noqa: F401
         except Exception:
-            self.skipTest("SciPy not installed (install with tucoopy[lp])")
+            self.skipTest("highspy not installed (install with tucoopy[lp])")
 
         from tucoopy.geometry import PolyhedralSet  # noqa: E402
 

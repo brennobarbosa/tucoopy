@@ -8,6 +8,10 @@ breaking changes may still occur. When possible, changes are documented here.
 ## Unreleased
 
 ### Changed
+- **Breaking**: linear programs are solved by HiGHS through `highspy`, a package of about 3 MB, instead of SciPy or
+  PuLP. `tucoopy[lp]` installs it, also in Pyodide, and the extra `lp_alt` no longer exists. `linprog_solve` has no
+  `backend` and `method` arguments, always returns a `LinprogResult` and passes `options` to HiGHS with the names that
+  HiGHS uses. Matrices must be dense. `SciPyLPBackend` and the protocol `LPBackend` were removed.
 - `plot_segment` draws games with 2 players on a ruler, with a scale for each player and a row for each set and
   solution, instead of a diagonal in the plane. `plot_ternary` has the scale of each player on its own side of the
   triangle. In both, allocations that are not efficient are drawn at the closest efficient one.

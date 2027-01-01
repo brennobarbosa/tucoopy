@@ -5,7 +5,7 @@ animation specs (JSON) consumed by the JS renderer.
 
 Optional speedups:
 - `pip install "tucoopy[fast]"` (uses NumPy for small linear solves in geometry helpers)
-- `pip install "tucoopy[lp]"` (enables LP-based methods like least-core / nucleolus via SciPy)
+- `pip install "tucoopy[lp]"` (enables LP-based methods like least-core / nucleolus, with the HiGHS solver)
 
 Optional visualization:
 - `pip install "tucoopy[viz]"` for Matplotlib visualization (2 or 3 players only)
@@ -14,8 +14,7 @@ Optional visualization:
 
 | Feature | Extra | Notes |
 | --- | --- | --- |
-| LP-backed methods | `lp` | SciPy backend (recommended) |
-| LP-backed methods (fallback) | `lp_alt` | PuLP backend |
+| LP-backed methods | `lp` | HiGHS solver (`highspy`) and NumPy |
 | Speedups | `fast` | NumPy helper routines |
 | Static visualization | `viz` | Matplotlib (2 or 3 players only) |
 | Dev tools | `dev` | pytest + mypy + ruff |
@@ -47,8 +46,7 @@ pip install tucoopy
 
 Optional extras:
 
-- `pip install "tucoopy[lp]"` for LP-based methods (least-core / nucleolus / modiclus / balancedness) using SciPy (recommended)
-- `pip install "tucoopy[lp_alt]"` for LP-based methods (least-core / nucleolus / modiclus / balancedness) using PuLP (fallback)
+- `pip install "tucoopy[lp]"` for LP-based methods (least-core / nucleolus / modiclus / balancedness), with the HiGHS solver
 - `pip install "tucoopy[fast]"` for NumPy speedups (kernel / prekernel and helpers)
 - `pip install "tucoopy[viz]"` for Matplotlib visualization (2 or 3 players only)
 

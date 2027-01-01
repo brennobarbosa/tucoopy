@@ -15,7 +15,7 @@ MODULES = sorted(m.name for m in pkgutil.walk_packages(tucoopy.__path__, "tucoop
 
 @pytest.mark.parametrize("name", MODULES)
 def test_docstring_examples(name: str) -> None:
-    for extra in ("numpy", "scipy", "matplotlib"):
+    for extra in ("numpy", "highspy", "matplotlib"):
         pytest.importorskip(extra)
     result = doctest.testmod(importlib.import_module(name), optionflags=doctest.ELLIPSIS)
     assert result.failed == 0

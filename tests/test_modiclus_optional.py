@@ -9,9 +9,9 @@ sys.path.insert(0, str(PKG_ROOT / "src"))
 class TestModiclusOptional(unittest.TestCase):
     def test_modiclus_additive(self) -> None:
         try:
-            import scipy  # noqa: F401
+            import highspy  # noqa: F401
         except Exception:
-            self.skipTest("SciPy not installed (install with tucoopy[lp])")
+            self.skipTest("highspy not installed (install with tucoopy[lp])")
 
         from tucoopy import Game  # noqa: E402
         from tucoopy.solutions import modiclus  # noqa: E402
@@ -25,9 +25,9 @@ class TestModiclusOptional(unittest.TestCase):
 
     def test_modiclus_require_complete_rejects_incomplete(self) -> None:
         try:
-            import scipy  # noqa: F401
+            import highspy  # noqa: F401
         except Exception:
-            self.skipTest("SciPy not installed (install with tucoopy[lp])")
+            self.skipTest("highspy not installed (install with tucoopy[lp])")
 
         from tucoopy import Game  # noqa: E402
         from tucoopy.solutions import modiclus  # noqa: E402
@@ -38,9 +38,9 @@ class TestModiclusOptional(unittest.TestCase):
 
     def test_modiclus_max_players_guard(self) -> None:
         try:
-            import scipy  # noqa: F401
+            import highspy  # noqa: F401
         except Exception:
-            self.skipTest("SciPy not installed (install with tucoopy[lp])")
+            self.skipTest("highspy not installed (install with tucoopy[lp])")
 
         from tucoopy import Game  # noqa: E402
         from tucoopy.solutions import modiclus  # noqa: E402
@@ -51,9 +51,9 @@ class TestModiclusOptional(unittest.TestCase):
 
     def test_solve_modiclus_dispatch(self) -> None:
         try:
-            import scipy  # noqa: F401
+            import highspy  # noqa: F401
         except Exception:
-            self.skipTest("SciPy not installed (install with tucoopy[lp])")
+            self.skipTest("highspy not installed (install with tucoopy[lp])")
 
         from tucoopy import Game  # noqa: E402
         from tucoopy.solutions import solve  # noqa: E402

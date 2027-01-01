@@ -169,7 +169,7 @@ def test_existing_axes_are_reused() -> None:
 
 @pytest.mark.parametrize("plot, game", [(plot_spec_segment, G2), (plot_spec_ternary, G3)])
 def test_plots_from_a_spec(plot, game) -> None:
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
     _, ax = plot(
         _spec(game), sets=ALL_SETS, solutions=ALL_SOLUTIONS, epsilon=0.5, n_samples=5, seed=0
     )

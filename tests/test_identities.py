@@ -127,7 +127,7 @@ def test_mst_game_rejects_bad_weights(weights) -> None:
 
 
 def test_market_game_is_the_assignment_game_of_the_trade_surplus() -> None:
-    pytest.importorskip("scipy")
+    pytest.importorskip("highspy")
     rng = Random(3)
     for _ in range(10):
         buyers = [rng.randint(1, 10) for _ in range(rng.randint(1, 3))]

@@ -28,9 +28,9 @@ def _resolve_out_dir(out: str) -> Path:
 
 def main() -> None:
     try:
-        import scipy  # noqa: F401
+        import highspy  # noqa: F401
     except Exception:
-        print('This example requires SciPy (analysis + core diagnostics). Install with: pip install "tucoopy[lp]"')
+        print('This example requires highspy (analysis + core diagnostics). Install with: pip install "tucoopy[lp]"')
         return
 
     parser = argparse.ArgumentParser()

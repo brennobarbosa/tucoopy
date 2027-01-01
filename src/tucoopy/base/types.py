@@ -21,7 +21,7 @@ Examples
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, Protocol, runtime_checkable, TypeGuard
+from typing import Protocol, runtime_checkable, TypeGuard
 
 from .exceptions import InvalidGameError
 
@@ -125,32 +125,8 @@ def require_tabular_game(game: GameProtocol, *, context: str) -> TabularGameProt
     return game
 
 
-@runtime_checkable
-class LPBackend(Protocol):
-    """
-    Protocol for LP backends (intentionally minimal).
-
-    Methods
-    -------
-    solve(c: Any, **kwargs: Any) -> Any
-        Solves a linear program with given coefficients and options.
-
-    Examples
-    --------
-    >>> class DummyLP:
-    ...     def solve(self, c, **kwargs):
-    ...         return 'solved'
-    >>> backend = DummyLP()
-    >>> backend.solve([1, 2, 3])
-    'solved'
-    """
-
-    def solve(self, c: Any, **kwargs: Any) -> Any: ...
-
-
 __all__ = [
     "GameProtocol",
-    "LPBackend",
     "TabularGameProtocol",
     "is_tabular_game",
     "require_tabular_game",

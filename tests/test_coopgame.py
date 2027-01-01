@@ -13,7 +13,7 @@ from typing import Any
 import pytest
 
 coopgame = pytest.importorskip("coopgame", reason="needs coopgame-py")
-pytest.importorskip("scipy")
+pytest.importorskip("highspy")
 
 from tucoopy import Game  # noqa: E402
 from tucoopy import power, solutions  # noqa: E402

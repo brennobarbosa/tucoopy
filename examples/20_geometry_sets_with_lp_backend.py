@@ -23,9 +23,9 @@ add_src_to_path()
 
 def main() -> None:
     try:
-        import scipy  # noqa: F401
+        import highspy  # noqa: F401
     except Exception:
-        print('This example requires SciPy. Install with: pip install "tucoopy[lp]"')
+        print('This example requires highspy. Install with: pip install "tucoopy[lp]"')
         return
 
     from tucoopy import Game  # noqa: E402

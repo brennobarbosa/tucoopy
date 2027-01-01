@@ -110,7 +110,7 @@ class ExtensionProgram:
             bounds=[(None, None)] * len(self._column) + [(0.0, None)],
             context="incomplete games",
         )
-        return bool(res.fun <= self._eps)
+        return res.fun is not None and res.fun <= self._eps
 
     def limits(self, weights: Mapping[int, float]) -> tuple[float, float]:
         """

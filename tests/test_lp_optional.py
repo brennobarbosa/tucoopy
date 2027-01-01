@@ -9,9 +9,9 @@ sys.path.insert(0, str(PKG_ROOT / "src"))
 class TestLPOptional(unittest.TestCase):
     def test_least_core_and_nucleolus_import(self) -> None:
         try:
-            import scipy  # noqa: F401
+            import highspy  # noqa: F401
         except Exception:
-            self.skipTest("SciPy not installed (install with tucoopy[lp])")
+            self.skipTest("highspy not installed (install with tucoopy[lp])")
 
         from tucoopy import Game  # noqa: E402
         from tucoopy.geometry.least_core_set import least_core  # noqa: E402
@@ -55,9 +55,9 @@ class TestLPOptional(unittest.TestCase):
 
     def test_balancedness_check(self) -> None:
         try:
-            import scipy  # noqa: F401
+            import highspy  # noqa: F401
         except Exception:
-            self.skipTest("SciPy not installed (install with tucoopy[lp])")
+            self.skipTest("highspy not installed (install with tucoopy[lp])")
 
         from tucoopy import Game  # noqa: E402
         from tucoopy.properties import balancedness_check  # noqa: E402
@@ -84,9 +84,9 @@ class TestLPOptional(unittest.TestCase):
 
     def test_prenucleolus_vs_nucleolus_additive(self) -> None:
         try:
-            import scipy  # noqa: F401
+            import highspy  # noqa: F401
         except Exception:
-            self.skipTest("SciPy not installed (install with tucoopy[lp])")
+            self.skipTest("highspy not installed (install with tucoopy[lp])")
 
         from tucoopy import Game  # noqa: E402
         from tucoopy.solutions import nucleolus, prenucleolus  # noqa: E402
@@ -103,9 +103,9 @@ class TestLPOptional(unittest.TestCase):
 
     def test_nucleolus_rejects_empty_imputation_set(self) -> None:
         try:
-            import scipy  # noqa: F401
+            import highspy  # noqa: F401
         except Exception:
-            self.skipTest("SciPy not installed (install with tucoopy[lp])")
+            self.skipTest("highspy not installed (install with tucoopy[lp])")
 
         from tucoopy import Game  # noqa: E402
         from tucoopy.solutions import nucleolus  # noqa: E402
@@ -183,9 +183,9 @@ class TestLPOptional(unittest.TestCase):
 
     def test_bargaining_set_scan_imputation_grid_optional(self) -> None:
         try:
-            import scipy  # noqa: F401
+            import highspy  # noqa: F401
         except Exception:
-            self.skipTest("SciPy not installed (install with tucoopy[lp])")
+            self.skipTest("highspy not installed (install with tucoopy[lp])")
 
         from tucoopy import Game  # noqa: E402
         from tucoopy.geometry import BargainingSet, ImputationSet  # noqa: E402
