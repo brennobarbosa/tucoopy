@@ -96,6 +96,7 @@ $$
 
 <div
   data-drawing="core"
+  data-python-game="g"
   data-game='{"players": ["1", "2", "3"], "v": {"12": 60, "13": 60, "23": 60, "123": 100}}'
 ></div>
 
@@ -116,6 +117,24 @@ x_2+x_3 &\ge 60.
 $$
 
 A alocação $x = (40,30,30)$ cumpre todas essas condições, assim como suas permutações. O total de 100 é suficiente para que cada par receba pelo menos 60, e ainda sobra uma margem de escolha: por isso o núcleo aparece na figura como um triângulo com interior.
+
+A biblioteca verifica essas condições e encontra os vértices do núcleo:
+
+```python
+from tucoopy import Game
+from tucoopy.geometry import Core
+
+g = Game.from_coalitions(
+    n_players=3,
+    values={(0, 1): 60.0, (0, 2): 60.0, (1, 2): 60.0, (0, 1, 2): 100.0},
+)
+print(Core(g).contains([40, 30, 30]))  # True
+print(Core(g).contains([60, 20, 20]))  # False
+print([[round(xi, 6) for xi in x] for x in sorted(Core(g).vertices())])
+# [[20.0, 40.0, 40.0], [40.0, 20.0, 40.0], [40.0, 40.0, 20.0]]
+```
+
+Na segunda divisão, os jogadores 2 e 3 recebem 40 juntos, mas valem 60. Agora troque o 100 por 80 e execute o exemplo de novo: a lista de vértices fica vazia, e a área verde desaparece do desenho acima. O próximo exemplo explica por quê.
 
 ### Um jogo com núcleo vazio
 

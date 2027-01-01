@@ -54,8 +54,6 @@ O desenho repete esses passos. Cada rodada diminui o maior excesso permitido, at
 
 O algoritmo da biblioteca segue o mesmo raciocínio. Ele resolve uma sequência de programas lineares e, em cada um, fixa as coalizões cujo excesso não pode mais ser reduzido.
 
-<div data-python data-packages="highspy" data-archive="/tucoopy/pt/python/tucoopy.zip"></div>
-
 ```python
 from tucoopy import Game
 from tucoopy.solutions import nucleolus
