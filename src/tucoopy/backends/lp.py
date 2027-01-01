@@ -182,9 +182,9 @@ def linprog_solve(
     c : array_like
         Cost of each variable.
     A_ub, b_ub : array_like, optional
-        Matrix and right-hand side of the inequalities.
+        Matrix (dense) and right-hand side of the inequalities.
     A_eq, b_eq : array_like, optional
-        Matrix and right-hand side of the equalities.
+        Matrix (dense) and right-hand side of the equalities.
     bounds : optional
         A pair (lower, upper) for all variables, or a list with one pair per variable. None in a pair means no limit.
         Without `bounds`, the variables are non-negative.
