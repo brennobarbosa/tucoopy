@@ -23,9 +23,17 @@ Toda alocação do núcleo pertence a $\mathcal{M}$, pois, quando nenhuma coaliz
 !!! example "Dividir igualmente resiste às objeções?"
     No [exemplo das três empresas que constroem um gasoduto](tu_games.md), o núcleo é vazio. Suponha que elas decidam dividir os 100 em partes iguais, isto é, $x = (33{,}3;\; 33{,}3;\; 33{,}3)$.
 
-    A empresa 1 pode fazer uma objeção contra a 3: ela forma a coalizão $\{1,2\}$, que vale 80, e propõe $y = (38, 42)$. Para responder, a empresa 3 teria de formar $\{2,3\}$, pagando pelo menos 42 à empresa 2 e ficando com pelo menos 33,3. Isso exigiria 75,3, mas $v(\{2,3\}) = 70$. Sozinha, a empresa 3 também não consegue manter o que recebe, pois vale 0.
+    A empresa 1 pode fazer uma objeção contra a 3: ela forma a coalizão $\{1,2\}$, que vale 80, e propõe $y = (40, 40)$, com 40 para cada uma. Para responder, a empresa 3 teria de formar $\{2,3\}$, pagando pelo menos 40 à empresa 2 e ficando com pelo menos 33,3. Isso exigiria 73,3, mas $v(\{2,3\}) = 70$. Sozinha, a empresa 3 também não consegue manter o que recebe, pois vale 0.
 
     A objeção é, portanto, justificada, e a divisão igual não pertence ao conjunto de barganha.
+
+O desenho mostra as objeções como uma conversa. Arraste o ponto para testar outras divisões e escolha na lista a disputa que você quer acompanhar. O conjunto de barganha deste jogo tem uma única divisão, marcada em azul, e a área vermelha reúne as divisões em que a objeção escolhida fica sem resposta:
+
+<div
+  data-drawing="bargaining"
+  data-python-game="pipeline"
+  data-game='{"players": ["1", "2", "3"], "v": {"12": 80, "13": 60, "23": 70, "123": 100}}'
+></div>
 
 ---
 
@@ -52,6 +60,16 @@ O número $s_{kl}(x)$ é o máximo que $k$ pode esperar ganhar, ou o mínimo que
 
 !!! example "Uma divisão em que as ameaças se equilibram"
     Voltemos às três empresas do exemplo anterior. Na alocação $x = (33{,}3;\; 43{,}3;\; 23{,}3)$, os três pares de empresas têm o mesmo excesso, $10/3$. Assim, em qualquer disputa entre duas empresas, cada uma pode ameaçar a outra aliando-se à terceira, e as duas ameaças têm a mesma força. Essa alocação está no kernel.
+
+O desenho chega a essa alocação a partir de qualquer outra. A cada passo, um jogador passa parte do que recebe a outro, até que as ameaças entre os dois fiquem iguais. Essas transferências foram estudadas por Stearns (1968), que mostrou que elas sempre levam ao kernel. Arraste o anel para mudar o início:
+
+<div
+  data-drawing="kernel"
+  data-python-game="pipeline"
+  data-game='{"players": ["1", "2", "3"], "v": {"12": 80, "13": 60, "23": 70, "123": 100}}'
+></div>
+
+Com três jogadores, o kernel é sempre uma única alocação, o nucleolus. Com mais jogadores, ele pode ter várias, e o início passa a fazer diferença.
 
 ---
 

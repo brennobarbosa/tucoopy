@@ -26,9 +26,17 @@ If the core is non-empty, it is contained in $\mathcal{M}$: with no positive exc
 !!! example "Equal division in the pipeline"
     The core of the [pipeline](tu_games.md) is empty. Take $x = (33.3,\; 33.3,\; 33.3)$.
 
-    Company 1 objects against company 3: it forms $\{1,2\}$, worth 80, and proposes $y = (38, 42)$. To answer, company 3 needs $\{2,3\}$, giving at least 42 to company 2 and keeping 33.3 for itself. That is 75.3, but $v(\{2,3\}) = 70$. Alone, it is worth 0.
+    Company 1 objects against company 3: it forms $\{1,2\}$, worth 80, and proposes $y = (40, 40)$. To answer, company 3 needs $\{2,3\}$, giving at least 40 to company 2 and keeping 33.3 for itself. That is 73.3, but $v(\{2,3\}) = 70$. Alone, it is worth 0.
 
     The objection is justified, and equal division does not belong to the bargaining set.
+
+The drawing shows the objections as a conversation. Drag the point to try other splits, and choose in the list the dispute that you want to follow. The bargaining set of this game is a single split, marked in blue, and the red area has the splits in which the chosen objection has no answer:
+
+<div
+  data-drawing="bargaining"
+  data-python-game="pipeline"
+  data-game='{"players": ["1", "2", "3"], "v": {"12": 80, "13": 60, "23": 70, "123": 100}}'
+></div>
 
 ---
 
@@ -55,6 +63,16 @@ $s_{kl}$ is the most $k$ can gain, or the least it can lose, by acting without $
 
 !!! example "Balance in the pipeline"
     At $x = (33.3,\; 43.3,\; 23.3)$, the three pairs have the same excess, $10/3$. Between any two players, each threatens the other through the third with the same force. This point is in the kernel.
+
+The drawing reaches the kernel from any split. In each step, one player gives part of what they receive to another, until the threats between the two are equal. Stearns (1968) studied these transfers and showed that they always lead to the kernel. Drag the ring to change the start:
+
+<div
+  data-drawing="kernel"
+  data-python-game="pipeline"
+  data-game='{"players": ["1", "2", "3"], "v": {"12": 80, "13": 60, "23": 70, "123": 100}}'
+></div>
+
+With three players, the kernel is always a single allocation, the nucleolus. With more players it can have several, and then the start makes a difference.
 
 ---
 

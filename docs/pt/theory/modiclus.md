@@ -77,6 +77,14 @@ $$
 
 Essa expressão atinge o mínimo em $a = \frac14$, e o modiclus é $(\frac14, \frac14, \frac12)$. Cada **lado do mercado** fica com metade do valor.
 
+O desenho chega ao mesmo resultado sem usar a simetria. Ele diminui a maior diferença permitida entre os excessos de duas coalizões, até sobrar uma única divisão:
+
+<div
+  data-drawing="modiclus"
+  data-python-game="gloves"
+  data-game='{"players": ["1", "2", "3"], "v": {"13": 1, "23": 1, "123": 1}}'
+></div>
+
 | Solução | Jogador 1 | Jogador 2 | Jogador 3 |
 |---|---|---|---|
 | Nucleolus | 0 | 0 | 1 |

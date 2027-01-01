@@ -82,6 +82,14 @@ $$
 
 The minimum is at $a = \frac14$. The modiclus is $(\frac14, \frac14, \frac12)$: each **side of the market** receives half.
 
+The drawing reaches the same result without using symmetry. It lowers the largest difference allowed between the excesses of two coalitions, until a single split is left:
+
+<div
+  data-drawing="modiclus"
+  data-python-game="gloves"
+  data-game='{"players": ["1", "2", "3"], "v": {"13": 1, "23": 1, "123": 1}}'
+></div>
+
 | Solution | Player 1 | Player 2 | Player 3 |
 |---|---|---|---|
 | Nucleolus | 0 | 0 | 1 |
