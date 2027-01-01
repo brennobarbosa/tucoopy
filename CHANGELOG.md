@@ -83,8 +83,8 @@ breaking changes may still occur. When possible, changes are documented here.
 - `plot_segment` did not draw sets with a single point.
 
 ### Documentation
-- The Python examples of the page about the nucleolus can be edited and run in the browser, and the drawing follows
-  the game of the example.
+- The Python examples of the theory pages can be edited and run in the browser, and some drawings follow the game of
+  the example.
 - New guide on numerical tolerances, a definition of what is public and stable, and reference pages for the
   CIS, ENSC, ESD, egalitarian and proportional values.
 - All examples of the API reference now run and are tested. More than 60 did not run or showed wrong results.

@@ -264,7 +264,7 @@ plugins:
             show_source: false
 
 hooks:
-  - docs/_ext/python_package.py
+  - docs/_ext/live_python.py
 
 watch:
   - src

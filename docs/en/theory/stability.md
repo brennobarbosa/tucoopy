@@ -150,12 +150,31 @@ $$
 
 <div
   data-drawing="core"
+  data-python-game="g"
   data-game='{"players": ["1", "2", "3"], "v": {"12": 60, "13": 60, "23": 60, "123": 100}}'
 ></div>
 
 An imputation is in the core if it adds up to 100 and gives every pair at least 60. These three inequalities cut the triangle of imputations but do not destroy it. For example, $x = (40, 30, 30)$ is in the core, and so are its permutations.
 
 No player alone has a complaint, no pair can offer something better to both of its members, and the grand coalition is stable.
+
+The library checks these conditions and finds the corners of the core:
+
+```python
+from tucoopy import Game
+from tucoopy.geometry import Core
+
+g = Game.from_coalitions(
+    n_players=3,
+    values={(0, 1): 60.0, (0, 2): 60.0, (1, 2): 60.0, (0, 1, 2): 100.0},
+)
+print(Core(g).contains([40, 30, 30]))  # True
+print(Core(g).contains([60, 20, 20]))  # False
+print([[round(xi, 6) for xi in x] for x in sorted(Core(g).vertices())])
+# [[20.0, 40.0, 40.0], [40.0, 20.0, 40.0], [40.0, 40.0, 20.0]]
+```
+
+In the second split, players 2 and 3 receive 40 together and are worth 60. Now change the 100 to 80 and run the example again: the list of corners becomes empty, and the drawing above loses its green area. The next example explains why.
 
 ### An empty core
 

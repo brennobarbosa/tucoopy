@@ -54,8 +54,6 @@ The drawing repeats these steps. Each round lowers the largest excess allowed, u
 
 The library's algorithm does the same: a sequence of linear programs, each fixing the coalitions that have reached their limit.
 
-<div data-python data-packages="highspy" data-archive="/tucoopy/python/tucoopy.zip"></div>
-
 ```python
 from tucoopy import Game
 from tucoopy.solutions import nucleolus

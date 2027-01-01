@@ -61,6 +61,7 @@ Each order of arrival gives one marginal vector. Play the drawing to see the six
 
 <div
   data-drawing="shapley"
+  data-python-game="g"
   data-game='{"players": ["1", "2", "3"], "v": {"12": 60, "13": 40, "23": 20, "123": 100}}'
 ></div>
 

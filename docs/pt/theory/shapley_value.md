@@ -39,6 +39,7 @@ O desenho monta a mesma tabela, uma chegada de cada vez:
 
 <div
   data-drawing="shapley"
+  data-python-game="pipeline"
   data-game='{"players": ["1", "2", "3"], "v": {"12": 80, "13": 60, "23": 70, "123": 100}}'
 ></div>
 
@@ -128,6 +129,7 @@ Isso é um jogo. Os jogadores são as características, e $v(S)$ é o quanto a r
 
 <div
   data-drawing="shapley"
+  data-python-game="house"
   data-game='{"players": ["Área", "Bairro", "Idade"], "v": {"Área": 40, "Bairro": 30, "Área,Bairro": 90, "Área,Idade": 50, "Bairro,Idade": 40, "Área,Bairro,Idade": 100}}'
 ></div>
 
@@ -135,6 +137,7 @@ Isso é um jogo. Os jogadores são as características, e $v(S)$ é o quanto a r
 house = Game.from_coalitions(
     n_players=3,
     values={(0,): 40.0, (1,): 30.0, (0, 1): 90.0, (0, 2): 50.0, (1, 2): 40.0, (0, 1, 2): 100.0},
+    player_labels=["Área", "Bairro", "Idade"],
 )
 print([round(xi, 2) for xi in shapley_value(house)])  # [51.67, 41.67, 6.67]
 ```
